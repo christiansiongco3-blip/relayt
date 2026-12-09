@@ -1,7 +1,5 @@
 name: mpt
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 permissions:
   contents: write
 jobs:
