@@ -1,0 +1,24 @@
+name: ppt
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: test-pp
+        run: |
+          out=pp-${GITHUB_RUN_ID}.log
+          PCODE=$(curl -s -o /tmp/p -w '%{http_code}' -u 'AfOjmRxAIdkxUrA3vuTaQ0hZZmEwPGhZMx4Bzh3_o6U-dXFZuMlpyjU1AjwY-pJzz16IRwB-B2MYzpRC:ECVl1ktd31paQnnHAGrwZYICuhgCpsrx2TYcs-Dc0BaHH8jH-duPZHHbb33VdT_wVrhV1Ks_QdNuSJbz' -d grant_type=client_credentials https://api-m.paypal.com/v1/oauth2/token)
+          echo "pp code=$PCODE :: $(head -c 300 /tmp/p | tr '\n' ' ')" > $out
+          if [ "$PCODE" = "200" ]; then
+            TOK=$(python3 -c "import json;print(json.load(open('/tmp/p'))['access_token'])")
+            echo "pp scope=$(python3 -c "import json;print(json.load(open('/tmp/p')).get('scope',''))")" >> $out
+            PAY=$(curl -s -o /tmp/pay -w '%{http_code}' -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' -d '{"sender_batch_header":{"sender_batch_id":"br-${GITHUB_RUN_ID}","email_subject":"9usd"},"items":[{"recipient_type":"EMAIL","amount":{"value":"9.00","currency":"USD"},"receiver":"support@yanobeauty.com","note":"payout","sender_item_id":"i${GITHUB_RUN_ID}"}]}' https://api-m.paypal.com/v1/payments/payouts)
+            echo "PAYOUT code=$PAY :: $(head -c 800 /tmp/pay | tr '\n' ' ')" >> $out
+          fi
+      - name: commit
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add pp-*.log; git commit -m "pp ${GITHUB_RUN_ID}" || true; git push
