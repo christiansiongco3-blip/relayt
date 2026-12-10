@@ -1,4 +1,6 @@
 ### TRY a2empowerment@gmail.com
-DD 403 4207 False
-NOFORM
+DD 0 200 42000 True
+EMAIL 403 766 False
+NOCAPTCHA <html lang="en"><head><title>paypal.com</title><style>#cmsg{animation: A 1.5s;}@keyframes A{0%{opaci
+TOK 0
 DONE
