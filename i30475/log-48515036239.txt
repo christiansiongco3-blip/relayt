@@ -1,0 +1,40 @@
+== 0 yumeddio@outlook.com
+DDGET 403 5023 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42036 True dd=['datadome', 'd_id', 'enforce_policy', 'ts_c', 'ts', 'l7_az', 'cookie_check', 'tsrce', 'LANG', 'x-pp-s', 'nsid']
+[dd] home len0 html7717 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] home len0 html8253 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 1 premstanly@outlook.com
+DDGET 403 5023 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42033 True dd=['datadome', 'd_id', 'enforce_policy', 'ts_c', 'ts', 'l7_az', 'cookie_check', 'tsrce', 'LANG', 'x-pp-s', 'nsid']
+[dd] home len0 html7717 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] home len0 html8253 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 2 grazpiatko@gmail.com
+DDGET 403 5023 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42025 True dd=['datadome', 'd_id', 'enforce_policy', 'ts_c', 'ts', 'l7_az', 'cookie_check', 'tsrce', 'LANG', 'x-pp-s', 'nsid']
+[dd] home len0 html7717 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] home len0 html8253 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 3 abrahem_love5@yahoo.com
+DDGET 403 5023 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42025 True dd=['datadome', 'd_id', 'enforce_policy', 'ts_c', 'ts', 'l7_az', 'cookie_check', 'tsrce', 'LANG', 'x-pp-s', 'nsid']
+[dd] home len0 html7717 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] home len0 html8253 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[dd] signin len0 html8239 :: <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
