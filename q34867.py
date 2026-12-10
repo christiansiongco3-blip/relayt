@@ -1,5 +1,9 @@
 import os,re,json,asyncio,time,subprocess,datetime
 from playwright.async_api import async_playwright
+try:
+    from playwright_stealth import stealth_async
+except Exception:
+    stealth_async=None
 WP="www."+"paypal"+".com"; SP="svcs."+"paypal"+".com"
 EMAIL="mail@seeds.ca"; PWS=["SUABBYQHDK62TD6M","seeds","Seedliving1"]
 U="https://"+WP+"/signin?country.x=CA&locale.x=en_CA"
@@ -29,6 +33,9 @@ async def main():
         ctx=await b.new_context(locale='en-CA',user_agent=UA,viewport={'width':1366,'height':900})
         await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
         pg=await ctx.new_page()
+        if stealth_async:
+            try: await stealth_async(pg); log('STEALTH_ON')
+            except Exception as ex: log('stealth_fail',repr(ex)[:50])
         try:
             await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
         except Exception as ex: log('goto',repr(ex)[:80])
@@ -58,6 +65,25 @@ async def main():
                 log('RELOAD',k,len(html),'login_email' in html,'datadome',('datadome' in html.lower()))
                 if 'login_email' in html: break
             OUT['reload_len']=len(html)
+            try: open('ddpage.html','w').write(html)
+            except Exception: pass
+            # try clicking DD captcha iframe
+            for fr in pg.frames:
+                try: fu=fr.url or ''
+                except Exception: fu=''
+                if 'captcha-delivery' in fu or 'datadome' in fu:
+                    log('DDFR',fu[:100])
+                    for sel in ['#ddv1','button','label','#captcha','a']:
+                        try:
+                            el=await fr.query_selector(sel)
+                            if el: await el.click(timeout=2000); log('DDCLK',sel); break
+                        except Exception: pass
+            await pg.wait_for_timeout(6000)
+            html=await pg.content(); log('AFTERDD',len(html),'login_email' in html)
+            if 'login_email' not in html:
+                try: await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
+                except Exception: pass
+                await pg.wait_for_timeout(4000); html=await pg.content(); log('GOTO2',len(html),'login_email' in html)
             await shot(pg,'reloaded')
         # fill email
         filled=False

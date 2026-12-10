@@ -17,6 +17,6 @@ jobs:
           cp out.log "q34867-${GITHUB_RUN_ID}.log" 2>/dev/null || true
           cp q34867_out.json "q34867out-${GITHUB_RUN_ID}.json" 2>/dev/null || true
           git config user.email r@e.c; git config user.name r
-          git add "q34867-${GITHUB_RUN_ID}.log" "q34867out-${GITHUB_RUN_ID}.json" shot_*.png 2>/dev/null || true
+          git add "q34867-${GITHUB_RUN_ID}.log" "q34867out-${GITHUB_RUN_ID}.json" shot_*.png ddpage.html 2>/dev/null || true
           git commit -m "q34867 log ${GITHUB_RUN_ID}" 2>&1 | tail -1
           for i in $(seq 1 20); do git pull --rebase --autostash origin main >/dev/null 2>&1 && git push origin HEAD:main 2>&1 | tail -1 && break; sleep 6; done || true
