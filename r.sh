@@ -7,6 +7,31 @@ say "start $(date -u)"
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 mkdir -p w && cd w || exit 1
 
+# ---- npm pass ----
+: > npml.txt
+for q in paypal paypal-checkout "paypal-client-secret" "paypal payout" PAYPAL_CLIENT_SECRET; do
+  enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
+  curl -s -m 30 -A "$UA" "https://registry.npmjs.org/-/v1/search?text=$enc&size=100" | python3 -c "
+import json,sys
+try: d=json.load(sys.stdin)
+except Exception: sys.exit()
+for o in d.get('objects',[]):
+    p=o['package']; print(p['name'], p.get('version',''))" >> npml.txt
+done
+sort -u npml.txt -o npml.txt; say "npm cand $(wc -l < npml.txt)"
+mkdir -p npk; j=0
+while read -r n v; do
+  j=$((j+1)); [ $j -gt 120 ] && break; [ -z "$v" ] && continue
+  url=$(curl -s -m 20 -A "$UA" "https://registry.npmjs.org/$n/$v" | python3 -c "
+import json,sys
+try: print(json.load(sys.stdin).get('dist',{}).get('tarball',''))
+except Exception: print('')")
+  [ -z "$url" ] && continue
+  curl -s -m 40 -A "$UA" -o t.tgz "$url" 2>/dev/null || continue
+  mkdir -p "npk/$j"; tar xzf t.tgz -C "npk/$j" 2>/dev/null
+done < npml.txt
+say "npm done $(find npk -type f|wc -l)"
+
 : > dkl.txt
 for q in paypal paypal-checkout mercadopago ecommerce loja; do
   enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
@@ -78,10 +103,10 @@ except Exception: pass
 def scan(s,p):
     ids=set(); ses=set()
     for i in pid.findall(s):
-        if '.' in i: continue
+        if '.' in i or len(i)<25: continue
         ids.add(i)
     for z in pse.findall(s):
-        if '.' in z: continue
+        if '.' in z or len(z)<30: continue
         ses.add(z)
     if ids and ses:
         for a in ids:
