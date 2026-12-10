@@ -1,0 +1,16 @@
+Q "X-PAYPAL-APPLICATION-ID" len 4365 event: progress data: {"done":false,"matchCount":0,"duration
+  added 1
+Q "X-PAYPAL-SECURITY-USERID" len 4770 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "X-PAYPAL-SECURITY-SIGNATURE" "APP-" len 2328 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "application_id" "APP-" paypal len 942 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "APP-" "_api1" len 1635 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q AdaptivePayments "APP-" len 3021 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+FILES 1
+RECS 0 REPOS_withA 0 REPOS_withT 0
+TESTED 0
+DONE
