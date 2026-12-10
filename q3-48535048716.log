@@ -1,0 +1,17 @@
+HTTP tail script></body></html>
+HTTP=200
+log in -> YES :"Your payment summary","logincaption":"Log in to your PayPal account","loginButton":"Log In","problemWithLogin":{"_mess
+login_email -> no 
+password -> no 
+agree -> YES },{"type":"variable-block","value":"userAgreement","children":[{"type":"literal","value":"User agreement"}]},{"type":"li
+pay now -> no 
+continue -> no 
+9.00 -> no 
+yanobeauty -> YES :"USD","paymentUnits":[{"receiverName":"Yanobeauty","paymentAmount":"900"}],"cancelURL":"https://example.com/c","isGuest
+sign in -> no 
+one-time -> no 
+paypal.me -> no 
+=== forms ===
+=== inputs ===
+END
+DONE
