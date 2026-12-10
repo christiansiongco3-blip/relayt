@@ -1,0 +1,56 @@
+name: i
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p out6
+          echo "start $(date -u)" > out6/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          B='https://pay.tw.coupang.com'
+          g(){ lbl=$1; url=$2; method=$3; body=$4; ct=$5
+            fn="out6/$(echo "$lbl" | tr '/.:?=& ' '__________')"
+            H=(-H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'X-LIGHTSPEED-ACCESS-TOKEN: ' -H 'X-Requested-With: XMLHttpRequest' -H 'Accept: application/json' -H "Origin: $B" -H "Referer: $B/")
+            [ -n "$ct" ] && H+=(-H "Content-Type: $ct")
+            if [ -z "$method" ] || [ "$method" = GET ]; then
+              code=$(curl -sS -m 25 -A "$UA" "${H[@]}" -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download}' "$url" 2>>out6/err.txt || echo FAIL)
+            else
+              code=$(curl -sS -m 25 -A "$UA" "${H[@]}" -X "$method" -d "${body:-}" -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download}' "$url" 2>>out6/err.txt || echo FAIL)
+            fi
+            echo "$lbl -> $code" >> out6/log.txt
+          }
+          T=/api/coupay/auth-temporary-token
+          # json bodies with plausible card fields
+          g tok1 "$B$T" POST '{"pgType":"CYBERSOURCE","authenticationTransactionId":"x","serviceRequestId":"x","encryptedCardInformation":"x","hashTokens":[],"keypadTypes":[],"lastName":"A","firstName":"A","currency":"KRW","amount":0}' 'application/json'
+          g tok2 "$B$T" POST '{"pgType":"CARD","encryptedCardInformation":"x","currency":"KRW","amount":0}' 'application/json'
+          g tok3 "$B$T" POST '{"pgType":"JKO","currency":"KRW","amount":0}' 'application/json'
+          g tok4 "$B$T" POST '{"pgType":"PAY_TYPE_SELECTION","currency":"KRW","amount":0}' 'application/json'
+          g tok5 "$B$T" POST '{}' 'application/json'
+          # form bodies
+          g tokf1 "$B$T" POST 'pgType=CYBERSOURCE&currency=KRW&amount=0' 'application/x-www-form-urlencoded'
+          g tokf2 "$B$T" POST 'pgType=JKO' 'application/x-www-form-urlencoded'
+          # merchant-validation with headers
+          M=/api/v1/payment/unified/merchant-validation
+          g mv1 "$B$M" POST '{"merchantId":"COUPANG","serviceType":"COUPANG"}' 'application/json'
+          g mv2 "$B$M" POST '{"merchantId":"COUPANG","serviceType":"COUPANG","paymentMethod":"JKO"}' 'application/json'
+          g mv3 "$B$M" POST '{}' 'application/json'
+          g mvf "$B$M" POST 'merchantId=COUPANG&serviceType=COUPANG' 'application/x-www-form-urlencoded'
+          # unified GETs with headers
+          for p in /api/v1/payment/unified /api/v1/payment/unified/config /api/v1/payment/unified/methods /api/v1/payment/unified/payment-methods /api/v1/payment/unified/agreements; do
+            g "q$(echo $p|tr '/' '_')" "$B$p" GET '' ''
+          done
+          # error headers capture
+          for f in out6/*.hdr; do echo "== $f"; grep -iE '^(HTTP|allow|content-type|set-cookie)' "$f"; done >> out6/log.txt 2>/dev/null
+          echo '--- bodies ---' >> out6/log.txt
+          for f in out6/tok*.body out6/mv*.body out6/q*.body; do echo "== $f"; head -c 400 "$f"; echo; done >> out6/log.txt 2>/dev/null
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe6 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
