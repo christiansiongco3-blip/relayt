@@ -1,0 +1,146 @@
+### wk : https://xauth.coupang.com/auth/realms/trans/.well-known/openid-configuration
+HTTP/2 200 
+content-type: application/json;charset=UTF-8
+content-length: 6111
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 4
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.cluster.local:8080/*
+cache-control: no-cache, no-store, no-transform, must-revalidate
+expires: Thu, 10 Dec 2026 08:40:35 GMT
+date: Thu, 10 Dec 2026 08:40:35 GMT
+strict-transport-security: max-age=31536000
+set-cookie: _abck=408E0F969FE3D927C6E13627CCA17ACB~-1~YAAQRGDQF+A6slmiAQAAnIscXxFm97TpQ7vSrftBXRzXQgq5ekAeXEm8C3NRwi5eU3xkbXeQ3uSnnLM4GzIReawvL8/YOwUNHtg1Fl3jj/8KJCUnU78R8Mf5+Wspe2Sv2qnTffkbjY9H4Ret0hGgRGtBD+ejx5SNUt9StWYmYt5MoaltZR/UBM7e2UTHdFLdre2K6YDm5rKQHBZpqeHN3Nq5VhfyfcNX4VKdFrkzvN+Ia3btI9R/oCwkM2xGgecJS4Rjw/sCp9tLR2o+++Xwt+OOskH67/Xu8wpjFNHL7JasmCwISd2ZD+WGBjZsx1HFqx0X/YE0aJLe6XMBCvU1G/vYzpzUwQqkVdHmryy1Fb114KBW/fOK7Y7rdqD7QsXUzq2e4MGeIrt4r2A9/ExsByQamKCOfae5P8w1/0nrIYTff4bW2E4Rgh82KS10+rZGYU4JOaai~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 08:40:35 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=D5AA081146C33BCE1E6561906553E973~YAAQRGDQF+E6slmiAQAAnIscXwLsMd8ltI17t61c1OPt5MaLyrQ7h/WSU9/aq3PuCKZFyfTKqCp2t0kdxf3IXU/Bk6Ih8pi0wigNawxTQ7DGNQcPWHnGt7tp/UhKLIhDwKZTdC6V3ktX3KRzZzyRAY3O/g1LomLgNQCq7ThCihnUZqp9wqMutNq2gUrarUkPHvDrjE2ASNG+ukZgLclU0Iz2iGw9KWadI9rB96zy0XwFSYqL75M1ouaefdi55qyWSntPiHi6XRmsMOdGXAehU4ZZByMY95/D4ybWQ5wS4Y2lxgbikvtt++O38dVEF1wlIlp75YVVAYUwUSBT7iVLty34l0A44rftBTC5z64nfuV2aOJxW5y+~3491383~3359041; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 12:40:35 GMT; Max-Age=14400
+
+{"issuer":"https://xauth.coupang.com/auth/realms/trans","authorization_endpoint":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth","token_endpoint":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/token","introspection_endpoint":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/token/introspect","userinfo_endpoint":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/userinfo","end_session_endpoint":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/logout","frontchannel_logout_session_supported":true,"frontchannel_logout_supported":true,"jwks_uri":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/certs","check_session_iframe":"https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/login-status-iframe.html","grant_types_supported":["authorization_code","implicit","refresh_token","password","client_credentials","urn:openid:params:grant-type:ciba","urn:ietf:params:oauth:grant-type:device_code"],"acr_values_supported":["0","1"],"response_types_supported":["code","none","id_token","token","id_token token","code id_token","code token","code id_token token"],"subject_types_supported":["public","pairwise"],"id_token_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512","RS512"],"id_token_encryption_alg_values_supported":["RSA-OAEP","RSA-OAEP-256","RSA1_5"],"id_token_encryption_enc_values_supported":["A256GCM","A192GCM","A128GCM","A128CBC-HS256","A192CBC-HS384","A256CBC-HS512"],"userinfo_signing_alg_values_supported":["PS384","RS384","EdDSA","ES384","HS256","HS512","ES256","RS256","HS384","ES512","PS256","PS512
+=== END wk
+### reg : https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/registrations?client_id=parcel_app&response_type=code&scope=openid&redirect_uri=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak
+HTTP/2 400 
+content-type: text/html;charset=utf-8
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+content-language: ko-kr
+content-security-policy: frame-src 'self'; frame-ancestors 'self'; object-src 'none';
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-robots-tag: none
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 3
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.cluster.local:8080/*
+x-akamai-transformed: 0 - 0 -
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:40:36 GMT
+date: Thu, 10 Dec 2026 08:40:36 GMT
+set-cookie: KC_STATE_CHECKER=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIwMmEyM2Q3Yy0yZjkwLTQ4NWMtYmUyNS1mZjI3NTc1ZDVmYWUifQ.eyJta3kiOiJyZWdpc3RyYXRpb25Ob3RBbGxvd2VkTWVzc2FnZSIsIm10eSI6IkVSUk9SIiwibXBhciI6W10sInN0YXQiOjQwMCwic3QyIjoiNDg0YTA3Y2UtMDYwOS00MTZiLTllMjQtNzkzZGIwNTA0ZTk0In0.h3T17rlenNJHkR8HapB75S0NjhnDH4wRVrY50Eg9tRg2lBzwBVt8EaRsZWJ8ddZCK6FJgYfnJV_voFHCCTMZfA;Version=1;Path=/auth/realms/trans/;Max-Age=300;HttpOnly;SameSite=Strict
+strict-transport-security: max-age=31536000
+set-cookie: _abck=DA536F8F15DA6DAF08A94290AFD9AC1B~-1~YAAQRGDQFxM7slmiAQAAnowcXxG7nWKcIN4tlRcu0za80Qh7lJeLbNdVHaG9dhsUTWbEUyHuBQ8AWE8ORfVJG8Rwb0RqXOvtFovOMDUaCVQLzRH99w3BOwOGp4OWq6H456+2nVJ5LNqfVe6Mw1iuW90JtWCENc84S+gPydPlDnMgPpQTvFU0cgh+1UgFTW0aYSbcDTFBiTXFhlfl316uxZp1iqPRS6Bfv301CySD4GgQZR/5QAJNiaqVrIKzyv/RaIsSp/ewym726fxLZjI+KdGCOTBLwP7P5yUoDybn9rUy/RepEtkpPpj56FO+NHUpXbT2zFY5mjlRLuhK1kvMRC8rpA7ll6cNn12EBS7b5MQispBFJgyzwCS2nExfv8Gju5sw5Hx7Y2I8Inkg6BGn+YRL0ZdaQ904WUWxLPCK8yp8FHN4yofwjeOEVIMfx8b0orD7UMU3~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 08:40:36 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=2D1D444A611EEA9EB07B13FE027C6CC1~YAAQRGDQFxQ7slmiAQAAnowcXwJyRycAepA0QIqbfZ/uhMDdTCLhK4mRm1EHZVcTPWq60gfc45MvpT2wrso/5o6OZ9X7jr0Z8t2lNeQxai/dmJzBnkBBv50KMHdYJ8pjgDx6j4RV02FoqNdpwbwbBIMZVQosawn7ZcV1Ocj5xeeyQTkYh6CQ95va1Lh11XHDTaZXS0xtYkjjJF4RgjuJaaZyIArEc9BC8MxpKZPXDvMbcHNJZyyv2ziYhUUJOV0Q4lMsxjXZooXfc+I2vo8cduSrJwQ3TbdlOZ3ARNs8Zlj+pSQXWHz5l1DMt4RY5EBJYzaw8R7NLyTQgad+IyLMrwvnQnvUx24K5nx9S2DPJ8uRvVajPZeo~4337719~3749958; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 12:40:36 GMT; Max-Age=14400
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" class="login-pf">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="robots" content="noindex, nofollow">
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>trans에 로그인</title>
+    <link rel="icon" href="/auth/resources/f2je1/login/coupang/img/favicon.ico" />
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/@patternfly/patternfly/patternfly.min.css" rel="stylesheet" />
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css" rel="stylesheet" />
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly-additions.min.css" rel="stylesheet" />
+            <link href="/auth/resources/f2je1/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+            <link href="/auth/resources/f2je1/login/coupang/css/login.css" rel="stylesheet" />
+            <link 
+=== END reg
+### auth : https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&redirect_uri=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak
+HTTP/2 400 
+content-type: text/html;charset=utf-8
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+content-language: ko-kr
+content-security-policy: frame-src 'self'; frame-ancestors 'self'; object-src 'none';
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-robots-tag: none
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 3
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.cluster.local:8080/*
+x-akamai-transformed: 0 - 0 -
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:40:36 GMT
+date: Thu, 10 Dec 2026 08:40:36 GMT
+set-cookie: KC_STATE_CHECKER=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIwMmEyM2Q3Yy0yZjkwLTQ4NWMtYmUyNS1mZjI3NTc1ZDVmYWUifQ.eyJta3kiOiJpbnZhbGlkUGFyYW1ldGVyTWVzc2FnZSIsIm10eSI6IkVSUk9SIiwibXBhciI6WyJyZWRpcmVjdF91cmkiXSwic3RhdCI6NDAwLCJjbGlkIjoiN2Y2MmQzOGQtNTZjNi00ODM1LTk4M2YtNWI4ZDQ2Mjk4YzBlIiwic3QyIjoiYjVjZDMwZmItODJmOC00NjgxLTg4NmYtNzFkMmYyZWE1MWM4In0.SIgWtA5EnJDAVtoAR1ZgbyQqvE6dB4mbgagqvxIIVLkCHQ0-AtyINR4HrINqKILqXOLmAqNCqR0vanesWPlnSA;Version=1;Path=/auth/realms/trans/;Max-Age=300;HttpOnly;SameSite=Strict
+strict-transport-security: max-age=31536000
+set-cookie: _abck=C2ACB0E49002631D415491938177D1D7~-1~YAAQRWDQF0Mc40SiAQAA240cXxGwjrGxUqsHAbZ/t/l1OjacqYY2NWqZ6gEIrKrb8Fmlvh4mUzwJNr0wZnNvFwQf5UPfuRHHXTqt7bh3l4MSTOxWcp1i4exPjJrhscO9PYEGWl2bBDhIL86t0iUfvGuiXFWhXZSmumDzPp8zeG9u+Jee9Xu3xeHlbrmgA8NVUZgpzzINPG14y04ceKLnAphyK6m1JYbV3Q5VSiT3oGsWf7gL/BPzKFN5muwWyq9QHVjo44/lZecnWBocjWzW2GHIgj8+9oNy8vM4qKTz7+FasYMDTJuHgYZKV9NmCo1OhqcFTxkku67vrFjS+EdbdEDxMpMC8ZqP/cQKQWJgf6GS7dnqeRJJA4KMY+aoBf87O66ez8eQ0b2tvni6ioz6QRrXNO3pjYYbCezshq2KVJtyifiKlgMts0TbrWnATMDLCCBWAsvB~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 08:40:36 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=6A9A83BB60AE8B61AD1B879ECCD63A6E~YAAQRWDQF0Qc40SiAQAA240cXwLEcUOR17gNCN7iHRDY8lIkHS2u111LbxFAJpxYAO4c5w4kL/7D/U0Y1FojZBLv1Rd7/YqyHNawhORRGTXoJbl7jLS9ReelscQP3Vcqug6nIDfd5QK0W8Ntdsw1v7cych5aMLQHXF1dF9Wp6+otAoeJz2lrvzliul2gAF8rSew6r1xNk44aWXgvEVhJ5siwqOXc7xK98xvrMPbo2mC4T4DVSXXKnwc/k/ESV7eOOvjvk8KxWS61H8k115wcwFHfNLXrdZkJd9tLU5bKj6LclI2CglHQzmFJrL7RA+a8dyhrSsB2XoneNN+lSHnV3Skt5aLAUVR4xYReBqXUc8XJQfBmA+z/~4337719~3749958; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 12:40:36 GMT; Max-Age=14400
+
+  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+  <html xmlns="http://www.w3.org/1999/xhtml">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="https://img1a.coupangcdn.com/image/coupang/favicon/v2/favicon.ico"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Flex Delivery</title>
+            <link href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/base.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/app.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly
+=== END auth
+### tok_cc : -d grant_type=client_credentials -d client_id=parcel_app https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/token
+HTTP/2 401 
+content-type: application/json
+content-length: 98
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+pragma: no-cache
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 3
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.cluster.local:8080/*
+cache-control: no-store
+expires: Thu, 10 Dec 2026 08:40:36 GMT
+date: Thu, 10 Dec 2026 08:40:36 GMT
+strict-transport-security: max-age=31536000
+set-cookie: _abck=7D97229FA45172753F1A9D65F43764D2~-1~YAAQS2DQF4I+OVqiAQAA7Y4cXxEpASWoWIeMT1cTaykPDJ1ivvdIHTWwaatciG33VWBKNo0VqSyfnCqWdoI58Qs96YBSOgz0ynY10uXBVhwO1O7iqLEnfYaqtP/Iq0JUsxXKCZYBWU5a50xp+PIIe6FqPzJJwQH8ALuJ6W+vaeHsy3tRf2xgiEunBTFH1myd4TZT+cycS62eFxNyzgxSM+WqCfHIhbXOVbyYkA4SklTWjYxMKMa2vLo0jX+nFQmQ8XmAVNUoIv038HqTP0EpoLmyiRgwtppFd2xKills8jzmt2XbJPy9l97g/yXZPeuHB3ORuRFb40J4BCqw/07fY5cEDfrMFkgLmxzs8W3Y5+YVKdCXnatx+/DezAc0yzIiaPxQOfNpSvSdRNDYWFh5tn6Xzo6xKlIS99D0/F3EEmINPARuWcUhJ1kaOAQbIPlhZJsbF8Th~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 08:40:36 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=1EF7724E76F13CD89FC0DB7744C8EF27~YAAQS2DQF4M+OVqiAQAA7Y4cXwKaX/fXKPkVyM6zR5OAxwxG18j2AIvgqiOUoHBbWchXYGwVzY7MpOf3Y9+TOQveElEIX90ieKF0hQG4XUnhgdfxQVIrKTk8c2IiQwne4ugISRq9G+KvWAPg3c9PIMghlIadEo46j7YY5AGeblhPVyKjvqzV90h9m5uSgMxmF6FhQylreujWjTEArr7KWF3BD8wMEkD9LkXOJU6fFBSSctdE/+MbUT+VzSfWzfkGqrmNkaRxYxxuHOIr0OqRkiZ015cRGtXKC1BUUgtEiHU6e5HqcbzIO3ZNuUm7zGH5fyix8owdX76/zzelGvHFuE1atsNJQp4mPTAPwPjuiKdTXsZ4NFrI~4337719~3749958; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 12:40:36 GMT; Max-Age=14400
+
+{"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+=== END tok_cc
+### tok_pw : -d grant_type=password -d client_id=parcel_app -d username=admin -d password=admin -d scope=openid https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/token
+HTTP/2 401 
+content-type: application/json
+content-length: 98
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+pragma: no-cache
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 3
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.cluster.local:8080/*
+cache-control: no-store
+expires: Thu, 10 Dec 2026 08:40:37 GMT
+date: Thu, 10 Dec 2026 08:40:37 GMT
+strict-transport-security: max-age=31536000
+set-cookie: _abck=EB2412CA6F66A174F916CEC8D467BD4D~-1~YAAQUWDQFy0qKB2iAQAADpAcXxFj1PCzVCEAsnlhnL5lpzMf7cA5TgXq3apcMpWDkrT0eynJFypqJi5MeD+3OfSoJtsG0TyLPNxGuomASbn01vyI5Bt1W4OK+E8XufOaZfOquAQK3ZpMAgpDfyK9sjtWss3Xr9OPNPqSJlxTaeKVKN1da8TiV+u+lRQKlXNIjuCPUxzGlQQmgav0CeZICwYqU4qLJyYVcR5lM/YxoAxhRF+rrEMMNa6SAm37fZVzN61cDblSjapOO05x+ngKpi69rm05lwScj2iaLeTy/8XsmKAE1IhY5JpiFdLguwt7xJwaSKBnR6MajJ2EvKpRFhOgMfVboXa+i26OzXHUmprdLDghMZyRItI6/BOJkmLUypH6EIlzS1oYcFzDlcLM/mhtN+9JzlOz7wmAWLop5Zobv4bQkrvVSZAYYc0bcaxmeGzf4TAV~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 08:40:37 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=2BF3062ED6BFCC778F0BA08BE0C1C3D7~YAAQUWDQFy4qKB2iAQAADpAcXwLYa4LZygh7KCWy7yjxtjcR/sIwJHpygv089pPcL63ZDrPq9mWwI18eRnLANWAKY8+xUxeJTJ1W8QzMWN/Mdtba5SMiKt+o3Feek36n3SzfBqm6LNc3oJ0Vas8zUa2KxIAJBSktdLtqE9ZJJT7uPKW+OH5Z6316sr+BSbjDWyzzIWZypubC0YN+VL92t5GgO+BnIHjxQrHmYoCOSpBDlBuj/AttoBY9jOJFyLxeUd4NbC0yBRemeMYrw8siblLCbSN39ux/k8cBoznqossjKPnvJifAx0ESUhweWgbFnSCobZEm0uJxvWoKt5J5Dyyr58VVV5l+LtakKlGUul0tUl9riHhy~4337719~3749958; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 12:40:36 GMT; Max-Age=14399
+
+{"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+=== END tok_pw
+done
