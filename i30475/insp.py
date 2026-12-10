@@ -55,7 +55,7 @@ async def main(html):
         await ctx.route('https://www.paypal.com/signin*', lambda r: r.fulfill(status=200,content_type='text/html',body=html))
         await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded')
         done=False; clicked=0
-        for i in range(180):
+        for i in range(320):
             await pg.wait_for_timeout(1500)
             try: ptok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
             except Exception: ptok=''
@@ -78,12 +78,23 @@ async def main(html):
                         print('BT',bt[:220].replace(chr(10),' | '))
                     except Exception as ex: print('htmle',repr(ex)[:50])
                     done=True; break
-                if ('Please try again' in bt or 'too many' in bt) and i%8==0:
-                    for sel in ['text=Please try again','a:has-text("Please try again")','button:has-text("Please try again")','.retry','#retry']:
+                if ('Please try again' in bt or 'too many' in bt) and i%10==0:
+                    for how in ['text','css']:
                         try:
-                            el=await fr.query_selector(sel)
-                            if el: await el.click(timeout=2500); print('RETRYCLK',sel); break
+                            if how=='text':
+                                el=fr.get_by_text('Please try again',exact=False).first
+                                await el.click(timeout=2500)
+                            else:
+                                el=await fr.query_selector('.retry-link,.retry,a[href="#"],#retry')
+                                if not el: continue
+                                await el.click(timeout=2500)
+                            print('RETRYCLK',how); break
                         except Exception: pass
+                    try:
+                        el2=fr.get_by_text('Skip',exact=False).first
+                        # skip is destructive; only every 30s
+                        if i%30==0: await el2.click(timeout=2000); print('SKIPCLK')
+                    except Exception: pass
                 if 'I am human' in bt and clicked<2:
                     clicked+=1
                     try:
