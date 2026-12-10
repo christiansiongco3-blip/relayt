@@ -32,8 +32,20 @@ for a in range(6):
     except Exception: pass
 print('SIG',st,'login_email' in t)
 base=fields(t)
-st,resp=go(U,{**base,'login_email':'operations@cashfundher.com'},{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
-html=json.loads(resp).get('htmlResponse',resp)
+resp=''
+for ea in range(5):
+    st,resp=go(U,{**base,'login_email':'operations@cashfundher.com'},{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
+    if 'htmlResponse' in resp: break
+    print('EMAILRETRY',ea,st,resp[:120].replace(chr(10),' '))
+    try:
+        j=json.loads(resp)
+        if isinstance(j,dict) and j.get('url'): go(j['url'])
+    except Exception: pass
+print('EMAILFINAL',st,len(resp))
+open('i30475/resp_email.txt','w').write(str(st)+'\n'+resp)
+try: html=json.loads(resp).get('htmlResponse',resp)
+except Exception: html=resp
+print('HTML',len(html),'captcha' in html)
 async def main(html):
     async with async_playwright() as p:
         b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-dev-shm-usage'])
