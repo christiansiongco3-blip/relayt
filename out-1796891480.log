@@ -1,0 +1,11 @@
+start 08:31:09Z cands 63
+harvested pairs 8
+==TOK tu_paypal_client AlumnoSoloYolo/cometa-films-despliegue code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"ee561eeef185d",'
+==TOK PAYPAL_CLIENT_ID CarlosCordovaGitHub/AndesInvest code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"838a0f7d58f71",'
+==TOK your_paypal_clie CarlosSaulCS/code-solutions-studio-v2 code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"a0e26cfa3c40f",'
+==TOK AUTH0_CLIENT_SEC M74JJI/shoppay-course code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"b1129e274f38a",'
+==TOK test_paypal_clie kwstx/translator code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"074a44e1a9603",'
+==TOK paypal_client_id podkrepi-bg/api code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"c6b23f0af4008",'
+==TOK your_sumup_clien puchadave/webOwie-Lokal.-Intelligent.-Dominanz. code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"817bdf29b7437",'
+==TOK REPLACE_WITH_PAY tedwelld/AppIt code= 406 b'{"name":"MEDIA_TYPE_NOT_ACCEPTABLE","message":"The server does not implement the media type that would be acceptable to the client.","debug_id":"7ff13d764785e",'
+done
