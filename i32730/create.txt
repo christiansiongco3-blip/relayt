@@ -1,1 +1,1 @@
-{"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+{"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorId":1}
