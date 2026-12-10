@@ -1,0 +1,61 @@
+start Thu Dec 10 12:00:00 UTC 2026 ip=3.42.157.31
+JINA join (https://pay.tw.coupang.com/join/loyalty/loyalty-registration) -> 401 343
+JINA join_slash (https://pay.tw.coupang.com/join/loyalty/loyalty-registration/) -> 401 343
+JINA join_q (https://pay.tw.coupang.com/join/loyalty/loyalty-registration?token=test&v=1) -> 401 343
+JINA join_loy (https://pay.tw.coupang.com/join/loyalty/) -> 401 343
+JINA join_root (https://pay.tw.coupang.com/join/) -> 401 343
+JINA enroll (https://pay.tw.coupang.com/join/enroll) -> 401 343
+JINA payment (https://pay.tw.coupang.com/join/payment) -> 401 343
+JINA root (https://pay.tw.coupang.com/) -> 401 343
+JINA cpr (https://pay.tw.coupang.com/_sec/cpr/params) -> 401 343
+JINA rob (https://pay.tw.coupang.com/robots.txt) -> 401 343
+JINA env (https://pay.tw.coupang.com/.env) -> 403 4540
+JINA api_v1 (https://pay.tw.coupang.com/api/v1/config) -> 401 343
+JINA rsa (https://pay.tw.coupang.com/api/rsa/public-key) -> 401 343
+MOD gpayment/pages/join/loyalty/loyaltyRegistration.js -> 403 3082
+MOD gpayment/pages/join/loyaltyRegistration/loyaltyRegistration.js -> 403 3198
+MOD gpayment/pages/loyalty/loyaltyRegistration/loyaltyRegistration.js -> 403 3082
+MOD gpayment/pages/join/loyalty/loyalty-registration/loyalty-registration.js -> 403 3082
+MOD gpayment/pages/join/loyalty-registration/loyalty-registration.js -> 403 3082
+MOD gpayment/pages/join/loyalty/loyaltyRegistration.js -> 403 3082
+MOD gpayment/pages/loyalty/loyalty-registration.js -> 403 3082
+MOD gpayment/pages/join/join.js -> 403 3082
+MOD gpayment/pages/join/enroll/enroll.js -> 403 3082
+MOD gpayment/pages/enroll/enroll.js -> 403 3082
+--- jina bodies ---
+== out7/join.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/join_loy.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/join_q.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/join_root.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/join_slash.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/enroll.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/payment.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/root.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/cpr.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/rob.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/env.body
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+== out7/api_v1.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+== out7/rsa.body
+{"data":null,"code":401,"name":"AuthenticationRequiredError","status":40103,"message":"You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate.","readableMessage":"AuthenticationRequiredError: You have been blocked from performing anonymous queries due to bad IP reputation. Please authenticate."}
+--- secret grep over all ---
+done Thu Dec 10 12:00:06 UTC 2026
