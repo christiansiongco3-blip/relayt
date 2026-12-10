@@ -1,0 +1,26 @@
+Q CAPSOLVER_API_KEY in:file filename:.env 0
+Q CAPSOLVER_KEY in:file filename:.env 0
+Q TWO_CAPTCHA_API_KEY in:file filename:.env 0
+Q ANTICAPTCHA_API_KEY in:file filename:.env 0
+Q CAPMONSTER_API_KEY in:file filename:.env 0
+Q "clientKey" HCaptchaTaskProxyless 0
+Q api.capsolver.com/createTask in:file 0
+Q 2captcha.com/in.php in:file 0
+Q capmonster.cloud/createTask in:file 0
+Q yescaptcha.com/clientKey in:file 0
+Q capsolver getBalance in:file 0
+Q HCaptchaTaskProxyless websiteKey in:file 0
+Q capsolver clientKey language:json 0
+Q twocaptcha apiKey annotation 30
+Q anticaptcha clientKey language:python 30
+Q CAPSOLVER_API_KEY= language:dotenv 0
+Q api.anti-captcha.com/createTask in:file 30
+Q api.capsolver.com/getTaskResult in:file 30
+Q 2captcha.com/res.php?key in:file 0
+Q clientKey createTask HCaptcha in:file 0
+Q capsolver clientKey in:file language:js 0
+Q twocaptcha apiKey in:file language:js 30
+Q anticaptcha clientKey in:file language:js 0
+Q capsolver_api_key= in:file 0
+Q yescaptcha clientKey in:file language:py 30
+TOTAL_KEYS 58
