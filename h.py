@@ -25,7 +25,12 @@ def gh(path,method='GET',data=None):
 def search(q):
     out=[]
     for p in (1,2):
-        s,b=gh('/search/code?q='+urllib.parse.quote(q)+'&per_page=100&page=%d'%p)
+        s=0;b=b''
+        for attempt in range(6):
+            s,b=gh('/search/code?q='+urllib.parse.quote(q)+'&per_page=100&page=%d'%p)
+            if s==429:
+                time.sleep(9); continue
+            break
         if s!=200:
             log('SEARCH',q,'page',p,'->',s,b[:160]); break
         j=json.loads(b)
@@ -142,8 +147,10 @@ def run(qs):
 
 qs=[
  '"payout_batch_id" "PAYPAL_CLIENT_SECRET"',
- '"payout_batch_id" "batch_status COMPLETED"',
- '"payout_batch_id" "batch_status SUCCESS"',
+ '"batch_status":"COMPLETED" "payout_batch_id"',
+ '"batch_status":"SUCCESS" "payout_batch_id"',
+ '"payout_batch_id" "receiver" "USD" "sender_batch_header"',
+ '"payout_batch_id" "PAYPAL_SECRET"',
 ]
 run(qs)
 log('VALIDATED',len(validated))
