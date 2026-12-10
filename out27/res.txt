@@ -1,0 +1,12 @@
+9028 out27/handyman.html
+action="https://xauth.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=l_PErLDNF-xSk7z8G5fnrEhkJtob5mNvG85QHUdr_3k&amp;execution=5a252b2f-82ac-49b6-9e58-ff1dd7951605&amp;client_id=handyman&amp;tab_id=-x6BG328Mac&amp;client_data=eyJydSI6Imh0dHBzOi8vdHJhbnMtYmZtLmNvdXBhbmcuY29tL2xvZ2luL29hdXRoMi9jb2RlL2hhbmR5bWFuIiwicnQiOiJjb2RlIn0"
+kc-form-login
+== handyman grants ==
+cc :: {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+pw :: {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+== handyman registrations ==
+400
+== okta ==
+okta_meta=200
+{"issuer":"https://auth.coupangcorp.net","authorization_endpoint":"https://coupang.okta.com/oauth2/v1/authorize","token_endpoint":"https://coupang.okta.com/oauth2/v1/token","userinfo_endpoint":"https://coupang.okta.com/o
+end
