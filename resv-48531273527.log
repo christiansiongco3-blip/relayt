@@ -1,0 +1,45 @@
+Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+|                                                                                |   0% of 199.3 MiB
+|■■■■■■■■                                                                        |  10% of 199.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+|                                                                                |   0% of 2.2 MiB
+|■■■■■■■■                                                                        |  10% of 2.2 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+|                                                                                |   0% of 125.7 MiB
+|■■■■■■■■                                                                        |  10% of 125.7 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+T 0 title You have been blocked body Confirm you’re human  This visual verification may not be accessible to you. Use the audio verificat
+  canvas [[280, 0, '', ''], [280, 0, '', 'block']]
+  img [['https://static.ddc.paypal.com/captcha/assets/set/aee2fc3bd423a34715b12e1d1b7ef957bafebe73/logo.png?u', 252, 96, '', 'captcha__header__logo'], ['https://static.ddc.paypal.com/captcha/assets/tpl/6dc485c0c428c35b53577b146dc6f9179f55ef9ad41b327a2a1', 0, 0, 'human-contact-form-loader', 'captcha__human__loader']]
+  divs ['captcha-container:captcha captcha-custom:1280x442', 'analyticsCaptchaPassed::1280x0', 'ddv1-captcha-container:captcha__ddv1 custom_captcha:1280x169', 'captcha__frame:simple:340x169', 'captcha__frame__top::338x50', 'captcha__switch::173x50', 'captcha__element::338x117', 'captcha__puzzle:toggled:280x0', 'captcha__frame__bottom:toggled:338x117', 'captcha__audio::0x0', 'captcha__offline::338x167', 'human-contact-form-wrapper:captcha__contact_support hidden not-displayed:0x0', 'human-contact-form-submit-success:captcha__contact_support_success:0x0', 'human-contact-form-submit-failure:captcha__contact_support_failure:0x0']
+  inputs ['BUTTON#captcha__puzzle__button.captcha-buttons captcha-toggle push-button toggled', 'BUTTON#captcha__audio__button.captcha-buttons captcha-toggle push-button', 'BUTTON#captcha__reload__button.captcha-buttons', 'BUTTON#.audio-captcha-play-button push-button', 'INPUT#.audio-captcha-inputs', 'INPUT#.audio-captcha-inputs', 'INPUT#.audio-captcha-inputs', 'INPUT#.audio-captcha-inputs', 'INPUT#.audio-captcha-inputs', 'INPUT#.audio-captcha-inputs', 'BUTTON#.audio-captcha-submit-button push-button no-margin', 'BUTTON#show-human-auth.captcha__contact_support__submit', 'INPUT#document_referer.captcha__contact_form_input', 'INPUT#captcha_hash.captcha__contact_form_input', 'INPUT#tpl_version.captcha__contact_form_input', 'INPUT#captcha_request_id.captcha__contact_form_input', 'INPUT#user_env.captcha__contact_form_input', 'INPUT#dm.captcha__contact_form_input', 'INPUT#input_recaptcha_cannot_pass_challenge.captcha__contact__radio__input', 'INPUT#input_other.captcha__contact__radio__input', 'BUTTON#human-contact-form-submit.captcha__contact__submit']
+DONE
