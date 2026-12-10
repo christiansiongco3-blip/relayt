@@ -1,0 +1,204 @@
+  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+  <html xmlns="http://www.w3.org/1999/xhtml">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="https://img1a.coupangcdn.com/image/coupang/favicon/v2/favicon.ico"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Flex Delivery</title>
+            <link href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/base.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/app.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly-additions.min.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/lib/pficon/pficon.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/login/ida-prod/css/login.css" rel="stylesheet"/>
+  <SCRIPT> if (typeof history.replaceState === 'function') {  history.replaceState({}, "some title", "https://xauth.coupang.com/auth/realms/trans/login-actions/authenticate?execution=5a252b2f-82ac-49b6-9e58-ff1dd7951605&client_id=handyman&tab_id=a9dci0y9yS8&client_data=eyJydSI6Imh0dHBzOi8vdHJhbnMtYmZtLmNvdXBhbmcuY29tL2xvZ2luL29hdXRoMi9jb2RlL2hhbmR5bWFuIiwicnQiOiJjb2RlIn0"); }</SCRIPT></head>
+
+
+  <body>
+  <div class="login-pf-page">
+    <div class="card-pf">
+      <header class="login-pf-header">
+        <div class="ida-header-layer">
+          <div class="ida-login-close-button" onclick="onClose()">
+            <img src="/auth/resources/f2je1/login/ida-prod/img/icon-back-black.svg">
+          </div>
+      <div class="ida-header-logo">
+        <img class="ida-header-logo-img" src="/auth/resources/f2je1/login/ida-prod/img/ida-header-logo.svg">
+      </div>
+        </div>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+      <div id="kc-form">
+        <div id="kc-form-wrapper">
+              <form id="kc-form-login" onsubmit="login.disabled = true; return true;" action="https://xauth.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=Juk6kZzB-ld_ce3sCZjSdufwHSWiHv0TgNnIfdYM1wo&amp;execution=5a252b2f-82ac-49b6-9e58-ff1dd7951605&amp;client_id=handyman&amp;tab_id=a9dci0y9yS8&amp;client_data=eyJydSI6Imh0dHBzOi8vdHJhbnMtYmZtLmNvdXBhbmcuY29tL2xvZ2luL29hdXRoMi9jb2RlL2hhbmR5bWFuIiwicnQiOiJjb2RlIn0" method="post" autocomplete="on" autocapitalize="none">
+                <div class="form-group invalid">
+                      <input tabindex="1" id="username" class="ida-form-control__input" name="username" type="text" autofocus
+                             aria-invalid="true"
+                             placeholder="아이디를 입력해주세요."
+                             required
+                      />
+                  <label for="username" class="ida-label">
+                    <span class="label-text">아이디</span>
+                  </label>
+                </div>
+                <div class="form-group invalid">
+                  <input tabindex="2" id="password" class="ida-form-control__input" name="password" type="password"
+                         aria-invalid="true"
+                         placeholder="비밀번호를 입력해주세요."
+                         required
+                  />
+                  <label for="password" class="ida-label">
+                    <span class="label-text">비밀번호</span>
+                  </label>
+                  <style>
+                      #password-controls {
+                          position: absolute;
+                          right: calc(5 / 3.6 * 1vw);
+                          bottom: calc(5 / 3.6 * 1vw);
+                          display: none;
+                      }
+
+                      #password-controls button {
+                          border: 0;
+                          background: transparent;
+                          font-size: calc(12 / 3.6 * 1vw);
+                          line-height: calc(14 / 3.6 * 1vw);
+                      }
+                  </style>
+                  <div id="password-controls">
+                    <button id="show-password" type="button">
+                        보이기
+                    </button>
+                    <button id="reset-password" type="button">
+                      <img src="/auth/resources/f2je1/login/ida-prod/img/icon-input-reset.svg" alt="clear password input">
+                    </button>
+                  </div>
+                </div>
+                    <div id="input-error" class="pf-c-form__helper-text pf-m-error required kc-feedback-text" aria-live="polite">
+                        아이디 또는 비밀번호가 다릅니다. 5회 이상 틀릴 시 1분간 로그인 시도가 제한됩니다.
+                    </div>
+                <div class="sub-sign-up-guide">
+                  *센터에서 전달된 가입링크를 통해 회원가입이 가능합니다.
+                </div>
+                <div id="kc-form-buttons" class="form-group">
+                  <input type="hidden" id="id-hidden-input" name="credentialId"
+                         />
+                  <input tabindex="3" class="ida-cta-button" name="login" id="kc-login" type="submit" value="로그인"/>
+                </div>
+              </form>
+
+          <div>
+            <div class="ida-etc-button-layer">
+              <a id="find-login-id" tabindex="4">
+                  아이디 찾기
+              </a>
+              <div class="vertical-border"></div>
+              <a id="find-password" tabindex="5">
+                  비밀번호 찾기
+              </a>
+            </div>
+
+            <div class="legal-text-layer">
+              <img src="/auth/resources/f2je1/login/ida-prod/img/icon-notice.svg">
+              본 시스템은 쿠팡 주식회사 및 계열사의 자산이며 합당한 업무목적을 위해서만 사용해야 합니다. 업무 수행 중 취득한 개인정보는 제3자에게 제공하지 않으며, 부적절한 유출 행위 시 징계 조치 및 민∙형사상 책임을 초래할 수 있습니다.
+            </div>
+
+            <div class="privacy-policy-layer">
+              <a
+                id="privacy-policy-btn"
+                tabindex="7"
+              >
+                개인정보 처리방침
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const btnShowPassword = document.getElementById('show-password');
+        const inputPassword = document.getElementById('password');
+        const btnResetPassword = document.getElementById('reset-password');
+        const divPasswordControls = document.getElementById('password-controls');
+        const findLoginIdLink = document.getElementById('find-login-id');
+        const findPasswordLink = document.getElementById('find-password');
+        const privacyPolicyBtn = document.getElementById('privacy-policy-btn');
+
+        function postFlutterEvent(eventId) {
+          const message = JSON.stringify({
+            eventId,
+            version: 'v1',
+          });
+          window.FlutterApi?.postMessage?.(message);
+        }
+
+        findLoginIdLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goFindId');
+        });
+
+        findPasswordLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goFindPassword');
+        });
+
+        privacyPolicyBtn?.addEventListener('click', (e) => {
+            if (window?.FlutterApi) {
+                const message = JSON.stringify({
+                    eventId: 'openBrowser',
+                    version: 'v1',
+                    payload: { url: 'https://privacy.coupang.com/kocls/land/clscustomer/' },
+                });
+                window.FlutterApi.postMessage?.(message);
+            }
+        });
+
+        btnShowPassword?.addEventListener('click', (e) => {
+          const type = inputPassword?.getAttribute('type');
+          inputPassword?.setAttribute('type', type === 'password' ? 'text' : 'password');
+        });
+
+        btnResetPassword?.addEventListener('click', (e) => {
+          inputPassword.value = '';
+        });
+
+
+        function onChangePassword(e) {
+          if (e.target.value) {
+            divPasswordControls.style.display = 'block';
+          } else {
+            divPasswordControls.style.display = 'none';
+          }
+        }
+
+        inputPassword?.addEventListener('keydown', onChangePassword);
+        inputPassword?.addEventListener('blur', onChangePassword);
+      </script>
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="text/javascript"  src="/BxOhysfR/mku/xMf/OOPrVyfwJS/O7Ercpr57hV7ktp3aY/dnAHUg/OTEsHyw/hX3w"></script><link rel="stylesheet" type="text/css"  href="/BxOhysfR/mku/xMf/OOPrVyfwJS/GpErV1/aRx0UQ/DE9xO09/lXWtX"><script  src="/BxOhysfR/mku/xMf/OOPrVyfwJS/O7ErV1/aRx0UQ/XGRmWRh/MQRIp" async defer></script><div id="sec-overlay" style="display:none;"><div id="sec-container"></div></div></body>
+  <script>
+    function onClose(e) {
+      e?.preventDefault?.();
+
+      if (window?.FlutterApi) {
+        const message = JSON.stringify({
+          eventId: 'closeWebview',
+          version: 'v1',
+        });
+        window.FlutterApi.postMessage?.(message);
+      } else {
+        console.log('no mobile interface');
+      }
+    }
+  </script>
+  </html>

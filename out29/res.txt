@@ -1,0 +1,15 @@
+action=https://xauth.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=20xy5QDqRZA45hQXaJhlHspsEDGfTGe8_OqgxM0iPe8&execution=5a252b2f-82ac-49b6-9e58-ff1dd7951605&client_id=handyman&tab_id=IewLRW2fHBM&client_data=eyJydSI6Imh0dHBzOi8vdHJhbnMtYmZtLmNvdXBhbmcuY29tL2xvZ2luL29hdXRoMi9jb2RlL2hhbmR5bWFuIiwicnQiOiJjb2RlIn0
+-- inputs on initial page --
+<input tabindex="3" class="ida-cta-button" name="login" id="kc-login" type="submit" value="로그인"/>
+-- post username --
+code=200 size=9846
+<title>Flex Delivery
+<label for="username" class="ida-label">
+<label for="password" class="ida-label">
+kc-feedback-text" aria-live="polite">
+<input tabindex="3" class="ida-cta-button" name="login" id="kc-login" type="submit" value="로그인"/>
+-- try username=zzz999 --
+code=200 size=9846
+<title>Flex Delivery
+kc-feedback-text" aria-live="polite">
+end
