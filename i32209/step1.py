@@ -70,7 +70,25 @@ for probe in ['https://newassets.hcaptcha.com/','https://hcaptcha.com/','https:/
         with urllib.request.urlopen(rq,timeout=20) as f: print('PROBE',probe,f.status,len(f.read()),flush=True)
     except Exception as ex: print('PROBE',probe,'ERR',repr(ex)[:60],flush=True)
 
-async def mint(html):
+
+def own_html(cf):
+    site='bf07db68-5c2e-42e8-8779-ea8384890eea'
+    hidden=''.join(f'<input type="hidden" name="{k}" value="{v}">' for k,v in cf.items())
+    return f"""<!doctype html><html><head><meta charset=utf-8></head><body>
+<div id="signinCaptcha"><form name="challenge" action="/auth/validatecaptcha" method="post">{hidden}
+<input type="hidden" name="authchallenge_response" id="acr" value="">
+<div class="h-captcha" id="hc"></div></form></div>
+<script>
+function setTok(t){{document.getElementById('acr').value=t;}}
+window.passCb=setTok;
+window._load=function(){{
+  try{{hcaptcha.render('hc',{{sitekey:'{site}',callback:setTok}});}}catch(e){{}}
+}};
+</script>
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=_load" async defer></script>
+</body></html>"""
+
+async def drive(html):
     async with async_playwright() as p:
         hl=os.environ.get('HEADLESS')=='1'
         b=await p.chromium.launch(headless=hl,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
@@ -146,7 +164,11 @@ if 'captcha-type' in resp:
     except Exception: html=resp
     open('i32209/captcha.html','w').write(html)
     cf=fields(html); print('CF',list(cf),flush=True)
-    tok=asyncio.run(mint(html))
+    if os.environ.get('OWN')=='1':
+        own=own_html(cf); open('i32209/captcha_own.html','w').write(own)
+        tok=asyncio.run(drive(own))
+    else:
+        tok=asyncio.run(drive(html))
     print('TOKLEN',len(tok),tok[:60],flush=True)
     open('i32209/token.txt','w').write(tok)
     if tok:
