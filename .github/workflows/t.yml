@@ -9,19 +9,22 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
-          mkdir -p out7
+          mkdir -p out8
           B=https://tms-api.tw.coupang.com
-          K=https://xauth.coupang.com/auth/realms/trans
-          for p in /api /api/ /api/health /api/ping /api/version /api/info /api/env /api/config /api/docs /api/swagger-ui.html /swagger-ui/index.html /robots.txt /favicon.ico /sso /login/oauth2/code/keycloak /login/oauth2/code/okta /api/public /api/status /api/v1 /api/tms; do
-            code=$(curl -sS -m 15 -o /tmp/b -w '%{http_code} %{size_download}' "$B$p" 2>/dev/null)
-            echo "$p -> $code :: $(head -c 120 /tmp/b | tr -d '\n')" >> out7/res.txt
-          done
-          echo "== auth body full ==" >> out7/res.txt
-          curl -sS -m 20 "$K/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&redirect_uri=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak" 2>&1 | grep -iE 'kc-feedback-text|alert|Invalid|error|kc-form|parcel|social|broker' | head -20 >> out7/res.txt
-          echo done >> out7/res.txt
+          curl -sS -m 15 -D out8/hdr -o /dev/null "$B/oauth2/authorization/keycloak"
+          LOC=$(grep -i '^location:' out8/hdr | sed 's/location: //I' | tr -d '\r')
+          echo "origloc=$LOC" >> out8/res.txt
+          SWAP=$(echo "$LOC" | sed 's#https://xauth.tw.coupang.com#https://xauth.coupang.com#')
+          echo "== swapped GET ==" >> out8/res.txt
+          curl -sS -m 20 -D - "$SWAP" 2>&1 | head -c 2500 >> out8/res.txt
+          echo "== sso loc ==" >> out8/res.txt
+          curl -sS -m 15 -D - -o /dev/null "$B/sso" 2>&1 | grep -i location >> out8/res.txt
+          echo "== robots loc ==" >> out8/res.txt
+          curl -sS -m 15 -D - -o /dev/null "$B/robots.txt" 2>&1 | grep -i location >> out8/res.txt
+          echo done >> out8/res.txt
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe7 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe8 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
