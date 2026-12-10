@@ -1,0 +1,38 @@
+name: h
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p out5
+          echo "start $(date -u)" > out5/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          BASE='https://pay.coupang.com/resources/20261207125033'
+          grep -oE 'dist-v2/gpayment/[A-Za-z0-9_./-]+\.js' out4/manifest.body | sort -u > out5/list.txt
+          wc -l out5/list.txt >> out5/log.txt
+          i=0
+          while read -r rel; do
+            i=$((i+1)); [ $i -gt 150 ] && break
+            url="$BASE/$rel"
+            b="out5/$(echo "$rel" | tr '/' '_')"
+            code=$(curl -sS -m 20 -A "$UA" -o "$b" -w '%{http_code} %{size_download}' "$url" 2>>out5/err.txt || echo FAIL)
+            echo "J $rel -> $code" >> out5/log.txt
+          done < out5/list.txt
+          echo "--- api paths ---" >> out5/log.txt
+          grep -rhoE '/api/[A-Za-z0-9_./?={}&$-]+' out5/*.js 2>/dev/null | sort -u | head -200 >> out5/log.txt
+          echo "--- merchantId / keys ---" >> out5/log.txt
+          grep -rnoiE '.{0,40}(merchantId|merchant_id|client_secret|paypal|adyen|stripe|sk_live|jko[a-z]*|merchantKey|apiKey|api_key|partnerKey|hashKey|secretKey)[^,;")]{0,80}' out5/*.js 2>/dev/null | head -200 > out5/grep.txt
+          wc -l out5/grep.txt >> out5/log.txt
+          echo "--- auth-temporary-token usage ---" >> out5/log.txt
+          grep -rnoE '.{0,120}auth-temporary-token.{0,160}' out5/*.js 2>/dev/null | head -40 >> out5/log.txt
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe5 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
