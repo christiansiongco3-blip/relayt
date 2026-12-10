@@ -1,0 +1,30 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ HL=0
++ xvfb-run -a python3 b31723.py info@jewelenvy.ca A22THS64KHCU4VQF
+TRY info@jewelenvy.ca A22THS64KHCU4VQF
+DD 200 42000 True
+GOTFORM 0 42000
+/home/runner/work/relayt/relayt/b31723.py:112: RuntimeWarning: coroutine 'Page.evaluate' was never awaited
+  resp=await pg.evaluate(JS_POST,[U,body,True])[1]
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+Traceback (most recent call last):
+  File "/home/runner/work/relayt/relayt/b31723.py", line 161, in <module>
+    print('RESULT',asyncio.run(main(email,pw)),flush=True)
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/runner/work/relayt/relayt/b31723.py", line 112, in main
+    resp=await pg.evaluate(JS_POST,[U,body,True])[1]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'coroutine' object is not subscriptable
++ true
++ echo DONE
+DONE
