@@ -1,0 +1,8 @@
+GET 403 5280 True
+DDfields ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+POST2 403 64206
+INPUTS {}
+FORMS []
+DD? False hcap False
+TXT  (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddoptions = { endpoint: 'https://ddbm2.paypal.com/js/', ajaxListenerPath: ['paypal.com', 'venmo.com'], dryRun: [5], disableAutoRefreshOnCaptchaPassed: true, enableTagEvents: true, replayAfterChallenge: true }; })(); PayPal You need to enable JavaScript to run this app. Sorry. It looks like nothing was found at this location. Maybe try one of the links below or a search? Help Contact Security ©1999-2026 PayPal, Inc. All rights reserved. Privacy Legal Policy updates PayPal-Debug-Id: f581023cb6ec0 If you accept cookies, we’ll use them to improve and customize your experience and enable our partners to show you personalized PayPal ads when you visit other sites. Manage cookies and learn more Accept Decline Close (function 
+DONE
