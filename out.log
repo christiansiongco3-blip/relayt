@@ -1,29 +1,81 @@
-REQ /.well-known/ucp 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
-REQ /.well-known/shopify/monorail/unstable/collect 503 592 | <html> <head><title>503 Service Temporarily Unavailable</title></head> <body> <center><h1>503 Service Temporarily Unavailable</h1></center> <hr><center>nginx</center> </body>
-REQ /apps 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
-REQ /apps/paypal 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
-REQ /password.json 401 0 | 
-REQ /localization 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
-REQ /browsing_context_suggestions.json 401 0 | 
-REQ /recommendations/products.json?product_id=1&limit=4 401 0 | 
-REQ /search/suggest.json?q=a&resources[type]=product 401 0 | 
-HIT /.well-known/ucp :: paypal-metadata
-HIT /.well-known/ucp :: paypal-v4=
-HIT /.well-known/ucp :: ay-shop-capabilities
-HIT /.well-known/ucp :: merchantId
-HIT /.well-known/ucp :: PaypalV4VisibilityTracking = true
-HIT /apps :: paypal-metadata
-HIT /apps :: paypal-v4=
-HIT /apps :: ay-shop-capabilities
-HIT /apps :: merchantId
-HIT /apps :: PaypalV4VisibilityTracking = true
-HIT /apps/paypal :: paypal-metadata
-HIT /apps/paypal :: paypal-v4=
-HIT /apps/paypal :: ay-shop-capabilities
-HIT /apps/paypal :: merchantId
-HIT /apps/paypal :: PaypalV4VisibilityTracking = true
-HIT /localization :: paypal-metadata
-HIT /localization :: paypal-v4=
-HIT /localization :: ay-shop-capabilities
-HIT /localization :: merchantId
-HIT /localization :: PaypalV4VisibilityTracking = true
+.env http=403 size=12538 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.env.local http=403 size=12567 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.env.production http=403 size=12586 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.git/config http=403 size=12573 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.git/HEAD http=403 size=12563 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+config.js http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+config.json http=403 size=12573 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+runtime-config.js http=403 size=12595 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+settings_data.json http=403 size=12607 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+api http=403 size=12535 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+apps http=403 size=12540 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+apps/paypal http=403 size=12573 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+apps/klaviyo http=403 size=12577 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+apps/web-pixels http=403 size=12591 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+apps/proxy http=403 size=12570 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+tools http=403 size=12543 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+services http=403 size=12558 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+webhooks http=403 size=12560 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+shop.json http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+password.json http=403 size=12583 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+cart.json http=403 size=12568 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+cart.js http=403 size=12555 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+products.json http=403 size=12575 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+collections.json http=403 size=12592 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+collections/all http=403 size=12589 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+products http=403 size=12553 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+collections http=403 size=12570 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+meta.json http=403 size=12561 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+sitemap.xml http=403 size=12578 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+sitemap_index.xml http=403 size=12597 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+robots.txt http=403 size=12563 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+admin http=403 size=12545 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+admin/api http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+account http=403 size=12557 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+login http=403 size=12543 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+register http=403 size=12560 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+checkout http=403 size=12565 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+checkouts/internal/preloads.js http=403 size=12647 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+cdn http=403 size=12541 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.well-known/ucp http=403 size=12591 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.well-known/shopify/monorail/unstable/collect http=403 size=12717 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+api/v1 http=403 size=12548 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+api/v2 http=403 size=12550 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+graphql http=403 size=12555 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+theme.js http=403 size=12558 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+assets http=403 size=12547 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+base.js http=403 size=12558 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+custom.js http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+global.js http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+password http=403 size=12560 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+localization http=403 size=12573 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+locales http=403 size=12555 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+en.json http=403 size=12557 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+de.json http=403 size=12555 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+currencies http=403 size=12567 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+countries http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+payment_methods http=403 size=12590 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+payment-settings http=403 size=12598 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+apple-pay http=403 size=12561 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+merchant http=403 size=12558 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+paypal http=403 size=12554 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+sitemap_products_1.xml http=403 size=12612 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+sitemap_pages_1.xml http=403 size=12606 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+sitemap_collections_1.xml http=403 size=12629 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+sitemap_blogs_1.xml http=403 size=12607 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+search http=403 size=12542 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+search/suggest.json http=403 size=12602 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+recommend http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+recommendations/products.json http=403 size=12641 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+.DS_Store http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+backup.sql http=403 size=12568 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+db.sql http=403 size=12548 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+dump.sql http=403 size=12561 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+store.sql http=403 size=12564 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+package.json http=403 size=12576 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+manifest.json http=403 size=12579 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+feeds http=403 size=12544 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+feed http=403 size=12541 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+o http=403 size=12528 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+embed http=403 size=12544 CFCHAL :: <!DOCTYPE html> <html lang="en"> <head>     <meta charset="u
+TOTAL=80
