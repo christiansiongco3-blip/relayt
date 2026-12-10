@@ -1,60 +1,99 @@
-== operations@cashfundher.com
-SIGNIN 200 True
-EMAILSTEP 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
-CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
-CON warning [.WebGL-0x28440234b400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-CON endGroup EvalError
-    at https://newassets.hcaptcha.paypal.com/c/dae338236727643fca8d99acc20a1a79f1bb7d414f52bde318bd1f375cbb75e1/hsw.js:2:1672097
-    at aVI (https://n
-[2] frames=4
-  FR https://www.paypal.com/signin?x=1
-  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-[3] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}']]
-[3] DEEP {'b': 'Please try again. ⚠️\nVerify\nEN', 'n': 1107872, 'inp': []}
-[3] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059173, 'inp': []}
-[3] CLK iframe
-[8] frames=4
-  FR https://www.paypal.com/signin?x=1
-  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-[9] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
-[9] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
-[9] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
-[16] frames=4
-  FR https://www.paypal.com/signin?x=1
-  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-[17] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
-[17] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
-[17] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
-[26] frames=4
-  FR https://www.paypal.com/signin?x=1
-  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-[27] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
-[27] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
-[27] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
-[36] frames=4
-  FR https://www.paypal.com/signin?x=1
-  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-[37] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
-[37] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
-[37] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
-[50] frames=4
-  FR https://www.paypal.com/signin?x=1
-  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
-[50] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
-[50] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
-[50] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
-TOK 0 
-PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"hcaptcha\" data-disable-autosubmit=\"
-MYACC 403 6111 False False
+Traceback (most recent call last):
+  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 1, in <module>
+    import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio
+  File "/usr/lib/python3.14/asyncio/__init__.py", line 8, in <module>
+    from .base_events import *
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 18, in <module>
+    import concurrent.futures
+  File "/usr/lib/python3.14/concurrent/futures/__init__.py", line 8, in <module>
+    from concurrent.futures._base import (FIRST_COMPLETED,
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 7, in <module>
+    import logging
+  File "/usr/lib/python3.14/logging/__init__.py", line 26, in <module>
+    import sys, os, time, io, re, traceback, warnings, weakref, collections.abc
+  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
+    import _colorize
+  File "/usr/lib/python3.14/_colorize.py", line 5, in <module>
+    from dataclasses import dataclass, field, Field
+  File "/usr/lib/python3.14/dataclasses.py", line 5, in <module>
+    import inspect
+  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 2, in <module>
+    from playwright.async_api import async_playwright
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/__init__.py", line 26, in <module>
+    import playwright.async_api._generated
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/_generated.py", line 21, in <module>
+    from playwright._impl._api_classes import APIRequest as APIRequestImpl
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_api_classes.py", line 20, in <module>
+    from playwright._impl.assertions import (
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 25, in <module>
+    from playwright._impl.connection import format_call_log
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/connection.py", line 40, in <module>
+    from playwright._impl.channel_owner import ChannelOwner
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 40, in <module>
+    from playwright._impl.client_stack_trace import capture_library_stack_trace
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/client_stack_trace.py", line 22, in <module>
+    from playwright._impl.utils.stack_trace import (
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/stack_trace.py", line 48, in <module>
+    _EVENT_LOOP_CALLBACK_CODE = asyncio.events.Handle._run.__code__
+AttributeError: partially initialized module 'asyncio' from '/usr/lib/python3.14/asyncio/__init__.py' has no attribute 'events' (most likely due to a circular import)
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
+    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 70, in apport_excepthook
+    import traceback
+  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
+    import _colorize
+  File "/usr/lib/python3.14/_colorize.py", line 5, in <module>
+    from dataclasses import dataclass, field, Field
+  File "/usr/lib/python3.14/dataclasses.py", line 5, in <module>
+    import inspect
+  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 1, in <module>
+    import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio
+  File "/usr/lib/python3.14/asyncio/__init__.py", line 8, in <module>
+    from .base_events import *
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 40, in <module>
+    from . import events
+  File "/usr/lib/python3.14/asyncio/events.py", line 858, in <module>
+    from _asyncio import (_get_running_loop, _set_running_loop,
+AttributeError: partially initialized module 'traceback' from '/usr/lib/python3.14/traceback.py' has no attribute 'extract_stack' (most likely due to a circular import)
+
+Original exception was:
+Traceback (most recent call last):
+  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 1, in <module>
+    import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio
+  File "/usr/lib/python3.14/asyncio/__init__.py", line 8, in <module>
+    from .base_events import *
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 18, in <module>
+    import concurrent.futures
+  File "/usr/lib/python3.14/concurrent/futures/__init__.py", line 8, in <module>
+    from concurrent.futures._base import (FIRST_COMPLETED,
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 7, in <module>
+    import logging
+  File "/usr/lib/python3.14/logging/__init__.py", line 26, in <module>
+    import sys, os, time, io, re, traceback, warnings, weakref, collections.abc
+  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
+    import _colorize
+  File "/usr/lib/python3.14/_colorize.py", line 5, in <module>
+    from dataclasses import dataclass, field, Field
+  File "/usr/lib/python3.14/dataclasses.py", line 5, in <module>
+    import inspect
+  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 2, in <module>
+    from playwright.async_api import async_playwright
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/__init__.py", line 26, in <module>
+    import playwright.async_api._generated
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/_generated.py", line 21, in <module>
+    from playwright._impl._api_classes import APIRequest as APIRequestImpl
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_api_classes.py", line 20, in <module>
+    from playwright._impl.assertions import (
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 25, in <module>
+    from playwright._impl.connection import format_call_log
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/connection.py", line 40, in <module>
+    from playwright._impl.channel_owner import ChannelOwner
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 40, in <module>
+    from playwright._impl.client_stack_trace import capture_library_stack_trace
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/client_stack_trace.py", line 22, in <module>
+    from playwright._impl.utils.stack_trace import (
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/stack_trace.py", line 48, in <module>
+    _EVENT_LOOP_CALLBACK_CODE = asyncio.events.Handle._run.__code__
+AttributeError: partially initialized module 'asyncio' from '/usr/lib/python3.14/asyncio/__init__.py' has no attribute 'events' (most likely due to a circular import)
