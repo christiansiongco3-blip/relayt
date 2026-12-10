@@ -1,0 +1,15 @@
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 1 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 2 914 100
+SEARCH "PAYPAL_CLIENT_SECRET" filename:.env page 1 7760 100
+SEARCH "PAYPAL_CLIENT_SECRET" filename:.env page 2 7760 100
+SEARCH "payout_batch_id" "batch_status":"COMPLETED" page 1 8 8
+SEARCH "batch_status":"SUCCESS" "sender_batch_header" page 1 113 100
+SEARCH "batch_status":"SUCCESS" "sender_batch_header" page 2 113 13
+SEARCH "payout_batch_id" "batch_status":"SUCCESS" page 1 120 100
+SEARCH "payout_batch_id" "batch_status":"SUCCESS" page 2 120 20
+SEARCH "PAYPAL_CLIENT_ID" "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live" page 1 1072 100
+SEARCH "PAYPAL_CLIENT_ID" "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live" page 2 1072 100
+CANDIDATE FILE HITS 711
+REPOS 626
+VALIDATED 0
+DONE
