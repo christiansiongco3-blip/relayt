@@ -26,3 +26,4 @@ for box in ['INBOX','"[Gmail]/All Mail"','"[Gmail]/Spam"']:
                 print('--',i.decode(),h.replace('\n',' | ')[:300])
     except Exception as e: print('BOXFAIL',box,repr(e))
 PY
+# trig 1796904806
