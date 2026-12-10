@@ -1,0 +1,9 @@
+GET https://seeds.ca/wp-json/wp/v2/users 200 1400 | [{"id":1,"name":"bob","url":"https:\/\/seeds.ca\/1","description":"","link":"https:\/\/seeds.ca\/author\/bob\/","slug":"
+GET https://seeds.ca/wp-json/wp/v2/users?per_page=100&context=view 200 1400 | [{"id":1,"name":"bob","url":"https:\/\/seeds.ca\/1","description":"","link":"https:\/\/seeds.ca\/author\/bob\/","slug":"
+GET https://seeds.ca/wp-json/wp-toolkit/api 200 845 | {"namespace":"wp-toolkit\/api","routes":{"\/wp-toolkit\/api":{"namespace":"wp-toolkit\/api","methods":["GET"],"endpoints
+GET https://seeds.ca/wp-json/wp-abilities/v1 200 4103 | {"namespace":"wp-abilities\/v1","routes":{"\/wp-abilities\/v1":{"namespace":"wp-abilities\/v1","methods":["GET"],"endpoi
+GET https://seeds.ca/wp-json/redirection/v1 200 11622 | {"namespace":"redirection\/v1","routes":{"\/redirection\/v1":{"namespace":"redirection\/v1","methods":["GET"],"endpoints
+GET https://seeds.ca/wp-json/monsterinsights/v1 200 973 | {"namespace":"monsterinsights\/v1","routes":{"\/monsterinsights\/v1":{"namespace":"monsterinsights\/v1","methods":["GET"
+GET https://seeds.ca/wp-json/wp/v2/types 200 6074 | {"post":{"description":"","hierarchical":false,"has_archive":false,"name":"Posts","slug":"post","icon":"dashicons-admin-
+GET https://seeds.ca/wp-json/wp/v2/settings 401 98 | {"code":"rest_forbidden","message":"Sorry, you are not allowed to do that.","data":{"status":401}}
+DONE slice 2
