@@ -45,17 +45,17 @@ def create_mail():
         h={'User-Agent':UA,'Content-Type':'application/json','Accept':'application/json'}
         return urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(data).encode() if data else None,headers=h,method='POST' if data else 'GET'),timeout=25,context=CTX)
     try:
-        ds=json.loads(rq('https://api.mail.tm/domains').read()); doms=[d['domain'] for d in ds]
+        ds=json.loads(rq('https://api.mail.gw/domains').read()); doms=[d['domain'] for d in ds]
         pref='euploading.com' if 'euploading.com' in doms else doms[0]
         EMAIL='sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(9))+'@'+pref
         PWD='Str0ng!'+''.join(random.choice(string.ascii_letters+string.digits) for _ in range(8))
-        rq('https://api.mail.tm/accounts',{'address':EMAIL,'password':PWD})
-        MTOK=json.loads(rq('https://api.mail.tm/token',{'address':EMAIL,'password':PWD}).read())['token']
+        rq('https://api.mail.gw/accounts',{'address':EMAIL,'password':PWD})
+        MTOK=json.loads(rq('https://api.mail.gw/token',{'address':EMAIL,'password':PWD}).read())['token']
         open('sg/mail.txt','w').write(EMAIL+'\n'+PWD+'\n'+MTOK+'\n'); print('CREATE_OK',EMAIL)
     except Exception as e: print('CREATE_ERR',repr(e)[:60])
 def _get(path,token):
     try:
-        r=urllib.request.Request('https://api.mail.tm'+path,headers={'Authorization':'Bearer '+token,'Accept':'application/ld+json','User-Agent':UA})
+        r=urllib.request.Request('https://api.mail.gw'+path,headers={'Authorization':'Bearer '+token,'Accept':'application/ld+json','User-Agent':UA})
         return 200,json.loads(urllib.request.urlopen(r,timeout=15,context=CTX).read())
     except urllib.error.HTTPError as e: return e.code, e.read()[:150]
     except Exception as e: return -1, repr(e)[:100]
