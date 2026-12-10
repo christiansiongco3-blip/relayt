@@ -1,0 +1,45 @@
+LOGIN ('OK', [b'sharpstudentdocuments@gmail.com authenticated (Success)'])
+CRIT (BODY "paypal") n 18 [b'479', b'495', b'524', b'543', b'544', b'710', b'715', b'772', b'858', b'859', b'869', b'870']
+  H 479 Date: Wed, 05 Aug 2026 20:55:40 +0000 | Subject: Withdrawal request received | From: Docsity <noreply@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 495 Date: Fri, 14 Aug 2026 11:32:10 +0300 | Subject: Re: Withdrawal request received | From: sharpstudents <sharpstudentdocuments@gmail.com> | To: Docsity <noreply@docsity.com> |  | 
+  H 524 Date: Fri, 21 Aug 2026 14:28:32 +0000 | Subject: Your withdrawal request | From: Docsity Store <store@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 543 Date: Wed, 26 Aug 2026 18:14:39 +0000 | Subject: Withdrawal request received | From: Docsity <noreply@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 544 Date: Thu, 27 Aug 2026 10:34:01 +0000 | Subject: Your withdrawal request | From: Docsity Store <store@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 710 Date: Wed, 30 Sep 2026 20:58:20 +0000 | Subject: Withdrawal request received | From: Docsity <noreply@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 715 Date: Thu, 01 Oct 2026 16:39:23 +0000 | Subject: Your withdrawal request | From: Docsity Store <store@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 772 To: sharpstudentdocuments@gmail.com | Subject: Re: hello | Date: Mon, 19 Oct 2026 18:22:29 +0000 | From: "sam van Stuvia" <support@stuvia.com> |  | 
+  H 858 Date: Wed, 18 Nov 2026 19:13:48 +0000 | Subject: Withdrawal request received | From: Docsity <noreply@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 859 Date: Thu, 19 Nov 2026 14:32:58 +0000 | Subject: Your withdrawal request | From: Docsity Store <store@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 869 Date: Wed, 02 Dec 2026 19:19:53 +0000 | Subject: Withdrawal request received | From: Docsity <noreply@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 870 Date: Thu, 03 Dec 2026 12:32:55 +0000 | Subject: Your withdrawal request | From: Docsity Store <store@docsity.com> | To: sharpstudentdocuments@gmail.com |  | 
+CRIT (BODY "payout") n 3 [b'23', b'768', b'793']
+  H 23 Subject: Verify Your PayPal Account - SharpDocs | From: SharpDocs <sharpstudentdocuments@gmail.com> | To: 2@gmail.com | Date: Sat, 11 Apr 2026 19:01:15 -0000 |  | 
+  H 768 From: Stuvia <student@stuvia.com> | Date: Mon, 19 Oct 2026 08:42:27 +0000 | Subject: =?utf-8?b?8J+SmQ==?= Payday! Your earnings are on its way | To: DistinctionHub <sharpstudentdocuments@gmail.com> |  | 
+  H 793 From: Stuvia <student@stuvia.com> | Date: Mon, 26 Oct 2026 10:08:47 +0000 | Subject: =?utf-8?b?8J+SmQ==?= Payday! Your earnings are on its way | To: DistinctionHub <sharpstudentdocuments@gmail.com> |  | 
+CRIT (SUBJECT "verify") n 11 [b'23', b'249', b'251', b'252', b'253', b'255', b'256', b'257', b'258', b'417', b'418']
+  H 23 Subject: Verify Your PayPal Account - SharpDocs | From: SharpDocs <sharpstudentdocuments@gmail.com> | To: 2@gmail.com | Date: Sat, 11 Apr 2026 19:01:15 -0000 |  | 
+  H 249 Date: Thu, 07 May 2026 07:34:55 +0000 | Subject: Please verify your email for  Scribd | From: Scribd <support@account.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 251 Date: Thu, 07 May 2026 07:42:52 +0000 | Subject: Verify your identity to complete two-factor enrollment | From: Scribd <hello@accounts.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 252 Date: Thu, 07 May 2026 07:44:41 +0000 | Subject: Verify your identity to complete two-factor enrollment | From: Scribd <hello@accounts.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 253 Date: Thu, 07 May 2026 07:49:09 +0000 | Subject: Verify your identity to complete two-factor enrollment | From: Scribd <hello@accounts.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 255 Date: Thu, 07 May 2026 07:51:56 +0000 | Subject: Verify your identity to complete your account update | From: Scribd <hello@accounts.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 256 Date: Thu, 07 May 2026 07:54:24 +0000 | Subject: Verify your identity to complete your account update | From: Scribd <hello@accounts.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 257 Date: Thu, 07 May 2026 08:04:56 +0000 | Subject: Verify your identity to complete your account update | From: Scribd <hello@accounts.scribd.com> | To: sharpstudentdocuments@gmail.com |  | 
+  H 258 Date: Thu, 07 May 2026 08:49:17 +0000 (UTC) | From: Studypool System Message <noreply@studypool.com> | Subject: Welcome to Studypool - Please verify your email address | To: "sharpstudentdocuments@gmail.com" <sharpstu
+  H 417 Date: Wed, 22 Jul 2026 18:21:46 +0000 | From: "Docsity.com" <info@docsity.com> | To: sharpstudentdocuments@gmail.com | Subject: Please verify your email address |  | 
+  H 418 Date: Wed, 22 Jul 2026 18:22:34 +0000 | From: "Docsity.com" <info@docsity.com> | To: sharpstudentdocuments@gmail.com | Subject: Please verify your email address |  | 
+CRIT (SUBJECT "account") n 97 [b'1346', b'1355', b'1364', b'1366', b'1367', b'1393', b'1395', b'1410', b'1412', b'1421', b'1424', b'1425']
+  H 1346 From: Spotify Payments <sharpstudentdocuments@gmail.com> | To: roverend@go.net.mt | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:27 +0000 |  | 
+  H 1355 From: Spotify <sharpstudentdocuments@gmail.com> | To: sanmar1@une.net.co | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:35 +0000 |  | 
+  H 1364 From: Spotify Team <sharpstudentdocuments@gmail.com> | To: rossd@acran.com.au | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:42 +0000 |  | 
+  H 1366 From: Spotify Billing <sharpstudentdocuments@gmail.com> | To: sam@samjdalton.com | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:45 +0000 |  | 
+  H 1367 From: Spotify Premium <sharpstudentdocuments@gmail.com> | To: roslinamusa@yes.my | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:45 +0000 |  | 
+  H 1393 From: Spotify Premium <sharpstudentdocuments@gmail.com> | To: roseac@verizon.net | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:55 +0000 |  | 
+  H 1395 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | To: s.nigh@verizon.net | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:16:55 +0000 |  | 
+  H 1410 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | To: scombs@claflin.edu | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+  H 1412 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | To: scomas@mjcomas.com | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+  H 1421 From: Spotify Team <sharpstudentdocuments@gmail.com> | To: sam@bassagency.com | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:07 +0000 |  | 
+  H 1424 From: Spotify <sharpstudentdocuments@gmail.com> | To: sam@arborhomes.net | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+  H 1425 From: Spotify Premium <sharpstudentdocuments@gmail.com> | To: sinclairb@hchc.org | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+CRIT (FROM "service@paypal") n 0 []
+CRIT (FROM "paypal") n 0 []
