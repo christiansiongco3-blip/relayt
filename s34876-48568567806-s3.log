@@ -1,0 +1,9 @@
+GET https://seeds.ca/ 200 108973 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/woocommerce-paypal-payments/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/woocommerce/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/litespeed-cache/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/wordfence/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/elementor/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/woocommerce-paypal-payments/changelog.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-content/plugins/ 200 0 | 
+DONE slice 3
