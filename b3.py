@@ -60,7 +60,20 @@ with sync_playwright() as pw:
     except Exception: pass
     try: pg.evaluate("h=>{document.open();document.write(h);document.close();}",html)
     except Exception as e: lg('SETERR',str(e)[:80])
-    time.sleep(3)
+    time.sleep(5)
+    for fi,fr in enumerate(pg.frames):
+        lg('FRAME',fi,(fr.url or '')[:120])
+    try:
+        pg.on('console',lambda m: lg('CONSOLE',m.type,m.text[:120]))
+    except Exception: pass
+    time.sleep(8)
+    for fi,fr in enumerate(pg.frames):
+        lg('FRAME2',fi,(fr.url or '')[:120])
+    try:
+        lg('HTMLTXT', pg.evaluate("()=>document.body.innerHTML.length"))
+        lg('IFRAMES', pg.evaluate("()=>document.querySelectorAll('iframe').length"))
+        lg('TEXTAREAS', pg.evaluate("()=>document.querySelectorAll('textarea').length"))
+    except Exception as e: lg('DOME',str(e)[:80])
     for i in range(45):
         for f in pg.frames:
             if 'hcaptcha' in (f.url or ''):
