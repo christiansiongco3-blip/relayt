@@ -1,0 +1,20 @@
+pw client=admin-cli :: <HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;c90e2017&#46;1796892495&#46;7a6b00f1
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;c90e2017&#46;1796892495&#46;7a6b00f1</P>
+</BODY>
+</HTML>
+pw client=account :: {"error":"unauthorized_client","error_description":"Client not allowed for direct access grants"}
+pw client=nonexistentzz :: {"error":"invalid_client","error_description":"Invalid client or Invalid client credentials"}
+pw client=parcel_app :: {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+ru=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak -> 400 Invalid parameter: redirect_uri
+ru=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak/ -> 400 Invalid parameter: redirect_uri
+ru=https://tms-api.coupang.com/login/oauth2/code/keycloak -> 200 
+ru=https://tms-api.tw.coupang.com/* -> 400 Invalid parameter: redirect_uri
+ru=https://tms-api.tw.coupang.com/callback -> 400 Invalid parameter: redirect_uri
+ru=https://tms-api.tw.coupang.com/login -> 400 Invalid parameter: redirect_uri
+done
