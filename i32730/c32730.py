@@ -150,3 +150,4 @@ if __name__=='__main__':
     lg('PWD',stp,rp[:250].replace('\n',' ')); wr('resp_pwd.txt',rp)
     st4,r4=req('https://www.paypal.com/myaccount/home')
     lg('MYACC',st4,len(r4),'log out' in r4.lower(),'Security Challenge' in r4); wr('resp_myacc.txt',r4)
+# t 1796903995
