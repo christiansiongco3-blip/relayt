@@ -60,9 +60,9 @@ for (u,p,s) in KNOWN:
 
 # 1) fresh live triples funnel
 cands=[]
-for q in ['"X-PAYPAL-SECURITY-PASSWORD" pushed:>2019-01-01','"api_signature" "api_username" pushed:>2019-01-01','"X-PAYPAL-SECURITY-SIGNATURE" pushed:>2021-01-01']:
+for q in ['"X-PAYPAL-SECURITY-PASSWORD" "X-PAYPAL-SECURITY-SIGNATURE"','"X-PAYPAL-SECURITY-PASSWORD"','"api_signature" "api_username"','"X-PAYPAL-SECURITY-SIGNATURE"']:
     hits=search(q); print("Q",q,"hits",len(hits)); time.sleep(9)
-    for (r,p) in hits[:70]:
+    for (r,p) in hits[:90]:
         if not re.search(r'\.(php|js|py|rb|json|env|txt|yml|yaml|java|ts|md|ini|conf)$',p,re.I): continue
         t=raw(r,p)
         if t.startswith("ERR"): continue
