@@ -1,0 +1,24 @@
+TRACE:
+fl=1023f89 h=www.cloudflare.com ip=2a09:bac5:6196:281e::3ff:23 ts=1796913897.000 visit_scheme=https uag=curl/8.18.0 colo=LAX sliver=050-tier1 http=http/2 loc=US tls=TLSv1.3 sni=plaintext warp=on gateway=off rbi=off kex=X25519MLKEM768 
+SIGN 41760
+RECLINK https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US&pwrMayflyId=pwr%3A8982b68d9e1b44408cd990084aed0043&redirectUri=%252Fsignin%253Fcountry.x%253DUS%2526locale.x%253Den_US
+### FETCH https://www.paypal.com/authflow/email-recovery/?contextId=&redirectUri=%252Fsignin%253Fcountry.x%253DUS%2526locale.x%253Den_US
+  GET 200 95562 hcap False
+  FIELDS ['_csrf', 'anw_sid', 'isCheckoutFlow', 'email1'] ACT ['/authflow/iroute/']
+  TXT  (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddoptions = { endpoint: 'https://ddbm2.paypal.com/js/', ajaxListenerPath: ['paypal.com', 'venmo.com'], dryRun: [5], disableAutoRefreshOnCaptchaPassed: true, enableTagEvents: true, replayAfterChallenge: true }; })(); PayPal html 
+  SUBMIT 200 36864 hcap False
+  FIELDS2 ['_csrf', 'locale.x', 'processSignin', 'fn_sync_data', 'intent', 'ads-client-context', 'isValidCtxId', 'coBrand', 'signUpEndPoint', 'usePassKey', 'requestUrl', 'forcePhonePasswordOptIn']
+  TXT2  --> (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddoptions = { endpoint: 'https://ddbm2.paypal.com/js/', ajaxListenerPath: ['paypal.com', 'venmo.com'], dryRun: [5], disableAutoRefreshOnCaptchaPassed: true, enableTagEvents: true, replayAfterChallenge: true }; })(); Log in to your PayPal account var PAYPAL = PAYPAL || {};PAYPAL.dfpData = {clientMetaDataId: '8982b68d9e1b444
+MAILBOX INBOX n 2
+ MAIL 404 Wed, 22 Jul 2026 18:14:27 +0000 | Set up your PayPal account | Docsity <noreply@docsity.com>
+   URL https://www.docsity.com/en/account/change/paypal/reset/c55f43b5-5ebd-486d-8b5e-5453518fbda6/
+ MAIL 407 Wed, 22 Jul 2026 18:23:57 +0000 | Set up your PayPal account | Docsity <noreply@docsity.com>
+   URL https://www.docsity.com/en/account/change/paypal/reset/17deebfd-e834-46be-88c4-ec36f7ab1b15/
+MAILBOX "[Gmail]/All Mail" n 3
+ MAIL 23 Sat, 11 Apr 2026 19:01:15 -0000 | Verify Your PayPal Account - SharpDocs | SharpDocs <sharpstudentdocuments@gmail.com>
+   URL https://www.sharpstudentdoc.com/withdrawals/verify-paypal/4/
+ MAIL 416 Wed, 22 Jul 2026 18:14:27 +0000 | Set up your PayPal account | Docsity <noreply@docsity.com>
+   URL https://www.docsity.com/en/account/change/paypal/reset/c55f43b5-5ebd-486d-8b5e-5453518fbda6/
+ MAIL 419 Wed, 22 Jul 2026 18:23:57 +0000 | Set up your PayPal account | Docsity <noreply@docsity.com>
+   URL https://www.docsity.com/en/account/change/paypal/reset/17deebfd-e834-46be-88c4-ec36f7ab1b15/
+DONE
