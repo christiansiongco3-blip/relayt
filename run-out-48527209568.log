@@ -1,0 +1,17 @@
+########## paypal count:10
+code=200 size=1956
+matches_events_items 1 done_matchCount 10
+   ('github.com/bagisto/bagisto', 'packages/Webkul/Paypal/src/Payment/Paypal.php')
+########## PAYPAL_CLIENT_SECRET count:10
+code=403 size=2900
+matches_events_items 0 done_matchCount None
+########## client_secret paypal count:10
+code=200 size=1840
+matches_events_items 1 done_matchCount 1
+   ('github.com/awesomemotive/easy-digital-downloads', 'src/Gateways/PayPal/API.php')
+########## PAYPAL_CLIENT_SECRET repo:gitlab count:10
+code=403 size=2920
+matches_events_items 0 done_matchCount None
+########## PAYPAL_CLIENT_SECRET count:10 fork:yes archived:yes
+code=403 size=2964
+matches_events_items 0 done_matchCount None
