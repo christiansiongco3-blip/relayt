@@ -1,0 +1,19 @@
+name: alt
+on:
+  push:
+    paths: ['alt.py']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p i33239 && python3 -u alt.py > i33239/alt.log 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i33239 2>/dev/null || true; git commit -m "alt ${GITHUB_RUN_ID}" || true
+          git push -f origin HEAD:zz33239 2>&1 | tail -2
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
