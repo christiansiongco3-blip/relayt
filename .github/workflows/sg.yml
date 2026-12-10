@@ -1,5 +1,8 @@
 name: sg
-on: workflow_dispatch
+on:
+  push:
+    branches: [sgt]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
