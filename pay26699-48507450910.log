@@ -1,0 +1,19 @@
+## Exeq10 tok=97
+  v1/payments/billing-agreements?page_size=3 => 
+  v1/payments/payment?count=2 => {"payments":[],"count":0}
+## BrasilBistro tok=97
+  v1/payments/billing-agreements?page_size=3 => 
+  v1/payments/payment?count=2 => {"payments":[],"count":0}
+## joyeria tok=97
+  v1/payments/billing-agreements?page_size=3 => 
+  v1/payments/payment?count=2 => {"payments":[],"count":0}
+## uproas tok=97
+  v1/payments/billing-agreements?page_size=3 => 
+  v1/payments/payment?count=2 => {"payments":[],"count":0}
+## MoneyUP tok=97
+  v1/payments/billing-agreements?page_size=3 => 
+  v1/payments/payment?count=2 => {"payments":[],"count":0}
+## hypercore tok=97
+  v1/payments/billing-agreements?page_size=3 => 
+  v1/payments/payment?count=2 => {"payments":[],"count":0}
+DONE
