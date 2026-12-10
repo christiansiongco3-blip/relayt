@@ -1,0 +1,123 @@
+start Thu Dec 10 09:45:15 UTC 2026
+npm cand 304
+npm done 22047
+dk cand 696
+L 0mi777/ecommerce 200 93 gzip compressed data, original size modu un=0
+L 0mi777/ecommerce 200 37121575 gzip compressed data, original size modu un=41300523
+L 19127098/payment_paypal 200 5156256 gzip compressed data, original size modu un=10673893
+L 19127098/payment_paypal 200 10876485 gzip compressed data, original size modu un=18951151
+L 19127098/payment_paypal 200 5420860 gzip compressed data, original size modu un=11314888
+L aalina/ecommerce 200 28584460 gzip compressed data, original size modu un=72803102
+L aalina/ecommerce 200 20668589 gzip compressed data, original size modu un=58758588
+L aalina/ecommerce 200 176 gzip compressed data, original size modu un=0
+L aarathy29/ecommerce 200 24030522 gzip compressed data, original size modu un=48382944
+L aarathy29/ecommerce 200 156 gzip compressed data, original size modu un=0
+L aarathy29/ecommerce 200 93 gzip compressed data, original size modu un=0
+L aavalo/wordpress-woocommerce 200 26701612 gzip compressed data, original size modu un=63242112
+L aavalo/wordpress-woocommerce 200 852 gzip compressed data, original size modu un=745
+L aavalo/wordpress-woocommerce 200 162 gzip compressed data, original size modu un=7
+L acadalearning/paypal 200 32 gzip compressed data, original size modu un=0
+L acadalearning/paypal 200 32 gzip compressed data, original size modu un=0
+L acadalearning/paypal 200 19502092 gzip compressed data, original size modu un=44911512
+L acuvity/mcp-server-paypal 200 3642247 gzip compressed data, original size modu un=7829416
+L acuvity/mcp-server-paypal 200 1260631 gzip compressed data, original size modu un=5366729
+L acuvity/mcp-server-paypal 200 447 gzip compressed data, original size modu un=388
+L aewejedevs/paypal-web-app 200 32 gzip compressed data, original size modu un=0
+L aewejedevs/paypal-web-app 200 32 gzip compressed data, original size modu un=0
+L aewejedevs/paypal-web-app 200 18851489 gzip compressed data, original size modu un=44911512
+L ainodinh/paypal 200 3401613 gzip compressed data, original size modu un=7330497
+L ainodinh/paypal 200 36629441 gzip compressed data, original size modu un=102439116
+L ainodinh/paypal 200 2339055 gzip compressed data, original size modu un=7755952
+L airbyte/destination-firestore 200 28212417 gzip compressed data, was "rootfs.tar",  un=74766309
+L airbyte/destination-firestore 200 3511533 gzip compressed data, original size modu un=9224064
+L airbyte/destination-firestore 200 16203004 gzip compressed data, original size modu un=45798056
+L airbyte/source-paypal-transaction 200 28237624 gzip compressed data, was "rootfs.tar",  un=74827427
+L airbyte/source-paypal-transaction 200 3520853 gzip compressed data, original size modu un=9241516
+L airbyte/source-paypal-transaction 200 12570901 gzip compressed data, original size modu un=36722473
+L airbyte/source-prestashop 200 28212417 gzip compressed data, was "rootfs.tar",  un=74766309
+L airbyte/source-prestashop 200 3511533 gzip compressed data, original size modu un=9224064
+L airbyte/source-prestashop 200 16203004 gzip compressed data, original size modu un=45798056
+L airbyte/source-woocommerce 200 28237624 gzip compressed data, was "rootfs.tar",  un=74827427
+L airbyte/source-woocommerce 200 3520853 gzip compressed data, original size modu un=9241516
+L airbyte/source-woocommerce 200 12570901 gzip compressed data, original size modu un=36722473
+L ajay404/ecommerce 200 3401613 gzip compressed data, original size modu un=7330497
+L ajay404/ecommerce 200 36629441 gzip compressed data, original size modu un=102439116
+L ajay404/ecommerce 200 2339055 gzip compressed data, original size modu un=7755952
+L akiratomori/yas-payment-paypal 200 3864189 gzip compressed data, original size modu un=8445005
+L akiratomori/yas-payment-paypal 200 16837772 gzip compressed data, original size modu un=34378672
+L akiratomori/yas-payment-paypal 200 128 gzip compressed data, original size modu un=0
+L akurasy/paypal 200 32 gzip compressed data, original size modu un=0
+L akurasy/paypal 200 32 gzip compressed data, original size modu un=0
+L akurasy/paypal 200 18851489 gzip compressed data, original size modu un=44911512
+L alabama007/paypal 200 32 gzip compressed data, original size modu un=0
+L alabama007/paypal 200 32 gzip compressed data, original size modu un=0
+L alabama007/paypal 200 19502092 gzip compressed data, original size modu un=44911512
+docker done rawlines=50
+### 0mi777/ecommerce
+### 0mi777/ecommerce
+### 19127098/payment_paypal
+### 19127098/payment_paypal
+### 19127098/payment_paypal
+### aalina/ecommerce
+### aalina/ecommerce
+### aalina/ecommerce
+### aarathy29/ecommerce
+### aarathy29/ecommerce
+### aarathy29/ecommerce
+### aavalo/wordpress-woocommerce
+### aavalo/wordpress-woocommerce
+### aavalo/wordpress-woocommerce
+### acadalearning/paypal
+### acadalearning/paypal
+### acadalearning/paypal
+### acuvity/mcp-server-paypal
+### acuvity/mcp-server-paypal
+### acuvity/mcp-server-paypal
+### aewejedevs/paypal-web-app
+### aewejedevs/paypal-web-app
+### aewejedevs/paypal-web-app
+### ainodinh/paypal
+### ainodinh/paypal
+  - `PAYPAL_CLIENT_ID`
+  - `PAYPAL_CLIENT_SECRET`
+  process.env.PAYPAL_CLIENT_ID!,
+  process.env.PAYPAL_CLIENT_SECRET!,
+{"version":3,"file":"index.js","mappings":";CAAA,SAA2CA,EAAMC,GAC1B,iBAAZC,SAA0C,iBAAXC,OACxCA,OAAOD,QAAUD,IACQ,mBAAXG,QAAyBA,OAAOC,IAC9CD,OAAO,YAAa,GAAIH,GACE,
+!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define("PxpWebSdk",[],t):"object"==typ
+  client_id: process.env.PAYPAL_CLIENT_ID!,
+  client_secret: process.env.PAYPAL_CLIENT_SECRET!,
+  client_id: process.env.PAYPAL_CLIENT_ID!,
+  client_secret: process.env.PAYPAL_CLIENT_SECRET!,
+  client_id: process.env.PAYPAL_CLIENT_ID!,
+  client_secret: process.env.PAYPAL_CLIENT_SECRET!,
+  client_id: process.env.PAYPAL_CLIENT_ID!,
+  client_secret: process.env.PAYPAL_CLIENT_SECRET!,
+  client_id: process.env.PAYPAL_CLIENT_ID!,
+  client_secret: process.env.PAYPAL_CLIENT_SECRET!,
+PayPal for verification. Env: `PAYPAL_CLIENT_ID` + `PAYPAL_CLIENT_SECRET` are SERVER-ONLY;
+Reads `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` lazily at CALL time — ESM
+- `PAYPAL_CLIENT_ID` _(required)_ — PayPal REST app client ID
+- `PAYPAL_CLIENT_SECRET` _(required)_ — PayPal REST app secret
+**A missing `PAYPAL_CLIENT_ID`/`PAYPAL_CLIENT_SECRET` is NOT the same as "no active
+ * Reads `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` lazily at CALL time — ESM
+ * PayPal for verification. Env: `PAYPAL_CLIENT_ID` + `PAYPAL_CLIENT_SECRET` are SERVER-ONLY;
+ * **A missing `PAYPAL_CLIENT_ID`/`PAYPAL_CLIENT_SECRET` is NOT the same as "no active
+ * Reads `PAYPAL_CLIENT_ID` / `PAYPAL_CLIENT_SECRET` lazily at CALL time — ESM
+    const clientId = process.env.PAYPAL_CLIENT_ID;
+        throw configNotConfiguredError('PAYPAL_CLIENT_ID', 'payments');
+    const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+        throw configNotConfiguredError('PAYPAL_CLIENT_SECRET', 'payments');
+ * PayPal for verification. Env: `PAYPAL_CLIENT_ID` + `PAYPAL_CLIENT_SECRET` are SERVER-ONLY;
+ * **A missing `PAYPAL_CLIENT_ID`/`PAYPAL_CLIENT_SECRET` is NOT the same as "no active
+        key: 'PAYPAL_CLIENT_ID',
+        key: 'PAYPAL_CLIENT_SECRET',
+            PAYPAL_CLIENT_ID?: string;
+            PAYPAL_CLIENT_SECRET?: string;
+            // A missing PAYPAL_CLIENT_ID/PAYPAL_CLIENT_SECRET (getAccessToken()) is a
+$ PAYPAL_CLIENT_ID=YOUR_SANDBOX_CLIENT_ID PAYPAL_CLIENT_SECRET=YOUR_SANDBOX_CLIENT_SECRET npm test
+  clientId: process.env.PAYPAL_CLIENT_ID,
+  clientSecret: process.env.PAYPAL_CLIENT_SECRET,
+  clientId: process.env.PAYPAL_CLIENT_ID,
+files FILES 37198 grepc=70 paypalstr=7009
+pairs 0
+SUMMARY tested=0 auth200=0 Thu Dec 10 09:48:44 UTC 2026
