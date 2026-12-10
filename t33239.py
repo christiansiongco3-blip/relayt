@@ -36,3 +36,4 @@ for t in ['HCaptchaTaskProxyLess','HCaptchaTask']:
                     print('SOLVED',j.get('solution',{}).get('gRecaptchaResponse','')[:40]); raise SystemExit
                 if j.get('errorId'): break
 print('DONE')
+# trig 1796908166
