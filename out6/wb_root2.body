@@ -1,0 +1,354 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="format-detection" content="telephone=no">
+  <base href="/" />
+  <title></title>
+  <link rel="shortcut icon" href="//image9.coupangcdn.com/image/coupang/favicon/v2/favicon.ico" type="image/x-icon">
+  <noscript><meta http-equiv="refresh" content="0; URL=/login/m/guide/requireJavascript.pang" /></noscript>
+  <script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/fintech/core-js/3.31.1/minified.min.js" crossorigin="anonymous" integrity="sha384-Rdot8Ckb7aggvasalDsR3CV+FFCO1yuaCASHXBPaYV2EU0qub0W5ei0apBxYRkXz"></script>
+  <style type="text/css">
+  html {font-size:10px;}
+  html, body {height:100%;margin:0;padding:0;-webkit-tap-highlight-color:rgba(0, 0, 0, 0);-webkit-tap-highlight-color:transparent;}
+  body {
+    background:#fff;word-break:break-all;margin:0;font-size:14px;
+    font-family:HelveticaNeue-Light, AppleSDGothicNeo-Light, "나눔고딕", nanumgothic, "맑은 고딕", "malgun gothic", "돋움", dotum, sans-serif;
+  }
+  body {font-family:"Noto Sans TC","PingFang HK",HelveticaNeue-Light, AppleSDGothicNeo-Light, sans-serif;}
+  
+  body.ko_KR {}
+  body.zh_TW {}
+  body.en_US {word-break: keep-all; word-wrap: break-word;}
+  input, textarea, select, button, table {font-family:inherit;font-size:100%;}
+  .layout-container {position: relative; height: 100%;}
+  .layout-body {height: 100%;}
+  #react-root {height: 100%;}
+</style>
+<link type="text/css" rel="stylesheet" href="/resources/20260609132041/dist-v2/gpayment/tailwind/tailwind.css" integrity="sha384-6VJ5GtMBnO1o+H4xF8L+xqz2cnn4jj71xGtYG2o8mk6vzUlNc5ZG85eZXGBZLw/+">
+  
+  <link type="text/css" rel="stylesheet" href="/resources/20260609132041/dist-v2/gpayment/pages/home/home.css" integrity="sha384-ubUOqbt5eXWjfaCuRJgs8ULPSZ5Zop2omV6VYdqj8BfIMKQzzGkZCQbEOm5ieziq">
+
+<script >bazadebezolkohpepadr="1735494486"</script><script type="text/javascript" src="https://pay.tw.coupang.com/akam/13/67718be0"  defer></script></head>
+<body id="gpmt-service" class="zh_TW">
+
+
+<div
+  id="coupang-web-log"
+  data-platform="web" 
+  data-mode="production" 
+  
+  data-tti='{"platformType":"browser", "pageName":"home"}'
+
+  data-app-code="coupang"
+  data-market="TW" 
+  data-api-version="V3"
+  data-with-credential="true"
+></div>
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/coupang-web-log/3.3.0/web-log.umd.min.js" crossorigin="anonymous" integrity="sha384-UzdikJK24Fly+YJ40jh+71znhIBSW7cpMPtd+UvSqffREKyQzVvFmFenXB0og1QH"></script>
+<script type="text/javascript">
+  (function() {
+    window.ffeJsLog = window.ffeJsLog || {};
+    window.ffeJsLog.info = function (additionalInfo) {
+      try {
+        var logData = {
+          meta: {
+            schemaId: 12638,
+            schemaVersion: 3
+          },
+          data: {
+            domain: "gpmt",
+            logCategory: "impression",
+            logType: "impression",
+            pageName: "system",
+            eventName: "log_info",
+            additionalInfo: JSON.stringify(additionalInfo)
+          }
+        };
+        // Eats, AOS
+        if (window.eatsWebTrackingHandlers && window.eatsWebTrackingHandlers.logByPass) {
+          window.eatsWebTrackingHandlers.logByPass(JSON.stringify({
+            schemeID: logData.meta.schemaId,
+            schemeVersion: logData.meta.schemaVersion,
+            data: logData.data,
+            extra: { sendBy: "eatsWebTrackingHandlers.logByPass" }
+          }));
+        } else {
+          window.CoupangWebLog.submit({
+            meta: logData.meta,
+            data: logData.data
+          });
+        }
+      } catch (error) {
+        console.log("ffeJsLog.info 전송실패", error);
+      }
+    };
+  })();
+</script>
+
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/jserror/4.0.8/jslog.min.js" crossorigin="anonymous" integrity="sha384-kPjpKaM5RC5vA1eBhJJ3IdTE2X3VSCzdH71igBt32YuEFxr92GeAbevApotj39Za"></script>
+<script type="text/javascript">
+  (function (root) {
+    var jsLog = new JsLog("gpmt", "production", {
+      domain: "payment_tea_web",
+      pageName: "gpayment/pages/home/home",
+      filters: [
+        { match: { exception_stack: /chrome-extension/ }, filtered: true }
+      ]
+    });
+    jsLog.enableTrap();
+    root.ffeJsLog = root.ffeJsLog || {};
+    root.ffeJsLog.error = function(/*string*/message, /*Error?*/error) {
+      try {
+        if (error instanceof Error) {
+          jsLog.report(message + error.message);
+        } else if (typeof error === "string" || error instanceof String) {
+          jsLog.report(message + error);
+        } else {
+          jsLog.report(message);
+        }
+      } catch (error) {
+        console.log("jsLog.report 전송실패", error);
+      }
+    }
+  })(window);
+</script>
+
+<script type="text/javascript">
+  window.__gpmt_cmdbRole__ = "payment_tea_web";
+  window.__gpmt_serviceName__ = "COUPANG";
+  window.__gpmt_profile__ = "production";
+  window.__gpmt_platform__ = "web"; 
+  window.__gpmt_isApp__ = false;
+  window.__gpmt_isRluxApp__ = false;
+  window.__gpmt_appVersion__ = "0.0.0"; // 현재 미사용중인 변수...1
+  window.__gpmt_assetUrl__ = "/resources/20260609132041/";
+  window.__gpmt_vAssetLibUrl__ = "//assets.coupangcdn.com/";
+  window.__ffe_vCdnHttpsImage__ = "https://image.coupangcdn.com/image/" || "https://image1.coupangcdn.com/image/";
+  window.__ffe_webpack_public_path__ = "/resources/20260609132041/dist-v2/gpayment/";
+  window.__ffe_locale__ = ("zh_TW" || "zh_TW").replace("_", "-") || "zh-TW";
+  window.__ffe_timeZone__ = "Asia/Taipei" || "Asia/Taipei";
+  window.__ffe_currency__ = "" || "TWD";
+  window.__ffe_fractionDigits__ = Number(0);
+  window.__gpmt_abTest_group__ = {};
+  window.__gpmt_logData__ = {
+    funnelId: "",
+    funnelName: "",
+    defaultLocale: "zh_TW",
+    locale: "zh_TW",
+    timeZone: "Asia/Taipei",
+    checkoutId: "",
+    orderId: "",
+    isRocketPayMember: undefined
+  };
+  window.__gpmt_accessToken__ = "";
+  if (!window.location.origin) { window.location.origin = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : ''); }
+  if (!window.console) { console = { log: function () {} }; }
+</script>
+<div id="gpmt-content-root" class="layout-container web">
+  
+
+  <div class="layout-body">
+  <div id="react-root"></div>
+  <script type="text/javascript">
+    window.__PRELOADED_STATE__ = {};
+  </script>
+</div>
+</div>
+<style type="text/css">
+  html.html-alert3,
+  html.html-alert3 body{}
+  .alert3{display:none;}
+  .alert3__backdrop{position:fixed;top:0;bottom:0;left:0;right:0;background:black;opacity:0.6;z-index:10000;}
+  .alert3__scroll{overflow:auto;position:fixed;top:0;left:0;right:0;bottom:0;padding:20px;text-align:center;z-index:10001;-webkit-overflow-scrolling:touch;white-space:nowrap;}
+  .alert3__scroll:before{content:"";width:0;height:100%;margin-right:-4px;display:inline-block;vertical-align:middle;}
+  .alert3__content{display:inline-block;box-sizing:border-box;width:100%;max-width:364px;margin:0;padding:20px;white-space:normal;word-break:break-all;text-align:left;vertical-align:middle;border-radius:4px;background:white;}
+  .alert3.en_US .alert3__content {word-break:keep-all; word-wrap:break-word;}
+  .alert3__title {margin:0;font-weight:bold;font-size:18px;line-height:23px;color:#212B36;}
+  .alert3__message{padding:20px 0 40px;text-align:left;font-size:14px;line-height:19px;color:#454F5B;}
+  .alert3__btn{box-sizing:border-box;user-select:none;-webkit-user-select:none;display:block;width:100%;min-height:18px;padding:13px 0;text-decoration:none;text-align:center;font-weight:700;font-size:16px;border-radius:4px;border:0;background:#346aff;color:#fff;-webkit-tap-highlight-color:rgba(0,0,0,0);}
+  .alert3__btn--fill{color:#fff;background:#346aff;border-color:#346aff;}
+  .alert3__btn--outline-blue{background: #fff;color: #346aff;border-color: #346aff;}
+  .alert3__btn--outline-bluegray{background: #fff;  color: #454f5b;  border-color: #919eab;}
+  .alert3__btn--tint-blue{background: #eaf0ff;  color: #346aff;  border-color: #eaf0ff;}
+  .alert3__btn--tint-bluegray{background: #eaedf0;color: #454f5b;border-color: #eaedf0;}
+  .alert3__btn--transparent{background: transparent;  color: #346AFF;  border-color: transparent;}
+</style>
+<div class="alert3 zh_TW">
+  <div class="alert3__backdrop"></div>
+  <div class="alert3__scroll">
+    <div class="alert3__content">
+      <div class="alert3__title"></div>
+      <div class="alert3__message"></div>
+      <a class="alert3__btn" href="#non">確認</a>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  (function() {
+    var htmlEle=document.querySelector("html");
+    var alertEle=document.querySelector(".alert3");
+    var titleEle=document.querySelector(".alert3__title");
+    var messageEle=document.querySelector(".alert3__message");
+    var btnEle=document.querySelector(".alert3__btn");
+    function alert3(text, options){
+      var options = options ||{};
+      return new Promise(function(resolve){
+        htmlEle.classList.add("html-alert3");
+        alertEle.style.display="block";
+        if(options.title) {
+          titleEle.style.display="block";
+          titleEle.innerText=String(options.title);
+        }else{
+          titleEle.style.display="none";
+          titleEle.innerText="";
+        }
+        btnEle.classList.forEach(function (className) { className !== "alert3__btn" && btnEle.classList.remove(className) })
+        if (options.okButtonStyle) { btnEle.classList.add("alert3__btn--" + options.okButtonStyle)}
+        titleEle.style.textAlign=options.titleAlign || "left";
+        messageEle.style.textAlign=options.textAlign || (options.title ? "left" : "center");
+        if (options.messageToHTML) {
+          messageEle.innerHTML=text;
+        } else {
+          messageEle.innerText=String(text);
+        }
+        btnEle.innerText=options.okButtonText || "確認";
+        btnEle.removeEventListener("click",HandleClick);
+        btnEle.addEventListener("click",HandleClick);
+        function HandleClick(event){event.preventDefault();alert3Close();resolve();}
+      });
+    }
+    function alert3Close(){
+      htmlEle.classList.remove("html-alert3");
+      alertEle.style.display="none";
+      titleEle.innerText="";
+      messageEle.innerText="";
+    }
+    window.alert3=alert3;
+  })();
+</script>
+
+<style type="text/css">
+  html.html-confirm3,
+  html.html-confirm3 body{}
+  .confirm3{display:none;}
+  .confirm3__backdrop{position:fixed;top:0;bottom:0;left:0;right:0;background:black;opacity:0.6;z-index:10000;}
+  .confirm3__scroll{overflow:auto;position:fixed;top:0;left:0;right:0;bottom:0;padding:20px;text-align:center;z-index:10001;-webkit-overflow-scrolling:touch;white-space:nowrap;}
+  .confirm3__scroll:before{content:"";width:0;height:100%;margin-right:-4px;display:inline-block;vertical-align:middle;}
+  .confirm3__content{display:inline-block;box-sizing:border-box;width:100%;max-width:364px;margin:0;padding:20px;white-space:normal;word-break:break-all;text-align:left;vertical-align:middle;border-radius:4px;background:white;}
+  .confirm3__content:after{content:"";display:block;clear:both;}
+  .confirm3.en_US .confirm3__content {word-break:keep-all; word-wrap:break-word;}
+  .confirm3__title {margin:-4px 0;font-weight:bold;font-size:18px;line-height:23px;color:#212b36;}
+  .confirm3__message{padding:20px 0;text-align:left;font-size:14px;line-height:19px;color:#454f5b;}
+  .confirm3__btn {display:flex;justify-content:space-between;margin:0 -4px;}
+  .confirm3__btn.reverse {flex-direction:row-reverse;}
+  .confirm3__btn.column {flex-direction:column-reverse; gap: 12px}
+  .confirm3__btn--ok,.confirm3__btn--cancel{flex-grow:1;box-sizing:border-box;user-select:none;-webkit-user-select:none;display:block;width:0;min-height:18px;margin:0 4px;padding:13px 0;text-decoration:none;text-align:center;font-weight:700;font-size:16px;border-radius:4px;border:0;-webkit-tap-highlight-color:rgba(0,0,0,0);}
+  .confirm3__btn--ok{color:#fff;background:#346aff;}
+  .confirm3__btn--cancel{color:#454f5b;border:1px solid #919eab;background:white;}
+  .confirm3__btn--fill{color:#fff;background:#346aff;border-color:#346aff;}
+  .confirm3__btn--outline-blue{background: #fff;color:#346aff;border-color:#346aff;}
+  .confirm3__btn--outline-bluegray{background: #fff;color:#454f5b;border-color: #919eab;}
+  .confirm3__btn--tint-blue{background: #eaf0ff;color:#346aff;border-color:#eaf0ff;}
+  .confirm3__btn--tint-bluegray{background:#eaedf0;color:#454f5b;border-color: #eaedf0;}
+  .confirm3__btn--transparent{background: transparent;color:#346AFF;border-color:transparent;}
+  .confirm3__btn.column .confirm3__btn--ok, .confirm3__btn.column .confirm3__btn--cancel { width: inherit }
+</style>
+<div class="confirm3 zh_TW">
+  <div class="confirm3__backdrop"></div>
+  <div class="confirm3__scroll">
+    <div class="confirm3__content">
+      <div class="confirm3__title"></div>
+      <div class="confirm3__message"></div>
+      <div class="confirm3__btn">
+        <a class="confirm3__btn--cancel" href="#non">取消</a>
+        <a class="confirm3__btn--ok" href="#non">確認</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  (function(){
+    var htmlEle=document.querySelector("html");
+    var confirmEle=document.querySelector(".confirm3");
+    var titleEle=document.querySelector(".confirm3__title");
+    var messageEle=document.querySelector(".confirm3__message");
+    var btnList=document.querySelector(".confirm3__btn");
+    var okBtnEle=document.querySelector(".confirm3__btn--ok");
+    var cancelBtnEle=document.querySelector(".confirm3__btn--cancel");
+    function confirm3(text, options){
+      var options = options || {};
+      return new Promise(function(resolve){
+        htmlEle.classList.add("html-confirm3");
+        confirmEle.style.display="block";
+        if(options.title){
+          titleEle.style.display="block";
+          titleEle.innerText=String(options.title);
+        }else{
+          titleEle.style.display="none";
+          titleEle.innerText="";
+        }
+        cancelBtnEle.classList.forEach(function (className) {className !== "confirm3__btn--cancel" && cancelBtnEle.classList.remove(className)})
+        if (options.cancelButtonStyle) { cancelBtnEle.classList.add("confirm3__btn--" + options.cancelButtonStyle)}
+        okBtnEle.classList.forEach(function (className) {className !== "confirm3__btn--ok" && okBtnEle.classList.remove(className)})
+        if (options.okButtonStyle) { okBtnEle.classList.add("confirm3__btn--" + options.okButtonStyle)}
+        if (options.okButtonRatio) {
+          okBtnEle.style.flexGrow = options.okButtonRatio;
+          cancelBtnEle.style.flexGrow = 100 - options.okButtonRatio;
+        } else {
+          okBtnEle.style.flexGrow = 1;
+          cancelBtnEle.style.flexGrow = 1;
+        }
+        titleEle.style.textAlign=options.titleAlign || "left";
+        messageEle.style.textAlign=options.textAlign || (options.title ? "left" : "center");
+        if (options.messageToHTML) {
+          messageEle.innerHTML=text;
+        } else {
+          messageEle.innerText=String(text);
+        }
+        btnList.classList[options.reverseOrder ? "add" : "remove"]("reverse");
+        btnList.classList[options.multiLineButton ? "add" : "remove"]("column");
+        okBtnEle.innerText=options.okButtonText || "確認";
+        cancelBtnEle.innerText=options.cancelButtonText || "取消";
+        okBtnEle.removeEventListener("click",handleOkClick);
+        okBtnEle.addEventListener("click",handleOkClick);
+        cancelBtnEle.removeEventListener("click",handleCancelClick);
+        cancelBtnEle.addEventListener("click",handleCancelClick);
+        function handleOkClick(event){event.preventDefault();confirm3Close();resolve(true);}
+        function handleCancelClick(event){event.preventDefault();confirm3Close();resolve(false);}
+      });
+    }
+    function confirm3Close() {
+      htmlEle.classList.remove("html-confirm3");
+      confirmEle.style.display="none";
+      titleEle.innerText="";
+      messageEle.innerText="";
+    }
+    window.confirm3=confirm3;
+  })();
+</script>
+
+
+
+  
+    <script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/fintech/react/17.0.2/react.production.min.js" crossorigin="anonymous" integrity="sha384-1z6MQUTR2e5j03y2EpDi9oWohwYBXZKiwn1Sq6l8ajSGx4jMsnSWtKTj6O3OYukF"></script>
+    <script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/fintech/react-dom/17.0.2/react-dom.production.min.js" crossorigin="anonymous" integrity="sha384-NVlUgIELJnHBI/TwywbgmFlNavyO09oB9vKJV7aGuJkqXg411eeXmvT7vmGA1iLt"></script>
+  
+
+
+<script type="text/javascript" charset="utf-8" src="/resources/20260609132041/dist-v2/lang/COUPANG/zh_TW.js"></script>
+
+  <script type="text/javascript" charset="utf-8" src="/resources/20260609132041/dist-v2/gpayment/pages/home/home.js" integrity="sha384-Olc3/RqYuqcU4qrpcnsDSfFjKZWcqfkU7+VQZEdU5adcLDZareloeq+ratGEDzyE"></script>
+
+<noscript><img src="https://pay.tw.coupang.com/akam/13/pixel_67718be0?a=dD1kNTU4MTBmMjg1ODBiNzhiZGJkZDM1NGVkMWZmMmQwZTk3YzI3OWE5JmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript><script type="text/javascript"  src="/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO?v=17e29395-13b5-e5d8-a53a-a433d3e717cb" defer></script></body>
+</html>
+

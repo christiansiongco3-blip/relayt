@@ -1,0 +1,48 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 10 Dec 2026 11:55:56 GMT
+content-type: text/html;charset=UTF-8
+content-length: 5067
+x-archive-orig-server: nginx
+x-archive-orig-vary: Accept-Encoding
+x-archive-orig-reporting-endpoints: csp-endpoint="https://pay.tw.coupang.com/api/csp/report"
+x-archive-orig-content-security-policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' *.jkopay.com *.coupangcdn.com *.coupang.com h.online-metrix.net static.cloudflareinsights.com applepay.cdn-apple.com; style-src 'self' 'unsafe-inline' *.jkopay.com *.coupangcdn.com; object-src 'none'; worker-src 'self' blob:; report-to csp-endpoint
+x-archive-orig-content-language: en-US
+x-archive-orig-x-content-type-options: nosniff
+x-archive-orig-x-akamai-transformed: 0 - 0 -
+content-encoding: gzip
+x-archive-orig-cache-control: max-age=0
+x-archive-orig-expires: Sat, 13 Jun 2026 03:24:34 GMT
+x-archive-orig-date: Sat, 13 Jun 2026 03:24:34 GMT
+x-archive-orig-content-length: 5067
+x-archive-orig-connection: keep-alive
+x-archive-orig-strict-transport-security: max-age=31536000
+x-archive-orig-set-cookie: bm_ss=ab8e18ef4e; Secure; SameSite=None; Domain=.coupang.com; Path=/; HttpOnly; Max-Age=3600
+x-archive-orig-set-cookie: ak_bmsc=1DA1796F7B65BCA8212814C37AA94044~000000000000000000000000000000~YAAQDKfLF0uY77SeAQAAXIUCvwCKU4DsPAnHTA0ZsxuAxraa8YKEn5JXHaXJPn7+o36Wth4wSyTnCm2DgnIrt6h0UK6ZGy8XhJLxp2iAEWVGtDkvpZ9uFAdP5QSt6tj3dMGbEvxHPIyBEQ5FJCW6WMGT6P5YhTlw7WqKQx72n/EQkklHt3317kf+3j8cKcFF5PSmc0zRNnmiPcNVXDpje8Hggz3c+AESTKTFHQALVgN1fEnrnxMug4chs2BCOlmbDKW/4HnJFfAJyi1SAqp5JPdx35Lc1yfRQYRPjFhys66tH8ITv+NPr7LgmrcF7FkR7ao3YZRVT+CisV1NTOLnxanTaHqJPZMgORduE/Wvl6bsjWw=; Domain=.tw.coupang.com; Path=/; Expires=Sat, 13 Jun 2026 05:24:32 GMT; Max-Age=7198; HttpOnly
+x-archive-orig-set-cookie: bm_mi=56E6C52C42901486DDC3A10E5CD0825B~YAAQDKfLF0yY77SeAQAAXIUCvwABEEjBTjWnsNFx/nVsmS7r7nFK3GRPXbmhLxFQEeAIMqqLFCn1857fevIswh8cTyh9SzVpZ6fKyGqt9MgqPMv68aZZnOoxhOhNqUwrh1o/LxdnH8rJWOHr48qQrzJgUeHvLYy9QQ16qRjt8QjkSuQ8v86lFnJAUtEH3y0kEc2Jli397ZcB84lsnD/zm8z/USUHW8i5mDVbCyL7brA0+Dkpg4vTkAsCOuISYVJEwe8uJjBwaO8Bc39a4UEntqyU2+WZrnQ1l8QixhL/7UWOs9mpqqPFaH+zvYGMCJWliks=~1; Domain=.tw.coupang.com; Path=/; Expires=Sat, 13 Jun 2026 03:24:34 GMT; Max-Age=0; Secure
+x-archive-orig-set-cookie: bm_s=YAAQDKfLF02Y77SeAQAAXIUCvwWwt3JYqY+LpHL8Mw9LNKcVtfaObBBN0gmWKJ39aBJbXcqQAn+n+CjksAZXjf4Dui31lPvZD4m+bNO0e0l2etD3LkvIXMlox2rtrbcMWxLrcsZvLK12IgN07ft9Mh0kaiYWVQqXAM/Fyb8i8kMS97SwjeJEuOzPMIAvdEWCEFGQAjtZCAl9FJaoKYZEebquOn8rKKGsC9cx1gp3hCrDVdgGyYQuzknL/sVZG+WedEij9bU3C08Z+iO9qt+Co8WkJ0UvKin6azqRTNf1KAxu3QBqHPFwucDi1/CwRahJCNARi6yT6VwfiUdYfxhXpkMQW9lKBU8qwYnhMnnzseH8e4d26T5/7WUPwiFEboWpyZSJUMyLHXGvGsv527gzHnUme9MM/cvcWupSs80hP3NYr5Vqx2WlmYvUds88b866Xi+DjhPfdA29oh/MqfdqmdAGzNVGaWxExdbxt8QP7Fg2M7Ok+ijNLPC+3TmuGD67tYGzQi4i1t97sw6kYQ2nlLPcBDHq0c6ufxHAyeR5tq7b954p+USAYgroyGU9xq2cF9IrmrxDfNGv0OeJuzx6moYZw2u1KpXRqzuclv+n9GNNNqE/yXDo5uSrNOukitsy6dAbchGB7qPCBKpxz4prmEW5fjBdUw0T7vwzlzxYNeAHLNrcHyByEsanD8aJC9JPffvqbuM+olp7OTa1iIRbkSoh68pF7CC0A1F5NFt0CP9Hnm7B5QdwxB///ocipb77/b9QbEk3NHD62upHvp6hMqAEimvdpWohFnVckIh8XSS7qvDHdgjNrFc6rDz9m2AviygqgFYMdlCmB0qYIu7N2SwdHmno2x65xBnHBkCfX3coaJywRpzTY1Q=; Domain=.coupang.com; Path=/; Expires=Tue, 14 Jul 2026 03:24:34 GMT; Max-Age=2678400; Secure; HttpOnly
+x-archive-orig-set-cookie: bm_so=EC6E222ECAC907EAADD0A319944B672644ADE176868C2CE3E7A01E79F474E6B6~YAAQDKfLF06Y77SeAQAAXIUCvwiawnaYvwyTwBvNFWM2gRh2lEt/bT5gG759wAvGQxDkP4eZ4RPERE1clpeRHDXkmTD/Aib0JcMk6ZzCJkCDKs9YDk9z0DYd2NqI2RhAuN0ySeeMUpcUwrl7NpEtN7Z9dRdNlfqFrzyOwQwNgDg/GqZDZPkJMN6uhCiKO3t3ne9qO2CxZZh8qK5PzDPnL68FZ9oI7utKl3Fb8D/X1lVBfLhUG9pEqHdWSOx2y6mainNFbxIC7bfjaLyP3vWfLsyWrTLtR/KPm4PWgq6tfshwihH1s3u+YqO2pCi2NS2KD8GV+96gRyQaLe51SddcEEiXZJmt95PTMp51oCe7jQ5lMFZ2/52aqTMcE7TSvRxvte6zcPIRkCo2BLs4h1rzjJixkmcy7+4cs4lhqH+D7wIfUMTtv4tZ3MLIFJOOxPvXissuunvJyUKX2cgXS9wSt3bc8BIs; Domain=.coupang.com; Path=/; Expires=Sun, 14 Jun 2026 03:24:34 GMT; Max-Age=86400; Secure
+cache-control: max-age=1800
+accept-ranges: bytes
+memento-datetime: Sat, 13 Jun 2026 03:24:31 GMT
+link: <https://pay.tw.coupang.com/>; rel="original", <https://web.archive.org/web/timemap/link/https://pay.tw.coupang.com/>; rel="timemap"; type="application/link-format", <https://web.archive.org/web/https://pay.tw.coupang.com/>; rel="timegate"
+content-security-policy: default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org
+x-archive-src: spn2-20260613061507/spn2-20260613014525-wwwb-spn38.us.archive.org-8006.warc.gz
+server-timing: captures_list;dur=0.725334, exclusion.robots;dur=0.049432, exclusion.robots.policy;dur=0.036364, esindex;dur=0.020897, cdx.remote;dur=25.422209, LoadShardBlock;dur=423.250853, PetaboxLoader3.datanode;dur=183.171516, Locations.resolve;dur=430.844790, load_resource;dur=413.618983
+x-app-server: wwwb-app262
+x-ts: 200
+x-tr: 895
+server-timing: TR;dur=0,Tw;dur=915,Tc;dur=5
+set-cookie: wb-p-b-SERVER=wwwb-app262; path=/
+cache-control: private
+x-location: All
+x-as: 8075
+x-rl: 0
+x-na: 0
+x-page-cache: MISS
+server-timing: MISS
+x-nid: Microsoft
+referrer-policy: no-referrer-when-downgrade
+permissions-policy: interest-cohort=()
+x-sd: 1
+

@@ -1,0 +1,39 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 10 Dec 2026 11:55:53 GMT
+content-type: application/javascript
+content-length: 154350
+x-archive-orig-stored-attribute-sha-checksum: 70c317e02e3b4b81eda330f3db9d9a20e4300e6eff04ad84f31eceaa56112161
+x-archive-orig-last-modified: Thu, 21 May 2026 07:54:59 GMT
+x-archive-orig-etag: "ce62b0dbe8d970c5b30e87da4110b5d0a6b90868a51b7a3c0a25fa50f54f7f07"
+x-archive-orig-vary: Accept-Encoding
+content-encoding: gzip
+x-archive-orig-content-length: 154350
+x-archive-orig-date: Sat, 13 Jun 2026 03:32:18 GMT
+x-archive-orig-connection: keep-alive
+x-archive-orig-cache-control: max-age=21600
+x-archive-orig-strict-transport-security: max-age=31536000
+cache-control: max-age=1800
+accept-ranges: bytes
+memento-datetime: Sat, 13 Jun 2026 03:32:18 GMT
+link: <https://pay.tw.coupang.com/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO>; rel="original", <https://web.archive.org/web/timemap/link/https://pay.tw.coupang.com/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO>; rel="timemap"; type="application/link-format", <https://web.archive.org/web/https://pay.tw.coupang.com/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO>; rel="timegate"
+content-security-policy: default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org
+x-archive-src: spn2-20260613035008/spn2-20260612232228-wwwb-spn32.us.archive.org-8006.warc.gz
+server-timing: captures_list;dur=0.467460, exclusion.robots;dur=0.059727, exclusion.robots.policy;dur=0.048982, esindex;dur=0.007860, cdx.remote;dur=17.360742, LoadShardBlock;dur=859.829478, PetaboxLoader3.datanode;dur=286.316729, load_resource;dur=177.935866, Locations.resolve;dur=51.102785
+x-app-server: wwwb-app253
+x-ts: 200
+x-tr: 1094
+server-timing: TR;dur=0,Tw;dur=849,Tc;dur=4
+set-cookie: wb-p-b-SERVER=wwwb-app253; path=/
+cache-control: private
+x-location: All
+x-as: 8075
+x-rl: 0
+x-na: 0
+x-page-cache: MISS
+server-timing: MISS
+x-nid: Microsoft
+referrer-policy: no-referrer-when-downgrade
+permissions-policy: interest-cohort=()
+x-sd: 1
+

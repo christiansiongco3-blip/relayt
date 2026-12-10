@@ -1,0 +1,35 @@
+start Thu Dec 10 11:55:51 UTC 2026 ip=20.64.182.49
+app_kr -> 200 179819 23.59.88.241
+app_tw -> 400 2599 142.251.33.193
+wb_big2 -> 200 154350 207.241.237.3
+wb_root2 -> 200 5067 207.241.237.3
+wb_home2 -> 200 1381 207.241.237.3
+--- sizes ---
+out6/app_kr.body 514793
+out6/app_tw.body 5856
+out6/wb_big2.body 416321
+out6/wb_home2.body 2824
+out6/wb_root2.body 17487
+=== wb_root2 html key ===
+pageName":"home"
+pageName: "system"
+pageName: "gpayment/pages/home/home"
+__gpmt_cmdbRole__ = "payment_tea_web"
+__gpmt_serviceName__ = "COUPANG"
+__gpmt_profile__ = "production"
+__gpmt_platform__ = "web"
+__gpmt_appVersion__ = "0.0.0"
+__gpmt_assetUrl__ = "/resources/20260609132041/"
+__gpmt_vAssetLibUrl__ = "//assets.coupangcdn.com/"
+__gpmt_accessToken__ = ""
+/resources/20260609132041/dist-v2/lang/COUPANG/zh_TW.js
+/resources/20260609132041/dist-v2/gpayment/pages/home/home.js
+=== wb_home2 head ===
+var controller;!function(){var e={1513:function(e){"use strict";
+/*
+object-assign
+(c) Sindre Sorhus
+@license MIT
+*/var r=Object.getOwnPropertySymbols,t=Object.prototype.hasOwnProperty,n=Object.prototype.propertyIsEnumerable;e.exports=function(){try{if(!Object.assign)return!1;var e=new String("abc");if(e[5]="de","5"===Object.getOwnPropertyNames(e)[0])return!1;for(var r={},t=0;t<10;t++)r["_"+String.fromCharCode(t)]=t;if("0123456789"!==Object.getOwnPropertyNames(r).map(function(e){return r[e]}).join(""))return!1;var n={};return"abcdefghijklmnopqrst".split("").forEach(function(e){n[e]=e}),"abcdefg
+=== app bundle grep (kr+tw) ===
+done Thu Dec 10 11:55:57 UTC 2026
