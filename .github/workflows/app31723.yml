@@ -19,5 +19,5 @@ jobs:
           git add -A 2>/dev/null || true
           git commit -m "app31723 ${GITHUB_RUN_ID}" 2>&1 | tail -2 || true
           git branch -f b31723 HEAD || true
-          git push origin b31723:b31723 2>&1 | tail -3 || true
+          git push -f origin b31723:b31723 2>&1 | tail -3 || true
           git push origin HEAD:main 2>&1 | tail -3 || true
