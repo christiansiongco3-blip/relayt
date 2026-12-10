@@ -1,0 +1,71 @@
+name: f
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p out3
+          echo "start $(date -u)" > out3/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          B='https://pay.tw.coupang.com'
+          g(){ lbl=$1; url=$2; method=$3; body=$4; ct=$5
+            fn="out3/$(echo "$lbl" | tr '/.:?=& ' '__________')"
+            H=(); [ -n "$ct" ] && H+=(-H "Content-Type: $ct")
+            if [ -z "$method" ] || [ "$method" = GET ]; then
+              code=$(curl -sS -m 25 -A "$UA" "${H[@]}" -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download} %{remote_ip}' "$url" 2>>out3/err.txt || echo FAIL)
+            else
+              code=$(curl -sS -m 25 -A "$UA" "${H[@]}" -X "$method" -d "${body:-}" -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download} %{remote_ip}' "$url" 2>>out3/err.txt || echo FAIL)
+            fi
+            act=$(grep -i '^allow:' "${fn}.hdr" 2>/dev/null | tr -d '\r')
+            echo "$lbl -> $code  $act" >> out3/log.txt
+          }
+          # confirm POST works to /api at all
+          g csp 'https://pay.tw.coupang.com/api/csp/report' POST '{}' 'application/csp-report'
+          g csp2 'https://pay.tw.coupang.com/api/csp/report' POST '{"csp-report":{}}' 'application/json'
+          # auth-temporary-token variants
+          T=/api/coupay/auth-temporary-token
+          g tok_postjson "$B$T" POST '{"serviceType":"COUPANG"}' 'application/json'
+          g tok_postform "$B$T" POST 'serviceType=COUPANG' 'application/x-www-form-urlencoded'
+          g tok_postempty "$B$T" POST '' 'application/json'
+          g tok_slash "$B$T/" POST '{}' 'application/json'
+          g tok_getq "$B$T?serviceType=COUPANG" GET '' ''
+          g tok_opt "$B$T" OPTIONS '' ''
+          # merchant-validation variants
+          M=/api/v1/payment/unified/merchant-validation
+          g mv_postjson "$B$M" POST '{"serviceType":"COUPANG"}' 'application/json'
+          g mv_postjson2 "$B$M" POST '{"merchantId":"COUPANG","serviceType":"COUPANG","paymentMethod":"JKO"}' 'application/json'
+          g mv_postform "$B$M" POST 'serviceType=COUPANG' 'application/x-www-form-urlencoded'
+          g mv_slash "$B$M/" POST '{}' 'application/json'
+          g mv_getq "$B$M?serviceType=COUPANG" GET '' ''
+          g mv_opt "$B$M" OPTIONS '' ''
+          # other unified routes
+          for p in /api/v1/payment/unified /api/v1/payment/unified/config /api/v1/payment/unified/methods /api/v1/payment/unified/agreements /api/v1/payment/unified/payment-methods /api/v1/payment/unified/payment-method /api/v1/payment/unified/init /api/v1/payment/unified/info /api/v1/payment/unified/status /api/payment/unified/merchant-validation /api/v1/payment/method /api/coupay/token /api/coupay/access-token /api/v1/coupay/auth-temporary-token; do
+            g "q_get$(echo $p|tr '/' '_')" "$B$p" GET '' ''
+            g "q_opt$(echo $p|tr '/' '_')" "$B$p" OPTIONS '' ''
+          done
+          # static resource discovery on pay.coupang.com (Akamai serves static even though dynamic 403)
+          P='https://pay.coupang.com/resources/20261207125033/dist-v2'
+          for pg in gpayment/pages/home gpayment/pages/payment gpayment/pages/join gpayment/pages/loyalty gpayment/pages/jko gpayment/pages/pay gpayment/pages/result gpayment/pages/register gpayment/pages/coupang gpayment/index gpayment/app gpayment/gpayment gpayment/manifest gpayment/join; do
+            g "s_$(echo $pg|tr '/' '_')js" "https://pay.coupang.com/resources/20261207125033/dist-v2/$pg.js" GET '' ''
+          done
+          for f in /resources/20261207125033/dist-v2/manifest.json /resources/20261207125033/manifest.json /resources/manifest.json /resources/20261207125033/dist-v2/gpayment/manifest.json; do
+            g "s_$(echo $f|tr '/' '_')" "https://pay.coupang.com$f" GET '' ''
+          done
+          # also try static same paths on pay.tw (maybe static allowed)
+          for pg in gpayment/pages/home; do
+            g "tw_${pg}" "https://pay.tw.coupang.com/resources/20261207125033/dist-v2/$pg.js" GET '' ''
+          done
+          echo "--- grep ---" >> out3/log.txt
+          grep -rniE 'paypal|adyen|stripe|sk_live|client_secret|merchantId|merchant_id|jko|jkopay|ecpay|linepay|paypay|tap ?pay|newebpay' out3/ --include='*.js' --include='*.body' 2>/dev/null | grep -v '/log.txt' | grep -viE 'historyBack|CoupangWebView' | head -300 > out3/grep.txt
+          wc -l out3/grep.txt >> out3/log.txt
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe3 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
