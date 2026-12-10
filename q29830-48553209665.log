@@ -1,0 +1,5 @@
+BAL CAP-0C054AA0CB239478B5 200 {"balance":0.0002,"errorId":0,"packages":[]}
+BAL CAP-2E04D54FBD1E4B5A77 200 {"balance":0.0003,"errorId":0,"packages":[]}
+BAL CAP-D2D4BC1B86FD4F550E 200 {"balance":0.0002,"errorId":0,"packages":[]}
+BEST ('CAP-2E04D54FBD1E4B5A77175E22345C211F6A133742D4EE770F7732DCA678F4B847', 0.0003)
+CREATE 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
