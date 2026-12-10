@@ -1,0 +1,29 @@
+start
+P pc_tok -> 405 929 allow: GET
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+P pc_mv -> 405 929 allow: GET
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+P pt_tok -> 405 929 allow: GET
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+AH pay.tw.coupang.com -> 405 902
+AH pay.coupang.com -> 405 902
+GMV pay.tw.coupang.com -> 405 902 <!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<
+GMV pay.coupang.com -> 401 89 {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","content":null}

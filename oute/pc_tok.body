@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+        window.webkit.messageHandlers &&
+        window.webkit.messageHandlers.historyBackOrCloseWebPage &&
+        window.webkit.messageHandlers.historyBackOrCloseWebPage.postMessage
+      ) {
+        window.webkit.messageHandlers.historyBackOrCloseWebPage.postMessage(true);
+      } else {
+        history.back();
+      }
+    } catch (error) {
+      history.back();
+    }
+  }
+  alert("일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+  historyBackOrCloseWebPage();
+</script>
+</body>
+</html>

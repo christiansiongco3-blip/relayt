@@ -1,0 +1,17 @@
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+content-length: 929
+reporting-endpoints: csp-endpoint="https://pay.coupang.com/api/csp/report"
+content-security-policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' *.jkopay.com *.coupangcdn.com *.coupang.com h.online-metrix.net static.cloudflareinsights.com applepay.cdn-apple.com; style-src 'self' 'unsafe-inline' *.jkopay.com *.coupangcdn.com; object-src 'none'; worker-src 'self' blob:; report-to csp-endpoint
+allow: GET
+content-language: ko-KR
+x-content-type-options: nosniff
+cache-control: no-cache, no-store, must-revalidate
+expires: Thu, 10 Dec 2026 12:26:40 GMT
+date: Thu, 10 Dec 2026 12:26:40 GMT
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+strict-transport-security: max-age=31536000
+set-cookie: ak_bmsc=DF518B6B9F9A2B6F2E5D6F6774743121~000000000000000000000000000000~YAAQ0g4gF1EqjFaiAQAAqIXrXwJJNk/SBQo+fPpsru3zijyaVQUSzMGBZXDa4D7+8SBQABNyHXVPxVwMWNldTwUo0AD2avsxQlgy6QHLM+lvFozVqvlypLMQwofeDatFIz6heeqvazMAQPN4ys2y/RmWCI+q+6T1zuNESUnGs1TP6VOb8awC2FM5dp5ZHLBUdZRo331fBNigmqfeWyjqhEFDuIoMrwb9WHZ15HCZJx5xp5m48XU/4BxAmX43TQ+S+KFeQkwWQexCHv/PW+KKAWuNFKbYtPHpkJCAHrQ3dY72cJsn+IYZJxYLIe6TalwLsff7QIpaQX6tkhXXCHtu5vzXZzg3sFtDiK0HiPbt4l7nMSG6gqkuHvIieE/P/BXNz/d5klsq2jkJKhzpag==; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 14:26:40 GMT; Max-Age=7200; HttpOnly
+
