@@ -1,0 +1,22 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ HL=0
++ xvfb-run -a python3 login31723b.py info@jewelenvy.ca A22THS64KHCU4VQF
+TRY info@jewelenvy.ca A22THS64KHCU4VQF
+SIGNIN 200 True
+EMAILSTEP 200 27906
+CAPFIELDS [] hcap False
+NO_CAP_TEXT 
+PWD_INPUTS []
+RESULT False
++ HL=0
++ xvfb-run -a python3 login31723b.py info@jewelenvy.ca 1261162857
+TRY info@jewelenvy.ca 1261162857
+SIGNIN 200 True
+EMAILSTEP 200 27864
+CAPFIELDS [] hcap False
+NO_CAP_TEXT 
+PWD_INPUTS []
+RESULT False
++ echo DONE
+DONE
