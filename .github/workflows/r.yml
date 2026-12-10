@@ -1,0 +1,31 @@
+name: r
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p outf
+          echo start > outf/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          for h in https://pay.coupang.com https://pay.tw.coupang.com; do
+            for p in '/rocketpay/join/loyalty/loyalty-registration' '/rocketpay/join/loyalty/loyalty-registration?schemeName=add' '/rocketpay/join/loyalty/loyalty-add-pay-method' '/rocketpay/join/loyalty/pay-method-type/loyalty-add-pay-method' '/rocketpay/join/loyalty/loyalty-add-pay-method-for-coupangplay' '/rocketpay/operationTerms/coupangPcFooter' '/rocketpay/'; do
+              fn="outf/$(echo "$h$p"|tr '/.:?=&' '________')"
+              code=$(curl -sS -m 18 -A "$UA" -H 'Referer: https://www.tw.coupang.com/' -o "$fn.body" -D "$fn.hdr" -w '%{http_code} %{size_download}' "$h$p" 2>/dev/null || echo FAIL)
+              tok=$(grep -oE '__gpmt_accessToken__ *= *"[^"]*"' "$fn.body" 2>/dev/null | head -1)
+              sv=$(grep -i '^server:' "$fn.hdr" 2>/dev/null|tr -d '\r')
+              echo "GET $h$p -> $code $sv ${tok}" >> outf/log.txt
+            done
+          done
+          # tokens found
+          grep -rhoE '__gpmt_accessToken__ *= *"[^"]+"' outf/*.body 2>/dev/null | sort -u >> outf/log.txt
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probef ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
