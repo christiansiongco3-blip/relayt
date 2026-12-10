@@ -1,0 +1,78 @@
+== 0 yumeddio@outlook.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42028 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 1 premstanly@outlook.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 41545 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 2 grazpiatko@gmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42024 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 3 abrahem_love5@yahoo.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42028 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 4 tomgol_1984@hotmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42024 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 5 erickveiga@rocketmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42024 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 6 rafabf1@hotmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42024 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 7 teodor.radiev@gmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42028 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 8 luisortunop@hotmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42028 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 9 muktilive@gmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42028 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 10 ruizeduin0412@gmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42024 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 11 escobar_frank@hotmail.com
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42028 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 12 mauricioojeda@bauen.com.py
+DDGET 403 4983 True
+DDFIELDS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DDPOST 200 42024 True dd=['datadome', 'x-pp-s', 'tsrce', 'l7_az', 'ts', 'ts_c', 'LANG', 'd_id', 'cookie_check', 'enforce_policy', 'nsid']
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
