@@ -1,0 +1,29 @@
+BAL 200 {"balance":0.0002,"errorId":0,"packages":[]}
+SIGNIN 200 True
+##### TRY mail@seeds.ca
+EMAILSTEP mail@seeds.ca 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorId":1}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+TOK 0 
+PWD_nocap mail@seeds.ca 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+DONE
+NEWPAY {"responseEnvelope":{"timestamp":"2026-12-10T05:19:52.722-08:00","ack":"Success","correlationId":"4af030b07ed48","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-02R14411X96342153","paymentE
+PK AP-02R14411X96342153
+CORAL 200 65826 True False
+ CEP /coral/_next/static/O7gPvIKg6Ht9UlksHC7El/_buildManifest.js
+ CEP /coral/_next/static/O7gPvIKg6Ht9UlksHC7El/_ssgManifest.js
+ CEP /coral/_next/static/chunks/1787-9faef058e65a0270.js
+ CEP /coral/_next/static/chunks/3269-6553492fc2085a47.js
+ CEP /coral/_next/static/chunks/3dcc3d58-beecf9dc0060e931.js
+ CEP /coral/_next/static/chunks/6522-28e008e91d88657f.js
+ CEP /coral/_next/static/chunks/8495-1a02863226c1714e.js
+ CEP /coral/_next/static/chunks/framework-945b357d4a851f4b.js
+ CEP /coral/_next/static/chunks/main-c193dba3c52b35a7.js
+ CEP /coral/_next/static/chunks/pages/_app-c77597edb5ccf2a2.js
+ CEP /coral/_next/static/chunks/pages/payment-1c32e797db8af0d0.js
+ CEP /coral/_next/static/chunks/polyfills-42372ed130431b0a.js
+ CEP /coral/_next/static/chunks/webpack-ec002a807185f272.js
+ CEP /coral/_next/static/css/aa81fd240eb742e2.css
+DONE2
