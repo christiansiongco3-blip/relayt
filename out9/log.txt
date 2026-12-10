@@ -1,0 +1,41 @@
+start
+P https://pay.tw.coupang.com #1 -> 405 allow: GET
+P https://pay.tw.coupang.com #2 -> 405 allow: GET
+P https://pay.tw.coupang.com #3 -> 405 allow: GET
+P https://pay.tw.coupang.com #4 -> 405 allow: GET
+P https://pay.tw.coupang.com #5 -> 405 allow: GET
+P https://pay.tw.coupang.com #6 -> 405 allow: GET
+P https://pay.tw.coupang.com #7 -> 405 allow: GET
+P https://pay.tw.coupang.com #8 -> 405 allow: GET
+G https://pay.tw.coupang.com #1 -> 401
+G https://pay.tw.coupang.com #2 -> 401
+G https://pay.tw.coupang.com #3 -> 401
+G https://pay.tw.coupang.com #4 -> 401
+P https://pay.coupang.com #1 -> 405 allow: GET
+P https://pay.coupang.com #2 -> 405 allow: GET
+P https://pay.coupang.com #3 -> 405 allow: GET
+P https://pay.coupang.com #4 -> 405 allow: GET
+P https://pay.coupang.com #5 -> 405 allow: GET
+P https://pay.coupang.com #6 -> 405 allow: GET
+P https://pay.coupang.com #7 -> 405 allow: GET
+P https://pay.coupang.com #8 -> 405 allow: GET
+G https://pay.coupang.com #1 -> 401
+G https://pay.coupang.com #2 -> 401
+G https://pay.coupang.com #3 -> 401
+G https://pay.coupang.com #4 -> 401
+out9/p_pay.c_1.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_2.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_3.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_4.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_5.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_6.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_7.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.c_8.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_1.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_2.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_3.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_4.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_5.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_6.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_7.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
+out9/p_pay.t_8.body 902 <!doctype html> <html lang="ko-KR"> <head>   <meta charset="
