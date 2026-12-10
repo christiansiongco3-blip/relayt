@@ -1,0 +1,26 @@
+name: hv32927
+on:
+  push:
+    paths: ['hv32927.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          GH: ${{ secrets.GITHUB_TOKEN }}
+          BUDGET: '1500'
+        run: python3 h32927.py || true
+      - name: persist
+        if: always()
+        run: |
+          cp out.log "hv32927-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add -f "hv32927-${GITHUB_RUN_ID}.log" out.log live.json WINNER.json 2>/dev/null || true
+          git commit -m "hv32927 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git push -f origin HEAD:hv32927 && break || sleep 4; done || true
