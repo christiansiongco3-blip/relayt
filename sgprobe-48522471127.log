@@ -1,0 +1,13 @@
+[plain q=paypal] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=test] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=paypal+v3] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=paypal chromeUA] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=paypal cookie] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=paypal acceptjson] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=paypal UA+ref] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[q=count5] code=200 :: event: filters data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"
+[search page] code=200 :: <!doctype html> <html lang="en" class="base" translate="no">  <head> 	 	<meta charset="utf-8"> 	<meta http-equiv="x-ua-c
+[api search POST json] code=404 :: no route 
+[api search GET noq] code=200 :: event: error data: {"message":"no query found"}  event: done data: {}  
+[graphql POST] code=200 :: {"data":{"__typename":"Query"}}
+[orion] code=404 :: no route 
