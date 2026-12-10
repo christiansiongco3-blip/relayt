@@ -22,11 +22,19 @@ def fields(txt):
         t=m.group(0); n=re.search(r'name="([^"]+)"',t); v=re.search(r'value="([^"]*)"',t)
         if n: d[n.group(1)]=v.group(1) if v else ''
     return d
-U=B+'/signin?country.x=US&locale.x=en_US'
-st,t=go(U); f=fields(t); st,t=go(U+'&adsddcaptcha=1',f); print('signin DD',st,len(t),'emailbox',('login_email' in t),'cookies',[c.name for c in cj])
-# now try forgot with cookies
-for p in ['/signin/forgotpassword?country.x=US&locale.x=en_US','/authflow/forgotpassword/','/signin/forgotpassword']:
-    s2,t2=go(B+p); low=t2.lower()
-    print('==',p,'st',s2,'len',len(t2),'adsdd',('adsdd' in low),'email',('login_email' in low),'cap',('captcha' in low))
-    open('f2_'+re.sub(r'\W+','_',p)[:30]+'.html','w').write(t2)
+def frm(txt):
+    m=re.search(r'<form[^>]*action="([^"]*)"',txt); return m.group(1) if m else None
+for P in ['/signin/forgotpassword?country.x=US&locale.x=en_US']:
+    u=B+P; st,t=go(u); print('GET',st,len(t),'form',frm(t))
+    f=fields(t); print('F',list(f))
+    for sep in ['&','?']:
+        for tgt in [u+sep+'adsddcaptcha=1', B+'/signin/forgotpassword?adsddcaptcha=1']:
+            s2,t2=go(tgt,f,{'Referer':u}); low=t2.lower()
+            print('POST',tgt,'->',s2,len(t2),'email',('login_email' in low),'cap',('captcha' in low),'invalid',('invalid' in low))
+            if s2==200 and ('login_email' in low or 'captcha' in low or 'email' in low):
+                open('forgot_ok.html','w').write(t2)
+                print('INPUTS',re.findall(r'<input[^>]*name="([^"]+)"',t2)[:15],'FORM',frm(t2))
+                break
+        else: continue
+        break
 PY
