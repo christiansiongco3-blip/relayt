@@ -58,20 +58,7 @@ def _try_capsolver(key):
 
 def _solve_one(srv,key):
     if srv=='2captcha':
-        import urllib.parse as up
-        d=req('https://2captcha.com/in.php',up.urlencode({'key':key,'method':'hcaptcha','sitekey':SITE,'pageurl':U,'enterprise':'1','json':'1'}),{'Content-Type':'application/x-www-form-urlencoded'})
-        try: tid=json.loads(d[1]).get('request')
-        except Exception: tid=None
-        lg('2C_CREATE',d[0],d[1][:120])
-        if not tid: return ''
-        for i in range(40):
-            time.sleep(5)
-            r=req('https://2captcha.com/res.php?key=%s&action=get&id=%s&json=1'%(up.quote(key),tid))
-            try: j=json.loads(r[1])
-            except Exception: j={}
-            if j.get('status')==1: lg('2C_SOLVED',i); return j.get('request') or ''
-            if j.get('request') not in ('CAPCHA_NOT_READY','CAPTCHA_NOT_READY'): lg('2C_ERR',r[1][:100]); return ''
-        return ''
+        return _poll('https://api.2captcha.com',key,{'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'userAgent':UA}})
     if srv=='yescaptcha':
         base='https://api.yescaptcha.com'
         task={'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
