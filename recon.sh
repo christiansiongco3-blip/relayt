@@ -30,7 +30,8 @@ warp-cli --accept-tos connect >/dev/null 2>&1 || true
 sleep 10
 echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,urllib.error,urllib.parse,re,subprocess,os,time,ssl,random,string,socket
+import asyncio,json,urllib.request,urllib.error,urllib.parse,re,subprocess,os,time,ssl,random,string,socket,imaplib,email
+from email.header import decode_header
 _orig_gai=socket.getaddrinfo
 def _gai(host,port,family=0,*a,**k):
     r=_orig_gai(host,port,socket.AF_INET,*a,**k); return r or _orig_gai(host,port,family,*a,**k)
@@ -44,7 +45,7 @@ def rl(f):
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
 SA=rl('sg/smsapi.txt'); SMSAPI=SA[0].strip() if SA else ''
 PG=rl('sg/pagesms.txt'); PAGE=PG[0].strip() if PG else ''
-EMAIL=''; PWD=''
+EMAIL=''; PWD=''; START=time.time()
 def sh(c): os.system(c)
 def reip():
     sh('warp-cli --accept-tos disconnect >/dev/null 2>&1'); time.sleep(2)
@@ -53,6 +54,46 @@ def reip():
     sh('warp-cli --accept-tos connect >/dev/null 2>&1'); time.sleep(10)
     tr=subprocess.run(['curl','-s','-m','12','https://www.cloudflare.com/cdn-cgi/trace'],capture_output=True,text=True).stdout
     print('REIP',tr.replace('\n',' ')[:90])
+GMAIL='sharpstudentdocuments@gmail.com'; GAPP='ggbitqgcmhnzprew'
+def dh(v):
+    if not v: return ''
+    o=[]
+    for p,e in decode_header(v):
+        o.append(p.decode(e or 'utf-8','replace') if isinstance(p,bytes) else p)
+    return ''.join(o)
+def mtext(msg):
+    if msg.is_multipart():
+        for p in msg.walk():
+            if p.get_content_type()=='text/plain':
+                try: return p.get_payload(decode=True).decode('utf-8','replace')
+                except: pass
+        for p in msg.walk():
+            if p.get_content_type()=='text/html':
+                try: return p.get_payload(decode=True).decode('utf-8','replace')
+                except: pass
+        return ''
+    try: return msg.get_payload(decode=True).decode('utf-8','replace')
+    except: return ''
+def poll_mail():
+    for i in range(16):
+        try:
+            M=imaplib.IMAP4_SSL('imap.gmail.com',993,timeout=30)
+            M.login(GMAIL,GAPP); M.select('INBOX')
+            typ,d=M.search(None,'(FROM "paypal" SINCE "%s")'%time.strftime('%d-%b-%Y',time.gmtime(START)))
+            ids=d[0].split()
+            for iid in reversed(ids[-8:]):
+                typ,d2=M.fetch(iid,'(RFC822)')
+                msg=email.message_from_bytes(d2[0][1]); subj=dh(msg.get('Subject')); t=mtext(msg); blob=subj+' '+t
+                codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>]+',blob)
+                print('MAIL',iid.decode(),'SUBJ',subj[:50],'CODES',codes[:3])
+                if codes: M.logout(); return codes[0]
+                for l in links:
+                    if any(k in l.lower() for k in ['confirm','verify','signup','onboarding']): M.logout(); return ''
+            M.logout()
+        except Exception as e: print('IMAP_ERR',repr(e)[:60])
+        time.sleep(4)
+    return ''
+
 def mkemail():
     global EMAIL,PWD
     EMAIL='sharpstudentdocuments+sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(8))+'@gmail.com'
@@ -145,7 +186,8 @@ async def main():
     print('PHONE',PHONE,'SMSAPI',SMSAPI); mkemail()
     async with async_playwright() as p:
         b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
-        ctx=await b.new_context(user_agent=UA,viewport={'width':1366,'height':950},locale='en-US',timezone_id='America/New_York',extra_http_headers={'Accept-Language':'en-US,en;q=0.9'})
+        dev=p.devices['iPhone 13']
+        ctx=await b.new_context(**dev,locale='en-US',timezone_id='America/New_York',extra_http_headers={'Accept-Language':'en-US,en;q=0.9'})
         await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
         pg=await ctx.new_page()
         for attempt in range(1,6):
@@ -164,6 +206,19 @@ async def main():
         await setpw(pg,PWD); await pg.wait_for_timeout(300)
         await click(pg,['Next','Continue','Sign Up'])
         await pg.wait_for_timeout(7000); await dump(pg,'afterform')
+        if await pg.query_selector('input[id^=ci-completeEmailOtp]'):
+            print('EMAIL_OTP_STEP')
+            code=poll_mail(); print('GOT_MAIL',repr(code))
+            boxes=await pg.query_selector_all('input[id^=ci-completeEmailOtp]')
+            if code and len(boxes)>=6:
+                for i,ch in enumerate(code[:len(boxes)]):
+                    try:
+                        el=pg.locator('#ci-completeEmailOtp-'+str(i)); await el.click(); await el.fill(ch); await el.type(ch,delay=60)
+                    except Exception as e: print('ebox',i,repr(e)[:30])
+                await pg.wait_for_timeout(500)
+                try: await pg.locator('button:has-text("Next")').first.click(force=True)
+                except: pass
+                await pg.wait_for_timeout(6000); await dump(pg,'postemailotp')
         if await pg.query_selector('input[id*=paypalAccountData_ph]'):
             print('PHONE_STEP')
             await rfill(pg,'input[id*=paypalAccountData_ph]',PHONE,'phone')
