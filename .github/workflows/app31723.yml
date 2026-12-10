@@ -1,0 +1,20 @@
+name: app31723
+on:
+  push:
+    paths: ['app31723.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash app31723.sh || true
+      - if: always()
+        run: |
+          cp out.log "app31723-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "app31723-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git commit -m "app31723 ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && break; sleep 4; done || true
