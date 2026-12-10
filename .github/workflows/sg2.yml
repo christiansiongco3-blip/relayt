@@ -5,13 +5,14 @@ permissions:
 jobs:
   r:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: {ref: sg2c}
-      - run: bash sgprobe.sh || true
+      - run: python3 sg31431.py || true
       - if: always()
         run: |
-          cp out.log sg2-${GITHUB_RUN_ID}.log || true
+          for f in sg31431-*.log; do [ -f "$f" ] || continue; cp "$f" "run-$f"; done || true
           git config user.email r@e.c; git config user.name r
-          git add sg2-*.log || true; git commit -m "sg2 ${GITHUB_RUN_ID}" || true
+          git add run-*.log sg31431-*.log || true; git commit -m "sg2 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3; do git pull -q --rebase --autostash origin sg2c && git push -q origin HEAD:sg2c && break; sleep 4; done || true
