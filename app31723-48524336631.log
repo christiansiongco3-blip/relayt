@@ -1,0 +1,11 @@
++ GB=https://api-3t.paypal.com/nvp
++ AP=https://svcs.paypal.com/AdaptivePayments/Pay
++ python3 -
+BAL lorne lorne_1261162854_biz_api1.lornestar.com FAIL TIMESTAMP=2026%2d12%2d10T10%3a22%3a41Z&CORRELATIONID=2bd8f229ef436&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security+error&L_LONGMESSAGE0=Security+header+is+not+valid&L_SEVERITYCODE0=Error
+BAL jewelenvy info_api1.jewelenvy.ca OK TIMESTAMP=2026%2d12%2d10T10%3a22%3a42Z&CORRELATIONID=53d4a13e15fda&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=1357%2e47&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD
+PAY jewelenvy APP-3NS87937TF907760F {"responseEnvelope":{"timestamp":"2026-12-10T02:22:42.859-08:00","ack":"Failure","correlationId":"12cac1d1e9a04","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}
+BAL karen karen.grant_api1.angelonenetwork.ca OK TIMESTAMP=2026%2d12%2d10T10%3a22%3a43Z&CORRELATIONID=54435682d587c&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD
+PAY karen APP-3NS87937TF907760F {"responseEnvelope":{"timestamp":"2026-12-10T02:22:43.556-08:00","ack":"Failure","correlationId":"3fb800ce9fc5e","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}
+ALT APP-3E522411WF908144L {"responseEnvelope":{"timestamp":"2026-12-10T02:22:43.857-08:00","ack":"Failure","correlationId":"a844434556011","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"520003","domain":"PLATFORM","subdomain":
+ALT APP-0CB405486K146731F {"responseEnvelope":{"timestamp":"2026-12-10T02:22:44.183-08:00","ack":"Failure","correlationId":"80a5390384bd8","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"520003","domain":"PLATFORM","subdomain":
+DONE
