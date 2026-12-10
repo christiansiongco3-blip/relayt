@@ -1,0 +1,8 @@
+chal got csrf=38 sid=32
+gc len=932
+CJ={"type": "hsw", "req": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJmIjowLCJzIjo0LCJ
+CH(735) :: 200 https://www.paypal.com/signin size=8025
+authchallenge
+CH(1203) :: 200 https://www.paypal.com/signin size=8025
+authchallenge
+DONE
