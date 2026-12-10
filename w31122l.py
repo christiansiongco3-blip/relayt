@@ -44,3 +44,5 @@ print('EMAILSTEP',st,len(b2),'PW' if 'login_password' in b2 else 'nameonly','HCA
 print('SNIP',re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b2))[:250])
 open('step2.html','w').write(b2)
 print('DONE')
+
+# attempt 3
