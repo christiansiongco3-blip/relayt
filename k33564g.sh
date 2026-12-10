@@ -58,3 +58,4 @@ for p in ["/","/api","/api/","/error","/api/error","/favicon.ico","/login","/api
     print("EP",p,s,len(b),b[:100].replace("\n"," "))
 PY
 echo DONE
+# trig
