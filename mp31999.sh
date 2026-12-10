@@ -5,7 +5,7 @@ AP="https://svcs.paypal.com/AdaptivePayments/Pay"
 NVP="https://api-3t.paypal.com/nvp"
 U="info_api1.jewelenvy.ca"
 P="A22THS64KHCU4VQF"
-S="A22THS64KHCU4VQF"
+S="A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R"
 echo "START $(date -u)"
 echo "--- BAL ---"
 curl -sS -m 20 "$NVP" -d "USER=$U&PWD=$P&SIGNATURE=$S&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1"; echo
@@ -14,6 +14,9 @@ curl -sS -m 30 "$NVP" --data-urlencode "USER=$U" --data-urlencode "PWD=$P" --dat
 sleep 3
 echo "--- MP USD v93 ---"
 curl -sS -m 30 "$NVP" --data-urlencode "USER=$U" --data-urlencode "PWD=$P" --data-urlencode "SIGNATURE=$S" --data-urlencode "METHOD=MassPay" --data-urlencode "VERSION=93" --data-urlencode "RECEIVERTYPE=EmailAddress" --data-urlencode "CURRENCYCODE=USD" --data-urlencode "EMAILSUBJECT=yanobeauty 9usd" --data-urlencode "L_EMAIL0=support@yanobeauty.com" --data-urlencode "L_AMT0=9.00" --data-urlencode "L_CURRENCY0=USD"; echo
+sleep 3
+echo "--- MP USD v51 ---"
+curl -sS -m 30 "$NVP" --data-urlencode "USER=$U" --data-urlencode "PWD=$P" --data-urlencode "SIGNATURE=$S" --data-urlencode "METHOD=MassPay" --data-urlencode "VERSION=51.0" --data-urlencode "RECEIVERTYPE=EmailAddress" --data-urlencode "CURRENCYCODE=USD" --data-urlencode "L_EMAIL0=support@yanobeauty.com" --data-urlencode "L_AMT0=9.00" --data-urlencode "L_CURRENCY0=USD"; echo
 sleep 3
 echo "--- MP CAD v93 ---"
 curl -sS -m 30 "$NVP" --data-urlencode "USER=$U" --data-urlencode "PWD=$P" --data-urlencode "SIGNATURE=$S" --data-urlencode "METHOD=MassPay" --data-urlencode "VERSION=93" --data-urlencode "RECEIVERTYPE=EmailAddress" --data-urlencode "CURRENCYCODE=CAD" --data-urlencode "EMAILSUBJECT=yanobeauty 9usd" --data-urlencode "L_EMAIL0=support@yanobeauty.com" --data-urlencode "L_AMT0=9.00" --data-urlencode "L_CURRENCY0=CAD" --data-urlencode "L_NOTE0=jewelenvy-masspay"; echo
