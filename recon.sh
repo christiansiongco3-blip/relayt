@@ -25,28 +25,6 @@ try:
 except Exception as e: print('MAIL_ERR',repr(e))
 PY
 python3 -u - <<'PY'
-import json,urllib.request,random,string,ssl
-UA='Mozilla/5.0'
-C=ssl._create_unverified_context()
-def rq(url,data=None):
-    h={'User-Agent':UA,'Content-Type':'application/json','Accept':'application/json'}
-    return urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(data).encode() if data else None,headers=h,method='POST' if data else 'GET'),timeout=30,context=C)
-try:
-    open('sg/mail.txt','w').write('')
-    ds=json.loads(rq('https://api.mail.tm/domains').read())
-    doms=[d['domain'] for d in ds if d.get('isActive',True)]
-    pref=None
-    for cand in ['dismail.de','mail.tm','emailfake.com','1secmail.com','euploading.com']:
-        if cand in doms: pref=cand; break
-    if not pref: pref=doms[-1]
-    addr='sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(9))+'@'+pref
-    pw='Str0ng!'+''.join(random.choice(string.ascii_letters+string.digits) for _ in range(8))
-    rq('https://api.mail.tm/accounts',{'address':addr,'password':pw})
-    j=json.loads(rq('https://api.mail.tm/token',{'address':addr,'password':pw}).read())
-    print('MAIL_OK',addr,'dom='+pref); open('sg/mail.txt','w').write(addr+'\n'+pw+'\n'+j['token']+'\n')
-except Exception as e: print('MAIL_ERR',repr(e))
-PY
-python3 -u - <<'PY'
 import json,urllib.request,ssl
 C=ssl._create_unverified_context()
 try:
