@@ -1,5 +1,5 @@
 #!/bin/bash
-# trig 1796915102f
+# trig 1796915419g
 echo RUN_START $(date -u)
 pip -q install playwright playwright-stealth >/dev/null 2>&1
 python3 -m playwright install --with-deps chromium >/dev/null 2>&1

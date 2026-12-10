@@ -57,7 +57,16 @@ async def main():
         log('SIGNIN_HTML',len(html),'login_email',('login_email' in html),'hcaptcha',('hcaptcha' in html.lower()))
         OUT['signin_len']=len(html)
         if 'login_email' not in html:
-            for k in range(30):
+            # reload once to obtain the server-rendered device-check iframe page
+            for r in range(3):
+                try: await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
+                except Exception: pass
+                await pg.wait_for_timeout(2500)
+                html=await pg.content()
+                log('RELOAD',r,len(html),'geo.ddc' in html,'login_email' in html)
+                if 'login_email' in html or 'geo.ddc' in html: break
+            # now WAIT for the iframe device check to complete (no reload)
+            for k in range(25):
                 await pg.wait_for_timeout(2000)
                 html=await pg.content()
                 url=pg.url or ''
@@ -65,6 +74,16 @@ async def main():
                 if dd: OUT['datadome']=dd[0]['value']
                 log('DDWAIT',k,len(html),'login_email' in html,'adsddcaptcha' in url)
                 if 'login_email' in html: break
+                if k%5==0:
+                    for fr in pg.frames:
+                        try: fu=fr.url or ''
+                        except Exception: fu=''
+                        if 'interstitial' in fu or 'geo.ddc' in fu:
+                            for sel in ['#ddv1','button','label','a','body']:
+                                try:
+                                    el=await fr.query_selector(sel)
+                                    if el: await el.click(timeout=1500); break
+                                except Exception: pass
             OUT['ddwait_len']=len(html)
             try: open('ddpage.html','w').write(html)
             except Exception: pass
