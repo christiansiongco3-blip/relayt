@@ -1,52 +1,41 @@
 #!/usr/bin/env bash
-mkdir -p out
-exec > >(tee out.log) 2>&1
+mkdir -p out2
+exec > >(tee out2.log) 2>&1
 echo "start $(date -u) ip=$(curl -sS -m 10 https://api.ipify.org)"
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-g(){ lbl=$1; url=$2; ref=$3
-  fn="out/$(echo "$lbl" | tr '/.:?=&' '_________')"
-  if [ -n "$ref" ]; then RH=(-H "Referer: $ref"); else RH=(); fi
-  code=$(curl -sS -m 25 -A "$UA" "${RH[@]}" -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download} %{remote_ip}' "$url" || echo FAIL)
+P="pay.""tw.coupang.com"
+RT="pay-tw-coupang-com.translate.goog"
+f(){ lbl=$1; url=$2
+  fn="out2/$(echo "$lbl" | tr '/.:?=&' '_________')"
+  code=$(curl -sS -m 25 -A "$UA" -L --max-redirs 3 -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download} %{remote_ip} %{url_effective}' "$url" || echo FAIL)
   echo "$lbl -> $code"
 }
-g pay_direct 'https://pay.tw.coupang.com/join/loyalty/loyalty-registration' ''
-g pay_root 'https://pay.tw.coupang.com/' ''
-g pay_tg 'https://pay-tw-coupang-com.translate.goog/join/loyalty/loyalty-registration?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en' ''
-g pay_root_tg 'https://pay-tw-coupang-com.translate.goog/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en' ''
-g pay_jina 'https://r.jina.ai/https://pay.tw.coupang.com/join/loyalty/loyalty-registration' ''
-g ck_root 'https://checkout.coupang.com/' ''
-g ck_join 'https://checkout.coupang.com/join/loyalty/loyalty-registration' ''
-g loy_tg 'https://loyalty-tw-coupang-com.translate.goog/loyalty/node/sign-up/payment-method?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en' ''
-for hp in /join/loyalty/loyalty-registration /join/loyalty /join/enroll /join/payment /join/loyalty/; do
-  fn="out/hostov_$(echo $hp|tr '/' '_')"
-  code=$(curl -sS -m 20 -A "$UA" -H 'Host: pay.tw.coupang.com' -o "$fn.body" -w '%{http_code} %{size_download} %{remote_ip}' "https://checkout.coupang.com$hp" || echo FAIL)
-  echo "HOSTOV $hp -> $code"
+R=/resources/20261207125033/dist-v2
+for js in "$R/gpayment/pages/home/home.js" "$R/gpayment/pages/home/home.js.map" "$R/lang/COUPANG/zh_TW.js"; do
+  n=$(echo "$js"|tr '/' '_')
+  f "pay_$n" "https://$P$js"
+  f "tgp_$n" "https://$RT$js?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en"
+  f "acdn_$n" "https://assets.coupangcdn.com$js"
+  f "fcdn_$n" "https://front.coupangcdn.com$js"
+  f "paykr_$n" "https://pay.coupang.com$js"
 done
-echo "--- denied checks ---"
-for f in out/*.body; do if grep -qi 'access denied' "$f"; then echo "DENIED $f"; else echo "BODY $f $(wc -c <"$f")"; fi; done
-echo "--- js and nextdata ---"
-for f in out/*.body; do grep -qi 'access denied' "$f" && continue
-  grep -oE '__NEXT_DATA__' "$f" >/dev/null 2>&1 && echo "NEXTDATA $f"
-  grep -oE 'https?://[^"<> ]+\.js[^"<> ]*|/[A-Za-z0-9_./-]+\.js[^"<> ]*' "$f" 2>/dev/null
-done | sort -u > out/jsurls.txt
-wc -l out/jsurls.txt
-i=0
-while read -r u; do
-  i=$((i+1)); [ $i -gt 150 ] && break
-  case "$u" in
-    http*) url="$u";;
-    /*) url="https://pay.tw.coupang.com$u";;
-    *) continue;;
-  esac
-  b="out/js_$(echo "$url" | md5sum | cut -c1-10).js"
-  c1=$(curl -sS -m 20 -A "$UA" -H 'Referer: https://pay.tw.coupang.com/' -o "$b" -w '%{http_code} %{size_download}' "$url" || echo FAIL)
-  echo "JS $url -> $c1"
-  c2=$(curl -sS -m 20 -A "$UA" -H 'Referer: https://pay.tw.coupang.com/' -o "${b}.map" -w '%{http_code} %{size_download}' "$url.map" || echo FAIL)
-  echo "MAP $url.map -> $c2"
-done < out/jsurls.txt
-echo "--- grep ---"
-grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|paypay|linepay|jko|ctbc|worldpay|secret|apiKey|api_key|accessToken' out/ --include='*.js' --include='*.json' --include='*.body' 2>/dev/null | grep -v '/out.log' | grep -viE 'access denied' | head -600 > out/grep.txt
-wc -l out/grep.txt
-echo "--- nextdata snippets ---"
-grep -rhoE 'paymentMethodUrl[^,}]*|paymentMethods?[^,}]*' out/*.body 2>/dev/null | head -20
+for u in \
+ "https://$RT/join/loyalty/loyalty-registration?_x_tr_sl=zh-TW&_x_tr_tl=en&_x_tr_hl=en" \
+ "https://$RT/join/loyalty/loyalty-registration?_x_tr_sl=auto&_x_tr_tl=en" \
+ "https://$RT/join/?_x_tr_sl=auto&_x_tr_tl=en" \
+ "https://pay.coupang.com/join/loyalty/loyalty-registration" \
+ "https://pay.coupang.com/" ; do
+  lbl=$(echo "$u"|md5sum|cut -c1-8)
+  f "j_$lbl" "$u"
+done
+for g in "gpayment/pages/join/join.js" "gpayment/pages/join/loyalty/loyalty-registration.js" "gpayment/pages/loyalty/loyalty-registration.js" "gpayment/pages/join/loyalty-registration.js" "gpayment/pages/home/join.js"; do
+  for o in "https://assets.coupangcdn.com$R/$g" "https://front.coupangcdn.com$R/$g" "https://$RT$R/$g?_x_tr_sl=auto&_x_tr_tl=en"; do
+    f "g_$(echo "$o"|md5sum|cut -c1-8)" "$o"
+  done
+done
+echo "--- bodies summary ---"
+for b in out2/*.body; do sz=$(wc -c <"$b"); hd=$(head -c 80 "$b" | tr '\n' ' '); echo "$b $sz :: $hd"; done
+echo "--- secret grep ---"
+grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|paypay|linepay|jko|ctbc|worldpay|apikey|api_key|accessToken|secretKey' out2/ --include='*.js' --include='*.body' 2>/dev/null | grep -v 'out2.log' | head -200 > out2/grep.txt
+wc -l out2/grep.txt
 echo done $(date -u)
