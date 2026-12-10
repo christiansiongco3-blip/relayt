@@ -1,0 +1,5 @@
+TRY U https://hcaptcha.paypal.com/getcaptcha/ => 404 :: Not Found
+TRY U https://hcaptcha.paypal.com/getcaptcha?swa=1 => 404 :: Not Found
+TRY F https://hcaptcha.paypal.com/getcaptcha => 404 :: Not Found
+TRY F https://hcaptcha.paypal.com/getcaptcha?sc=1&swa=1 => 404 :: Not Found
+DONE
