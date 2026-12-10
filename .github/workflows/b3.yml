@@ -1,0 +1,20 @@
+name: b3
+on:
+  push:
+    paths: ['b3.py']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip -q install playwright && python3 -m playwright install chromium
+      - run: mkdir -p i33239 && xvfb-run -a python3 -u b3.py > i33239/b3.log 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i33239 2>/dev/null || true; git commit -m "b3 ${GITHUB_RUN_ID}" || true
+          git push -f origin HEAD:zz33239 2>&1 | tail -2
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
