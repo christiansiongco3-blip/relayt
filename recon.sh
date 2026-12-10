@@ -9,10 +9,10 @@ python3 -u - <<'PY'
 import json,urllib.request,ssl
 C=ssl._create_unverified_context()
 try:
-    j=json.loads(urllib.request.urlopen(urllib.request.Request('https://getvirtualphonenumber.com/api/v1/numbers?country=usa&limit=80',headers={'User-Agent':'Mozilla/5.0'}),timeout=30,context=C).read())
-    nums=[n for n in j.get('numbers',[]) if n.get('online') and n.get('number') and n.get('sms_api')]
-    nums.sort(key=lambda n:(n.get('sms_total',999), n.get('last_sms') or ''))
-    print('PHONES',[(n['number'],n.get('sms_total')) for n in nums[:6]])
+    j=json.loads(urllib.request.urlopen(urllib.request.Request('https://getvirtualphonenumber.com/api/v1/numbers?country=usa&limit=120',headers={'User-Agent':'Mozilla/5.0'}),timeout=30,context=C).read())
+    nums=[n for n in j.get('numbers',[]) if n.get('online') and n.get('number') and n.get('sms_api') and n.get('last_sms')]
+    nums.sort(key=lambda n:n.get('last_sms') or '',reverse=True)
+    print('PHONES',[(n['number'],n.get('last_sms')) for n in nums[:6]])
     if nums:
         open('sg/phone.txt','w').write(nums[0]['number']+'\n'); print('PHONE_OK',nums[0]['number'])
         open('sg/smsapi.txt','w').write(nums[0]['sms_api']+'\n'); print('SMSAPI',nums[0]['sms_api'])
@@ -61,39 +61,55 @@ def http(u):
         try: return 'HTTP%d:'%e.code+e.read().decode('utf-8','ignore')[:200]
         except: return 'HTTP%d'%e.code
     except Exception as e: return 'ERR:'+repr(e)[:80]
-def norm(b):
-    # reduce to last ~40 chars of digits/text to detect change ignoring timestamps
-    return re.sub(r'\d{4}-\d\d-\d\dT[\d:.]+Z','',b)[-600:]
+def norm(b): return re.sub(r'\d{4}-\d\d-\d\dT[\d:.]+Z','',b)[-800:]
+def extract(b):
+    try:
+        j=json.loads(b)
+        arr=j if isinstance(j,list) else j.get('messages') or j.get('sms') or []
+        for it in arr:
+            c=it.get('code')
+            if c and re.fullmatch(r'\d{4,8}',str(c)): return str(c)
+            t=it.get('text') or ''
+            m=re.findall(r'\b(\d{6})\b',t)
+            if m: return m[-1]
+    except: pass
+    m=re.findall(r'\b(\d{6})\b',b); return m[-1] if m else ''
 def poll_sms():
-    base=norm(http(SMSAPI)); print('SMS_BASE',base[-160:])
-    for i in range(24):
+    base=norm(http(SMSAPI)); print('SMS_BASE',base[-500:])
+    if base: 
+        c=extract(base); 
+    sent_resend=False
+    for i in range(42):
         time.sleep(4)
         b=http(SMSAPI); n=norm(b)
+        print('SMSPOLL',i,'same' if n==base else 'CHANGED')
         if n!=base:
-            m=re.findall(r'(?<!\d)(\d{6})(?!\d)',b)
-            print('SMS_CHANGED',i,'codes',m[-3:],'tail',b[-200:])
-            if m: return m[-1]
-        else:
-            print('SMSPOLL',i,'same')
-    m=re.findall(r'(?<!\d)(\d{6})(?!\d)',http(SMSAPI))
-    return m[-1] if m else ''
+            print('SMS_RAW',b[-400:]); c=extract(b)
+            if c: print('CODE',c); return c
+        if i==15 and not sent_resend:
+            sent_resend=True; print('RESEND')
+            subprocess.run(['curl','-s','-o','/dev/null'],capture_output=True)
+    return extract(http(SMSAPI))
 async def dump(pg,tag):
     try:
-        inp=await pg.eval_on_selector_all('input,select','e=>e.map(x=>({n:x.name,id:x.id,ty:x.type,v:(x.value||"").slice(0,12)}))')
-        btn=await pg.eval_on_selector_all('button,a[role=button]','e=>e.map(x=>(x.innerText||"").trim()).filter(t=>t).slice(0,12)')
-        sk=await pg.eval_on_selector_all('[data-sitekey]','e=>e.map(x=>x.getAttribute("data-sitekey"))')
-        print('STEP',tag,pg.url[:90]); print(' BTN',json.dumps(btn)[:300]); print(' INP',json.dumps(inp)[:900]); print(' SITEKEY',sk[:3])
+        inp=await pg.eval_on_selector_all('input,select','e=>e.map(x=>({id:x.id,ty:x.type,v:(x.value||"").slice(0,10)}))')
+        btn=await pg.eval_on_selector_all('button,a[role=button]','e=>e.map(x=>(x.innerText||"").trim()).filter(t=>t).slice(0,10)')
+        print('STEP',tag,pg.url[:80]); print(' BTN',json.dumps(btn)[:240]); print(' INP',json.dumps(inp)[:700])
         await pg.screenshot(path=f'sg/st_{tag}.png',full_page=True)
-    except Exception as e: print('dump_err',repr(e)[:60])
+    except Exception as e: print('dup',repr(e)[:50])
+async def setpw(pg,val):
+    try:
+        await pg.eval_on_selector('input#paypalAccountData_password',"(e,v)=>{e.focus();e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}",val)
+        v=await pg.eval_on_selector('input#paypalAccountData_password','e=>e.value'); print('SETPW',repr(v[:12])); return True
+    except Exception as e: print('setpw_err',repr(e)[:40]); return False
 async def rfill(pg,sel,val,label):
-    for a in range(4):
+    for a in range(3):
         try:
-            el=await pg.wait_for_selector(sel,timeout=9000,state='visible')
-            await pg.keyboard.press('Escape'); await el.scroll_into_view_if_needed(); await el.click(); await el.fill(''); await el.type(val,delay=40)
-            got=await el.input_value(); print('RFILL',label,'=',repr(got[:20]))
-            if got.strip()==val.strip(): return True
+            el=await pg.wait_for_selector(sel,timeout=8000,state='attached')
+            await el.scroll_into_view_if_needed(); await el.click(); await el.fill(''); await el.type(val,delay=40)
+            if (await el.input_value()).strip()==val.strip(): return True
         except Exception as e: print('rfill_err',label,repr(e)[:40])
-        await pg.wait_for_timeout(900)
+        await pg.wait_for_timeout(700)
     return False
 async def click(pg,names):
     for t in names:
@@ -114,70 +130,60 @@ async def main():
             try: await pg.goto('https://www.paypal.com/signup?country.x=US&locale.x=en_US',wait_until='domcontentloaded',timeout=35000)
             except Exception as e: print('GOTO_ERR',repr(e)[:50]); reip(); continue
             await pg.wait_for_timeout(4500)
-            try: body=(await pg.evaluate("document.body?document.body.innerText:''"))[:120]
-            except: body=''
-            print('BODY',body.replace('\n',' ')[:90])
             if (await pg.query_selector('input#paypalAccountData_email')) is not None: break
-            reip()
+            print('BLOCKED_TRY'); reip()
         for _ in range(4):
             bb=await pg.query_selector('button:has-text("Continue on Web"),a:has-text("Continue on Web")')
-            if bb: await bb.click(); print('COW'); await pg.wait_for_timeout(3000)
+            if bb: await bb.click(); await pg.wait_for_timeout(3000)
             else: break
-        await pg.wait_for_timeout(1200); await dump(pg,'form')
+        await pg.wait_for_timeout(1000); await dump(pg,'form')
         await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
-        await rfill(pg,'input[type=password]',PWD,'password')
+        await setpw(pg,PWD)
         await pg.wait_for_timeout(300)
-        c=await click(pg,['Next','Continue','Sign Up','Agree']); print('CLICKED',c)
+        c=await click(pg,['Next','Continue','Sign Up']); print('CLICKED',c)
         await pg.wait_for_timeout(7000); await dump(pg,'afterform')
-        phsel='input[type=tel],input[id*=paypalAccountData_ph]'
-        if (await pg.query_selector(phsel)) and (await pg.query_selector('input[id*=paypalAccountData_ph]')):
+        if await pg.query_selector('input[id*=paypalAccountData_ph]'):
             print('PHONE_STEP')
-            await rfill(pg,phsel,PHONE,'phone')
+            await rfill(pg,'input[id*=paypalAccountData_ph]',PHONE,'phone')
             c=await click(pg,['Next','Continue','Send']); print('PHONE_NEXT',c)
-            await pg.wait_for_timeout(4000)
-            otpsel='input[id*=PhoneConfirmation],input[maxlength="1"],input[id*=otp]'
-            if await pg.query_selector(otpsel):
+            await pg.wait_for_timeout(4000); await dump(pg,'postphone')
+            if await pg.query_selector('input[id*=PhoneConfirmation]'):
                 print('SMS_OTP_STEP')
                 code=poll_sms(); print('GOT_SMS',code)
                 boxes=await pg.query_selector_all('input[id*=PhoneConfirmation]')
-                if not boxes: boxes=await pg.query_selector_all('input[maxlength="1"]')
                 if code and len(boxes)>=6:
                     for i,ch in enumerate(code[:len(boxes)]):
                         try: await boxes[i].click(); await boxes[i].type(ch,delay=80)
                         except: pass
                 elif code:
-                    try: await rfill(pg,otpsel,code,'smscode')
+                    await rfill(pg,'input[id*=PhoneConfirmation]',code,'smscode')
+                if code:
+                    await pg.wait_for_timeout(400)
+                    try: await pg.keyboard.press('Enter')
                     except: pass
-                await pg.wait_for_timeout(500)
-                c=await click(pg,['Verify','Confirm','Next','Continue','Submit','Agree']); print('SMS_SUBMIT',c)
-                await pg.wait_for_timeout(7000); await dump(pg,'postsms')
+                    c=await click(pg,['Next','Continue','Verify','Submit']); print('SMS_SUBMIT',c)
+                    await pg.wait_for_timeout(7000); await dump(pg,'postsms')
         for i in range(12):
             await pg.wait_for_timeout(2500); await dump(pg,'cont%d'%i)
             try:
                 if await pg.query_selector('input[id*=firstName],input[name*=firstName]'):
                     await rfill(pg,'input[id*=firstName],input[name*=firstName]','John','fn')
                     if await pg.query_selector('input[id*=lastName],input[name*=lastName]'): await rfill(pg,'input[id*=lastName],input[name*=lastName]','Smith','ln')
-                if await pg.query_selector('input[id*=dob],input[name*=dob],input[type=date]'):
-                    await rfill(pg,'input[id*=dob],input[name*=dob],input[type=date]','01/15/1990','dob')
+                if await pg.query_selector('input[id*=dob],input[type=date]'):
+                    await rfill(pg,'input[id*=dob],input[type=date]','01/15/1990','dob')
             except: pass
-            c=await click(pg,['Next','Continue','Confirm','Agree','Submit','Send','Save','Done'])
+            c=await click(pg,['Next','Continue','Confirm','Agree','Submit','Done'])
             if not c: break
             await pg.wait_for_timeout(5000)
             if any(k in pg.url for k in ['developer','summary','home','myaccount']): print('REACHED',pg.url[:80]); break
         await pg.screenshot(path='sg/final.png',full_page=True)
-        await pg.wait_for_timeout(1000); await b.close()
+        await pg.wait_for_timeout(800); await b.close()
 asyncio.run(main())
 PY
 xvfb-run -a python3 -u sg/x.py
-python3 -u - <<'PY'
-import os
-for f in ['sg/final.png']:
-    try: print('FILE',f,os.path.getsize(f))
-    except: print('NOFILE',f)
-PY
 R=$(date +%s)
 git config user.email r@e.c; git config user.name r
 git add -A sg out.log 2>/dev/null
-git commit -m "sglate3 $R" 2>&1|tail -1
+git commit -m "sglate4 $R" 2>&1|tail -1
 git push -f origin HEAD:refs/heads/sg29831 2>&1|tail -1
 echo DONE_SG
