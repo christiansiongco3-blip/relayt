@@ -1,0 +1,9 @@
+Q0 code=200 matches=200 parsed=150
+Q1 code=200 matches=1 parsed=1
+Q2 code=200 matches=13 parsed=6
+Q3 code=200 matches=0 parsed=0
+Q4 code=200 matches=200 parsed=125
+Q5 code=200 matches=0 parsed=0
+cand files 216 hosts [('github.com', 213), ('gitlab.com', 3)]
+files 140 rawok 3 pairs 0
+done
