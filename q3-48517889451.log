@@ -1,0 +1,8 @@
+SIG AHBj96XPvBqv len 56
+=== DETAILS (full) ===
+{"responseEnvelope":{"timestamp":"2026-12-10T01:45:53.289-08:00","ack":"Success","correlationId":"771058c8cdfdc","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary":"false","paymentType":"SERVICE","accountId":"NTQFL6JU8DJKA"},"pendingRefund":"false"}]},"returnUrl":"https:\/\/example.com\/r","status":"CREATED","payKey":"AP-8Y968249H81128835","actionType":"PAY","feesPayer":"EACHRECEIVER","reverseAllParallelPaymentsOnError":"false","sender":{"useCredentials":"false"}}
+=== EXECUTE ===
+{"responseEnvelope":{"timestamp":"2026-12-10T01:45:53.961-08:00","ack":"Failure","correlationId":"dd2dc9e98623c","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550001","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"This payment request must be authorized by the sender"}]}
+=== DETAILS after ===
+{"responseEnvelope":{"timestamp":"2026-12-10T01:46:00.629-08:00","ack":"Success","correlationId":"379420df9e928","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary":"false","paymentType":"SERVICE","accountId":"NTQFL6JU8DJKA"},"pendingRefund":"false"}]},"returnUrl":"https:\/\/example.com\/r","status":"CREATED","payKey":"AP-8Y968249H81128835","actionType":"PAY","feesPayer":"EACHRECEIVER","reverseAllParallelPaymentsOnError":"false","sender":{"useCredentials":"false"}}
+DONE
