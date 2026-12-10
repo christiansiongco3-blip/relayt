@@ -1,0 +1,23 @@
+name: i30475c
+on:
+  push:
+    paths: ['i30475/solve.py']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q >/dev/null 2>&1 || true
+          sudo apt-get install -y -q xvfb >/dev/null 2>&1 || true
+          python3 -m pip install --quiet playwright >/dev/null 2>&1
+          python3 -m playwright install --with-deps chromium >/dev/null 2>&1
+          timeout 1200 xvfb-run -a python3 -u i30475/solve.py > i30475/solve.log 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i30475 2>/dev/null || true; git commit -m "i30475c ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
