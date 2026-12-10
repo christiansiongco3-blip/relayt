@@ -64,8 +64,8 @@ async def mint(html):
         pg=await ctx.new_page()
         try: await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded',timeout=60000)
         except Exception as ex: print('goto',repr(ex)[:80],flush=True)
-        tok=''; saved=False; lastprompt=''
-        for i in range(120):
+        tok=''; saved=False; lastprompt=''; chk=0; lastact=-99
+        for i in range(200):
             await pg.wait_for_timeout(1500)
             try:
                 tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]')||document.querySelector('[name=authchallenge_response]');return e?e.value:'';}")
@@ -86,31 +86,27 @@ async def mint(html):
                     try:
                         open('i32209/challenge_frame.html','w').write(await fr.evaluate("()=>document.body.innerHTML")); saved=True
                     except Exception: pass
-                # priority: Skip (mints pass token)
-                if 'skip' in low:
-                    for how in ['text','css']:
-                        try:
-                            el=None
-                            if how=='text': el=fr.get_by_text('Skip',exact=False).first
-                            else: el=await fr.query_selector('.skip,.retry-link,a[href="#"]')
-                            if el:
-                                await el.click(timeout=1800); acts.append('skip')
-                                break
-                        except Exception: pass
-                if 'verify' in low:
-                    try:
-                        v=fr.get_by_text('Verify',exact=False).first
-                        await v.click(timeout=1500); acts.append('verify')
-                    except Exception: pass
-                if ('i am human' in low) and 'verify' not in low and 'skip' not in low:
+                if ('i am human' in low) and chk<1:
+                    chk+=1
                     for sel in ['#checkbox','div#checkbox','[role=checkbox]','label']:
                         try:
                             el=await fr.query_selector(sel)
                             if el: await el.click(timeout=2000); acts.append('chk'); break
                         except Exception: pass
-            if acts and i%2==0: print('ACTS',i,acts,flush=True)
-            if 'skip' in (' '.join(acts)):
-                await pg.wait_for_timeout(1200)
+                if i-lastact>=7:
+                    if 'verify' in low:
+                        try:
+                            v=fr.get_by_text('Verify',exact=False).first
+                            await v.click(timeout=1500); acts.append('verify'); lastact=i
+                        except Exception: pass
+                    if 'skip' in low:
+                        try:
+                            sk=fr.get_by_text('Skip',exact=False).first
+                            await sk.click(timeout=1500); acts.append('skip'); lastact=i
+                        except Exception: pass
+            if acts and i%3==0: print('ACTS',i,acts,flush=True)
+            if 'skip' in acts:
+                await pg.wait_for_timeout(1500)
                 try:
                     tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
                 except Exception: tok=''

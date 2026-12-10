@@ -1,0 +1,21 @@
+name: i32209mac
+on:
+  push:
+    branches: ['i32209']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --quiet playwright >/dev/null 2>&1
+          python3 -m playwright install chromium >/dev/null 2>&1
+          timeout 1500 python3 -u i32209/step1.py > i32209/step1mac.log 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i32209 2>/dev/null || true; git commit -m "i32209mac ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
