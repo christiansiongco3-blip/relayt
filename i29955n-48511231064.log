@@ -1,0 +1,16 @@
+== https://api.indexea.com/v1/widget/wong1slagnlmzwvsu5ya 200 1586
+    {"id":1045,"ident":"wong1slagnlmzwvsu5ya","account":1000,"app":1015,"type":"web","sub_type":"None","name":"Gitee Search - 开源软件搜索（新）so.gitee.com","queries":[{"id":1048,"name":"开源项目搜索","sort_fields":[{"field":"count.star","label":"Star 数","order":"desc"},{"field":"last_push_at","label":"更新时间","order":"desc"}]}],"intro":"Gitee.com (码云) 是开源中国推出的代码托管平台, 支持 Git 和 SVN, 提供免费的私有仓库托管. 目前已有超过 1200 万的开发者选择 Gitee.","layout":"<layout>\n    <row>\n        <col width=\"6\">\n          
+== https://api.indexea.com/v1/widget/wong1slagnlmzwvsu5ya/queries 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== https://api.indexea.com/v1/widget/wong1slagnlmzwvsu5ya/queries/code 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=3&index=1028 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely-Backend"],"url":["https://gitee.com/waiting/TubeSavely-Backend"],"license":["MIT"],"path":["TubeSavely-Backend"],"fork":[0],"count.fork":[0],"recomm":[0],"langs":["Python","Dockerfile","Mako","Shell"],"id":[36033339],"owner.path.keyword":["waiting"]}},{"_index":1027,"_id":"11752861","_score":0.219295
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=3&params=%7B%22index%22%3A1028%7D 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely-Backend"],"url":["https://gitee.com/waiting/TubeSavely-Backend"],"license":["MIT"],"path":["TubeSavely-Backend"],"fork":[0],"count.fork":[0],"recomm":[0],"langs":["Python","Dockerfile","Mako","Shell"],"id":[36033339],"owner.path.keyword":["waiting"]}},{"_index":1027,"_id":"11752861","_score":0.219295
+== https://gitee.com/api/v5/repos/search?q=paypal&per_page=5 404 31
+    {"message":"Not Found Project"}
+== https://gitee.com/api/v5/search/repositories?query=paypal&per_page=5 400 42
+    {"messages":["q is missing","q is empty"]}
+== https://gitee.com/api/v5/search/repositories?q=paypal&language=PHP&per_page=5 200 2
+    []
