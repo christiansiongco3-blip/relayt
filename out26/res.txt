@@ -1,0 +1,17 @@
+trans-bfm.coupang.com keycloak -> 302 loc=location: https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&state=D-nPr0Za40A_iEAqeMl3XwZLjirm-O7j6p0n3tSI3JU%3D&redirect_uri=https://trans-bfm.coupang.com/login/oauth2/code/keycloak&nonce=z5H87xvxpvYRFeidJQmZws-qrH1mnb_zA1hFqS49bhk
+trans-bfm.coupang.com handyman -> 302 loc=location: https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=handyman&scope=openid&state=K1w--Wc-97L5NXtX56_N7C7ASO6TfQx3gurnjcGJIoA%3D&redirect_uri=https://trans-bfm.coupang.com/login/oauth2/code/handyman&nonce=ogJnsBjZFZuPcj_PxXDmZ6FqERw6IXAmW6ufQvlFjSE
+trans-bfm.coupang.com okta -> 302 loc=location: https://coupang.okta.com/oauth2/ausbsrctmnKaJu1ex2p7/v1/authorize?response_type=code&client_id=0oahxffrgdCzLNMrm2p7&scope=openid%20profile%20permissiondtos&state=VKVh8ZrnfwuTXBlxxHH3cL88nWP2nhwJlTv1DCTqSwA%3D&redirect_uri=https://trans-bfm.coupang.com/login/oauth2/code/okta&nonce=i-l4cHeJYLnpJSYfrashWi0LYzDKue5dDVneiu-lwxA
+tms-api.coupang.com keycloak -> 302 loc=location: https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&state=iwE6o5Ux4pM-s-0GBQfJv3OQHUCQ_olpwif8aaAFrzE%3D&redirect_uri=https://tms-api.coupang.com/login/oauth2/code/keycloak&nonce=ahWrEmlr7momscQPBaUVEwjWWzwB_HelpEVjYNqObKs
+tms-api.coupang.com handyman -> 400 loc=
+tms-api.coupang.com okta -> 302 loc=location: https://coupang.okta.com/oauth2/ausbsrctmnKaJu1ex2p7/v1/authorize?response_type=code&client_id=0oahxffrgdCzLNMrm2p7&scope=openid%20profile%20permissiondtos&state=a4tITMLJ5ICych2dBvFQRTYqWf_mLwUru1SH5TK7tQY%3D&redirect_uri=https://tms-api.coupang.com/login/oauth2/code/okta&nonce=uHgQKhzxkD9bg0eIcYAqml3eGxG6A8tuwUkeoOAabjg
+== go-cms POST/others ==
+/api/actuator/env -> GET:404/2208
+/cms/v1/health -> GET:404/2208
+/api/v1 -> GET:404/2208
+/api/web -> GET:404/2208
+/web-api -> GET:404/2208
+/health.json -> GET:404/2208
+/index.php -> GET:403/389
+/api/actuator/env/ -> GET:404/2325
+POST /api/actuator/env -> POST:411/326 :: <HTML><HEAD><TITLE>Bad Request</TITLE></HEAD><BODY><H1>Bad Request</H1>Your 
+end
