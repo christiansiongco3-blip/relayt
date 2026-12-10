@@ -1,0 +1,8 @@
+FILE paypal/adaptivepayments-sdk-php samples/Configuration.php len ERR
+FILE paypal/adaptivepayments-sdk-php samples/lib/Configuration.php len ERR
+FILE paypal/adaptivepayments-sdk-php samples/common/Configuration.php len ERR
+FILE paypal/adaptivepayments-sdk-php lib/PayPal/AdaptivePayments/Configuration.php len ERR
+FILE paypal/PayPal-PHP-SDK sample/common/Configuration.php len ERR
+CANDS set()
+END
+DONE
