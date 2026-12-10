@@ -1,0 +1,15 @@
+TRACE:
+fl=27f683 h=www.cloudflare.com ip=2a09:bac5:7001:10f::1b:202 ts=1796914842.000 visit_scheme=https uag=curl/8.18.0 colo=ATL sliver=none http=http/2 loc=US tls=TLSv1.3 sni=plaintext warp=on gateway=off rbi=off kex=X25519MLKEM768 
+SIGN 200 42239 True
+EMAIL 200 32276
+HTMLSTART <!DOCTYPE html><!--[if lt IE 9]><html lang="en" class="no-js lower-than-ie9 ie mobile"><![endif]--><!--[if lt IE 10]><html lang="en" class="no-js lower-than-ie10 ie mobile"><![endif]--><!--[if !IE]>--><html lang="en" class="no-js mobile"><!--<![endif]--><head><script nonce="p3xuE79ZgIfHneGrT0ts+EhHas8Ys5jOqDoAsXBwNkqC7ge4"> (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddo
+CHFIELDS ['_csrf', 'locale.x', 'processSignin', 'fn_sync_data', 'intent', 'ads-client-context', 'isValidCtxId', 'coBrand', 'signUpEndPoint', 'showCountryDropDown', 'usePassKey', 'requestUrl', 'forcePhonePasswordOptIn', 'login_email', 'captchaCode', 'login_phone', 'initialSplitLoginContext', 'isTpdOnboarded', 'login_password', 'captcha', 'splitLoginContext']
+CACT ['/signin?country.x=US&amp;amp%3Blocale.x=en_US']
+HCAP False False
+CHPOST d 0 200 31365
+ RESP  --> (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddoptions = { endpoint: 'https://ddbm2.paypal.com/js/', ajaxListenerPath: ['paypal.com', 'venmo.com'], dryRun: [5], disableAutoRefreshOnCaptchaPassed: true, enableTagEvents: true, replayAfterChallenge: true }; })(); Log in t
+  HAS hcap False pw True
+CHPOST d 6 200 31369
+ RESP  --> (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddoptions = { endpoint: 'https://ddbm2.paypal.com/js/', ajaxListenerPath: ['paypal.com', 'venmo.com'], dryRun: [5], disableAutoRefreshOnCaptchaPassed: true, enableTagEvents: true, replayAfterChallenge: true }; })(); Log in t
+  HAS hcap False pw True
+DONE
