@@ -1,0 +1,13 @@
+=== GET 0 403 5003 False
+  names ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+  text     paypal.com    Please enable JS and disable any ad blocker               
+=== GET 1 403 5303 False
+  names ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+  text     paypal.com    Please enable JS and disable any ad blocker               
+=== GET 2 403 5303 False
+  names ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+  text     paypal.com    Please enable JS and disable any ad blocker               
+=== GET 3 403 5303 False
+  names ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+  text     paypal.com    Please enable JS and disable any ad blocker               
+DONE
