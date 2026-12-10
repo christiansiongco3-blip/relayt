@@ -1,15 +1,68 @@
+SIGNINATT 0 400 15
 SIGNIN 200 True
 EMA 0 200 24835
-EMA 1 200 4801
+EMA 1 200 24837
+EMA 2 200 24837
+EMA 3 200 4796
 CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+FRAME 0 https://www.paypal.com/signin?country.x=US&locale.x=en_US
+FRAME2 0 https://www.paypal.com/signin?country.x=US&locale.x=en_US
+HTMLTXT 2749
+IFRAMES 1
+TEXTAREAS 0
 WAIT 0 0
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
 WAIT 5 0
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
 WAIT 10 0
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
 WAIT 15 0
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
 WAIT 20 0
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
 WAIT 25 0
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
 WAIT 30 0
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
 WAIT 35 0
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
 WAIT 40 0
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
 TOK 0
+CONSOLE error Failed to load resource: the server responded with a status of 401 ()
+CONSOLE error Failed to load resource: the server responded with a status of 429 ()
 nosolve
