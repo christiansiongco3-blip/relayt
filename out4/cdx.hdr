@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 10 Dec 2026 11:51:01 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+server-timing: exclusion.robots;dur=0.085238, exclusion.robots.policy;dur=0.073081, esindex;dur=0.008847
+x-app-server: wwwb-app207-dc8
+x-ts: 200
+x-tr: 6327
+server-timing: TR;dur=0,Tw;dur=3778,Tc;dur=1
+set-cookie: wb-cdx-SERVER=wwwb-app207; path=/
+X-location: cdx
+X-RL: 0
+X-NA: 0
+X-Page-Cache: BYPASS
+Server-Timing: BYPASS
+X-NID: Microsoft
+Referrer-Policy: no-referrer-when-downgrade
+Permissions-Policy: interest-cohort=()
+X-sd: 1
+X-be: wb_cdx_pygwb
+

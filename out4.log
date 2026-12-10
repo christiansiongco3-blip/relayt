@@ -1,0 +1,37 @@
+start Thu Dec 10 11:50:27 UTC 2026 ip=20.55.126.247
+allorig -> 522 16 104.21.38.59
+codetabs -> 521 16 104.21.58.226
+corsproxy -> 401 81 104.26.6.163
+curl: (6) Could not resolve host: thingproxy.freeboard.io
+things -> 000 0 FAIL
+jina -> 200 245 172.67.70.54
+cdx -> 200 2268 207.241.237.3
+cdx2 -> 200 3 207.241.237.3
+pkroot -> 200 17851 23.212.248.12
+--- summary ---
+out4/allorig.body 16 :: error code: 522 
+out4/cdx.body 2268 :: [["urlkey","timestamp","original","mimetype","statuscode","digest","length"], ["com,coupan
+out4/cdx2.body 3 :: [] 
+out4/codetabs.body 16 :: error code: 521 
+out4/corsproxy.body 81 :: {"error":"A valid API key is required. Get one at https://console.corsproxy.io/"}
+out4/jina.body 245 :: Title:   URL Source: https://pay.tw.coupang.com/join/loyalty/loyalty-registration  Warning
+out4/pkroot.body 17851 ::         <!doctype html> <html lang="zh-TW"> <head>   <meta charset="UTF-8">   <meta name="
+--- script srcs ---
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/coupang-web-log/3.3.0/web-log.umd.min.js"
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/fintech/core-js/3.31.1/minified.min.js"
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/fintech/react-dom/17.0.2/react-dom.production.min.js"
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/fintech/react/17.0.2/react.production.min.js"
+<script type="text/javascript" charset="utf-8" src="//assets.coupangcdn.com/customjs/jserror/4.0.8/jslog.min.js"
+<script type="text/javascript" charset="utf-8" src="/resources/20261207125033/dist-v2/gpayment/pages/home/home.js"
+<script type="text/javascript" charset="utf-8" src="/resources/20261207125033/dist-v2/lang/COUPANG/ko_KR.js"
+--- cdx join urls ---
+out4/cdx.body:pay.tw.coupang.com/
+out4/cdx.body:pay.tw.coupang.com/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO
+out4/cdx.body:pay.tw.coupang.com/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO?v=17e29395-13b5-e5d8-a53a-a433d3e717cb
+out4/cdx.body:pay.tw.coupang.com/VHjfD-8XB/XKP0N-I8/w/NJSa2L7h/ZW1mXg0E/PgV1ZX/dCQXxO?v=null&x=2
+out4/cdx.body:pay.tw.coupang.com/_sec/cpr/params
+out4/cdx.body:pay.tw.coupang.com/resources/20260609132041/dist-v2/gpayment/pages/home/home.css
+out4/cdx.body:pay.tw.coupang.com/resources/20260609132041/dist-v2/gpayment/pages/home/home.js
+out4/cdx.body:pay.tw.coupang.com/resources/20260609132041/dist-v2/gpayment/tailwind/tailwind.css
+out4/cdx.body:pay.tw.coupang.com/resources/20260609132041/dist-v2/lang/COUPANG/zh_TW.js
+done Thu Dec 10 11:51:10 UTC 2026
