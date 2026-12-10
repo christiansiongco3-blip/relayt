@@ -1,0 +1,26 @@
+start Thu Dec 10 10:39:34 UTC 2026
+HTP 8.220.204.92:81 checkout.tw.coupang.com https->000 0F http->200 82
+HTP 8.220.204.92:443 checkout.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.205.172:8090 checkout.tw.coupang.com https->000 0F http->200 62
+HTP 8.220.204.215:12000 checkout.tw.coupang.com https->000 0F http->200 67
+SOCKS 8.220.204.215:3128 checkout.tw.coupang.com ->000 0F
+SOCKS 8.220.204.215:8443 checkout.tw.coupang.com ->000 0F
+SOCKS 8.220.205.172:3129 checkout.tw.coupang.com ->000 0F
+SOCKS 8.220.205.172:4145 checkout.tw.coupang.com ->000 0F
+HTP 8.220.204.92:81 loyalty.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.204.92:443 loyalty.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.205.172:8090 loyalty.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.204.215:12000 loyalty.tw.coupang.com https->000 0F http->000 0F
+SOCKS 8.220.204.215:3128 loyalty.tw.coupang.com ->000 0F
+SOCKS 8.220.204.215:8443 loyalty.tw.coupang.com ->000 0F
+SOCKS 8.220.205.172:3129 loyalty.tw.coupang.com ->000 0F
+SOCKS 8.220.205.172:4145 loyalty.tw.coupang.com ->000 0F
+HTP 8.220.204.92:81 myself.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.204.92:443 myself.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.205.172:8090 myself.tw.coupang.com https->000 0F http->000 0F
+HTP 8.220.204.215:12000 myself.tw.coupang.com https->000 0F http->000 0F
+SOCKS 8.220.204.215:3128 myself.tw.coupang.com ->000 0F
+SOCKS 8.220.204.215:8443 myself.tw.coupang.com ->000 0F
+SOCKS 8.220.205.172:3129 myself.tw.coupang.com ->000 0F
+SOCKS 8.220.205.172:4145 myself.tw.coupang.com ->000 0F
+--- good files ---
