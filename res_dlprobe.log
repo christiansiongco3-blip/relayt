@@ -1,0 +1,18 @@
+=== PART A: discover delivery slug ===
+  404 38254 https://coupang-flex-delivery.en.uptodown.com/android 
+  404 38851 https://coupang-flex-delivery.uptodown.com/android 
+  404 38254 https://coupang-delivery.en.uptodown.com/android 
+  404 38851 https://coupang-delivery.uptodown.com/android 
+  404 38254 https://coupangflex.en.uptodown.com/android 
+  404 38851 https://coupangflex.uptodown.com/android 
+  404 38254 https://coupang-flex.en.uptodown.com/android 
+  404 38851 https://coupang-flex.uptodown.com/android 
+  404 38254 https://flex-delivery.en.uptodown.com/android 
+  404 38851 https://flex-delivery.uptodown.com/android 
+  404 38254 https://coupang-delivery-driver.en.uptodown.com/android 
+  404 38851 https://coupang-delivery-driver.uptodown.com/android 
+=== PART B: uptodown download endpoint probe (main app id 1248789139) ===
+  POST https://coupang.en.uptodown.com/android/post-download/1248789139 http=404 size=38254 head=<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" /><tit
+  POST https://coupang.en.uptodown.com/android/download/1248789139/xhr http=404 size=38254 head=<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" /><tit
+  POST https://coupang.en.uptodown.com/android/download/1248789139 http=404 size=38254 head=<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" /><tit
+  GET https://coupang.en.uptodown.com/android/download/1248789139?ajax=1 http=200 size=169257 head=<!DOCTYPE html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" /><tit
