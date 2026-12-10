@@ -1,0 +1,52 @@
+#### OA /oauth2/authorization/keycloak 403 453
+LOC None
+CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;auth&#63;" on this server.<P> Reference&#32;&#35;18&#46;8c51c317&#46;1796913225&#46;15348ad3 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8c51c317&#46;1796913225&#46;15348ad3</P> </BODY> </HTML> 
+#### OA /oauth2/authorization/okta 200 45193
+LOC None
+CT text/html;charset=utf-8
+<!DOCTYPE html> <!--[if IE 7]><html lang="en" class="lt-ie10 lt-ie9 lt-ie8"><![endif]--> <!--[if IE 8]><html lang="en" class="lt-ie10 lt-ie9"> <![endif]--> <!--[if IE 9]><html lang="en" class="lt-ie10"><![endif]--> <!--[if gt IE 9]><html lang="en"><![endif]--> <!--[if !IE]><!--><html lang="en"><!--<![endif]--> <head>     <meta charset="UTF-8">      <script nonce="339XdUbUdSFBX_5PYkrdgg">if (typeof module === 'object') {window.module = module; module = undefined;}</script><style type="text/css" nonce="339XdUbUdSFBX_5PYkrdgg">         .bgStyle {           background-image: url('https://ok6static
+#### OA /oauth2/authorization/handyman 400 0
+LOC None
+CT None
+
+#### OA /?loginType=keycloak 404 69
+LOC None
+CT application/json; charset=utf-8
+{"code":"FAIL","message":"Cannot GET /?loginType=keycloak","info":{}}
+REALM trans {'realm': 'trans', 'registrationAllowed': None, 'registrationEmailAsUsername': None, 'editUsernameAllowed': None, 'bruteForceProtected': None, 'otpPolicyType': None, 'loginWithEmailAllowed': None, 'duplicateEmailsAllowed': None, 'sslRequired': None, 'verifyEmail': None}
+#### REG trans 400 2209
+LOC None
+CT text/html;charset=utf-8
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> <html xmlns="http://www.w3.org/1999/xhtml" class="login-pf">  <head>     <meta charset="utf-8">     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />     <meta name="robots" content="noindex, nofollow">              <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>trans에 로그인</title>     <link rel="icon" href="/auth/resources/f2je1/login/coupang/img/favicon.ico" />             <link href="/auth/resources/f2je1/common/keycloak/node_modules/@patternfly/patternfly/patternfly.min.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly-additions.min.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/login/coupang/css/login.css" rel="stylesheet" />             <link href="/auth/resources/f
+REALM seller {'realm': 'seller', 'registrationAllowed': None, 'registrationEmailAsUsername': None, 'editUsernameAllowed': None, 'bruteForceProtected': None, 'otpPolicyType': None, 'loginWithEmailAllowed': None, 'duplicateEmailsAllowed': None, 'sslRequired': None, 'verifyEmail': None}
+#### REG seller 400 3478
+LOC None
+CT text/html;charset=utf-8
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> <html xmlns="http://www.w3.org/1999/xhtml" class="login-pf">  <head>     <meta charset="utf-8">     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />     <meta name="robots" content="noindex, nofollow">              <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>seller에 로그인</title>     <link rel="icon" href="/auth/resources/f2je1/login/coupang/img/favicon.ico" />             <link href="/auth/resources/f2je1/common/keycloak/node_modules/@patternfly/patternfly/patternfly.min.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly-additions.min.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />             <link href="/auth/resources/f2je1/login/coupang/css/login.css" rel="stylesheet" />             <link href="/auth/resources/
+SGN https://flex.coupang.com/ 200 225455 <!DOCTYPE html> <html dir="ltr" lang="ko-KR" prefix="og: https://ogp.me/ns#"> <head> <meta charset="UTF-8"> <meta name="
+SGN https://flex.coupang.com/signup 404 126291 <!DOCTYPE html> <html dir="ltr" lang="ko-KR" prefix="og: https://ogp.me/ns#"> <head> <meta charset="UTF-8"> <meta name="
+SGN https://flex.coupang.com/join 404 126277 <!DOCTYPE html> <html dir="ltr" lang="ko-KR" prefix="og: https://ogp.me/ns#"> <head> <meta charset="UTF-8"> <meta name="
+SGN https://flex.coupang.com/register 404 126416 <!DOCTYPE html> <html dir="ltr" lang="ko-KR" prefix="og: https://ogp.me/ns#"> <head> <meta charset="UTF-8"> <meta name="
+SGN https://flex.coupang.com/app/join 404 126312 <!DOCTYPE html> <html dir="ltr" lang="ko-KR" prefix="og: https://ogp.me/ns#"> <head> <meta charset="UTF-8"> <meta name="
+SGN https://flex.coupang.com/api/signup 404 126326 <!DOCTYPE html> <html dir="ltr" lang="ko-KR" prefix="og: https://ogp.me/ns#"> <head> <meta charset="UTF-8"> <meta name="
+SGN https://flex.tw.coupang.com/ 0 56 ERR:<urlopen error [Errno -2] Name or service not known>
+SGN https://flex.tw.coupang.com/signup 0 56 ERR:<urlopen error [Errno -2] Name or service not known>
+SGN https://flex.tw.coupang.com/join 0 56 ERR:<urlopen error [Errno -2] Name or service not known>
+SGN https://flex.tw.coupang.com/register 0 56 ERR:<urlopen error [Errno -2] Name or service not known>
+SGN https://flex.tw.coupang.com/app/join 0 56 ERR:<urlopen error [Errno -2] Name or service not known>
+SGN https://flex.tw.coupang.com/api/signup 0 56 ERR:<urlopen error [Errno -2] Name or service not known>
+SGN https://trans-bfm.tw.coupang.com/ 404 50 {"code":"FAIL","message":"Cannot GET /","info":{}}
+SGN https://trans-bfm.tw.coupang.com/signup 200 932 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://trans-bfm.tw.coupang.com/join 200 932 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://trans-bfm.tw.coupang.com/register 200 932 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://trans-bfm.tw.coupang.com/app/join 401 0 
+SGN https://trans-bfm.tw.coupang.com/api/signup 200 932 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://tms-api.tw.coupang.com/ 200 817 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://tms-api.tw.coupang.com/signup 200 817 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://tms-api.tw.coupang.com/join 200 817 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://tms-api.tw.coupang.com/register 200 817 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmln
+SGN https://tms-api.tw.coupang.com/app/join 401 0 
+SGN https://tms-api.tw.coupang.com/api/signup 401 0 
+DONE
+DONE2
