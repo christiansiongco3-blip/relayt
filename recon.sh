@@ -56,7 +56,7 @@ open('sg/proxies.txt','w').write('\n'.join(seen[:60]))
 print('PROXY_N',len(seen))
 PY
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,re,subprocess
+import asyncio,json,urllib.request,re,subprocess,random
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 GK='AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw'
