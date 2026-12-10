@@ -1,0 +1,21 @@
+name: sgprobe
+on:
+  push:
+    branches: [sgprobe]
+    paths: ['sgprobe.sh','.github/workflows/sgprobe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: sgprobe}
+      - run: bash sgprobe.sh || true
+      - if: always()
+        run: |
+          cp out.log sgprobe-${GITHUB_RUN_ID}.log || true
+          git config user.email r@e.c; git config user.name r
+          git add sgprobe-*.log || true; git commit -m "sgprobe ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash origin sgprobe && git push origin HEAD:sgprobe && break; sleep 4; done || true
