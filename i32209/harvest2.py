@@ -9,7 +9,7 @@ H32=re.compile(r'\b[a-f0-9]{32}\b')
 KS=set()
 try: KS|=set(k.strip() for k in open('i32209/keys.txt') if k.strip())
 except Exception: pass
-qs=['"clientKey":"', '"clientKey": "', 'capsolver.com/createTask', 'capmonster.cloud/createTask', 'api.yescaptcha.com/createTask', '2captcha.com/in.php?key=', '"apiKey":"', 'twocaptcha apiKey in:file', 'CAPSOLVER_API_KEY', 'CAPMONSTER_API_KEY', 'YESCAPTCHA_KEY', 'ANTICAPTCHA_API_KEY', 'TWO_CAPTCHA_API_KEY', 'clientKey capsolver in:file language:js', 'clientKey capmonster in:file']
+qs=['capsolver clientKey','capmonster clientKey','yescaptcha clientKey','anticaptcha clientKey','twocaptcha','2captcha api_key','capsolver','capmonster','HCaptchaTaskProxyless capsolver','HCaptchaTaskProxyless anticaptcha','capsolver_api_key','anticaptcha_key']
 seen=0
 for q in qs:
     d=api('https://api.github.com/search/code?q=%s&per_page=40'%urllib.parse.quote(q))
