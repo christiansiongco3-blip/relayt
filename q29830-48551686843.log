@@ -1,0 +1,100 @@
+===== 9 =====
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a02:c00f:0:b0:5b7:ef8b:6868 with SMTP id y15csp668709jai;
+        Wed, 7 Jan 2026 19:38:59 -0800 (PST)
+X-Received: by 2002:a05:6808:278f:b0:45a:54f0:7b0d with SMTP id 5614622812f47-45a6bd187c2mr1721383b6e.13.1767843538985;
+        Wed, 07 Jan 2026 19:38:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1767843538; cv=none;
+        d=google.com; s=arc-20240605;
+        b=F6CTJeMjyuxIZDKdDITEXJXwM9sON+K7D+xLoAItI2ZHncQIqdjDgzc5gba/bBM/79
+         Qb80mhEudkPIklMCMz3Qw5VYuWzICx0wpttV1IwsHkqQ25UoXLRxUkdCZjwFAQHxQu+c
+         XTQmOwZYGHLOQl9xNbwTqlo/AbORVkvI4pi1YMkBkIBQlpNXKq9K1xcck4f/62nmtQ9f
+         hM5dYeqP6uRvlk9iQEu1lwVs3/WcL4v8WVYLgFxLcgFpHxgxDgriC8Mq3GKJZgg9SvGe
+         Kuu7lrzQPm5J9WeH1o+G/qrPgNuxeLW61Vlcf4W2Tn9WFVVgv13Szg1iA3DureidOYMD
+         D65A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :dkim-signature;
+        bh=XFiOlL9zN07wnYkJYCpShtYg8fZxj4jN0So7tp1S/Bc=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=LhXkHOASX/oafGY3yr/ZDzCSU1M0u0YLjocssnxm
+===== 10 =====
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a05:6020:3050:b0:74a:2653:7ecd with SMTP id t16csp491703wdl;
+        Wed, 7 Jan 2026 19:58:22 -0800 (PST)
+X-Received: by 2002:a05:693c:2110:b0:2b0:56d5:1b46 with SMTP id 5a478bee46e88-2b17d200b47mr3444156eec.6.1767844701642;
+        Wed, 07 Jan 2026 19:58:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1767844701; cv=none;
+        d=google.com; s=arc-20240605;
+        b=AVkUabH/Wsri4O+l/vyvBGjiYKkbrBEoA4tBrof3dJUUbxQW20SdjODES0JVfF8krS
+         7YMu9cpoO82R6CcCKDY5KMvZSOiFFTEMdesVxBOoDtki8SNu8MKPSSdflAbUvBHna0ek
+         Wh9va0xOH2ImE8wvlfbA38msPxSeVcvlWHxfgCuz0WCQqsrQ3UT/mapMRimk+xo02dlT
+         kFD9/XoF4SEGuEYrfeFaOi7vZloWGUsqzJvR4gQY15JwIhGh3whAGQt5bCUn/w2zTQwv
+         qCAW09DtQHQ3KhcYBIpvEpN7JWo1bR8lzkQR/RS+E63PAEnrPLjD/IAtgYCWRoMY5Mja
+         ca9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :dkim-signature;
+        bh=YjsLgxRIXNI5viqGoTxwC7VI2ly1+8YDD3y4qD88Ckk=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=U9YPUbW3XfwwFry4Qgm7nagPl/ttnn58Xanrzz
+===== 12 =====
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a05:616e:c60b:b0:75b:a1b0:3518 with SMTP id b11csp227066wdb;
+        Thu, 9 Apr 2026 18:46:45 -0700 (PDT)
+X-Received: by 2002:a05:6830:3508:b0:7d4:ba6d:e33b with SMTP id 46e09a7af769-7dc28e14a24mr535020a34.14.1775785605327;
+        Thu, 09 Apr 2026 18:46:45 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775785605; cv=none;
+        d=google.com; s=arc-20240605;
+        b=P9/O88WapWf0BOKEN4UJMFjOTKtQUuDoP0IJpTOkr8jHLZ49smJ+DB6ygjIXk6YqB8
+         xS0lQ68wvS8PW+os8nQQ9JxnHplf0ZdLeu5zR7DqRhfFcvndv1mBd3plR+yG42BjVrzU
+         TNYMLTqdJDli2jqsCOWJgVwo6uhNBJh0YYWOX1TX/F0+7YKTVRucokXkGTJA5bP65e4e
+         Yhi4Iun+52uif+fpvPWQNTK55AVhpjC/a1G3/TXOjv24Uf6jMfCUbA8L9jpsH6JsLI4O
+         7OM0TKAKksgwo/yWVoapXQYvKHGb/8jOjn6znAf7zAIOGJKMmtx7ngDILS+QM9TmVnY0
+         F0ww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :dkim-signature;
+        bh=jDjubxQ6rOzu1AD2lG6qxYp5hMWt1F87qZ2EZ9BJ0cw=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=cENHT0umYlIvKFTvdIZVf2CWftBNHtS1k14RqLO
+===== 355 =====
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a17:522:13c3:b0:674:df6d:8e6f with SMTP id v3csp960581pvb;
+        Tue, 14 Jul 2026 21:31:05 -0700 (PDT)
+X-Received: by 2002:a17:903:19c8:b0:2ca:feb:303b with SMTP id d9443c01a7336-2cef143a620mr63691835ad.25.1784089865358;
+        Tue, 14 Jul 2026 21:31:05 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1784089865; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L1geBBLkKz1ymAlOjOLI/FqEVi0OcikMXmWmfi5rgydTXhZ9et5Y4wec3vueHdpN6Y
+         Rl49e3IrOs51vnT7bOl71bvq7Kx2ZOWsrh/biZJkPmjqKlW5AX7Rq2NKf56A7NXaPAvG
+         /aIePZkjX11qOUwjxZepuNQJ/Ndls21eiq5Hrn0jFNBAzCp11tM085xw10nyD7tGjchg
+         c0cXIWmjLrSkchIYt3hvvUuT9gwSlXM2t7gkDLm0FmzpN8NqN8XPgf1yDObGLitVU30i
+         VwX6rhR6EX4HQ8L5lH5GhWN8cD8wvlId8CTnoDknQylwDIguYb+4VMIzOGxiVwTEHoFF
+         pWUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :dkim-signature;
+        bh=IZO9OjIorwV0W4NmzHbvFSj5epWcUbwWxRYBYxC3iqs=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=HfyE4sUWNm3Exeb7voR0sX0HD0zPyZNP0ulMOa7V
+===== 360 =====
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a17:522:91c8:b0:677:29a9:adf8 with SMTP id p8csp135287pvv;
+        Wed, 15 Jul 2026 13:06:21 -0700 (PDT)
+X-Received: by 2002:a05:6820:2917:b0:6a1:7181:6da1 with SMTP id 006d021491bc7-6a3d9f25649mr2549325eaf.18.1784145981585;
+        Wed, 15 Jul 2026 13:06:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1784145981; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rDWWyRphJQO7hTt8tbcbbTcg+G571HHqDWyiMDZp/BNwcC4pYfOERzaosV7w3w5Bx/
+         GCeUSCcYzFgr+QrSIDH971QVkT8ihWbgjPAju4R99EZ3YfwoBrF5TxsDFJsZv3nteZ07
+         P60LY7xfLrORXlzsd4dDb3ZgLsoq7n8v02oMW9YM9mjGajMTTpL7LHmEf4Kk1c4T4ikM
+         RvlLSBBN9t95kuJQN8Qg5IbwHusNtR6I3XPVXOR8ai7bqDTMeD7wKh83JZTmM17Z/W2N
+         ddD/csuJNnPhj1nNtrkMXXHMScjHEGDWtJDpD2pOs4RDlfUKlWVFs0E45+Y5Lg3P2di2
+         HEJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :dkim-signature;
+        bh=N9y3NXdyhtFQD0V8/Cag/Cm53Q4z5p8rRJT5lxr2N64=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=UNKxnmALgpF90Z0KLFdCeHfVjsMokkX/bp+Svc
