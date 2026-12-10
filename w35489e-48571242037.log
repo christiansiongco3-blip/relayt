@@ -1,0 +1,29 @@
+KC https://xauth.coupang.com 400 2856
+TITLE Flex Delivery
+REGISTERLINK []
+FORM []
+HIDDEN []
+SNIP  Flex Delivery Invalid parameter: redirect_uri « Back to Application function onClose(e) { e?.preventDefault?.(); if (window?.FlutterApi) { const message = JSON.stringify({ eventId: 'closeWebview', version: 'v1', }); window.FlutterApi.postMessage?.(message); } else { window?.dfsMobileApi?.closeWebview?.(); } } 
+KC https://xauth.tw.coupang.com 403 453
+TITLE ?
+REGISTERLINK []
+FORM []
+HIDDEN []
+SNIP  Access Denied Access Denied You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;auth&#63;" on this server. Reference&#32;&#35;18&#46;abd02e17&#46;1796913806&#46;d728c936 https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;abd02e17&#46;1796913806&#46;d728c936 
+OKTAREG 200 40687
+KW registration 33465 rXPCAo\x2DzBtWZIeqYOMx8pdvWZOE4m74O5g1X2\x2DZf_oyk7NkmL2BtrC6w5Rv7jup_c6zlGCTfEOBKC2M.R0WbeWtHom8LwJTvnem\x2D6A\x22,\x22registrationEnabledForSignInWidget\x22\x3Afalse,\x22useSiwGen3\x22\x3Afalse,\x22sdkBaseURL\x22\x3A\x22https\x3A\x2F\x2Fok6static2.oktacdn.com\x2Fassets\x2Fjs\x2
+KW activationToken -1 
+KW email 24032 rPageCustomLinkText\x22\x3A\x22\x22,\x22factorPageCustomLinkHref\x22\x3A\x22\x22,\x22recoveryFlowPlaceholder\x22\x3A\x22Email\x20or\x20Username\x22,\x22showPasswordVisibilityToggle\x22\x3Atrue,\x22showIdentifier\x22\x3Atrue,\x22widgetGeneration\x22\x3A\x22G2\x22,\x22postAuthKeepM
+KW domain 3522 fd61@o101443.ingest.sentry.io/4507506066849792',                 orgId: '00o1jcz1vydkfL8Uv2p6',                 isCustomDomain: false,                 deployEnv: window.okta && window.okta.deployEnv,                 appName: 'okta-hosted-siw',                 teamName: '178806802
+KW policy 901 m/fs/bco/7/fs0b332fopVuxiXei2p7', sizingMethod='scale')         }         .copyright a:focus-visible,          .privacy-policy a:focus-visible {           border-radius: 6px;           outline: rgb(84, 107, 231) solid 1px;           outline-offset: 2px;           text-decoration:
+KW oauthClientId -1 
+KW stateHandle -1 
+KW error 2856 {}); okta.cdnUrlHostname = "//ok6static2.oktacdn.com";</script><script nonce="v735IHuCMspnbJaR0uUcSA">         window.onerror = function (msg, _url, _lineNo, _colNo, error) {             if (window.console && window.console.error) {                 if (error) {                   
+FORMS ['<form action="/login/cert" method="post" id="x509_login" name="x509_login" class="hide">']
+INPUTS ['<input type="hidden" id="fromURI" name="fromURI" class="hidden" value="https&#x3a;&#x2f;&#x2f;coupang.okta.com&#x2f;app&#x2f;UserHome"/>']
+OKTA_CONFIG ['var okta = {']
+U https://coupang.okta.com/signin/register?fromURI=%2F 200 40651 <!DOCTYPE html> <!--[if IE 7]><html lang="en" class="lt-ie10 lt-ie9 lt-ie8"><![endif]--> <!--[if IE 8]><html lang="en" class="lt-ie10 lt-ie9"> <![endif]--> <!--[if IE 9]><html lang="en" class="lt-ie10"><![endif]--> <!--[if gt IE 9]><html lang="en"><!
+U https://coupang.okta.com/api/v1/registration/register 405 174 {"errorCode":"E0000022","errorSummary":"The endpoint does not support the provided HTTP method","errorLink":"E0000022","errorId":"oaeeEwGZI_tQxKdifYOuFzy2g","errorCauses":[]}
+U https://coupang.okta.com/api/v1/registration/form 400 263 {"errorCode":"E0000001","errorSummary":"Api validation failed: oie.registration.api.error","errorLink":"E0000001","errorId":"oaejcRw5bp2QuOPJb8-dL4v1A","errorCauses":[{"errorSummary":"The Registration API can't be called while Okta Identity Engine is
+DONE
+DONE2
