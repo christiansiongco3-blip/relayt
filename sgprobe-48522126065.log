@@ -1,0 +1,46 @@
+=== root ===
+code=200 size=70880
+<!doctype html>
+<html lang="en" data-sg-theme="sourcegraph">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta na
+=== https://sourcegraph.com/.api/search/stream?q=PAYPAL_CLIENT_SECRET+count:5&v=V3&t=standard ===
+GET code=403 size=5394
+<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
+POST code=403 size=5589
+<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
+=== https://sourcegraph.com/search/stream?q=PAYPAL_CLIENT_SECRET+count:5&v=V3&t=standard ===
+GET code=403 size=5371
+<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
+POST code=403 size=5564
+<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
+=== https://sourcegraph.com/.api/search/stream ===
+GET code=200 size=71
+event: error
+data: {"message":"no query found"}
+
+event: done
+data: {}
+
+
+POST code=404 size=9
+no route
+
+=== https://sourcegraph.com/.api/graphql ===
+GET code=404 size=9
+no route
+
+POST code=415 size=1
+
+
+=== dns ===
+104.18.32.187   sourcegraph.com
+172.64.155.69   sourcegraph.com
+=== ip test with Host header ===
+ip=104.18.32.187
+code=301
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body><a href="https://sourcegraph.com/cdn-cgi/content?id=LHTw94CAK8DSQbE.UC.FZ2XIJlfFO9keNaQM7_vm13U-1796897407.761541-1.2.1.1-Gz4TyhdT3nEad
