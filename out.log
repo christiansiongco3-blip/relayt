@@ -1,1 +1,149 @@
-testlog Thu Dec 10 10:56:17 UTC 2026
+start Thu Dec 10 11:39:08 UTC 2026 ip=64.236.201.70
+pay_direct -> 403 421 104.119.189.219
+pay_root -> 403 374 104.119.189.169
+pay_tg -> 400 5923 142.250.217.97
+pay_root_tg -> 200 23694 142.250.217.97
+pay_jina -> 200 245 104.26.10.242
+ck_root -> 200 93158 104.119.189.146
+ck_join -> 404 111 104.119.189.226
+loy_tg -> 200 27585 142.250.177.65
+HOSTOV /join/loyalty/loyalty-registration -> 403 419 104.119.189.225
+HOSTOV /join/loyalty -> 403 390 104.119.189.209
+HOSTOV /join/enroll -> 403 389 104.119.189.234
+HOSTOV /join/payment -> 403 392 104.119.189.195
+HOSTOV /join/loyalty/ -> 403 395 104.119.189.195
+--- denied checks ---
+DENIED out/ck_join.body
+BODY out/ck_root.body 93158
+DENIED out/hostov__join_enroll.body
+DENIED out/hostov__join_loyalty.body
+DENIED out/hostov__join_loyalty_.body
+DENIED out/hostov__join_loyalty_loyalty-registration.body
+DENIED out/hostov__join_payment.body
+BODY out/loy_tg.body 27585
+DENIED out/pay_direct.body
+BODY out/pay_jina.body 245
+DENIED out/pay_root.body
+BODY out/pay_root_tg.body 23694
+BODY out/pay_tg.body 5923
+--- js and nextdata ---
+57 out/jsurls.txt
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/coupang-web-log/3.3.0/web-log.umd.min.js -> 403 503
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/coupang-web-log/3.3.0/web-log.umd.min.js.map -> 403 509
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/coupang-web-log/3.4.1/web-log.umd.min.js -> 403 501
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/coupang-web-log/3.4.1/web-log.umd.min.js.map -> 403 511
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/fintech/core-js/3.31.1/minified.min.js -> 403 491
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/fintech/core-js/3.31.1/minified.min.js.map -> 403 499
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/fintech/react-dom/17.0.2/react-dom.production.min.js -> 403 513
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/fintech/react-dom/17.0.2/react-dom.production.min.js.map -> 403 521
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/fintech/react/17.0.2/react.production.min.js -> 403 499
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/fintech/react/17.0.2/react.production.min.js.map -> 403 507
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/jserror/4.0.8/jslog.min.js -> 403 471
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/customjs/jserror/4.0.8/jslog.min.js.map -> 403 481
+JS https://pay.tw.coupang.com//assets.coupangcdn.com/front/front-web-next/dev/_next/static/wdpop/0.0.21/wdpop.js -> 403 519
+MAP https://pay.tw.coupang.com//assets.coupangcdn.com/front/front-web-next/dev/_next/static/wdpop/0.0.21/wdpop.js.map -> 403 527
+JS https://pay.tw.coupang.com/chunks/4788-e98e129d364e56dd.js\ -> 403 426
+MAP https://pay.tw.coupang.com/chunks/4788-e98e129d364e56dd.js\.map -> 403 434
+JS https://pay.tw.coupang.com/chunks/7590-73b3441a1104f1c3.js\ -> 403 426
+MAP https://pay.tw.coupang.com/chunks/7590-73b3441a1104f1c3.js\.map -> 403 434
+JS https://pay.tw.coupang.com/chunks/8657-5fc1e36547193339.js\ -> 403 426
+MAP https://pay.tw.coupang.com/chunks/8657-5fc1e36547193339.js\.map -> 403 432
+JS https://pay.tw.coupang.com/chunks/9183-6c2f0bc010b9dca3.js\ -> 403 426
+MAP https://pay.tw.coupang.com/chunks/9183-6c2f0bc010b9dca3.js\.map -> 403 434
+JS https://pay.tw.coupang.com/chunks/app/cart/layout-d5405af6df1dc2d1.js\ -> 403 445
+MAP https://pay.tw.coupang.com/chunks/app/cart/layout-d5405af6df1dc2d1.js\.map -> 403 451
+JS https://pay.tw.coupang.com/chunks/app/cart/page-7346a84abc210004.js\ -> 403 443
+MAP https://pay.tw.coupang.com/chunks/app/cart/page-7346a84abc210004.js\.map -> 403 451
+JS https://pay.tw.coupang.com/chunks/app/global-error-8ad617e6ffb32d02.js\ -> 403 444
+MAP https://pay.tw.coupang.com/chunks/app/global-error-8ad617e6ffb32d02.js\.map -> 403 452
+JS https://pay.tw.coupang.com/chunks/app/not-found-1f5569c4506c1fd2.js\ -> 403 441
+MAP https://pay.tw.coupang.com/chunks/app/not-found-1f5569c4506c1fd2.js\.map -> 403 451
+JS https://pay.tw.coupang.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js -> 403 466
+MAP https://pay.tw.coupang.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js.map -> 403 474
+JS https://pay.tw.coupang.com/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js -> 403 460
+MAP https://pay.tw.coupang.com/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js.map -> 403 468
+JS http://www.ftc.go.kr/info/bizinfo/communicationViewPopup.jsp?wrkr_no=1208800767 -> 302 264
+MAP http://www.ftc.go.kr/info/bizinfo/communicationViewPopup.jsp?wrkr_no=1208800767.map -> 302 268
+JS http://www.ftc.go.kr/info/bizinfo/communicationViewPopup.jsp?wrkr_no=1208800767\ -> 302 265
+MAP http://www.ftc.go.kr/info/bizinfo/communicationViewPopup.jsp?wrkr_no=1208800767\.map -> 302 269
+JS https://assets.coupangcdn.com/customjs/sec-g/1.2.14/sec.min.js -> 200 264824
+MAP https://assets.coupangcdn.com/customjs/sec-g/1.2.14/sec.min.js.map -> 404 1984
+JS https://assets.coupangcdn.com/customjs/sec-g/1.2.14/sec.min.js\ -> 404 1984
+MAP https://assets.coupangcdn.com/customjs/sec-g/1.2.14/sec.min.js\.map -> 404 1984
+JS https://assets.coupangcdn.com/customjs/seo-js-sdk/1.2.0/seo-js-sdk.umd.min.js\ -> 404 1984
+MAP https://assets.coupangcdn.com/customjs/seo-js-sdk/1.2.0/seo-js-sdk.umd.min.js\.map -> 404 1984
+JS https://assets.coupangcdn.com/front/front-web-next/_next/static/web-adapter/index-lxR6Silm.js -> 200 211054
+MAP https://assets.coupangcdn.com/front/front-web-next/_next/static/web-adapter/index-lxR6Silm.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/front-web-next/_next/static/web-adapter/index-lxR6Silm.js\ -> 404 1984
+MAP https://assets.coupangcdn.com/front/front-web-next/_next/static/web-adapter/index-lxR6Silm.js\.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/O9E5yI7VRxXsi-Ice7MQv/_buildManifest.js -> 200 17942
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/O9E5yI7VRxXsi-Ice7MQv/_buildManifest.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/O9E5yI7VRxXsi-Ice7MQv/_clientMiddlewareManifest.js -> 200 96
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/O9E5yI7VRxXsi-Ice7MQv/_clientMiddlewareManifest.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/O9E5yI7VRxXsi-Ice7MQv/_ssgManifest.js -> 200 76
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/O9E5yI7VRxXsi-Ice7MQv/_ssgManifest.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/08b8u6g83mfn6.js -> 200 50277
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/08b8u6g83mfn6.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/0ruc2rowpahyv.js -> 200 13587
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/0ruc2rowpahyv.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/0zmka8qwjnb3c.js -> 200 56067
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/0zmka8qwjnb3c.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/1ft2zy0tijvuu.js -> 200 280676
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/1ft2zy0tijvuu.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/1jk6pjg39qh2-.js -> 200 81681
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/1jk6pjg39qh2-.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/1k6vz7qolsbfs.js -> 200 159216
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/1k6vz7qolsbfs.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/26clmwilzsikf.js -> 200 175037
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/26clmwilzsikf.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2c3gm779ok-3j.js -> 200 41278
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2c3gm779ok-3j.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2cfi1vff1h14v.js -> 200 45656
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2cfi1vff1h14v.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2cu55eg1jfgrs.js -> 200 1815413
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2cu55eg1jfgrs.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2tyejcstp4x-x.js -> 200 47291
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/2tyejcstp4x-x.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/35euhc063xvzf.js -> 200 42690
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/35euhc063xvzf.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/3ef834x6-6fsa.js -> 200 75094
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/3ef834x6-6fsa.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/3myhtm2fogva2.js -> 200 38257
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/3myhtm2fogva2.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/turbopack-05x3e0yyk6pcs.js -> 200 11826
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/turbopack-05x3e0yyk6pcs.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/turbopack-1y_zcsldh7oie.js -> 200 11928
+MAP https://assets.coupangcdn.com/front/loyalty-web/fixed/_next/static/chunks/turbopack-1y_zcsldh7oie.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/4788-e98e129d364e56dd.js -> 200 24667
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/4788-e98e129d364e56dd.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/6600-c3185a7e587e69e1.js -> 200 408867
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/6600-c3185a7e587e69e1.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/7590-73b3441a1104f1c3.js -> 200 252929
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/7590-73b3441a1104f1c3.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/8657-5fc1e36547193339.js -> 200 100416
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/8657-5fc1e36547193339.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/9183-6c2f0bc010b9dca3.js -> 200 275543
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/9183-6c2f0bc010b9dca3.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/cart/layout-d5405af6df1dc2d1.js -> 200 5567
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/cart/layout-d5405af6df1dc2d1.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/cart/page-7346a84abc210004.js -> 200 342295
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/cart/page-7346a84abc210004.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/global-error-8ad617e6ffb32d02.js -> 200 8183
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/global-error-8ad617e6ffb32d02.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/not-found-1f5569c4506c1fd2.js -> 200 7947
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/app/not-found-1f5569c4506c1fd2.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/ff1ae85b-4fc94779a75c19d5.js -> 200 173079
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/ff1ae85b-4fc94779a75c19d5.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/main-app-d3433e9935901fc4.js -> 200 12886
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/main-app-d3433e9935901fc4.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/polyfills-42372ed130431b0a.js -> 200 112594
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/polyfills-42372ed130431b0a.js.map -> 404 1984
+JS https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/webpack-bfaae67afaaf6d07.js -> 200 3824
+MAP https://assets.coupangcdn.com/front/purchase-next/_next/static/chunks/webpack-bfaae67afaaf6d07.js.map -> 404 1984
+--- grep ---
+10 out/grep.txt
+--- nextdata snippets ---
+paymentMethodDiscountType\":null
+paymentMethodUrl":"https://pay.tw.coupang.com/join/loyalty/loyalty-registration"
+paymentMethodUrl":"https://pay.tw.coupang.com/join/loyalty/loyalty-registration"
+done Thu Dec 10 11:39:56 UTC 2026
