@@ -31,3 +31,4 @@ for n in names:
             print("  SEC",m.group(1),"=",m.group(2))
 PY
 echo DONE
+# trig2
