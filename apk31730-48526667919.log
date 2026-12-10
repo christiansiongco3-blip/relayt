@@ -1,0 +1,7 @@
+PAGE https://coupang.en.uptodown.com/android
+ http=200 size=168002
+PAGE https://coupang.uptodown.com/android
+ http=200 size=168500
+PAGE https://couponapp.en.uptodown.com/android
+ http=404 size=38254
+FAIL uptodown com.coupang.mobile
