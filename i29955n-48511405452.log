@@ -1,0 +1,22 @@
+WIDGET 200
+{"id":1045,"ident":"wong1slagnlmzwvsu5ya","account":1000,"app":1015,"type":"web","sub_type":"None","name":"Gitee Search - 开源软件搜索（新）so.gitee.com","queries":[{"id":1048,"name":"开源项目搜索","sort_fields":[{"field":"count.star","label":"Star 数","order":"desc"},{"field":"last_push_at","label":"更新时间","order":"desc"}]}],"intro":"Gitee.com (码云) 是开源中国推出的代码托管平台, 支持 Git 和 SVN, 提供免费的私有仓库托管. 目前已有超过 1200 万的开发者选择 Gitee.","layout":"<layout>\n    <row>\n        <col width=\"6\">\n            <control type=\"input\" button=\"true\" placeholder=\"在 Gitee 上搜开源项目\" suggest=\"true\" logo=\"true\" complete=\"none\" complete_count=\"10\" complete_field_1048=\"name\"/>\n        </col>\n        <col width=\"6\">\n            <control type=\"hotwords\" show_count=\"10\" scope=\"custom\" words=\"大模型,操作系统,数据库,DevOps,Rust,智能硬件,RISC-V\"/>\n        </col>\n    </row>\n    \n    <row>\n        <col width=\"9\">\n            <control type=\"results\" title-1048=\"title\" url-1048=\"url\" outline-1048=\"description\" metadatas-1048=\"count.star,count.fork,catalogs,license,langs,last_push_at\" title-1047=\"title\" url-1047=\"url\" outline-1047=\"description\" metadatas-1047=\"created_at,project.name,owner.name,issue_state.name\"/>\n        </col>\n        <col width=\"3\">\n            <control type=\"aggregation\"/>\n        </col>\n    </row>\n</layout>","settings":{},"created_at":1765855174000,"updated_at":1765867200000,"status":1}
+=== tree tests
+== https://gitee.com/api/v5/repos/waiting/TubeSavely-Backend/git/trees/master?recursive=1 200 314256
+    {"sha":"master","url":"https://gitee.com/api/v5/repos/waiting/TubeSavely-Backend/git/trees/master","tree":[{"path":".dockerignore","mode":"100644","type":"blob","sha":"6a50cd65bbc5aebc42a84ccbe43b7d53dec9b0f4","size":112,"url":"https://gitee.com/api/v5/repos/waiting/TubeSavely-Backend/git/blobs/6a50
+== https://gitee.com/api/v5/repos/waiting/TubeSavely-Backend/contents/ 200 12518
+    [{"type":"dir","size":null,"name":".github","path":".github","sha":"04370d19898db8ab1e89399f19012fd23340ffd9","url":"https://gitee.com/api/v5/repos/waiting/TubeSavely-Backend/contents/.github","html_url":"https://gitee.com/waiting/TubeSavely-Backend/blob/master/.github","download_url":"https://gitee
+== https://gitee.com/waiting/TubeSavely-Backend/raw/master/README.md 200 14818
+    <div align="center">  <img src="https://raw.githubusercontent.com/Pixmori/TubeSavely/dev/assets/images/ic_logo.png" width="96" alt="TubeSavely Logo"/>  # TubeSavely-Backend  **The official TubeSavely backend for multi-platform media extraction, download orchestration, and processing, built with Pyth
+== https://gitee.com/waiting/TubeSavely-Backend/raw/master/.env 404 47
+    [session-c44666ae] Repository or file not found
+=== repo search
+== paypal 400 49
+    {"messages":["sort does not have a valid value"]}
+== 跨境 400 49
+    {"messages":["sort does not have a valid value"]}
+== 独立站 400 49
+    {"messages":["sort does not have a valid value"]}
+== 收款 400 49
+    {"messages":["sort does not have a valid value"]}
+== shopify 400 49
+    {"messages":["sort does not have a valid value"]}
