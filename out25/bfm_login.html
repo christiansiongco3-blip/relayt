@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <title>Login</title>
+    <meta property="LOCALE" content="en" />
+    <meta property="VDC" content="VDC_KR" />
+    <meta property="DEPLOY_ENV" content="PROD" />
+    <meta property="BASE_URL" content="https://trans-bfm.coupang.com" />
+    <meta property="REDIRECT_URL" />
+  </head>
+  <body>
+    <script>
+      try {
+        const links = {"keycloak":"\/oauth2\/authorization\/keycloak","handyman":"\/oauth2\/authorization\/handyman","okta":"\/oauth2\/authorization\/okta"};
+
+        const url = new URL("https:\/\/trans-bfm.coupang.com" + "");
+        const loginType = url.searchParams.get("loginType");
+
+        if (links.hasOwnProperty(loginType)) {
+          window.location.replace(links[loginType]);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    </script>
+  </body>
+</html>

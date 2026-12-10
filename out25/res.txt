@@ -1,0 +1,37 @@
+go-cms.coupang.com /cms-web-api/actuator/env -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /cms-web-api/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /cms-web-api/ -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/v1/cms/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /v1/cms/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /bfm/actuator/env -> 404 2325 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /bfm/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/actuator/health/liveness -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/health/liveness -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/ping -> 404 2325 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/version -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/status -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/actuator -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/env -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/config -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/info -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+go-cms.coupang.com /api/metrics -> 403 389 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>Access Den
+go-cms.coupang.com /api/docs -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
+trans-bfm.coupang.com /cms-web-api/actuator/env -> 302 0 :: 
+trans-bfm.coupang.com /cms-web-api/health -> 302 0 :: 
+trans-bfm.coupang.com /cms-web-api/ -> 302 0 :: 
+trans-bfm.coupang.com /api/v1/cms/health -> 302 0 :: 
+trans-bfm.coupang.com /v1/cms/health -> 302 0 :: 
+trans-bfm.coupang.com /bfm/actuator/env -> 302 0 :: 
+trans-bfm.coupang.com /bfm/health -> 302 0 :: 
+trans-bfm.coupang.com /api/actuator/health/liveness -> 302 0 :: 
+trans-bfm.coupang.com /api/health/liveness -> 302 0 :: 
+trans-bfm.coupang.com /api/ping -> 302 0 :: 
+trans-bfm.coupang.com /api/version -> 302 0 :: 
+trans-bfm.coupang.com /api/status -> 302 0 :: 
+trans-bfm.coupang.com /api/actuator -> 302 0 :: 
+trans-bfm.coupang.com /api/env -> 302 0 :: 
+trans-bfm.coupang.com /api/config -> 302 0 :: 
+trans-bfm.coupang.com /api/info -> 302 0 :: 
+trans-bfm.coupang.com /api/metrics -> 403 392 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>Access Den
+trans-bfm.coupang.com /api/docs -> 302 0 :: 
+end
