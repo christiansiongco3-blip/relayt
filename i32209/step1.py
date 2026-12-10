@@ -23,19 +23,34 @@ def fields(txt):
         n=re.search(r'name="([^"]+)"',t); v=re.search(r'value="([^"]*)"',t)
         if n: d[n.group(1)]=v.group(1) if v else ''
     return d
+UAS=[UA,'Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36','Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1']
 def get_signin():
+    global UA
     st,t='',''
-    for att in range(6):
-        st,t=go(U,None,{'Accept':'text/html,application/xhtml+xml'})
+    for att in range(10):
+        ua=UAS[att%len(UAS)]; UA=ua
+        h={'User-Agent':ua,'Accept':'text/html,application/xhtml+xml','Accept-Language':'en-US,en;q=0.9'}
+        def g(url,data=None):
+            hh=dict(h)
+            if data is not None:
+                hh['Content-Type']='application/x-www-form-urlencoded'; hh['Referer']=U
+                data=urllib.parse.urlencode(data).encode()
+            req=urllib.request.Request(url,data=data,headers=hh,method='POST' if data is not None else 'GET')
+            try:
+                with op.open(req,timeout=45) as f: return f.status,f.read().decode(errors='replace')
+            except urllib.error.HTTPError as e: return e.code,e.read().decode(errors='replace',mode='replace') if False else e.read().decode(errors='replace')
+            except Exception as e: return 0,str(e)
+        st,t=g(U)
         if 'login_email' in t: return st,t
         if 'adsddtoken' in t:
-            f=fields(t); st,t=go('https://www.paypal.com/signin?adsddcaptcha=1',f,{'Referer':U,'Accept':'text/html,application/xhtml+xml'})
+            f=fields(t); st,t=g('https://www.paypal.com/signin?adsddcaptcha=1',f)
             if 'login_email' in t: return st,t
+        print('DDATT',att,st,'login_email' in t,'adsdd' in t,flush=True)
         try:
             j=json.loads(t)
-            if isinstance(j,dict) and j.get('url'): go(j['url']); continue
+            if isinstance(j,dict) and j.get('url'): time.sleep(2); continue
         except Exception: pass
-        time.sleep(1)
+        time.sleep(2)
     return st,t
 def post_step(data):
     st,r='',''

@@ -1,7 +1,5 @@
 name: i32209win
 on:
-  push:
-    branches: ['i32209']
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
