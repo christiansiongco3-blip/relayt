@@ -1,0 +1,28 @@
+CTX ver=da75d0bdea6dde3898df"></script>
+<script id="wp-hooks-js" src="https://www.jewelenvy.ca/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://www.jewelenvy.ca/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://www.jewelenvy.ca/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.1.7"></script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/www.jewelenvy.ca\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    },
+    "cached": 1
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="https://www.jewelenvy.ca/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.1.7"></script>
+<script id="wc-ppcp-sdk-v6-boot-js-extra">
+var wc_ppcp_sdk_v6 = {"sdk_url":"https://www.paypal.com/web-sdk/v6/core","page_context":"cart","buttons_enabled":"1","currency":"CAD","amount":"","buyer_country":"CA","test_buyer_country":"","merchant_country":"CA","locale":"en-US","bn_code":"Woo_PPCP","vaulting_enabled":"","final_review":"1","pay_now_contexts":["checkout","pay-now"],"is_free_trial_cart":"","cart_needs_vaulting":"","has_subscriptions":"","verification_method":"NO_3D_SECURE","user":{"is_logged":false},"ajax":{"client_token":{"endpoint":"/?wc-ajax=ppc-sdk-v6-client-token"},"change_cart":{"endpoint":"/?wc-ajax=ppc-change-cart","nonce":"6db566cd71"},"simulate_cart":{"endpoint":"/?wc-ajax=ppc-sdk-v6-simulate-cart","nonce":"c5a689e295"},"wallet_shipping":{"en
+=======
+| :{"is_logged":false},"ajax":{"client_token":{"endpoint":"/?wc-ajax=ppc-sdk-v6-client-token"},"change_cart":{"e
+| dpoint":"/?wc-ajax=ppc-sdk-v6-client-token"},"change_cart":{"endpoint":"/?wc-ajax=ppc-change-cart","nonce":"6d
+=== post token ===
+{"success":true,"data":{"client_token":"eyJraWQiOiI2YWExMGU4NTcxYTg0YjBiODUzZWMzZDRkZjVkNWU5NiIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJpc3MiOiJodHRwczovL2FwaS5wYXlwYWwuY29tIiwiYXVkIjpbImh0dHBzOi8vYXBpLmJyYWludHJlZWdhdGV3YXkuY29tIiwiamV3ZWxlbnZ5LmNhIl0sInN1YiI6IlQ3UVU2OVk1RzJWVFkiLCJhY3IiOlsiY2xpZW50Il0sInNjb3BlIjpbIkJyYWludHJlZTpWYXVsdCJdLCJvcHRpb25zIjp7fSwiYXoiOiJkY2cxNS5zbGMiLCJleHRlcm5hbF9pZCI6WyJQYXlQYWw6VDdRVTY5WTVHMlZUWSIsIkJyYWludHJlZTp0dzh2bmRjODJmOXp5c2Q5Il0sImV4cCI6MTc5Njg5OTM1OCwiaWF0IjoxNzk2ODk4NDU4LCJqdGkiOiJVMkFBUFdlRDN1c01HWGsxZC1jZVhBQlVDOWVYWDV6ZGFFcmhLRTBjNGotM0pyVFluV3h6QThV
+END
+DONE
