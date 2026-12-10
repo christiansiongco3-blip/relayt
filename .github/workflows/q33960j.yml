@@ -1,0 +1,22 @@
+name: q33960j
+on:
+  push:
+    paths: ['q33960j.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash q33960j.sh || true
+      - if: always()
+        run: |
+          cp out.log "q33960j-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          cp paypage.html "q33960jpage-${GITHUB_RUN_ID}.html" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "q33960j-${GITHUB_RUN_ID}.log" "q33960jpage-${GITHUB_RUN_ID}.html" 2>/dev/null || true
+          git commit -m "q33960j ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 4; done || true
