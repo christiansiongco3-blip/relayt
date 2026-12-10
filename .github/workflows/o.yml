@@ -1,0 +1,45 @@
+name: o
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p outc
+          echo start > outc/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          H=(-H 'Content-Type: application/json' -H 'X-Requested-With: XMLHttpRequest' -H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'Accept: application/json')
+          p(){ lbl=$1; url=$2; ref=$3
+            code=$(curl -sS -m 18 -A "$UA" -X POST "${H[@]}" -H "Origin: $ref" -H "Referer: $ref/" -d '{"pgType":"CYBERSOURCE","merchantId":"COUPANG","serviceType":"COUPANG","currency":"KRW","amount":0}' -o "outc/$lbl.body" -D "outc/$lbl.hdr" -w '%{http_code} %{size_download}' "$url" 2>/dev/null || echo FAIL)
+            al=$(grep -i '^allow:' "outc/$lbl.hdr" 2>/dev/null|tr -d '\r')
+            sv=$(grep -i '^server:' "outc/$lbl.hdr" 2>/dev/null|tr -d '\r')
+            echo "P $lbl -> $code $al $sv" >> outc/log.txt
+          }
+          g(){ lbl=$1; url=$2
+            code=$(curl -sS -m 18 -A "$UA" -o "outc/$lbl.body" -D "outc/$lbl.hdr" -w '%{http_code} %{size_download}' "$url" 2>/dev/null || echo FAIL)
+            echo "G $lbl -> $code" >> outc/log.txt
+          }
+          for h in checkout.coupang.com cart.coupang.com rocketpay.coupang.com login.coupang.com member.tw.coupang.com checkout.tw.coupang.com loyalty.tw.coupang.com myself.tw.coupang.com; do
+            tag=$(echo $h|cut -d. -f1)
+            g "root_$h" "https://$h/"
+            p "tok_$h" "https://$h/api/coupay/auth-temporary-token" "https://$h"
+            p "mv_$h" "https://$h/api/v1/payment/unified/merchant-validation" "https://$h"
+            g "meth_$h" "https://$h/api/v1/payment/unified/methods"
+            g "rsa_$h" "https://$h/api/rsa/public-key"
+          done
+          # rocketpay specific
+          for u in /rocketpay/ /rocketpay/operationTerms/coupangPcFooter /api /api/v1 /rocketpay/api/v1/payment/unified/methods; do
+            g "rp_$(echo $u|tr '/' '_')" "https://rocketpay.coupang.com$u"
+          done
+          # body previews
+          for f in outc/tok_*.body outc/mv_*.body outc/root_*.body; do echo "== $f"; head -c 90 "$f"; echo; done >> outc/log.txt 2>/dev/null
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probec ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
