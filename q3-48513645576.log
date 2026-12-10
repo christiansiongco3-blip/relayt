@@ -1,0 +1,563 @@
+
+### FILE bluesman/wembli-website lib/wembli/paypal.js len 3753
+   | 'X-PAYPAL-SECURITY-USERID'      : 'tom_api1.wembli.com',
+   | 'X-PAYPAL-SECURITY-PASSWORD'    : 'AFZA4EWYCF53P7W8',
+   | 'X-PAYPAL-SECURITY-SIGNATURE'   : 'AFcWxV21C7fd0v3bYYYRCpSSRl31AK0GAY8LboD4gv2r0uqIjQVQp.Gt',
+   | "X-PAYPAL-APPLICATION-ID"       : 'APP-19R67754B03489355'
+   | 'X-PAYPAL-SECURITY-USERID'      : 'tom_1335745142_biz_api1.wembli.com',
+   | 'X-PAYPAL-SECURITY-PASSWORD'    : '1335745175',
+   | 'X-PAYPAL-SECURITY-SIGNATURE'   : 'AiPC9BjkCyDFQXbSkoZcgqH3hpacA-YI8WxKPtNEsIK87tcyyvdJQEkB',
+   | "X-PAYPAL-APPLICATION-ID"       : 'APP-80W284485P519543T'
+   | var applicationId   = headers['X-PAYPAL-APPLICATION-ID'];
+  U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P ['1335745175', 'AFZA4EWYCF53P7W8'] S ['AFcWxV21C7fd', 'AiPC9BjkCyDF'] A ['APP-19R67754B03489355']
+  BAL tom_1335745142_biz_api1.wembli.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a16Z&CORRELATIONID=118ee476a01a4&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL tom_1335745142_biz_api1.wembli.com AiPC9BjkCy -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a16Z&CORRELATIONID=e7a58c4fa59e8&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL tom_api1.wembli.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a16Z&CORRELATIONID=10c0a43896573&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL tom_api1.wembli.com AiPC9BjkCy -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a17Z&CORRELATIONID=908c47ba81502&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE bluesman/secondstil lib/paypal.js len 3753
+   | 'X-PAYPAL-SECURITY-USERID'      : 'tom_api1.wembli.com',
+   | 'X-PAYPAL-SECURITY-PASSWORD'    : 'AFZA4EWYCF53P7W8',
+   | 'X-PAYPAL-SECURITY-SIGNATURE'   : 'AFcWxV21C7fd0v3bYYYRCpSSRl31AK0GAY8LboD4gv2r0uqIjQVQp.Gt',
+   | "X-PAYPAL-APPLICATION-ID"       : 'APP-19R67754B03489355'
+   | 'X-PAYPAL-SECURITY-USERID'      : 'tom_1335745142_biz_api1.wembli.com',
+   | 'X-PAYPAL-SECURITY-PASSWORD'    : '1335745175',
+   | 'X-PAYPAL-SECURITY-SIGNATURE'   : 'AiPC9BjkCyDFQXbSkoZcgqH3hpacA-YI8WxKPtNEsIK87tcyyvdJQEkB',
+   | "X-PAYPAL-APPLICATION-ID"       : 'APP-80W284485P519543T'
+   | var applicationId   = headers['X-PAYPAL-APPLICATION-ID'];
+  U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P ['1335745175', 'AFZA4EWYCF53P7W8'] S ['AFcWxV21C7fd', 'AiPC9BjkCyDF'] A ['APP-19R67754B03489355']
+  BAL tom_1335745142_biz_api1.wembli.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a17Z&CORRELATIONID=d35d1301b1a3d&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL tom_1335745142_biz_api1.wembli.com AiPC9BjkCy -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a17Z&CORRELATIONID=a4c18fa64c918&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL tom_api1.wembli.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a17Z&CORRELATIONID=4bc06491a2132&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL tom_api1.wembli.com AiPC9BjkCy -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a17Z&CORRELATIONID=d0c7509bc275c&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE JosephCarrington/vinsource mu-plugins/pm-paypal.php len 9518
+   | 'api_username' => 'joe_api1.vinsourceonline.com',
+   | 'api_password' => '1386196412',
+   | 'api_signature' => 'AMrrXcTNzBdED44nEtAn8ZAoEyAqA70LUvwYDfdj2E1DLxsfILdV.pWc',
+   | 'api_app_id' => 'APP-80W284485P519543T'
+   | 'api_username' => 'andrew_api1.vinsourceonline.com',
+   | 'api_password' => '36AHC63HZHQM7CGH',
+   | 'api_signature' => 'AoMbFTZjKYXM8pKp9fqDsF0bVSbTAGh4ugFT0F0.KiC7FmddxckHKWMk',
+   | 'api_app_id' => 'APP-8HM47177SA392642D'
+   | "X-PAYPAL-SECURITY-USERID: " . $this->paypal_config['api_username'],
+   | "X-PAYPAL-SECURITY-PASSWORD: " . $this->paypal_config['api_password'],
+   | "X-PAYPAL-SECURITY-SIGNATURE: " . $this->paypal_config['api_signature'],
+   | "X-PAYPAL-APPLICATION-ID: " . $this->paypal_config['api_app_id'],
+   | 'email' => $receiver->WP_User->user_email
+   | if(is_user_logged_in())
+   | $debug_data['sender'] = wp_get_current_user();
+   | 'email' => $receiver->WP_User->user_email,
+   | 'email' => $receiver->WP_User->user_email
+   | $debug_data['sender'] = wp_get_current_user();
+   | 'email' => $split_handler->secondary_receiver->user_email
+   | * Handles sending the user to PayPal to complete a payment
+   | function sendUserToPayPal()
+   | // Right now just gets the first user. TODO: Get paypal user
+   | $winery_users = get_users(array(
+   | if(count($winery_users) == 0)
+   | throw new Exception("Winery has no users associated with it.");
+   | return pm_get_paypal_address($winery_users[0]->ID);
+   | * Gets the user's email from WP
+   | function pm_get_paypal_address($user_id)
+   | $user = get_userdata($user_id);
+   | return $user->user_email;
+  U ['andrew_api1.vinsourceonline.com', 'joe_api1.vinsourceonline.com'] P [] S ['AMrrXcTNzBdE', 'AoMbFTZjKYXM'] A ['APP-8HM47177SA392642D']
+  BAL andrew_api1.vinsourceonline.com AMrrXcTNzB -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a18Z&CORRELATIONID=6c0c0d141c8b4&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL andrew_api1.vinsourceonline.com AoMbFTZjKY -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a18Z&CORRELATIONID=fa358d9ddecb7&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL joe_api1.vinsourceonline.com AMrrXcTNzB -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a18Z&CORRELATIONID=484d2ed08af2b&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL joe_api1.vinsourceonline.com AoMbFTZjKY -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a18Z&CORRELATIONID=f8a257bd4c611&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE seeds-of-diversity/seedsx obsolete/seedliving_orig/lib/paypalplatform.php len 18551
+   | // Replace <API_USERNAME> with your API Username
+   | // Replace <API_PASSWORD> with your API Password
+   | // Replace <API_SIGNATURE> with your Signature
+   | //$API_UserName = "mieka_api1.jumpci.com";
+   | //$API_Password = "KLE23JWS47UW8B5W";
+   | //$API_Signature = "AHBj96XPvBqvVuWAGbdfIBb16PWdAPQWsK-6RbU55TG-FKtQcp-fyN6S";
+   | //$API_AppID = "APP-4UM40760X5116022W";
+   | $API_UserName = "mail_api1.seeds.ca";
+   | $API_Password = "SUABBYQHDK62TD6M";
+   | $API_Signature = "AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o";
+   | $API_AppID = "APP-0DG25441D42344257";
+   | * hash_call: Function to perform the API call to PayPal using API signature
+   | global $API_Endpoint, $API_UserName, $API_Password, $API_Signature, $API_AppID;
+   | 'X-PAYPAL-SECURITY-USERID: ' . $API_UserName,
+   | 'X-PAYPAL-SECURITY-PASSWORD: ' .$API_Password,
+   | 'X-PAYPAL-SECURITY-SIGNATURE: ' . $API_Signature,
+   | 'X-PAYPAL-APPLICATION-ID: ' . $API_AppID
+  U ['mail_api1.seeds.ca', 'mieka_api1.jumpci.com'] P [] S ['AFcWxV21C7fd', 'AHBj96XPvBqv'] A ['APP-0DG25441D42344257', 'APP-4UM40760X5116022W']
+  BAL mail_api1.seeds.ca AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a18Z&CORRELATIONID=4bf79154d8bd0&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mail_api1.seeds.ca AHBj96XPvB -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a18Z&CORRELATIONID=9bcfdd0eba1e1&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mieka_api1.jumpci.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a19Z&CORRELATIONID=d008cc0800264&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mieka_api1.jumpci.com AHBj96XPvB -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a19Z&CORRELATIONID=1cad6d67ad57a&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mail_api1.seeds.ca AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a19Z&CORRELATIONID=646e6b385285d&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mail_api1.seeds.ca AHBj96XPvB -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a19Z&CORRELATIONID=c425c22497474&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mieka_api1.jumpci.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a19Z&CORRELATIONID=54d0ca95fc1db&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mieka_api1.jumpci.com AHBj96XPvB -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a20Z&CORRELATIONID=1813f43eccdfb&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE seeds-of-diversity/seedsx obsolete/seedliving_sod/lib/paypalplatform.php len 18510
+   | // Replace <API_USERNAME> with your API Username
+   | // Replace <API_PASSWORD> with your API Password
+   | // Replace <API_SIGNATURE> with your Signature
+   | $API_UserName = "mail_api1.seeds.ca";
+   | $API_Password = "SUABBYQHDK62TD6M";
+   | $API_Signature = "AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o";
+   | $API_AppID = "APP-0DG25441D42344257";
+   | $API_UserName = "sandbox_app_api1.seeds.ca";
+   | $API_Password = "1368634570";
+   | $API_Signature = "AyiVaks0elqn2FrChgZT8yo3b37jAlEX80RJFmAq4vAAqq9MsqpHxtD3";
+   | $API_AppID = "APP-80W284485P519543T";
+   | * hash_call: Function to perform the API call to PayPal using API signature
+   | global $API_Endpoint, $API_UserName, $API_Password, $API_Signature, $API_AppID;
+   | 'X-PAYPAL-SECURITY-USERID: ' . $API_UserName,
+   | 'X-PAYPAL-SECURITY-PASSWORD: ' .$API_Password,
+   | 'X-PAYPAL-SECURITY-SIGNATURE: ' . $API_Signature,
+   | 'X-PAYPAL-APPLICATION-ID: ' . $API_AppID
+  U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P [] S ['AFcWxV21C7fd', 'AyiVaks0elqn'] A ['APP-0DG25441D42344257']
+  BAL mail_api1.seeds.ca AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a20Z&CORRELATIONID=2ca3e09f936cf&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mail_api1.seeds.ca AyiVaks0el -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a20Z&CORRELATIONID=01f35d86ed844&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL sandbox_app_api1.seeds.ca AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a20Z&CORRELATIONID=dd560915f1436&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL sandbox_app_api1.seeds.ca AyiVaks0el -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a20Z&CORRELATIONID=940a73533d306&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE seeds-of-diversity/seedsx obsolete/seeds.ca/seedliving/lib/paypalplatform.php len 18510
+   | // Replace <API_USERNAME> with your API Username
+   | // Replace <API_PASSWORD> with your API Password
+   | // Replace <API_SIGNATURE> with your Signature
+   | $API_UserName = "mail_api1.seeds.ca";
+   | $API_Password = "SUABBYQHDK62TD6M";
+   | $API_Signature = "AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o";
+   | $API_AppID = "APP-0DG25441D42344257";
+   | $API_UserName = "sandbox_app_api1.seeds.ca";
+   | $API_Password = "1368634570";
+   | $API_Signature = "AyiVaks0elqn2FrChgZT8yo3b37jAlEX80RJFmAq4vAAqq9MsqpHxtD3";
+   | $API_AppID = "APP-80W284485P519543T";
+   | * hash_call: Function to perform the API call to PayPal using API signature
+   | global $API_Endpoint, $API_UserName, $API_Password, $API_Signature, $API_AppID;
+   | 'X-PAYPAL-SECURITY-USERID: ' . $API_UserName,
+   | 'X-PAYPAL-SECURITY-PASSWORD: ' .$API_Password,
+   | 'X-PAYPAL-SECURITY-SIGNATURE: ' . $API_Signature,
+   | 'X-PAYPAL-APPLICATION-ID: ' . $API_AppID
+  U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P [] S ['AFcWxV21C7fd', 'AyiVaks0elqn'] A ['APP-0DG25441D42344257']
+  BAL mail_api1.seeds.ca AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a21Z&CORRELATIONID=631de4e5eff85&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL mail_api1.seeds.ca AyiVaks0el -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a21Z&CORRELATIONID=65ef2c728bd6e&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL sandbox_app_api1.seeds.ca AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a21Z&CORRELATIONID=ef3369b55d379&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL sandbox_app_api1.seeds.ca AyiVaks0el -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a21Z&CORRELATIONID=f19ad65f51ee7&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE zoopcommerce/commerce-payment-module config/module.config.php len 2921
+   | 'acct1.UserName' => 'paypal_api1.completepurchase.com',
+   | 'acct1.Password' => 'YKXU2YBEZLZ29QS5',
+   | 'acct1.Signature' => 'ABqcw6xTAKvmsdu-80HQn8X9G2EGA28NksV.zNJQpAMWEgjekSNdsE6.',
+   | 'acct1.AppId' => 'APP-28903957F1859293N',
+   | 'username' => '',
+   | 'password' => '',
+  U ['paypal_api1.completepurchase.com'] P [] S ['ABqcw6xTAKvm'] A ['APP-28903957F1859293N']
+  BAL paypal_api1.completepurchase.com ABqcw6xTAK -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a21Z&CORRELATIONID=8f0c2bc5218ed&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE GageBachik/soldfy app/routes/pay.js len 4312
+   | applicationId: 'APP-21S092056P239643G',
+   | username:  'gbachik_api1.gmail.com',
+   | password:  'ZL3L2K7U5NJPYAP3',
+   | signature: 'AFcWxV21C7fd0v3bYYYRCpSSRl31A8z-7FjDfLT1FGelFZbbXwEGlJTZ'
+   | user: 'soldfy@gmail.com',
+   | pass: 'lolsauce123'
+   | //triggers when the user cancel the payflow
+   | //triggers when the user completes the payflow successfull
+  U ['gbachik_api1.gmail.com'] P [] S ['AFcWxV21C7fd'] A ['APP-21S092056P239643G']
+  BAL gbachik_api1.gmail.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a22Z&CORRELATIONID=9a2bb4a808779&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/paypal_connect.yml len 2461
+   | X-Paypal-Security-Userid:
+   | X-Paypal-Security-Password:
+   | X-Paypal-Application-Id:
+   | - APP-8V434817UH486471B
+   | X-Paypal-Security-Signature:
+   | User-Agent:
+   | - application/json;charset=UTF-8
+   | string: '{"responseEnvelope":{"timestamp":"2015-02-10T12:24:12.486-08:00","ack":"Failure","correlationId":"dc19cb5e9e7a4","build":"2210301"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain
+   | X-PAYPAL-APPLICATION-ID header contains an invalid value","parameter":["X-PAYPAL-APPLICATION-ID"]}]}'
+  U ['paypal_api1.upandsell.me'] P [] S [] A ['APP-8V434817UH486471B']
+
+### FILE tinypay/adaptive_paypal_api config/paypal.php len 1921
+   | 'security_userid' => 'xxx_biz_api1.example.com',
+   | 'security_password' => '1234567890',
+   | 'security_signature' => 'ABCDEFGHIJKLMNOPQRST.ABCDEF-ABCDEFGHIJKLMNOPQRSTUVW.Hl-B',
+   | 'application_id' => 'APP-3E522411WF908144L',
+   | 'security_userid' => 'xxx_biz_api1.example.com',
+   | 'security_password' => '1234567890',
+   | 'security_signature' => 'ABCDEFGHIJKLMNOPQRST.ABCDEF-ABCDEFGHIJKLMNOPQRSTUVW.Hl-B',
+   | 'application_id' => 'APP-3E522411WF908144L',
+  U ['xxx_biz_api1.example.com'] P [] S ['ABCDEFGHIJKL'] A ['APP-3E522411WF908144L']
+  BAL xxx_biz_api1.example.com ABCDEFGHIJ -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a22Z&CORRELATIONID=891177ac8a707&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE btshrewsbury/schooldU payment/samples/web/AdaptivePayments/PayReceipt.php len 4543
+   | This file is called after the user clicks on a button during
+   | user logs in to their PayPal account.
+   | $payRequest->clientDetails->applicationId ="APP-1JE4291016473214C";
+  U [] P [] S [] A ['APP-1JE4291016473214C']
+
+### FILE wp-premium/ignitiondeck-crowdfunding ignitiondeck.php len 66674
+   | api_username VARCHAR( 100 ) NOT NULL,
+   | api_password VARCHAR( 100 ) NOT NULL,
+   | api_signature VARCHAR( 200 ) NOT NULL,
+   | $app_id = "APP-80W284485P519543T";
+   | define('API_USERNAME', $adaptive_pay_settings->api_username);
+   | define('API_PASSWORD', $adaptive_pay_settings->api_password);
+   | define('API_SIGNATURE', $adaptive_pay_settings->api_signature);
+   | define('X_PAYPAL_APPLICATION_ID', $app_id);
+   | $payRequest->clientDetails->applicationId = $app_id;		//"APP-1JE4291016473214C";
+   | $app_id = "APP-80W284485P519543T";
+   | define('API_USERNAME', $adaptive_pay_settings->api_username);
+   | define('API_PASSWORD', $adaptive_pay_settings->api_password);
+   | define('API_SIGNATURE', $adaptive_pay_settings->api_signature);
+   | define('X_PAYPAL_APPLICATION_ID', $app_id);
+   | $preauth->clientDetails->applicationId = $app_id;
+   | $header .= "Content-Type: application/x-www-form-urlencoded\r\n";
+   | // subscribe user to mailchimp
+  U [] P [] S [] A ['APP-1JE4291016473214C']
+
+### FILE rahul765/tensorflow-language-classification FileTypeData/Prog_Data_train/php/PaypalTest.php len 125668
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'X-PAYPAL-SECURITY-PASSWORD' => 'WX4WTU3S8MY44S7F',
+   | 'X-PAYPAL-SECURITY-SIGNATURE' => 'AFcWxV21C7fd0v3bYYYRCpSSRl31A7yDhhsPUU2XhtMoZXsWHFxu-RWy',
+   | 'X-PAYPAL-APPLICATION-ID' => 'APP-80W284485P519543T',
+   | 'X-PAYPAL-SECURITY-USERID' => 'jb-us-seller_api1.paypal.com'
+   | 'subdomain' => 'Application',
+   | 'category' => 'Application',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'X-PAYPAL-SECURITY-PASSWORD' => 'WX4WTU3S8MY44S7F',
+   | 'X-PAYPAL-SECURITY-SIGNATURE' => 'AFcWxV21C7fd0v3bYYYRCpSSRl31A7yDhhsPUU2XhtMoZXsWHFxu-RWy',
+   | 'X-PAYPAL-APPLICATION-ID' => 'APP-80W284485P519543T',
+   | 'X-PAYPAL-SECURITY-USERID' => 'jb-us-seller_api1.paypal.com'
+   | 'userInfo' => array(
+   | 'lastName' => 'User',
+   | 'userInfo' => array(
+   | 'lastName' => 'User',
+   | * Tests that a PaypalException is thrown when error 10501 is returned and correct redirect url is passed as exception message.
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | $mockResponse = 'TOKEN=EC%2d482053995J417352W&CHECKOUTSTATUS=PaymentActionNotInitiated&TIMESTAMP=2013%2d07%2d05T11%3a16%3a32Z&CORRELATIONID=d817ecf2ba811&ACK=Success&VERSION=104%2e0&BUILD=6680107&EMAI
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | * Tests that a PaypalRedirectException is thrown when error 10486 is returned and correct redirect url is passed as exception message.
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'description' => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'PAYMENTREQUEST_0_DESC' => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown prin
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | $mockResponse = 'TOKEN=EC%2d482053995J417352W&CHECKOUTSTATUS=PaymentActionNotInitiated&TIMESTAMP=2013%2d07%2d05T11%3a16%3a32Z&CORRELATIONID=d817ecf2ba811&ACK=Success&VERSION=104%2e0&BUILD=6680107&EMAI
+   | 'LASTNAME' => 'User',
+   | 'SHIPTONAME' => 'Test User',
+   | 'L_NAME1' => 'Red trousers',
+   | 'PAYMENTREQUEST_0_SHIPTONAME' => 'Test User',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | $mockResponse = 'TOKEN=EC%2d482053995J417352W&CHECKOUTSTATUS=PaymentActionNotInitiated&TIMESTAMP=2013%2d07%2d05T11%3a16%3a32Z&CORRELATIONID=d817ecf2ba811&ACK=SuccessWithWarning&VERSION=104%2e0&BUILD=6
+   | 'LASTNAME' => 'User',
+   | 'SHIPTONAME' => 'Test User',
+   | 'L_NAME1' => 'Red trousers',
+   | 'PAYMENTREQUEST_0_SHIPTONAME' => 'Test User',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'name' => 'Red trousers',
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'L_PAYMENTREQUEST_0_NAME1' => 'Red trousers',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | $expected = 'You must pass a valid order array';
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'USER' => 'foo',
+   | 'PWD' => 'bar',
+   | 'SIGNATURE' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'app_id' => 'APP-80W284485P519543T',
+   | 'Content-Type' => 'application/json',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'app_id' => 'APP-80W284485P519543T',
+   | 'Content-Type' => 'application/json',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | $HttpSocketResponse->body = '{"scope":"openid https:\/\/api.paypal.com\/v1\/payments\/.* https:\/\/api.paypal.com\/v1\/developer\/.* https:\/\/api.paypal.com\/v1\/vault\/credit-card\/.* https:\/\/api.
+   | 'app_id' => 'APP-80W284485P519543T',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | $HttpSocketResponse->body = '{"scope":"openid https:\/\/api.paypal.com\/v1\/payments\/.* https:\/\/api.paypal.com\/v1\/developer\/.* https:\/\/api.paypal.com\/v1\/vault\/credit-card\/.* https:\/\/api.
+   | 'app_id' => 'APP-80W284485P519543T',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar'
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'app_id' => 'APP-7KR335967N254033H',
+   | // Our transaction, we'll build this from the users data
+   | 'Content-Type' => 'application/json',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'app_id' => 'APP-7KR335967N254033H',
+   | // Our transaction, we'll build this from the users data
+   | 'Content-Type' => 'application/json',
+   | 'nvpUsername' => 'foo',
+   | 'nvpPassword' => 'bar',
+   | 'nvpSignature' => 'foobar',
+   | 'app_id' => 'APP-7KR335967N254033H',
+   | // Our transaction, we'll build this from the users data
+   | 'Content-Type' => 'application/json',
+  U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S ['AFcWxV21C7fd', 'ASPu1-BDs2U3', 'ASPu1-BDs2U3'] A ['APP-7KR335967N254033H']
+  BAL jb-us-seller_api1.paypal.com AFcWxV21C7 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a22Z&CORRELATIONID=45689fe9f327d&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL jb-us-seller_api1.paypal.com ASPu1-BDs2 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a23Z&CORRELATIONID=e4282026d7b53&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+  BAL jb-us-seller_api1.paypal.com ASPu1-BDs2 -> False TIMESTAMP=2026%2d12%2d10T09%3a21%3a23Z&CORRELATIONID=dce934b3af725&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTM
+
+### FILE jordoh/sdk-core-ruby DEV.md len 2625
+   | Add this line to your application's Gemfile:
+   | To generate configuration in Rails application:
+   | username: jb-us-seller_api1.paypal.com
+   | password: WX4WTU3S8MY44S7F
+   | signature: AFcWxV21C7fd0v3bYYYRCpSSRl31A7yDhhsPUU2XhtMoZXsWHFxu-RWy
+   | app_id: APP-80W284485P519543T
+   | # Get Userinfo
+   | userinfo = tokeninfo.userinfo
+   | puts userinfo.to_hash
+  U ['jb-us-seller_api1.paypal.com'] P [] S ['AFcWxV21C7fd'] A []
+
+### FILE urazovm/pipedeveloper app/models/paypal_gateway.rb len 5134
+   | :app_id    => "APP-80W284485P519543T",
+   | :username  => "jb-us-seller_api1.paypal.com",
+   | :password  => "WX4WTU3S8MY44S7F",
+   | :signature => "AFcWxV21C7fd0v3bYYYRCpSSRl31A7yDhhsPUU2XhtMoZXsWHFxu-RWy" )
+   | :username => "mark-facilitator_api1.transcendentconcepts.com",
+   | :password => "5ALXTL7EXBKXDM69",
+   | :signature => "AO08arYqjuLT0wvVXvTwZYR.4PI-AELRlSLGXvSxIXACuiq3RPk2I.nV"
+  U ['jb-us-seller_api1.paypal.com', 'mark-facilitator_api1.transcendentconcepts.com'] P [] S ['AFcWxV21C7fd', 'AO08arYqjuLT', 'Af0EUFLYeORF'] A []
+
+### FILE loomchild/bountyfunding conf/bountyfunding.ini.sample len 1770
+   | # Admin user identifier
+   | user_id = paypal-business_api1.bountyfunding.org
+   | password = PRTQUFRE33AADNHW
+   | signature = A381RCO10yoqbozM1Rmd.SSRX7XjATUXUDZoRv87AY83bFJiWXmwem0K
+   | application_id = APP-80W284485P519543T
+  U ['paypal-business_api1.bountyfunding.org'] P [] S ['A381RCO10yoq'] A []
+END
+DONE
