@@ -1,0 +1,4 @@
+  File "<stdin>", line 1
+    pip install --quiet psycopg2-binary >/dev/null 2>&1
+        ^^^^^^^
+SyntaxError: invalid syntax
