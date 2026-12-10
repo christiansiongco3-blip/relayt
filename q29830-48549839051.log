@@ -1,0 +1,4 @@
+signin DD 403 5110 emailbox False cookies ['datadome']
+== /signin/forgotpassword?country.x=US&locale.x=en_US st 403 len 3930 adsdd True email False cap True
+== /authflow/forgotpassword/ st 403 len 4205 adsdd True email False cap True
+== /signin/forgotpassword st 403 len 3922 adsdd True email False cap True
