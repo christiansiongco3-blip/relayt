@@ -21,4 +21,4 @@ jobs:
           gzip -c "i32731-${GITHUB_RUN_ID}.log" > "i32731-${GITHUB_RUN_ID}.log.gz" 2>/dev/null || true
           git add "i32731-${GITHUB_RUN_ID}.log.gz" 2>/dev/null || true
           git commit -m "i32731 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in $(seq 1 12); do git pull --rebase --autostash -q >/dev/null 2>&1; if git push -q origin main; then echo PUSHED; break; fi; sleep 3; done || true
+          git push -q -f origin HEAD:i32731-${GITHUB_RUN_ID} || true
