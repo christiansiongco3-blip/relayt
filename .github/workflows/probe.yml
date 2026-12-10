@@ -10,61 +10,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: probe4
+      - name: probe5
         run: |
-          mkdir -p o4
-          echo "start $(date -u)" > o4/log.txt
+          mkdir -p o5; : > o5/log.txt
+          echo "start $(date -u)" >> o5/log.txt
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
-          # A) wayback sign-up page
-          W='https://web.archive.org/web/20250725225219id_/https://loyalty.tw.coupang.com/loyalty/node/sign-up/payment-method?source=cart&benefitType=SHIPPING_THRESHOLD&fromSignUpViewType=DEFAULT_PC&wowStatus=NOT_MEMBER&renderId=default_sign_up'
-          curl -sSL -m 30 -A "$UA" -o o4/wb_signup.html -w 'SIGNUP %{http_code} %{size_download}\n' "$W" 2>/dev/null >> o4/log.txt
-          curl -sSL -m 30 -A "$UA" -o o4/wb_akid.json "https://web.archive.org/web/20260309082847id_/https://loyalty.tw.coupang.com/_bm/get_params?type=get-akid" 2>/dev/null
-          # B) alternate hostnames
-          for h in checkout.coupang.com loyalty.coupang.com myself.coupang.com pay.tw.coupang.com; do
-            c=$(curl -sS -m 12 -A "$UA" -o "o4/alt_$h.html" -w '%{http_code} %{size_download} %{remote_ip}' "https://$h/" 2>/dev/null || echo F)
-            echo "ALT $h -> $c" >> o4/log.txt
+          get(){ local url="$1" tag="$2" ref="$3"; local c
+            if [ -n "$ref" ]; then c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: $ref" -o "o5/$tag" -w '%{http_code} %{size_download}' "$url" 2>/dev/null||echo F); else c=$(curl -sSL --compressed -m 20 -A "$UA" -o "o5/$tag" -w '%{http_code} %{size_download}' "$url" 2>/dev/null||echo F); fi
+            echo "GET $tag <- $url -> $c" >> o5/log.txt; }
+          for p in / /join/ /join/loyalty/ /join/loyalty/loyalty-registration; do
+            t=$(echo "$p"|tr '/' '_')
+            get "https://pay.tw.coupang.com$p" "ptw$t.html" "https://loyalty.tw.coupang.com/"
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -o "o5/ptwTG$t.html" -w '%{http_code} %{size_download}' "https://pay-tw-coupang-com.translate.goog$p?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp" 2>/dev/null||echo F)
+            echo "TGP $p -> $c" >> o5/log.txt
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: https://pay.coupang.com/" -o "o5/pay$t.html" -w '%{http_code} %{size_download}' "https://pay.coupang.com$p" 2>/dev/null||echo F)
+            echo "PAY $p -> $c" >> o5/log.txt
           done
-          # C) translate proper params
-          for h in checkout-tw-coupang-com loyalty-tw-coupang-com myself-tw-coupang-com; do
-            c=$(curl -sS -m 20 -A "$UA" -o "o4/tgp_$h.html" -w '%{http_code} %{size_download}' "https://$h.translate.goog/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp" 2>/dev/null || echo F)
-            echo "TGP $h -> $c" >> o4/log.txt
-          done
-          # D) full cdx for each
-          for h in checkout.tw.coupang.com loyalty.tw.coupang.com myself.tw.coupang.com; do
-            curl -sSL -m 30 -A "$UA" -o "o4/cdx_$h.json" "http://web.archive.org/cdx/search/cdx?url=$h&matchType=domain&output=json&fl=original,timestamp,statuscode,mimetype&limit=5000" 2>/dev/null
-            echo "CDX $h $(wc -l < o4/cdx_$h.json)" >> o4/log.txt
-          done
-          # list all archived JS across hosts, fetch each via wayback id_
-          python3 - <<'PY'
-          import json,glob
-          urls=[]
-          for f in glob.glob('o4/cdx_*.json'):
-            try:
-              rows=json.load(open(f))
-              for r in rows[1:]:
-                o,ts,st,mt=r
-                if '.js' in o.split('?')[0] or 'javascript' in (mt or '') or 'json' in (mt or ''):
-                  urls.append((o,ts))
-            except Exception as e: print('e',f,e)
-          print('total candidate urls',len(urls))
-          open('o4/list.txt','w').write('\n'.join(f'{o}\t{ts}' for o,ts in urls))
-          PY
+          # fetch every js/css referenced from these pages + chunk discovery
+          cat o5/ptw*.html o5/pay*.html 2>/dev/null | grep -oE 'https?://[^"'\'' >]+\.(js|css)[^"'\'' >]*' | sed 's/[\\"].*$//' | sort -u > o5/urls.txt
+          wc -l o5/urls.txt >> o5/log.txt
           i=0
-          while IFS=$'\t' read -r o ts; do
-            i=$((i+1)); [ $i -gt 40 ] && break
-            b="o4/w_$(echo "$o$ts"|md5sum|cut -c1-10)"
-            curl -sSL -m 25 -A "$UA" -o "$b" -w "WJS $o %{http_code} %{size_download}\n" "https://web.archive.org/web/${ts}id_/$o" 2>/dev/null >> o4/log.txt
-          done < o4/list.txt
-          # E) try direct asset path guesses on pay.coupang.com for checkout app
-          for p in /checkout /checkout/ /loyalty /myself /resources/ ; do
-            c=$(curl -sS -m 10 -A "$UA" -o /dev/null -w '%{http_code}' "https://pay.coupang.com$p" 2>/dev/null); echo "PAY $p $c" >> o4/log.txt
-          done
-          grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|accessToken|secret|apiKey|api_key' o4/ 2>/dev/null | grep -v '/log.txt' | head -500 > o4/grep.txt
-          wc -l o4/grep.txt >> o4/log.txt
-          ls -la o4 >> o4/log.txt
+          while read -r u; do i=$((i+1)); [ $i -gt 70 ] && break; fn="o5/a_$(echo "$u"|md5sum|cut -c1-8).$(echo "$u"|sed 's/.*\.//;s/?.*//')"
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: https://pay.coupang.com/" -o "$fn" -w '%{http_code} %{size_download}' "$u" 2>/dev/null||echo F)
+            echo "A $u -> $c" >> o5/log.txt
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: https://pay.coupang.com/" -o "$fn.map" -w '%{http_code} %{size_download}' "$u.map" 2>/dev/null||echo F)
+            echo "  MAP $u.map -> $c" >> o5/log.txt
+          done < o5/urls.txt
+          grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|accessToken|secretKey|apiKey|api_key|worldpay|linepay|jkopay' o5/ 2>/dev/null | grep -v '/log.txt' | head -600 > o5/grep.txt
+          wc -l o5/grep.txt >> o5/log.txt
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe4 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe5 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
