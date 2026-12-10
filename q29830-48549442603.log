@@ -1,0 +1,10 @@
+GET1 403 5087 emailbox False
+POSTdd1 200 42240 emailbox True
+== sharpstudentdocuments@gmail.com st 200 len 24068 PW False CREATE True CAP True
+  head {"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","production":true,"isInlineUl":false,"isInjectedUl":false,"inlineUlSuffix":"","flowExecutionU
+== examsguide3@gmail.com st 200 len 4796 PW False CREATE False CAP True
+  head {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+== themanpappylove@gmail.com st 200 len 24783 PW False CREATE True CAP True
+  head {"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","production":true,"isInlineUl":false,"isInjectedUl":false,"inlineUlSuffix":"","flowExecutionU
+== 2@gmail.com st 200 len 4724 PW False CREATE False CAP True
+  head {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
