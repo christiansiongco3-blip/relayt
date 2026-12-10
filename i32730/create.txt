@@ -1,0 +1,1 @@
+POST data should be bytes, an iterable of bytes, or a file object. It cannot be of type str.

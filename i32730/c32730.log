@@ -1,0 +1,8 @@
+BAL 0 name 'OP' is not defined
+SIGNIN 200 True
+EMAILSTEP 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CREATE 0 POST data should be bytes, an iterable of bytes, or a file object. It cannot be of type str.
+TOK 0 
+PWD 200 {"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","production":true,"isInlineUl":false,"isInjectedUl":false,"inlineUlSuffix":"","flowExecutionUrl":"/signin","device":"mobile","isMobile":true,"i
+MYACC 403 6175 False False
