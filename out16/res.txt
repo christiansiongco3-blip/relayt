@@ -1,0 +1,10 @@
+== token with plain curl UA (no -A) ==
+TRY1 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY2 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY3 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY4 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY5 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY6 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY7 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+TRY8 :: <HTML><HEAD><TITLE>Access Denied</TITLE
+== paths ==
