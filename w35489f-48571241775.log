@@ -1,0 +1,69 @@
+### TW /auth/realms/trans/.well-known/openid-configuration False 403 456 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans/.well-known/openid-configuration True 403 456 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans/.well-known/openid-configuration True 200 6174 LOC None CT application/json;charset=UTF-8
+{"issuer":"https://xauth.tw.coupang.com/auth/realms/trans","authorization_endpoint":"https://xauth.tw.coupang.com/auth/r
+### TW /auth/realms/trans False 403 403 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans True 403 403 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans True 200 611 LOC None CT application/json
+{"realm":"trans","public_key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAko3vdNLRHoViAt1JSrOU9tLezOuLCulu+YtnfJQX72R+5
+### TW /auth/realms/seller/.well-known/openid-configuration False 403 457 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/seller/.well-known/openid-configuration True 403 457 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/seller/.well-known/openid-configuration True 200 6201 LOC None CT application/json;charset=UTF-8
+{"issuer":"https://xauth.tw.coupang.com/auth/realms/seller","authorization_endpoint":"https://xauth.tw.coupang.com/auth/
+### TW /auth/realms/trans/protocol/openid-connect/token False 403 449 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans/protocol/openid-connect/token True 403 449 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans/protocol/openid-connect/token True 405 3819 LOC None CT text/html;charset=utf-8
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd
+### TW /auth/realms/trans/protocol/openid-connect/auth?client_id=parcel_app&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.tw.coupang.com%2Flogin%2Foauth2%2Fcode%2Fkeycloak False 403 453 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans/protocol/openid-connect/auth?client_id=parcel_app&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.tw.coupang.com%2Flogin%2Foauth2%2Fcode%2Fkeycloak True 403 453 LOC None CT text/html
+<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "ht
+### TW /auth/realms/trans/protocol/openid-connect/auth?client_id=parcel_app&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.tw.coupang.com%2Flogin%2Foauth2%2Fcode%2Fkeycloak True 200 9709 LOC None CT text/html;charset=utf-8
+  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.d
+### G https://trans-bfm.coupang.com/ 404 50 LOC None CT application/json; charset=utf-8
+{"code":"FAIL","message":"Cannot GET /","info":{}}
+### G https://trans-bfm.coupang.com/login 200 973 LOC None CT None
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmlns="http://www.w3.org/1999/xhtml">   <head>     <title>Login<
+### G https://trans-bfm.coupang.com/api/actuator/health 302 0 LOC /login CT None
+
+### G https://trans-bfm.coupang.com/oauth2/authorization/keycloak 302 0 LOC https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&state=td7PARDRzL78vjxiwwJVZAyxKdUf-WDuGZokWoa7AKU%3D&redirect_uri=https://trans-bfm.coupang.com/login/oauth2/code/keycloak&nonce=vbVBGR0V4PE9yFoC-9enlc_fDg48FPemVcZv6tIkLvA CT None
+
+### G https://tms-api.coupang.com/ 302 0 LOC /login CT None
+
+### G https://tms-api.coupang.com/login 200 811 LOC None CT None
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmlns="http://www.w3.org/1999/xhtml"> <head>   <title>Login</tit
+### G https://tms-api.coupang.com/api/actuator/health 401 0 LOC None CT None
+
+### G https://tms-api.coupang.com/oauth2/authorization/keycloak 302 0 LOC https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&state=MM9kssMrxKFFZ93Lp0HCXVktLopU4vy99nHdHH_4aTQ%3D&redirect_uri=https://tms-api.coupang.com/login/oauth2/code/keycloak&nonce=nhqtspq7Mfv1cvDpeOz6kModeq9qUSKGIMrzMYTPcLk CT None
+
+### G https://trans-bfm.coupangdev.com/ 0 29 LOC None CT None
+ERR:<urlopen error timed out>
+### G https://trans-bfm.coupangdev.com/login 0 29 LOC None CT None
+ERR:<urlopen error timed out>
+### G https://trans-bfm.coupangdev.com/api/actuator/health 0 29 LOC None CT None
+ERR:<urlopen error timed out>
+### G https://trans-bfm.coupangdev.com/oauth2/authorization/keycloak 0 29 LOC None CT None
+ERR:<urlopen error timed out>
+REGLOG https://trans-bfm.coupang.com/login/oauth2/code/keycloak 400 2209 TITLE trans에 로그인
+REGSNIP  trans에 로그인 trans 죄송합니다... 등록할 수 없습니다. 
+REGLINK []
+REGLOG https://tms-api.coupang.com/login/oauth2/code/keycloak 400 2209 TITLE trans에 로그인
+REGSNIP  trans에 로그인 trans 죄송합니다... 등록할 수 없습니다. 
+REGLINK []
+REGLOG https://trans-bfm.tw.coupang.com/login/oauth2/code/keycloak 400 2209 TITLE trans에 로그인
+REGSNIP  trans에 로그인 trans 죄송합니다... 등록할 수 없습니다. 
+REGLINK []
+OKTAK registrationEnabledForSignInWidget nf53ssX6ya1Rk97dmZascuS3FMkj0rVCk4fc8mNb7hNoW.gX5zG6UyFt\x2D8lKeA9iOKgw\x22,\x22registrationEnabledForSignInWidget\x22\x3Afalse,\x22useSiwGen3\x22\x3Afalse,\x22sdkBaseURL\x22\x3A\x22https\x3A\x2F\x2Fo
+OKTAK registrationEnabled nf53ssX6ya1Rk97dmZascuS3FMkj0rVCk4fc8mNb7hNoW.gX5zG6UyFt\x2D8lKeA9iOKgw\x22,\x22registrationEnabledForSignInWidget\x22\x3Afalse,\x22useSiwGen3\x22\x3Afalse,\x22sdkBaseURL\x22\x3A\x22https\x3A\x2F\x2Fo
+OKTAK selfService A\x7B\x22hideSecondEmail\x22\x3Atrue,\x22hideSecurityImage\x22\x3Afalse\x7D,\x22selfServiceUnlockEnabled\x22\x3Atrue,\x22fromURI\x22\x3A\x22https\x3A\x2F\x2Fcoupang.okta.com\x2Fapp\x2FUserHome\x22,\x2
+OKTAK registration nf53ssX6ya1Rk97dmZascuS3FMkj0rVCk4fc8mNb7hNoW.gX5zG6UyFt\x2D8lKeA9iOKgw\x22,\x22registrationEnabledForSignInWidget\x22\x3Afalse,\x22useSiwGen3\x22\x3Afalse,\x22sdkBaseURL\x22\x3A\x22https\x3A\x2F\x2Fo
+DONE
+DONE2
