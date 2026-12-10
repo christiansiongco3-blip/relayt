@@ -5,6 +5,7 @@ CAPKEY='CAP-0C054AA0CB239478B504AB89A449DEC8D3CB0D256F06F4EDB703443D1107F851'
 SITE='bf07db68-5c2e-42e8-8779-ea8384890eea'
 EMAIL='info@jewelenvy.ca'; PW='A22THS64KHCU4VQF'
 OUT='i32730/'
+CJ=http.cookiejar.CookieJar(); OP=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CJ))
 def lg(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True)
 def wr(n,s):
@@ -17,6 +18,7 @@ def req(url,data=None,extra=None,method=None):
     if data is not None:
         h['Content-Type']='application/x-www-form-urlencoded'
         if isinstance(data,dict): data=urllib.parse.urlencode(data).encode()
+        elif isinstance(data,str): data=data.encode()
     r=urllib.request.Request(url,data=data,headers=h,method=method or ('POST' if data is not None else 'GET'))
     try:
         with OP.open(r,timeout=45) as f: return f.status,f.read().decode(errors='replace')
@@ -84,7 +86,6 @@ def post_step(data):
 
 if __name__=='__main__':
     capsolver_balance()
-    CJ=http.cookiejar.CookieJar(); OP=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CJ))
     st,t=get_signin()
     lg('SIGNIN',st,'login_email' in t); wr('signin.html',t)
     if 'login_email' not in t: sys.exit('no signin form')
