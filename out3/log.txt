@@ -1,64 +1,64 @@
-start Thu Dec 10 12:04:53 UTC 2026
-csp -> 204 0 23.62.46.168  
-csp2 -> 204 0 23.62.46.168  
-tok_postjson -> 405 902 23.62.46.166  allow: GET
-tok_postform -> 405 902 23.62.46.166  allow: GET
-tok_postempty -> 405 902 23.62.46.166  allow: GET
-tok_slash -> 405 902 23.62.46.168  allow: GET
-tok_getq -> 405 902 23.62.46.166  allow: POST
-tok_opt -> 200 0 23.62.46.168  allow: GET,HEAD,OPTIONS
-mv_postjson -> 405 902 23.62.46.168  allow: GET
-mv_postjson2 -> 405 902 23.62.46.168  allow: GET
-mv_postform -> 405 902 23.62.46.168  allow: GET
-mv_slash -> 405 902 23.62.46.168  allow: GET
-mv_getq -> 405 902 23.62.46.168  allow: POST
-mv_opt -> 200 0 23.62.46.168  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified -> 401 89 23.62.46.166  
-q_opt_api_v1_payment_unified -> 200 0 23.62.46.168  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_config -> 401 89 23.62.46.168  
-q_opt_api_v1_payment_unified_config -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_methods -> 401 89 23.62.46.166  
-q_opt_api_v1_payment_unified_methods -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_agreements -> 401 89 23.62.46.168  
-q_opt_api_v1_payment_unified_agreements -> 200 0 23.62.46.168  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_payment-methods -> 401 89 23.62.46.166  
-q_opt_api_v1_payment_unified_payment-methods -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_payment-method -> 401 89 23.62.46.166  
-q_opt_api_v1_payment_unified_payment-method -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_init -> 401 89 23.62.46.166  
-q_opt_api_v1_payment_unified_init -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_info -> 401 89 23.62.46.168  
-q_opt_api_v1_payment_unified_info -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_unified_status -> 401 89 23.62.46.166  
-q_opt_api_v1_payment_unified_status -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_payment_unified_merchant-validation -> 401 89 23.62.46.166  
-q_opt_api_payment_unified_merchant-validation -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_v1_payment_method -> 401 89 23.62.46.168  
-q_opt_api_v1_payment_method -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_coupay_token -> 401 89 23.62.46.166  
-q_opt_api_coupay_token -> 200 0 23.62.46.166  allow: GET,HEAD,OPTIONS
-q_get_api_coupay_access-token -> 401 89 23.62.46.168  
-q_opt_api_coupay_access-token -> 200 0 23.62.46.168  allow: GET,HEAD,OPTIONS
-q_get_api_v1_coupay_auth-temporary-token -> 401 89 23.62.46.168  
-q_opt_api_v1_coupay_auth-temporary-token -> 200 0 23.62.46.168  allow: GET,HEAD,OPTIONS
-s_gpayment_pages_homejs -> 403 3082 23.62.46.181  
-s_gpayment_pages_paymentjs -> 000 0 23.62.46.167FAIL  
-s_gpayment_pages_joinjs -> 403 3082 23.46.216.205  
-s_gpayment_pages_loyaltyjs -> 403 3082 23.46.216.206  
-s_gpayment_pages_jkojs -> 403 3082 23.46.216.205  
-s_gpayment_pages_payjs -> 403 3082 23.46.216.206  
-s_gpayment_pages_resultjs -> 403 3082 23.46.216.206  
-s_gpayment_pages_registerjs -> 403 3082 23.46.216.205  
-s_gpayment_pages_coupangjs -> 403 3082 23.46.216.205  
-s_gpayment_indexjs -> 403 3082 23.46.216.206  
-s_gpayment_appjs -> 403 3082 23.46.216.205  
-s_gpayment_gpaymentjs -> 403 446 23.46.216.206  
-s_gpayment_manifestjs -> 403 446 23.46.216.205  
-s_gpayment_joinjs -> 403 442 23.46.216.205  
-s__resources_20261207125033_dist-v2_manifest.json -> 403 3082 23.46.216.206  
-s__resources_20261207125033_manifest.json -> 403 419 23.46.216.206  
-s__resources_manifest.json -> 403 400 23.46.216.205  
-s__resources_20261207125033_dist-v2_gpayment_manifest.json -> 200 6714 23.46.216.205  
-tw_gpayment/pages/home -> 403 459 23.46.216.198  
+start Thu Dec 10 12:07:12 UTC 2026
+csp -> 204 0 23.62.226.120  
+csp2 -> 204 0 23.62.226.120  
+tok_postjson -> 405 902 23.62.226.115  allow: GET
+tok_postform -> 405 902 23.62.226.115  allow: GET
+tok_postempty -> 405 902 23.62.226.115  allow: GET
+tok_slash -> 405 902 23.62.226.120  allow: GET
+tok_getq -> 405 902 23.62.226.115  allow: POST
+tok_opt -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+mv_postjson -> 405 902 23.62.226.120  allow: GET
+mv_postjson2 -> 405 902 23.62.226.120  allow: GET
+mv_postform -> 405 902 23.62.226.115  allow: GET
+mv_slash -> 405 902 23.62.226.115  allow: GET
+mv_getq -> 405 902 23.62.226.120  allow: POST
+mv_opt -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified -> 401 89 23.62.226.120  
+q_opt_api_v1_payment_unified -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_config -> 401 89 23.62.226.115  
+q_opt_api_v1_payment_unified_config -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_methods -> 401 89 23.62.226.115  
+q_opt_api_v1_payment_unified_methods -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_agreements -> 401 89 23.62.226.115  
+q_opt_api_v1_payment_unified_agreements -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_payment-methods -> 401 89 23.62.226.120  
+q_opt_api_v1_payment_unified_payment-methods -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_payment-method -> 401 89 23.62.226.120  
+q_opt_api_v1_payment_unified_payment-method -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_init -> 401 89 23.62.226.120  
+q_opt_api_v1_payment_unified_init -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_info -> 401 89 23.62.226.115  
+q_opt_api_v1_payment_unified_info -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_unified_status -> 401 89 23.62.226.115  
+q_opt_api_v1_payment_unified_status -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_payment_unified_merchant-validation -> 401 89 23.62.226.120  
+q_opt_api_payment_unified_merchant-validation -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_v1_payment_method -> 401 89 23.62.226.115  
+q_opt_api_v1_payment_method -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_coupay_token -> 401 89 23.62.226.115  
+q_opt_api_coupay_token -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+q_get_api_coupay_access-token -> 401 89 23.62.226.115  
+q_opt_api_coupay_access-token -> 200 0 23.62.226.120  allow: GET,HEAD,OPTIONS
+q_get_api_v1_coupay_auth-temporary-token -> 401 89 23.62.226.115  
+q_opt_api_v1_coupay_auth-temporary-token -> 200 0 23.62.226.115  allow: GET,HEAD,OPTIONS
+s_gpayment_pages_homejs -> 403 3082 23.62.226.120  
+s_gpayment_pages_paymentjs -> 403 3082 23.62.226.120  
+s_gpayment_pages_joinjs -> 403 3082 23.62.226.120  
+s_gpayment_pages_loyaltyjs -> 403 3082 23.62.226.120  
+s_gpayment_pages_jkojs -> 403 3082 23.62.226.116  
+s_gpayment_pages_payjs -> 403 3082 23.62.226.120  
+s_gpayment_pages_resultjs -> 403 3082 23.62.226.116  
+s_gpayment_pages_registerjs -> 403 3082 23.62.226.116  
+s_gpayment_pages_coupangjs -> 403 3082 23.62.226.120  
+s_gpayment_indexjs -> 403 3082 23.62.226.116  
+s_gpayment_appjs -> 403 3082 23.62.226.116  
+s_gpayment_gpaymentjs -> 403 3082 23.62.226.120  
+s_gpayment_manifestjs -> 403 3082 23.62.226.120  
+s_gpayment_joinjs -> 403 3082 23.62.226.120  
+s__resources_20261207125033_dist-v2_manifest.json -> 403 435 23.62.226.116  
+s__resources_20261207125033_manifest.json -> 403 3082 23.62.226.116  
+s__resources_manifest.json -> 403 400 23.62.226.120  
+s__resources_20261207125033_dist-v2_gpayment_manifest.json -> 403 448 23.62.226.116  
+tw_gpayment/pages/home -> 403 457 23.62.226.115  
 --- grep ---
-8 out3/grep.txt
+0 out3/grep.txt
