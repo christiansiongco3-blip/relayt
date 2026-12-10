@@ -27,7 +27,6 @@ try:
     if nums: open('sg/phone.txt','w').write(nums[0]['number']+'\n'); print('PHONE_OK',nums[0]['number'])
 except Exception as e: print('PHONE_ERR',repr(e))
 PY
-# WARP
 sudo mkdir -p /usr/share/keyrings
 (curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg 2>/dev/null | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg 2>/dev/null) || true
 echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release; echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null
@@ -46,11 +45,10 @@ W={'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','s
 def rl(f):
     try: return open(f).read().split('\n')
     except: return []
-L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; PWD=L[1].strip() if len(L)>1 else 'Pw!aB3'+'x'*6
+L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; PWD=L[1].strip() if len(L)>1 else 'Pw!aB3XyZ9'
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
 def sh(c): os.system(c)
-def warp(on):
-    sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
+def warp(on): sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
 def tok():
     req=urllib.request.Request('https://api.mail.tm/token',data=json.dumps({'address':EMAIL,'password':PWD}).encode(),headers={'Content-Type':'application/json','User-Agent':UA})
     return json.loads(urllib.request.urlopen(req,timeout=25).read())['token']
@@ -60,20 +58,16 @@ def getm(t,path):
 def poll_mail():
     for i in range(12):
         try:
-            t=tok(); d=getm(t,'/messages')
-            items=d.get('hydra:member',d if isinstance(d,list) else [])
+            t=tok(); d=getm(t,'/messages'); items=d.get('hydra:member',d if isinstance(d,list) else [])
             print('POLL',i,'n',len(items))
             if items:
-                mid=items[0]['id']; m=getm(t,'/messages/'+mid)
-                open('sg/mail_msg.json','w').write(json.dumps(m)[:40000])
-                txt=(m.get('text') or '')
-                html=' '.join(m.get('html') or []) if isinstance(m.get('html'),list) else (m.get('html') or '')
+                m=getm(t,'/messages/'+items[0]['id']); open('sg/mail_msg.json','w').write(json.dumps(m)[:40000])
+                txt=(m.get('text') or ''); html=m.get('html') or ''; html=' '.join(html) if isinstance(html,list) else html
                 blob=txt+' '+html
-                codes=re.findall(r'\b(\d{6})\b',blob)
-                links=re.findall(r'https?://[^\s"<>]+',blob)
-                vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding'])]
+                codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>]+',blob)
+                vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding','validate'])]
                 print('SUBJ',m.get('subject','')); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
-                return (codes[0] if codes else ''), (vlinks[0] if vlinks else '')
+                return (codes[0] if codes else ''),(vlinks[0] if vlinks else '')
         except Exception as e: print('POLLERR',repr(e)[:50])
         time.sleep(6)
     return '',''
@@ -116,18 +110,29 @@ async def solve(cf,pg):
     except: pass
 async def dump(pg,tag):
     try:
-        inp=await pg.eval_on_selector_all('input,select','e=>e.map(x=>({t:x.tagName,n:x.name,id:x.id,ty:x.type,v:(x.value||"").slice(0,12)}))')
+        inp=await pg.eval_on_selector_all('input,select','e=>e.map(x=>({t:x.tagName,n:x.name,id:x.id,ty:x.type,v:(x.value||"").slice(0,14)}))')
         btn=await pg.eval_on_selector_all('button,a[role=button]','e=>e.map(x=>(x.innerText||"").trim()).filter(t=>t).slice(0,12)')
         txt=(await pg.inner_text('body'))[:200].replace('\n',' | ')
         print('STEP',tag,pg.url[:100]); print(' BTN',json.dumps(btn)[:400]); print(' INP',json.dumps(inp)[:1000]); print(' TXT',txt)
         await pg.screenshot(path=f'sg/st_{tag}.png',full_page=True)
     except Exception as e: print('dump_err',repr(e)[:60])
-async def fill_id(pg,sel,val):
-    try:
-        el=await pg.query_selector(sel)
-        if el:
-            await el.click(); await el.fill(''); await el.type(val,delay=30); return True
-    except: pass
+async def rfill(pg,sel,val,label):
+    for attempt in range(3):
+        try:
+            el=await pg.wait_for_selector(sel,timeout=12000,state='visible')
+            await pg.keyboard.press('Escape')
+            await el.scroll_into_view_if_needed()
+            await el.click()
+            await el.fill('')
+            await el.type(val,delay=45)
+            got=await el.input_value()
+            print('RFILL',label,'=',repr(got[:20]))
+            if got.strip()==val.strip(): return True
+            await el.fill(val); await pg.wait_for_timeout(300)
+            got=await el.input_value()
+            if got.strip()==val.strip(): return True
+        except Exception as e: print('rfill_err',label,repr(e)[:50])
+        await pg.wait_for_timeout(1200)
     return False
 async def click(pg,names):
     for t in names:
@@ -138,7 +143,7 @@ async def click(pg,names):
     return ''
 async def run(pg):
     await pg.goto('https://www.paypal.com/signup?country.x=US&locale.x=en_US',wait_until='domcontentloaded',timeout=30000)
-    await pg.wait_for_timeout(3500)
+    await pg.wait_for_timeout(4000)
     for _ in range(4):
         b=await pg.query_selector('button:has-text("Continue on Web"),a:has-text("Continue on Web")')
         if b: await b.click(); print('COW'); await pg.wait_for_timeout(3000)
@@ -147,24 +152,16 @@ async def run(pg):
     if cf:
         try: await solve(cf,pg); await pg.wait_for_timeout(3000)
         except: pass
-    await pg.wait_for_timeout(2000)
+    await pg.wait_for_timeout(2500)
     await dump(pg,'form')
-    # select US if a country dropdown exists
-    try:
-        sel=await pg.query_selector('select[id*=ountry],select[name*=ountry]')
-        if sel:
-            opts=await sel.eval_on_selector_all('option','o=>o.map(x=>[x.value,x.text])')
-            for v,t in opts:
-                if 'United States' in t: await sel.select_option(v); print('CUS',v); break
-    except: pass
-    await fill_id(pg,'input#paypalAccountData_email,input[type=email]',EMAIL)
-    await fill_id(pg,'input#paypalAccountData_password,input[type=password]',PWD)
-    await pg.wait_for_timeout(500)
+    ok1=await rfill(pg,'input#paypalAccountData_email','', 'email0')  # warm
+    ok1=await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
+    ok2=await rfill(pg,'input#paypalAccountData_password',PWD,'password')
+    await pg.wait_for_timeout(800)
     c=await click(pg,['Next','Continue','Sign Up','Agree'])
-    print('CLICKED',c)
-    await pg.wait_for_timeout(6000)
+    print('CLICKED',c,'emailok',ok1,'pwok',ok2)
+    await pg.wait_for_timeout(7000)
     await dump(pg,'afterform')
-    return
 async def main():
     print('EMAIL',EMAIL,'PHONE',PHONE)
     if not EMAIL: return
@@ -174,44 +171,41 @@ async def main():
         await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});Object.defineProperty(navigator,'languages',{get:()=>['en-US','en']});Object.defineProperty(navigator,'plugins',{get:()=>[1,2,3,4,5]});")
         pg=await ctx.new_page()
         await run(pg)
-        # if email verification step -> fetch code with warp off, reconnect, submit
-        try:
-            body=(await pg.inner_text('body'))
+        try: body=(await pg.inner_text('body')).lower()
         except: body=''
-        if any(k in body.lower() for k in ['confirm your email','we sent','verify your email','verification code','check your email']):
+        print('BODYMARK', [k for k in ['confirm your email','we sent','verify your email','verification code','check your email','enter the code'] if k in body])
+        if any(k in body for k in ['confirm your email','we sent','verify your email','verification code','check your email']):
             print('VERIFY_STEP')
             warp(False); code,link=poll_mail(); warp(True)
-            print('GOTCODE',code,'LINK',link[:80])
+            print('GOTCODE',code,'LINK',(link or '')[:90])
             if link:
-                try: await pg.goto(link,wait_until='domcontentloaded',timeout=30000); print('WENT_LINK')
+                try: await pg.goto(link,wait_until='domcontentloaded',timeout=30000); print('WENT_LINK'); await pg.wait_for_timeout(4000)
                 except Exception as e: print('linkerr',repr(e)[:40])
             if code:
-                await fill_id(pg,'input[type=number],input[id*=ode],input[name*=ode],input[type=text]',code)
-                await click(pg,['Verify','Confirm','Next','Continue','Submit'])
-                print('SUBMITTED_CODE')
-            await pg.wait_for_timeout(6000)
-            await dump(pg,'postverify')
-            # continue any subsequent steps (phone/business) a few times
-            for i in range(5):
-                await pg.wait_for_timeout(2500)
-                await dump(pg,'cont%d'%i)
-                c=await click(pg,['Next','Continue','Confirm','Agree','Submit','Send'])
+                try: await rfill(pg,'input[type=number],input[id*=ode],input[name*=ode],input[inputmode=numeric],input[type=text]',code,'code')
+                except: pass
+                c=await click(pg,['Verify','Confirm','Next','Continue','Submit','Agree'])
+                print('SUBMIT_CODE_CLICK',c)
+            await pg.wait_for_timeout(6000); await dump(pg,'postverify')
+            for i in range(6):
+                await pg.wait_for_timeout(2500); await dump(pg,'cont%d'%i)
+                c=await click(pg,['Next','Continue','Confirm','Agree','Submit','Send','Save'])
                 if not c: break
                 await pg.wait_for_timeout(5000)
             await pg.screenshot(path='sg/final.png',full_page=True)
-        await pg.wait_for_timeout(1500)
-        await b.close()
+        await pg.wait_for_timeout(1500); await b.close()
 asyncio.run(main())
 PY
 xvfb-run -a python3 -u sg/x.py
 python3 -u - <<'PY'
-import json,os
-try: print('SIZE mailsg', os.path.getsize('sg/mail_msg.json'))
-except: print('nomailmsg')
+import os
+for f in ['sg/mail_msg.json','sg/final.png','sg/st_postverify.png']:
+    try: print('FILE',f,os.path.getsize(f))
+    except: print('NOFILE',f)
 PY
 R=$(date +%s)
 git config user.email r@e.c; git config user.name r
 git add -A sg out.log 2>/dev/null
-git commit -m "sgv $R" 2>&1|tail -1
+git commit -m "sgr $R" 2>&1|tail -1
 git push -f origin HEAD:refs/heads/sg29831 2>&1|tail -2
 echo DONE_SG
