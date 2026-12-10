@@ -1,4 +1,4 @@
-start Thu Dec 10 12:04:57 UTC 2026
+start Thu Dec 10 12:07:11 UTC 2026
 -- mPOST POST --
 405 902
 Content-Type: text/html;charset=UTF-8
@@ -12,7 +12,7 @@ Allow: GET
 <body>
 <script type="
 -- mPUT PUT --
-501 398
+501 396
 Content-Type: text/html
 <HTML><HEAD>
 <TITLE>Unsupported Request</TITLE>
@@ -20,7 +20,7 @@ Content-Type: text/html
 <H1>Unsupported Request</H1>
 PUT to http&#58;&#47;&#47;pay
 -- mPATCH PATCH --
-501 400
+501 398
 Content-Type: text/html
 <HTML><HEAD>
 <TITLE>Unsupported Request</TITLE>
@@ -28,7 +28,7 @@ Content-Type: text/html
 <H1>Unsupported Request</H1>
 PATCH to http&#58;&#47;&#47;p
 -- mDELETE DELETE --
-501 401
+501 399
 Content-Type: text/html
 <HTML><HEAD>
 <TITLE>Unsupported Request</TITLE>
