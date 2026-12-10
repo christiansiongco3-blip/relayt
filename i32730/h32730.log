@@ -1,0 +1,5 @@
+QERR CAP- capsolver in:file language:python HTTP Error 429: Too Many Requests
+QERR capsolver.clientKey in:file HTTP Error 429: Too Many Requests
+QERR CAPSOLVER_API_KEY CAP- in:file HTTP Error 429: Too Many Requests
+candidates 0
+GOOD []
