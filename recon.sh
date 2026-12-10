@@ -6,22 +6,13 @@ python3 -m pip install --quiet playwright
 python3 -m playwright install --with-deps chromium >/dev/null 2>&1
 mkdir -p sg
 python3 -u - <<'PY'
-import json,urllib.request,urllib.parse,ssl
-UA='Mozilla/5.0'
+import json,urllib.request,ssl,random,string
 C=ssl._create_unverified_context()
-def g(params):
-    u='https://api.guerrillamail.com/ajax.php?'+urllib.parse.urlencode(params)
-    return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=30,context=C).read())
 try:
     open('sg/mail.txt','w').write('')
-    d=g({'f':'get_email_address','lang':'en'})
-    sid=d['sid_token']; user=('sg'+d['email_addr'].split('@')[0])[:14]
-    try:
-        d2=g({'f':'set_email_user','email_user':user,'sid_token':sid,'lang':'en','domain':'sharklasers.com'})
-        email=d2['email_addr']
-    except Exception as e:
-        email=d['email_addr']; print('SETUSER_ERR',repr(e)[:50])
-    print('MAIL_OK',email); open('sg/mail.txt','w').write(email+'\n'+sid+'\n')
+    name='sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(10))
+    email=name+'@maildrop.cc'
+    print('MAIL_OK',email); open('sg/mail.txt','w').write(email+'\n'+name+'\n')
 except Exception as e: print('MAIL_ERR',repr(e))
 PY
 python3 -u - <<'PY'
@@ -54,7 +45,7 @@ W={'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','s
 def rl(f):
     try: return open(f).read().split('\n')
     except: return []
-L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; SID=L[1].strip() if len(L)>1 else ''
+L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; MB=L[1].strip() if len(L)>1 else ''
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
 def sh(c): os.system(c)
 def warp(on): sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
@@ -65,22 +56,23 @@ def _get(path,token):
     except urllib.error.HTTPError as e: return e.code, e.read()[:200]
     except Exception as e: return -1, repr(e)[:100]
 def poll_mail():
-    base='https://api.guerrillamail.com/ajax.php'
-    def g(params):
-        u=base+'?'+urllib.parse.urlencode(params)
-        return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=20,context=CTX).read())
+    base='https://api.maildrop.cc/v2/mailbox/'+MB
+    def gj(url):
+        return json.loads(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA,'Accept':'application/json'}),timeout=20,context=CTX).read())
     for i in range(14):
         try:
-            d=g({'f':'check_email','seq':'0','sid_token':SID})
-            lst=d.get('list') or []
-            print('POLL',i,'n',len(lst))
-            if lst:
-                mid=lst[0]['mail_id']; m=g({'f':'fetch_email','email_id':mid,'sid_token':SID})
+            d=gj(base)
+            msgs=d.get('messages') if isinstance(d,dict) else d
+            msgs=msgs or []
+            print('POLL',i,'n',len(msgs))
+            if msgs:
+                mid=msgs[-1].get('id') if isinstance(msgs[-1],dict) else None
+                m=gj(base+'/'+mid) if mid else msgs[-1]
                 open('sg/mail_msg.json','w').write(json.dumps(m)[:40000])
-                blob=(m.get('mail_body') or '')+' '+(m.get('mail_subject') or '')
-                codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>]+',blob)
+                blob=json.dumps(m)
+                codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>\\]+',blob)
                 vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding','validate','token'])]
-                print('SUBJ',m.get('mail_subject','')); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
+                print('SUBJ',(m.get('subject') if isinstance(m,dict) else '')[:80]); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
                 return (codes[0] if codes else ''),(vlinks[0] if vlinks else '')
         except Exception as e: print('POLLERR',repr(e)[:60])
         time.sleep(5)
