@@ -8,8 +8,8 @@ Allow: GET
 Content-Language: en-US
 X-Content-Type-Options: nosniff
 Cache-Control: no-cache, no-store, must-revalidate
-Expires: Thu, 10 Dec 2026 12:29:38 GMT
-Date: Thu, 10 Dec 2026 12:29:38 GMT
+Expires: Thu, 10 Dec 2026 12:32:30 GMT
+Date: Thu, 10 Dec 2026 12:32:30 GMT
 Connection: close
 Set-Cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
 Set-Cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
