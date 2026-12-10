@@ -1,0 +1,12 @@
+BAL TIMESTAMP=2026%2d12%2d10T11%3a12%3a11Z&CORRELATIONID=d45ecc1f4d678&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=14292%2e61&L_CURRENCYCODE0=CAD&L_AMT1=317%2e82&L_CURRENCYCODE1=USD
+PAY APP-0DG25441D42344257 PAYKEY {"responseEnvelope":{"timestamp":"2026-12-10T03:12:12.350-08:00","ack":"Success","correlationId":"ecb35f6bc7ae6","build":"apapiserv-0.70.0_20260916110543398"},"
+***PAYKEY AP-2Y722145HW8878107 APP-0DG25441D42344257
+  status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T03:12:18.662-08:00","ack":"Success","correlat
+  status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T03:12:24.939-08:00","ack":"Success","correlat
+  status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T03:12:31.394-08:00","ack":"Success","correlat
+  status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T03:12:37.950-08:00","ack":"Success","correlat
+  status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T03:12:44.315-08:00","ack":"Success","correlat
+  status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T03:12:50.714-08:00","ack":"Success","correlat
+PAY APP-4UM40760X5116022W 550006 {"responseEnvelope":{"timestamp":"2026-12-10T03:12:51.079-08:00","ack":"Failure","correlationId":"9de0d2d83d601","build":"apapiserv-0.70.0_20260916110543398"},"
+END
+DONE
