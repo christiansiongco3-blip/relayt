@@ -1,0 +1,12 @@
+html -> 401 0 loc=
+skip -> 401 0 loc=
+manage -> 302 0 loc=location: /login
+management -> 302 0 loc=location: /login
+port8081 -> 000 0 loc=
+loginapi -> 401 0 loc=
+logout -> 401 0 loc=
+oauth2api -> 401 0 loc=
+apiindex -> 302 0 loc=location: /login
+pipeline -> 302 0 loc=location: /login
+internal -> 302 0 loc=location: /login
+end
