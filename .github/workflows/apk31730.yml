@@ -1,0 +1,20 @@
+name: apk31730
+on:
+  push:
+    paths: ['apk31730.sh']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash apk31730.sh || true
+      - if: always()
+        run: |
+          cp out.log "apk31730-${GITHUB_RUN_ID}.log" || true
+          git config user.email r@e.c; git config user.name r
+          git add apk31730*.log res_*.gz || true
+          git commit -m "apk31730 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 4; done || true
