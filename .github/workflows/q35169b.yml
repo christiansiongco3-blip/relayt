@@ -16,8 +16,8 @@ jobs:
       - run: bash q35169b.sh || true
       - if: always()
         run: |
-          cp out.log "q35169b-${GITHUB_RUN_ID}.log" 2>/dev/null || true
-          cp q35169_out.json "q35169bout-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          cp out_b.log "q35169b-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          cp q35169b_out.json "q35169bout-${GITHUB_RUN_ID}.json" 2>/dev/null || true
           git config user.email r@e.c; git config user.name r
           git add "q35169b-${GITHUB_RUN_ID}.log" "q35169bout-${GITHUB_RUN_ID}.json" 2>/dev/null || true
           git commit -m "q35169b ${GITHUB_RUN_ID}" 2>&1 | tail -1
