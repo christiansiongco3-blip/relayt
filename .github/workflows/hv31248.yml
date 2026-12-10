@@ -1,0 +1,23 @@
+name: hv31248
+on:
+  push:
+    branches: [ hv1 ]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          GH: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 h.py || true
+      - name: persist
+        if: always()
+        run: |
+          cp out.log "hv31248-${GITHUB_RUN_ID}.log" || true
+          git config user.email r@e.c; git config user.name r
+          git add "hv31248-${GITHUB_RUN_ID}.log" || true
+          git commit -m "hv31248 ${GITHUB_RUN_ID}" || true
+          git push origin HEAD:hv1 || true
