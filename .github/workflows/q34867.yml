@@ -1,0 +1,22 @@
+name: q34867
+on:
+  push:
+    paths: ['q34867.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: xvfb-run -a bash q34867.sh || true
+      - if: always()
+        run: |
+          cp out.log "q34867-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          cp q34867_out.json "q34867out-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "q34867-${GITHUB_RUN_ID}.log" "q34867out-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git commit -m "q34867 ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in $(seq 1 12); do git pull --rebase --autostash origin main >/dev/null 2>&1; git push -f origin HEAD:i34867own 2>&1 | tail -1 && break; sleep 6; done || true
