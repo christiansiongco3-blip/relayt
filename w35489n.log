@@ -1,0 +1,24 @@
+DUMMY quick-flex/flex-vendor-by-vendor-code-v2.json 200 {   "messages": "SUCCESS",   "errorCode": null,   "data": {     "flexVendorCode": "COU000001",     "name": "퀵플렉스벤더"   } } 
+DUMMY sign-up-v3/sign-up-register-success.json 200 {   "messages": "SUCCESS",   "errorCode": null,   "data": null } 
+DUMMY quick-flex/sign-up-v3/sms-code-verification-success.json 404 <html> <head><title>404 Not Found</title></head> <body> <h1>404 Not Found</h1> <ul> <li>Code: NoSuchKey</li> <li>Message: The specified key does not exist.</li> <li>Key: roles/flex_delivery_mobile/ui/20260929093313/assets/dummies/quick-flex/sign-up-v3/sms-code-verification-success.json</li> <li>RequestId: C8NNWGVWH47H339X</li> <li>HostId: eCOwMOXVmYotgFz15ju8IoKBku0JaVc3TZIqmK6J3zwVCshx00UiSkS4nWHXlMi8f6ZyH18DHk0=</li> </ul> <hr/> </body> </html> 
+DUMMY quick-flex/sign-up-v3/sms-code-send-success.json 404 <html> <head><title>404 Not Found</title></head> <body> <h1>404 Not Found</h1> <ul> <li>Code: NoSuchKey</li> <li>Message: The specified key does not exist.</li> <li>Key: roles/flex_delivery_mobile/ui/20260929093313/assets/dummies/quick-flex/sign-up-v3/sms-code-send-success.json</li> <li>RequestId: C8NV94DPNS8N9R9E</li> <li>HostId: QdrakEoaNJE0Czf1O/ASmA1Ad+R779BERLqsUNn5iKOdzLYMmikVhm7GGr0rnwxJZPUiIgmFgHE=</li> </ul> <hr/> </body> </html> 
+==== Vendor 124
+ ... HtmlContents.json",v1ContractsLatest:"/policy/v1ContractRevisionsHtmlContents.json",v2FlexVendorsByVendorCode:"/vendor/vendor-info-v2.json",v1UserVendorContractNew:"/vendor/vendor-update.json",workHistory:"/work/work-his
+ ... nts.json",v1ContractsLatest:"/policy/v1ContractRevisionsHtmlContents.json",v2FlexVendorsByVendorCode:"/vendor/vendor-info-v2.json",v1UserVendorContractNew:"/vendor/vendor-update.json",workHistory:"/work/work-history.json
+ ... RevisionsHtmlContents.json",v2FlexVendorsByVendorCode:"/vendor/vendor-info-v2.json",v1UserVendorContractNew:"/vendor/vendor-update.json",workHistory:"/work/work-history.json"}},map:{google:"AIzaSyDT0Hz6dAsAQ27ONOt4z2sJ2K
+ ... .messages)===Rn.t?(this.snackBar.success(Fi("my.vendor.info.update.complete.success",{flexVendorName:this.flexVendorDetail.name})),window.location.href="/dfs/more/v2/my-vendor-info"):this.snackBar.error(null==e?void 0:e.
+ ... his.snackBar.success(Fi("my.vendor.info.update.complete.success",{flexVendorName:this.flexVendorDetail.name})),window.location.href="/dfs/more/v2/my-vendor-info"):this.snackBar.error(null==e?void 0:e.messages)},()=>{this
+ ... )=>{this.snackBar.error(Fi("my.vendor.info.update.complete.fail",{flexVendorName:this.flexVendorDetail.name}))})}goToMorePage(){this.isPopup?this.mobileInterface.closeWebview():this.navigate("dfs/more/v2")}getFlexVendorS
+==== vendorCode 13
+ ... ister/by-vendor"),e.FLEX_VENDOR_BY_VENDOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendor-code-v2.json"),e.USER_WORKS_UNFINISHED=new e("/v1/user-works/unfinished/existence"
+==== flex-vendors 2
+ ... TER_V3=new e("/sign-up/v3/register/by-vendor"),e.FLEX_VENDOR_BY_VENDOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendor-code-v2.json"),e.USER_WORKS_UNFINISHED=new e("/v1/use
+==== by-vendor 4
+ ... n-up-register-success.json"),e.QUICK_FLEX_SIGN_UP_REGISTER_V3=new e("/sign-up/v3/register/by-vendor"),e.FLEX_VENDOR_BY_VENDOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendo
+ ... "/sign-up/v3/register/by-vendor"),e.FLEX_VENDOR_BY_VENDOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendor-code-v2.json"),e.USER_WORKS_UNFINISHED=new e("/v1/user-works/unfin
+ ... DOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendor-code-v2.json"),e.USER_WORKS_UNFINISHED=new e("/v1/user-works/unfinished/existence","/withdraw/user-works-unfinished.json
+REG 19900101 405 {"messages":"JSON parse error: Cannot deserialize value of type `java.time.LocalDate` from String \"19900101\": Failed to deserialize java.time.LocalDate: (java.time.format.DateTimeParseException) Text '19900101' could not be parsed at index 0","errorCode":null}
+REG 1990-01-01 405 {"messages":"JSON parse error: Instantiation of [simple type, class com.coupang.fluid.domain.signup.UserRegistrationByVendorFormV3] value failed for JSON property verificationType due to missing (therefore NULL) value for creator parameter verificationType which is a non-nullable
+REG 1990.01.01 405 {"messages":"JSON parse error: Cannot deserialize value of type `java.time.LocalDate` from String \"1990.01.01\": Failed to deserialize java.time.LocalDate: (java.time.format.DateTimeParseException) Text '1990.01.01' could not be parsed at index 4","errorCode":null}
+DONE
+DONE2
