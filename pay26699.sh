@@ -1,3 +1,3 @@
 #!/bin/bash
 exec > out.log 2>&1
-python3 -u w31122o.py
+python3 -u w31122p.py
