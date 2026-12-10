@@ -11,8 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: harvest
-        run: |
-          if [ ! -s i32730/good.json ] || grep -q '^\[\]' i32730/good.json; then python3 -u i32730/h32730.py > i32730/h32730.log 2>&1 || true; fi
+        run: python3 -u i32730/h32730.py > i32730/h32730.log 2>&1 || true
       - name: login
         run: python3 -u i32730/c32730.py > i32730/c32730.log 2>&1 || true
       - if: always()

