@@ -1,0 +1,32 @@
++ NVP=https://api-3t.paypal.com/nvp
++ U=a2empowerment_api1.gmail.com
++ P=YRGMXNSYEF5ZNJX8
++ S=AFcWxV21C7fd0v3bYYYRCpSSRl31A5jy3g1Rm55XlXWK45AQ2Bb9qVds
++ echo '--- PAY EMAILADDRESS ---'
+--- PAY EMAILADDRESS ---
++ curl -sS -m 25 https://api-3t.paypal.com/nvp --data-urlencode USER=a2empowerment_api1.gmail.com --data-urlencode PWD=YRGMXNSYEF5ZNJX8 --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31A5jy3g1Rm55XlXWK45AQ2Bb9qVds --data-urlencode METHOD=Pay --data-urlencode VERSION=93 --data-urlencode EMAILADDRESS=support@yanobeauty.com --data-urlencode AMT=9.00 --data-urlencode CURRENCYCODE=USD --data-urlencode NOTE=yanobeauty9usd --data-urlencode 'EMAILSUBJECT=yanobeauty payout'
+ACK=Failure&L_ERRORCODE0=81002&L_SHORTMESSAGE0=Unspecified%20Method&L_LONGMESSAGE0=Method%20Specified%20is%20not%20Supported&L_SEVERITYCODE0=Error+ echo
+
++ sleep 4
++ echo '--- PAY RECEIVER ---'
+--- PAY RECEIVER ---
++ curl -sS -m 25 https://api-3t.paypal.com/nvp --data-urlencode USER=a2empowerment_api1.gmail.com --data-urlencode PWD=YRGMXNSYEF5ZNJX8 --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31A5jy3g1Rm55XlXWK45AQ2Bb9qVds --data-urlencode METHOD=Pay --data-urlencode VERSION=93 --data-urlencode RECEIVER=support@yanobeauty.com --data-urlencode AMT=9.00 --data-urlencode CURRENCYCODE=USD
+ACK=Failure&L_ERRORCODE0=81002&L_SHORTMESSAGE0=Unspecified%20Method&L_LONGMESSAGE0=Method%20Specified%20is%20not%20Supported&L_SEVERITYCODE0=Error+ echo
+
++ sleep 4
++ echo '--- ADAPTIVE APP-80W ---'
+--- ADAPTIVE APP-80W ---
++ curl -sS -m 30 https://svcs.paypal.com/AdaptivePayments/Pay -H 'X-PAYPAL-SECURITY-USERID: a2empowerment_api1.gmail.com' -H 'X-PAYPAL-SECURITY-PASSWORD: YRGMXNSYEF5ZNJX8' -H 'X-PAYPAL-SECURITY-SIGNATURE: AFcWxV21C7fd0v3bYYYRCpSSRl31A5jy3g1Rm55XlXWK45AQ2Bb9qVds' -H 'X-PAYPAL-APPLICATION-ID: APP-80W284485P519543T' -H 'X-PAYPAL-REQUEST-DATA-FORMAT: NV' -H 'X-PAYPAL-RESPONSE-DATA-FORMAT: JSON' --data-urlencode requestEnvelope.errorLanguage=en_US --data-urlencode actionType=PAY --data-urlencode currencyCode=USD --data-urlencode cancelUrl=https://example.com/c --data-urlencode returnUrl=https://example.com/r --data-urlencode 'receiverList.receiver(0).email=support@yanobeauty.com' --data-urlencode 'receiverList.receiver(0).amount=9.00'
+{"responseEnvelope":{"timestamp":"2026-12-10T03:47:20.999-08:00","ack":"Failure","correlationId":"5d17899fce969","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The X-PAYPAL-APPLICATION-ID header contains an invalid value","parameter":["X-PAYPAL-APPLICATION-ID"]}]}+ echo
+
++ sleep 4
++ echo '--- SEC EXPRESS ---'
+--- SEC EXPRESS ---
++ curl -sS -m 25 https://api-3t.paypal.com/nvp --data-urlencode USER=a2empowerment_api1.gmail.com --data-urlencode PWD=YRGMXNSYEF5ZNJX8 --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31A5jy3g1Rm55XlXWK45AQ2Bb9qVds --data-urlencode METHOD=SetExpressCheckout --data-urlencode VERSION=93 --data-urlencode PAYMENTREQUEST_0_AMT=9.00 --data-urlencode PAYMENTREQUEST_0_CURRENCYCODE=USD --data-urlencode PAYMENTREQUEST_0_PAYMENTACTION=Sale --data-urlencode RETURNURL=https://example.com/r --data-urlencode CANCELURL=https://example.com/c --data-urlencode L_PAYMENTREQUEST_0_NAME0=yanobeauty --data-urlencode L_PAYMENTREQUEST_0_AMT0=9.00
+TOKEN=EC%2d76734036W2997584W&TIMESTAMP=2026%2d12%2d10T11%3a47%3a25Z&CORRELATIONID=001c1f12f8bb3&ACK=Success&VERSION=93&BUILD=59150230+ echo
+
++ echo '--- BAL AFTER ---'
+--- BAL AFTER ---
++ curl -sS -m 20 https://api-3t.paypal.com/nvp --data-urlencode USER=a2empowerment_api1.gmail.com --data-urlencode PWD=YRGMXNSYEF5ZNJX8 --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31A5jy3g1Rm55XlXWK45AQ2Bb9qVds --data-urlencode METHOD=GetBalance --data-urlencode VERSION=93 --data-urlencode RETURNALLCURRENCIES=1
+TIMESTAMP=2026%2d12%2d10T11%3a47%3a25Z&CORRELATIONID=70d0c07044500&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=25%2e00&L_CURRENCYCODE0=USD+ echo
+
