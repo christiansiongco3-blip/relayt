@@ -1,8 +1,8 @@
-BAL 0 name 'OP' is not defined
+BAL 200 {"balance":0.0002,"errorId":0,"packages":[]}
 SIGNIN 200 True
 EMAILSTEP 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
 CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
-CREATE 0 POST data should be bytes, an iterable of bytes, or a file object. It cannot be of type str.
+CREATE 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
 TOK 0 
 PWD 200 {"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","production":true,"isInlineUl":false,"isInjectedUl":false,"inlineUlSuffix":"","flowExecutionUrl":"/signin","device":"mobile","isMobile":true,"i
-MYACC 403 6175 False False
+MYACC 403 6195 False False

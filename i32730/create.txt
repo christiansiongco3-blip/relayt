@@ -1,1 +1,1 @@
-POST data should be bytes, an iterable of bytes, or a file object. It cannot be of type str.
+{"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
