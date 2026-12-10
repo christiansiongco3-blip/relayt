@@ -1,0 +1,21 @@
+warmup:
+warm code=200
+1
+== cc parcel
+{"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+== pw admin-cli
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;93f8cd17&#46;17
+== pw parcel
+{"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+== pw account
+{"error":"unauthorized_client","error_description":"Client not allowed for direct access grants"}
+== proxy minimal ==
+curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+
+done
