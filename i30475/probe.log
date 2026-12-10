@@ -1,0 +1,10 @@
+GET1 403 5111
+F1 ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+POSTdd 200 41517 True
+FORMFIELDS ['_csrf', 'locale.x', 'processSignin', 'fn_sync_data', 'intent', 'ads-client-context', 'isValidCtxId', 'coBrand', 'signUpEndPoint', 'usePassKey', 'requestUrl', 'forcePhonePasswordOptIn', 'login_email', 'captchaCode', 'login_phone', 'initialSplitLoginContext', 'isTpdOnboarded', 'login_password', 'captcha', 'splitLoginContext']
+FORMS ['/signin']
+data-csrf tDAfP8VMekV34BS0ZHDwVrCS7h9g6b
+data-sessionid None
+data-csrf-token ii295DlOeJRhGqvCNVDV6DRnnscIgU
+EPS ['/signin', '/signin?country.x=US&locale.x=en_US&langTgl=en', '/signin?country.x=US&locale.x=es_XC&langTgl=es', '/signin?country.x=US&locale.x=fr_XC&langTgl=fr', '/signin?country.x=US&locale.x=zh_XC&langTgl=zh']
+EMAILSTEP 200 4801 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"hcaptcha\" data-disable-autosubmit=\"true\" data-json-captcha-flow=\"true\" data-jse=\"4a2f8f583f94e68cfd08cae31062be6c\"  data-csrf=\"uOlYZMGEPvRuoK0mE7MQTkAcX3YgCxyZwe3JU=\" d
