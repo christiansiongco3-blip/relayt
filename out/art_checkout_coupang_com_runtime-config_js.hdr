@@ -1,14 +1,15 @@
 HTTP/2 404 
-content-type: text/html; charset=utf-8
+content-type: application/xml
 server: envoy
-x-amz-id-2: 6ZA5mfygdHe4c2oY57I84+hBOt3UEZsS58TDzSONIJMU1jJ404+HZpG+mv+OFAgyEgd9Gf0cjvm/9eFjKhCmIR5+ZFaIqGHo
-x-amz-request-id: HNBV19SPC9PKGS1V
-last-modified: Thu, 10 Mar 2022 03:22:13 GMT
-x-amz-version-id: nOaea5H0agh_C7PT2fkbH6bQAPgQThA2
+x-amz-cf-pop: ICN57-P1
+x-amz-cf-id: WV4xVdBTZsIxU512pKlqp44gd3Tvq2xnhcis5u0qQwUAZXvw99fB9Q==
+x-xss-protection: 1; mode=block
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
 cache-control: max-age=86400
-x-envoy-upstream-service-time: 31
-date: Thu, 10 Dec 2026 12:29:43 GMT
-content-length: 3328
-content-security-policy: upgrade-insecure-requests;
+x-envoy-upstream-service-time: 98
+date: Thu, 10 Dec 2026 12:32:36 GMT
+content-length: 111
 strict-transport-security: max-age=31536000
 
