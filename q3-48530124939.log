@@ -1,0 +1,13 @@
+REPOS []
+LORNE ['Lornestar/Bitcoin_Notify', 'Lornestar/Cherrypie', 'Lornestar/Eventomatic', 'Lornestar/JewelryAppraisal', 'Lornestar/neo4j_server', 'Lornestar/ParallelWorld', 'Lornestar/pfx', 'Lornestar/Shmooz', 'Lornestar/ShowHorse']
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+LAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+APPS {'APP-3NS87937TF907760F'}
+PAY APP-3NS87937TF907760F 550006 {"responseEnvelope":{"timestamp":"2026-12-10T03:02:49.679-08:00","ack":"Failure","correlationId":"9c7c25a215e1a","build":"apapiserv-0.70.0_20260916110543398"},"
+END
+DONE
