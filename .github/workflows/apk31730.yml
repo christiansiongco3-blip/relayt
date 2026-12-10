@@ -38,6 +38,6 @@ jobs:
           log=open('out.log','rb').read() if os.path.exists('out.log') else b'(no out.log)'
           put(f'apk31730-{rid}.log',log,f'apk31730 log {rid}')
           for f in os.listdir('.'):
-              if f.startswith('res_') and f.endswith('.gz'):
+              if f.startswith('res_'):
                   put(f,open(f,'rb').read(),f'apk31730 {f} {rid}')
           PY
