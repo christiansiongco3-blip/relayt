@@ -1,0 +1,14 @@
+/home/runner/work/relayt/relayt/seeds10.py:24: SyntaxWarning: "\_" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\_"? A raw string is also an option.
+  ("tbl_sl","(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE 'sl\_%')>20 AND '1")],
+REQ tbl_config len 97239 200 - 
+REQ tbl_paypal len 23699 200 - 
+REQ tbl_site len 23696 200 - 
+REQ tbl_setting len 23700 200 - 
+REQ wpuser_bob len 143 200 - 
+REQ wphash len 149 200 - 
+REQ ntab300 len 23670 200 - 
+REQ ver10 len 97151 200 - 
+REQ ver11 len 23610 200 - 
+REQ ver555 len 23613 200 - 
+REQ tbl_sl len 97238 200 - 
+DONE
