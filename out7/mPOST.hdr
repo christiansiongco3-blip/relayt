@@ -1,0 +1,18 @@
+HTTP/1.1 405 Method Not Allowed
+Content-Type: text/html;charset=UTF-8
+Content-Length: 902
+Server: nginx
+Reporting-Endpoints: csp-endpoint="https://pay.tw.coupang.com/api/csp/report"
+Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' *.jkopay.com *.coupangcdn.com *.coupang.com h.online-metrix.net static.cloudflareinsights.com applepay.cdn-apple.com; style-src 'self' 'unsafe-inline' *.jkopay.com *.coupangcdn.com; object-src 'none'; worker-src 'self' blob:; report-to csp-endpoint
+Allow: GET
+Content-Language: en-US
+X-Content-Type-Options: nosniff
+Cache-Control: no-cache, no-store, must-revalidate
+Expires: Thu, 10 Dec 2026 12:03:18 GMT
+Date: Thu, 10 Dec 2026 12:03:18 GMT
+Connection: close
+Set-Cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+Set-Cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+Set-Cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+Strict-Transport-Security: max-age=31536000
+

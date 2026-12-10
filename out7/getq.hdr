@@ -1,0 +1,14 @@
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+content-length: 902
+server: nginx
+allow: POST
+content-security-policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' *.jkopay.com *.coupangcdn.com *.coupang.com h.online-metrix.net static.cloudflareinsights.com applepay.cdn-apple.com; style-src 'self' 'unsafe-inline' *.jkopay.com *.coupangcdn.com; object-src 'none'; worker-src 'self' blob:; report-to csp-endpoint
+reporting-endpoints: csp-endpoint="https://pay.tw.coupang.com/api/csp/report"
+content-language: en-US
+x-content-type-options: nosniff
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 12:03:19 GMT
+date: Thu, 10 Dec 2026 12:03:19 GMT
+strict-transport-security: max-age=31536000
+

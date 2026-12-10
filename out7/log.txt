@@ -1,2 +1,60 @@
-start Thu Dec 10 12:02:05 UTC 2026
--- POST --
+start Thu Dec 10 12:03:18 UTC 2026
+-- mPOST POST --
+405 902
+Content-Type: text/html;charset=UTF-8
+Allow: GET
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="
+-- mPUT PUT --
+501 396
+Content-Type: text/html
+<HTML><HEAD>
+<TITLE>Unsupported Request</TITLE>
+</HEAD><BODY>
+<H1>Unsupported Request</H1>
+PUT to http&#58;&#47;&#47;pay
+-- mPATCH PATCH --
+501 398
+Content-Type: text/html
+<HTML><HEAD>
+<TITLE>Unsupported Request</TITLE>
+</HEAD><BODY>
+<H1>Unsupported Request</H1>
+PATCH to http&#58;&#47;&#47;p
+-- mDELETE DELETE --
+501 399
+Content-Type: text/html
+<HTML><HEAD>
+<TITLE>Unsupported Request</TITLE>
+</HEAD><BODY>
+<H1>Unsupported Request</H1>
+DELETE to http&#58;&#47;&#47;
+GETQ 405 902
+allow: POST
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function h
+POSTBIN 405 902
+Allow: GET
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function h
+KR 405 902
