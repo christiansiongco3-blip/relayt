@@ -1,15 +1,10 @@
-HTTP/2 404 
-content-type: application/xml
-server: envoy
-x-amz-cf-pop: ICN57-P1
-x-amz-cf-id: t6Iza2qd6kJNdJcxYb3I9KpU2zXCSlbQcyA1yJOjO8mtmqlJ0C3TOw==
-x-xss-protection: 1; mode=block
-x-frame-options: SAMEORIGIN
-referrer-policy: strict-origin-when-cross-origin
-x-content-type-options: nosniff
-cache-control: max-age=86400
-x-envoy-upstream-service-time: 96
-date: Thu, 10 Dec 2026 12:26:53 GMT
-content-length: 111
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 383
+expires: Thu, 10 Dec 2026 12:29:46 GMT
+x-reference-error: 18.6b6d3e17.1796905786.5226aab8
+date: Thu, 10 Dec 2026 12:29:46 GMT
 strict-transport-security: max-age=31536000
 

@@ -1,21 +1,12 @@
-HTTP/2 404 
-content-type: application/xml
-x-accel-expires: 0
-cache-control: no-store, no-cache, must-revalidate,max-age=86400
-server: envoy
-x-amz-cf-pop: ICN80-P2
-x-amz-cf-id: OvIrox9w7TvnBQpRzNO2svwo3wj_k2xw7S_6OIV4w_9CnvqCN0uPTA==
-x-xss-protection: 1; mode=block
-x-frame-options: SAMEORIGIN
-referrer-policy: strict-origin-when-cross-origin
-x-content-type-options: nosniff
-x-envoy-upstream-service-time: 43
-date: Thu, 10 Dec 2026 12:27:01 GMT
-content-length: 111
-set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:27:01 GMT; Path=/; Domain=coupang.com
-set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:27:01 GMT; Path=/; Domain=coupang.com
-set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:27:01 GMT; Path=/; Domain=coupang.com; HTTPOnly
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 417
+expires: Thu, 10 Dec 2026 12:29:51 GMT
+x-reference-error: 18.686d3e17.1796905791.3465991d
+date: Thu, 10 Dec 2026 12:29:51 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=0EF301975DEE6035128E8B51F426E67F~-1~YAAQU1MiFwEVDzuiAQAAqdjrXxHbfHRtQAous1+mOuxQFvVDzSjJOpBO6kB+j+icSbuL7eAziqpmDi98mawC3bMtZGeQD3SOxu65FyxOiDC0vCwaSgBjYIkvr3e5Kys14aR0gEim7Cjyc1MYKarSKPHMaY0Ke6Cwn3XdjIvaP7kBj7Aa2P6MZmtgKqfYzGfD1hDhBIjBfrQ7uuJJsxMCqct5IkXqBY6kDYtFNCaKHqr5n1pKO1DvYjeygRffTCKeIXJbljsedrLI37EgjW1FItSy3M9sHWQrea46yAST/Ya+pCxgLhQselM+RZxHyg3jSwRGT/uJ3jMEwvLlssr3GIHkEjIPlJLS/TKLey6E3rh+gTXHYXzO5GyjljEqiVhtdH8WWUxe4yOJjA+afz1rE9oBz5XfG9LCAh/mdnO+z5KVYUc0xSlTY1K/20yOSJwy0ErQIYkXFO/S~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:27:01 GMT; Max-Age=31536000; Secure
-set-cookie: bm_sz=540C508DA2E2CC3B85B3F93C98C3FBB1~YAAQU1MiFwIVDzuiAQAAqdjrXwKd19cHUZ/ASXiuv1huuztAwTCveS2sIKDMAIE82kqE/Pq2BdZV2Y2Kpzt16TeRkZiAvFZ7fbb5xWAH8TZBlJtF+SJgtJq/NHAWHGpJeOfjzy51Iya4kNO2LW4fYdKOEyR+d/7ZMo1Nee7B5pLc5lDBkiiBkSDsNIahssysulLF/Jqaap+TAQLJ8ZAnPmZMEzk2p88tiKjMk+kMZY24A9XTiTDxMYHnOcFxa72rUn22uMcy+61U7WBifAwGDbkOGacZC7vyjbcSdpnzfq7x6R1HQd+PtqU8YxqoauR3rc43g5OekmhnGlSQVmXCWi4gyzy7RA+9ReXdnXLSdkSBIfW8LXU6~3225399~4469048; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:27:01 GMT; Max-Age=14400
+set-cookie: _abck=65234E9895D0D49CB47A6C776F8B051C~-1~YAAQaG0+FyfDUBCiAQAAlXDuXxEYYMX/VL2KPD9sNPim5eSpyPeS8HGm71QnIqdJcO0YM9/CN6KENTLJCGibj0f2F7g4IEQBiPz1nTFi0myvWhFdxg6aHPxvcG39zMlFSrF39xONM5yk3vt/0Lkv2TpYrVhIlaziufsxlfMQ5yCBgIsGbK6t6Jj8e04c+lO8f4r7j2uklaMBQUE3I9D6Fmd50Ux0Ml2vemLVGowgQUR3h5cjX4MqTytL57v73PZXXHf8NUA+3aAVr/ql67ry3wuIRx1VcqyUK/E1U6qwVSsXLFiqvSCpmJ1851BwFqvhYq2YePr1glw/lEqoW80sZVfp9abLp6BvGcp6B/O56Dnjd9wOpwGS7F9ujT6cYdUbV8LYTR3aX/cbzgb3mrY1lxJ44Sg23HiimSoCwz6bdSz0HjuqwlUwhrQKir7vQGohGtabPOYgPOCW~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:29:51 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=9780E0CA0A42B79CDC224E35A48F1723~YAAQaG0+FyjDUBCiAQAAlXDuXwIZfwm+V9iNwyqwiIOLdDgFkfS9PPY2jLXDHyB2bBpoc62nnUNzqKYP4YPYGSRijxtaUnahWs/Q5c9KTVGi+IiBdQKMNiBbsu7MJ9XeDDb3jf+ByjG5d4oc64tSbK+pfAygbcK0Ft67dyaY2iUaaUISWP2f5S4WIPsTbnVvT4UN6fHxvyGj90LREBDqUF905PkoS1LmgIlqfQP8hIvS6m14qzqcUI/Dq2tCd6weaeq9Oy0dpn6ltYII4Qibb4KtSsfzqvuqUWEplHe9Ai/gsAyJ8h6wqqhDNkPEWM0Z/KekS3/zIDuitvPz94tT0e2HdEjyZVTBayPzlCcClimbhe7E6cLU~4404529~3618865; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:29:51 GMT; Max-Age=14400
 
