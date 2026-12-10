@@ -1,0 +1,47 @@
+name: j
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p out7
+          echo "start $(date -u)" > out7/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          B='https://pay.tw.coupang.com'
+          T="$B/api/coupay/auth-temporary-token"
+          run(){ lbl=$1; method=$2; extra=$3
+            fn="out7/$lbl"
+            echo "-- $lbl --" >> out7/log.txt
+            curl -sS -m 20 -A "$UA" --http1.1 -X "$method" \
+              -H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'X-LIGHTSPEED-ACCESS-TOKEN; ' -H 'X-Requested-With: XMLHttpRequest' -H 'Accept: application/json' -H "Origin: $B" -H "Referer: $B/" \
+              -H 'Content-Type: application/json' $extra -d '{"pgType":"CYBERSOURCE","currency":"KRW","amount":0}' \
+              -o "$fn.body" -D "$fn.hdr" -w '%{http_code} %{size_download}\n' "$T" 2>>out7/err.txt >> out7/log.txt
+            grep -iE '^(allow|content-type):' "$fn.hdr" >> out7/log.txt 2>/dev/null
+            head -c 120 "$fn.body" >> out7/log.txt; echo >> out7/log.txt
+          }
+          run POST ''
+          run PUT ''
+          run PATCH ''
+          run GET '-G'
+          run DELETE ''
+          # GET with query params (no body)
+          curl -sS -m 20 -A "$UA" -H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'X-Requested-With: XMLHttpRequest' -H 'Accept: application/json' -H "Origin: $B" -H "Referer: $B/" \
+            -o out7/getq.body -D out7/getq.hdr -w 'GETQ %{http_code} %{size_download}\n' "$T?pgType=CYBERSOURCE&currency=KRW&amount=0" 2>>out7/err.txt >> out7/log.txt
+          grep -iE '^allow:' out7/getq.hdr >> out7/log.txt 2>/dev/null; head -c 150 out7/getq.body >> out7/log.txt; echo >> out7/log.txt
+          # POST with data-binary and charset
+          printf '%s' '{"pgType":"CYBERSOURCE","currency":"KRW","amount":0}' | curl -sS -m 20 -A "$UA" --http1.1 -X POST -H 'Content-Type: application/json;charset=UTF-8' -H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'X-Requested-With: XMLHttpRequest' -H 'Accept: application/json' -H "Origin: $B" -H "Referer: $B/" --data-binary @- -o out7/postbin.body -D out7/postbin.hdr -w 'POSTBIN %{http_code} %{size_download}\n' "$T" 2>>out7/err.txt >> out7/log.txt
+          grep -iE '^allow:' out7/postbin.hdr >> out7/log.txt 2>/dev/null; head -c 150 out7/postbin.body >> out7/log.txt; echo >> out7/log.txt
+          # compare: POST to same path on pay.coupang.com
+          curl -sS -m 20 -A "$UA" -X POST -H 'Content-Type: application/json' -d '{}' -o out7/kr.body -D out7/kr.hdr -w 'KR %{http_code} %{size_download}\n' "https://pay.coupang.com/api/coupay/auth-temporary-token" 2>>out7/err.txt >> out7/log.txt
+          # token via GET on other subpaths
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe7 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
