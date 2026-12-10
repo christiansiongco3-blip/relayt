@@ -1,0 +1,15 @@
+start
+GET https://pay.coupang.com/rocketpay/join/loyalty/loyalty-registration -> 401 89  
+GET https://pay.coupang.com/rocketpay/join/loyalty/loyalty-registration?schemeName=add -> 401 89  
+GET https://pay.coupang.com/rocketpay/join/loyalty/loyalty-add-pay-method -> 401 89  
+GET https://pay.coupang.com/rocketpay/join/loyalty/pay-method-type/loyalty-add-pay-method -> 401 89  
+GET https://pay.coupang.com/rocketpay/join/loyalty/loyalty-add-pay-method-for-coupangplay -> 401 89  
+GET https://pay.coupang.com/rocketpay/operationTerms/coupangPcFooter -> 401 89  
+GET https://pay.coupang.com/rocketpay/ -> 401 89  
+GET https://pay.tw.coupang.com/rocketpay/join/loyalty/loyalty-registration -> 403 433 server: AkamaiGHost 
+GET https://pay.tw.coupang.com/rocketpay/join/loyalty/loyalty-registration?schemeName=add -> 403 440 server: AkamaiGHost 
+GET https://pay.tw.coupang.com/rocketpay/join/loyalty/loyalty-add-pay-method -> 403 445 server: AkamaiGHost 
+GET https://pay.tw.coupang.com/rocketpay/join/loyalty/pay-method-type/loyalty-add-pay-method -> 403 473 server: AkamaiGHost 
+GET https://pay.tw.coupang.com/rocketpay/join/loyalty/loyalty-add-pay-method-for-coupangplay -> 403 467 server: AkamaiGHost 
+GET https://pay.tw.coupang.com/rocketpay/operationTerms/coupangPcFooter -> 403 422 server: AkamaiGHost 
+GET https://pay.tw.coupang.com/rocketpay/ -> 403 388 server: AkamaiGHost 
