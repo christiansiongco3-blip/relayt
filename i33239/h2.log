@@ -1,0 +1,18 @@
+Q capsolver q=CAP-+in:file+language:do 1028
+Q capsolver q=capsolver+clientKey+in:f 1552
+Q capsolver q=CAP-+in:file+language:js 506880
+Q capsolver q=CAP-+in:file+language:py 280576
+Q 2captcha q=TWOCAPTCHA_API_KEY+in:fi 1992
+Q 2captcha q=two_captcha+in:file+lang 460
+Q 2captcha q=2captcha+in:file+languag 464
+Q 2captcha q=TWOCAPTCHA_API_KEY+in:fi 82
+Q anticaptcha q=ANTICAPTCHA_API_KEY+in:f 576
+Q anticaptcha q=anti-captcha+clientKey+i 1050
+Q anticaptcha q=anticaptcha+in:file+lang 2460
+Q capmonster q=CAPMONSTER_API_KEY+in:fi 509
+Q capmonster q=capmonster+clientKey+in: 986
+Q yescaptcha q=yescaptcha+clientKey+in: 650
+Q yescaptcha q=YESCAPTCHA_KEY+in:file 783
+total keys 314
+GOODN 0 []
+DONE
