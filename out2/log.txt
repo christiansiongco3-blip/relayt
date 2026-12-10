@@ -1,115 +1,115 @@
-start Thu Dec 10 12:18:58 UTC 2026
-homejs -> 200 2751 23.62.226.120
-homejsm -> 403 3082 23.62.226.116
-langjs -> 200 13979 23.62.226.120
-POST_pay.coupang.com/api/coupay/auth-temporary-token_8a80 -> 403 416 23.62.226.116
-POST_pay.coupang.com/api/coupay/auth-temporary-token_7c34 -> 403 416 23.62.226.120
-POST_pay.coupang.com/api/v1/payment/unified/merchant-validation_8a80 -> 403 431 23.62.226.116
-POST_pay.coupang.com/api/v1/payment/unified/merchant-validation_7c34 -> 403 431 23.62.226.116
-POST_pay.coupang.com/api/v1/payment/unified/config_8a80 -> 403 414 23.62.226.120
-POST_pay.coupang.com/api/v1/payment/unified/config_7c34 -> 403 414 23.62.226.120
-POST_pay.coupang.com/api/v1/payment/unified/methods_8a80 -> 403 415 23.62.226.116
-POST_pay.coupang.com/api/v1/payment/unified/methods_7c34 -> 403 415 23.62.226.120
-POST_pay.tw.coupang.com/api/coupay/auth-temporary-token_8a80 -> 405 902 23.62.226.120
-POST_pay.tw.coupang.com/api/coupay/auth-temporary-token_7c34 -> 405 902 23.62.226.115
-POST_pay.tw.coupang.com/api/v1/payment/unified/merchant-validation_8a80 -> 405 902 23.62.226.115
-POST_pay.tw.coupang.com/api/v1/payment/unified/merchant-validation_7c34 -> 405 902 23.62.226.120
-POST_pay.tw.coupang.com/api/v1/payment/unified/config_8a80 -> 405 902 23.62.226.115
-POST_pay.tw.coupang.com/api/v1/payment/unified/config_7c34 -> 405 902 23.62.226.115
-POST_pay.tw.coupang.com/api/v1/payment/unified/methods_8a80 -> 405 902 23.62.226.120
-POST_pay.tw.coupang.com/api/v1/payment/unified/methods_7c34 -> 405 902 23.62.226.115
-art/actuator -> 403 377 23.62.226.120
-art/actuator/env -> 403 385 23.62.226.120
-art/actuator/configprops -> 403 393 23.62.226.120
-art/actuator/health -> 403 388 23.62.226.116
-art/.env -> 403 377 23.62.226.120
-art/.git/config -> 403 388 23.62.226.120
-art/config.js -> 403 382 23.62.226.120
-art/api/rsa/public-key -> 403 399 23.62.226.116
-art/robots.txt -> 403 383 23.62.226.120
-art/resources/ -> 403 383 23.62.226.120
-art/api/v1/payment/unified/merchant-validation.json -> 403 440 23.62.226.116
+start Thu Dec 10 12:24:09 UTC 2026
+homejs -> 200 2751 23.46.216.206
+homejsm -> 403 3082 23.46.216.206
+langjs -> 200 13979 23.46.216.206
+POST_pay.coupang.com/api/coupay/auth-temporary-token_8a80 -> 403 416 23.46.216.206
+POST_pay.coupang.com/api/coupay/auth-temporary-token_7c34 -> 403 416 23.46.216.205
+POST_pay.coupang.com/api/v1/payment/unified/merchant-validation_8a80 -> 403 431 23.46.216.205
+POST_pay.coupang.com/api/v1/payment/unified/merchant-validation_7c34 -> 403 431 23.46.216.205
+POST_pay.coupang.com/api/v1/payment/unified/config_8a80 -> 403 414 23.46.216.205
+POST_pay.coupang.com/api/v1/payment/unified/config_7c34 -> 403 414 23.46.216.206
+POST_pay.coupang.com/api/v1/payment/unified/methods_8a80 -> 403 415 23.46.216.206
+POST_pay.coupang.com/api/v1/payment/unified/methods_7c34 -> 403 415 23.46.216.205
+POST_pay.tw.coupang.com/api/coupay/auth-temporary-token_8a80 -> 405 902 23.46.216.198
+POST_pay.tw.coupang.com/api/coupay/auth-temporary-token_7c34 -> 405 902 23.46.216.197
+POST_pay.tw.coupang.com/api/v1/payment/unified/merchant-validation_8a80 -> 405 902 23.46.216.198
+POST_pay.tw.coupang.com/api/v1/payment/unified/merchant-validation_7c34 -> 405 902 23.46.216.198
+POST_pay.tw.coupang.com/api/v1/payment/unified/config_8a80 -> 405 902 23.46.216.197
+POST_pay.tw.coupang.com/api/v1/payment/unified/config_7c34 -> 405 902 23.46.216.197
+POST_pay.tw.coupang.com/api/v1/payment/unified/methods_8a80 -> 405 902 23.46.216.198
+POST_pay.tw.coupang.com/api/v1/payment/unified/methods_7c34 -> 405 902 23.46.216.198
+art/actuator -> 403 377 23.46.216.206
+art/actuator/env -> 403 385 23.46.216.206
+art/actuator/configprops -> 403 393 23.46.216.205
+art/actuator/health -> 403 388 23.46.216.205
+art/.env -> 403 377 23.46.216.206
+art/.git/config -> 403 388 23.46.216.205
+art/config.js -> 403 382 23.46.216.206
+art/api/rsa/public-key -> 403 399 23.46.216.206
+art/robots.txt -> 403 383 23.46.216.205
+art/resources/ -> 403 383 23.46.216.206
+art/api/v1/payment/unified/merchant-validation.json -> 403 440 23.46.216.205
 --- hdrs ---
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 416
-x-reference-error: 18.6e6d3e17.1796905140.777d2a8b
+x-reference-error: 18.4e60d017.1796905450.f0a07459
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:10 GMT
+date: Thu, 10 Dec 2026 12:24:10 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=EC55B5BF2FE1B9D1FC0BE50BD25BBE1D~-1~YAAQbm0+F2S1/k6iAQAAen/kXxGecdlC2nFx3NDFoj7tVbspqCD7wYA88gqXqRytr9iY
+set-cookie: _abck=789E53478EDB92FAEE0420F865BC560B~-1~YAAQTmDQFxRKYgKiAQAAlD3pXxFX4t+1tZjL56Tc7R/hcSttO8LFs0ANHjybJbcVa3L2
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 416
-x-reference-error: 18.6e6d3e17.1796905140.777d2a1a
+x-reference-error: 18.4d60d017.1796905450.a43fa310
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:10 GMT
+date: Thu, 10 Dec 2026 12:24:10 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=F192997B2D0DFE19560BCDEEC2C69434~-1~YAAQbm0+F1e1/k6iAQAASn/kXxHhpN/FA+LccwcXvpJq6YPTIO022WYR1E5W1ZBwDQiy
+set-cookie: _abck=0905B4EC2A5F0531E4F9A38C4398AD83~-1~YAAQTWDQFyHIWROiAQAAWj3pXxH4v2kMFm1uayZ5K73svRnz02U49CmRVU8IDdAn4fDh
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 414
-x-reference-error: 18.6a6d3e17.1796905140.288eba1b
+x-reference-error: 18.4d60d017.1796905451.a43fa863
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:11 GMT
+date: Thu, 10 Dec 2026 12:24:11 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=0D589CED0A04D5555F89FD67575BCB06~-1~YAAQam0+F1bvmlqiAQAAH4DkXxGSxhGjDKv+2GGdhewSRrIGIHa8uSoumLXDsV0yM40T
+set-cookie: _abck=40747D099681A5B0EB2B5784C4BE9A78~-1~YAAQTWDQF43IWROiAQAAyT7pXxFqxiwNNKkSZvyg4B+qNrc8Hql10zB8ia77nKs+n0kt
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 414
-x-reference-error: 18.6a6d3e17.1796905140.288eb931
+x-reference-error: 18.4e60d017.1796905451.f0a07765
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:11 GMT
+date: Thu, 10 Dec 2026 12:24:11 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=19867316356CD23289531AB2E5F3DE88~-1~YAAQam0+F0rvmlqiAQAA8H/kXxHzCELzjPcOLWWgEwmdImJpisy/idnHPOqr8L/orfxG
+set-cookie: _abck=446213C3ADC71FB4E61A6A0A846913AA~-1~YAAQTmDQF6BKYgKiAQAAdz7pXxEvQYJMcExkDnzGoBfE+Z8ZbDfIrs5w5bPJewT50bzi
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 431
-x-reference-error: 18.6a6d3e17.1796905140.288eb871
+x-reference-error: 18.4e60d017.1796905450.f0a07619
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:11 GMT
+date: Thu, 10 Dec 2026 12:24:11 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=F284EF0DE85C4FEC0AEEDA32682AEFA1~-1~YAAQam0+F0DvmlqiAQAAzH/kXxHe9DWtJFW02+OEVt/+9jQXmRgLKa+s3D/I4+gYQejD
+set-cookie: _abck=509936E3D746F86FB0766D29CA075FEC~-1~YAAQTmDQF2hKYgKiAQAADj7pXxGx8DmJ1oH2JddvcY1fGuz6fYeqCREvDMq69cUlhCG7
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 431
-x-reference-error: 18.6a6d3e17.1796905140.288eb781
+x-reference-error: 18.4e60d017.1796905450.f0a07538
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:10 GMT
+date: Thu, 10 Dec 2026 12:24:10 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=F7BF32EB1D6A7D750490F00E2C1F6FC2~-1~YAAQam0+FzPvmlqiAQAApH/kXxFjQAhpYcfNCPuwFgO3UYyJXnhWci+t3ij2EgGVDKIh
+set-cookie: _abck=FC55DB0EA7F63DA6636F5CFFEA8F03FC~-1~YAAQTmDQF01KYgKiAQAA3D3pXxEyDR/LEOR3WJ/fWCa3fJ17ytTgVON2NtvS+Su02Zjt
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 415
-x-reference-error: 18.6a6d3e17.1796905140.288ebc6a
+x-reference-error: 18.4d60d017.1796905451.a43faa8e
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:11 GMT
+date: Thu, 10 Dec 2026 12:24:11 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=D3CD91C0CE501D5504FBE6E948BE5E1A~-1~YAAQam0+F2jvmlqiAQAAf4DkXxH+EofKjz/Gl2/A2rc6uBaBg9kpKHJeM4jLbCgkg8nK
+set-cookie: _abck=4411625E70A16E4E5EE50F4FACC2E7B0~-1~YAAQTWDQF63IWROiAQAAUz/pXxFClWzzlg8R8FwWZ8Iz6r7+QWflNl2ZA5TIAEPS3ndY
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 415
-x-reference-error: 18.6a6d3e17.1796905140.288ebb1a
+x-reference-error: 18.4e60d017.1796905451.f0a079a0
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:00 GMT
-date: Thu, 10 Dec 2026 12:19:00 GMT
+expires: Thu, 10 Dec 2026 12:24:11 GMT
+date: Thu, 10 Dec 2026 12:24:11 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=8DF0FA9C968C9157D9C356A3E1FEC5D5~-1~YAAQam0+F1zvmlqiAQAASoDkXxFQV/JLUFNuSqqHApO/I4VaynZFDFYQH6hafoFqqqGi
+set-cookie: _abck=CB61615AF707C894BF79182D0B9679FF~-1~YAAQTmDQF9dKYgKiAQAACj/pXxEcs4vXJSfJ75AeIRr188CoFB1hj811O6/X/Wk+tyxb
 HTTP/2 405 
 content-type: text/html;charset=UTF-8
 content-length: 902
@@ -174,10 +174,10 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 377
-x-reference-error: 18.6e6d3e17.1796905144.777d5df7
+x-reference-error: 18.4e60d017.1796905455.f0a0b1d1
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:04 GMT
-date: Thu, 10 Dec 2026 12:19:04 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -185,20 +185,20 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 388
-x-reference-error: 18.6a6d3e17.1796905145.288f29a5
+x-reference-error: 18.4e60d017.1796905455.f0a0b266
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:05 GMT
-date: Thu, 10 Dec 2026 12:19:05 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=E6BC0042F3D088E6302198D2111C5EAC~-1~YAAQam0+FyfzmlqiAQAA2JLkXxEZ/OBlHA5ADeMW48Z7dens8VIUVL9PC1fLd89qiAQQ
+set-cookie: _abck=4C64283E0B02983CAF78A4BC1F4A507B~-1~YAAQTmDQF2hSYgKiAQAA41DpXxEj5HJ1kZ7aBD4DT4Y2LGQTvv3LJnmFaKwJ5L50E211
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 377
-x-reference-error: 18.6a6d3e17.1796905144.288f24c3
+x-reference-error: 18.4d60d017.1796905455.a43fde38
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:04 GMT
-date: Thu, 10 Dec 2026 12:19:04 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -206,10 +206,10 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 393
-x-reference-error: 18.6a6d3e17.1796905144.288f26b8
+x-reference-error: 18.4e60d017.1796905455.f0a0b0fb
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:04 GMT
-date: Thu, 10 Dec 2026 12:19:04 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -217,10 +217,10 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 385
-x-reference-error: 18.6a6d3e17.1796905144.288f25d8
+x-reference-error: 18.4d60d017.1796905455.a43fdeb9
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:04 GMT
-date: Thu, 10 Dec 2026 12:19:04 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -228,10 +228,10 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 388
-x-reference-error: 18.6a6d3e17.1796905144.288f27ca
+x-reference-error: 18.4e60d017.1796905455.f0a0b162
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:04 GMT
-date: Thu, 10 Dec 2026 12:19:04 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -239,30 +239,30 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 399
-x-reference-error: 18.6a6d3e17.1796905145.288f2c5d
+x-reference-error: 18.4d60d017.1796905455.a43fe25f
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:05 GMT
-date: Thu, 10 Dec 2026 12:19:05 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=0D40AB5622BCB51C744613670AD29CBF~-1~YAAQam0+Fz/zmlqiAQAAOpPkXxFXACVj2VCB5wR0BsDtclMZxTg2Cq/TbDMZQlHmkbzP
+set-cookie: _abck=93C6A0A117338145A24036064312DF7F~-1~YAAQTWDQF7rLWROiAQAAQVHpXxG2otw0LaxOBn/U2K0bRpIl6HjYCGxgbQ+TK2VEBZDs
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 440
-x-reference-error: 18.6e6d3e17.1796905145.777d6130
+x-reference-error: 18.4e60d017.1796905456.f0a0b555
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:05 GMT
-date: Thu, 10 Dec 2026 12:19:05 GMT
+expires: Thu, 10 Dec 2026 12:24:16 GMT
+date: Thu, 10 Dec 2026 12:24:16 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=20E5A581DA9AA5D4EA0BD7ECDE325870~-1~YAAQbm0+F0K9/k6iAQAA0pPkXxEm0f3pK3Gcx4FK+IrW5JnrZnqoGbVfMSQ05kW2Hzsb
+set-cookie: _abck=2D6E99C05D9EC33178F0EA3AA9F6A56F~-1~YAAQTmDQF61SYgKiAQAA4lHpXxGDRLPUnQWRW6xlUcN3X0/eRXfAnkG/D2SgrM/dznfB
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 382
-x-reference-error: 18.6e6d3e17.1796905145.777d5f28
+x-reference-error: 18.4e60d017.1796905455.f0a0b2e8
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:05 GMT
-date: Thu, 10 Dec 2026 12:19:05 GMT
+expires: Thu, 10 Dec 2026 12:24:15 GMT
+date: Thu, 10 Dec 2026 12:24:15 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -270,20 +270,20 @@ HTTP/2 403
 mime-version: 1.0
 content-type: text/html
 content-length: 383
-x-reference-error: 18.6e6d3e17.1796905145.777d60c0
+x-reference-error: 18.4d60d017.1796905456.a43fe3b8
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:05 GMT
-date: Thu, 10 Dec 2026 12:19:05 GMT
+expires: Thu, 10 Dec 2026 12:24:16 GMT
+date: Thu, 10 Dec 2026 12:24:16 GMT
 strict-transport-security: max-age=31536000
-set-cookie: _abck=A1D241C1220C8738BBEFD2D8965F9060~-1~YAAQbm0+FzG9/k6iAQAAn5PkXxFTEbkjJXlXy8B63d06qehOEZIp0d7aLrBxDz1hyydi
+set-cookie: _abck=03F69835DFCA68744DC0852AFA3CD3B4~-1~YAAQTWDQF9bLWROiAQAAulHpXxFo3jioKhm+5nt5TrcuCwU40xJt7wtbPaPV9XzKQ7zv
 HTTP/2 403 
 mime-version: 1.0
 content-type: text/html
 content-length: 383
-x-reference-error: 18.6a6d3e17.1796905145.288f2d9a
+x-reference-error: 18.4d60d017.1796905455.a43fe32d
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 12:19:05 GMT
-date: Thu, 10 Dec 2026 12:19:05 GMT
+expires: Thu, 10 Dec 2026 12:24:16 GMT
+date: Thu, 10 Dec 2026 12:24:16 GMT
 strict-transport-security: max-age=31536000
 
 
@@ -294,7 +294,7 @@ etag: W/"78ca12b8d6c52a91b2479b5e412a9ed1"
 expires: Wed, 06 Jan 2027 09:36:20 GMT
 cache-control: max-age=2592000
 x-content-type-options: nosniff
-date: Thu, 10 Dec 2026 12:18:58 GMT
+date: Thu, 10 Dec 2026 12:24:09 GMT
 content-length: 2751
 strict-transport-security: max-age=31536000
 
@@ -306,11 +306,11 @@ etag: "295a96d268a04824f6bf492732f999b5:1722318565.275854"
 last-modified: Tue, 30 Jul 2024 05:49:25 GMT
 server: AkamaiNetStorage
 content-length: 3082
-expires: Thu, 10 Dec 2026 12:18:59 GMT
+expires: Thu, 10 Dec 2026 12:24:10 GMT
 cache-control: max-age=0, no-cache, no-store
 pragma: no-cache
-date: Thu, 10 Dec 2026 12:18:59 GMT
-set-cookie: _abck=4064A3E1C73755C7F93124CC439
+date: Thu, 10 Dec 2026 12:24:10 GMT
+set-cookie: _abck=F0BE35134C328A7243D94CEA40E
 HTTP/2 200 
 content-type: application/javascript; charset=utf-8
 last-modified: Mon, 07 Dec 2026 03:57:53 GMT
@@ -318,7 +318,7 @@ etag: W/"d43809505cd474db20dff255e593b7be"
 expires: Wed, 06 Jan 2027 06:06:52 GMT
 cache-control: max-age=2592000
 x-content-type-options: nosniff
-date: Thu, 10 Dec 2026 12:18:59 GMT
+date: Thu, 10 Dec 2026 12:24:10 GMT
 content-length: 13979
 strict-transport-security: max-age=31536000
 
