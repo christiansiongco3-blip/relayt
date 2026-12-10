@@ -38,7 +38,7 @@ def capsolver_balance():
     lg('BAL',s,b[:200]); return s,b
 
 def solve():
-    task={'clientKey':CAPKEY,'task':{'type':'HCaptchaTaskProxyLess','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
+    task={'clientKey':CAPKEY,'task':{'type':'HCaptchaEnterpriseTaskProxyLess','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
     s,b=req('https://api.capsolver.com/createTask',json.dumps(task),{'Content-Type':'application/json'})
     lg('CREATE',s,b[:300]); wr('create.txt',b)
     try: tid=json.loads(b).get('taskId')
