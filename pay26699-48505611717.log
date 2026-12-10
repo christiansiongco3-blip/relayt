@@ -1,0 +1,10 @@
+TOK A21AAOympxYm_dHTNB1341DWXaIf7NBgu8jTLtzw1PsZDx8Bjnn0EwuB7FRBN8_MCO2me9Rg8L7HqTxfGGxausqH6QnoyATLg
+UI v1/identity/openidconnect/userinfo?schema=openid => {"user_id":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc","sub":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc"}
+UI v1/identity/openidconnect/userinfo?schema=paypalv1.1 => 
+UI v1/identity/oauth2/userinfo?schema=paypalv1.1&method=paypal => {"user_id":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc","sub":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc"}
+lg size=7980
+chal csrf=fs51pXs73MzdK2jQ/f2+G15qHiULnna5M6AFQ= sid=y3HPgqWKgQq0AyuFHii9tgz_eeqmh_tu jsd=1bdf246466850f354154bf9a31665d95
+CHPOST :: 200 https://www.paypal.com/signin size=8014
+authchallenge
+signin
+DONE
