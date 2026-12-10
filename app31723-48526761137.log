@@ -1,0 +1,6 @@
++ python3 -
+COMBO 200 4790 CAPTCHA 
+FIELDS ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+MSG none
+TEXT  Security Challenge Continue 
+DONE
