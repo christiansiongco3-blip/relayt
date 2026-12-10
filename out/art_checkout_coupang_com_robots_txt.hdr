@@ -4,16 +4,16 @@ x-accel-expires: 0
 cache-control: no-store, no-cache, must-revalidate,max-age=86400
 server: envoy
 x-amz-cf-pop: ICN57-P1
-x-amz-cf-id: gAPhSguONoqbUBbhbKNPwFwkO6sYcv_IHtz0S4orz9eU5r0gQDkFWA==
+x-amz-cf-id: qrnxshaddw1NyQKI4H8H105FXYZSobw4kUMhsH_wAVv2XN1wfGVhlg==
 x-xss-protection: 1; mode=block
 x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 x-content-type-options: nosniff
-x-envoy-upstream-service-time: 42
-date: Thu, 10 Dec 2026 12:15:22 GMT
+x-envoy-upstream-service-time: 43
+date: Thu, 10 Dec 2026 12:19:06 GMT
 content-length: 111
-set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:15:22 GMT; Path=/; Domain=coupang.com
-set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:15:22 GMT; Path=/; Domain=coupang.com
-set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:15:22 GMT; Path=/; Domain=coupang.com; HTTPOnly
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:19:06 GMT; Path=/; Domain=coupang.com
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:19:06 GMT; Path=/; Domain=coupang.com
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:19:06 GMT; Path=/; Domain=coupang.com; HTTPOnly
 strict-transport-security: max-age=31536000
 
