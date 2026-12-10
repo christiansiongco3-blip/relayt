@@ -38,3 +38,4 @@ while IFS='|' read -r cid sec src; do
   mkpay "$cid" "$sec" "$src"
 done < "$PAIRS"
 echo DONE
+# go 1796890725
