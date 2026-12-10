@@ -1,0 +1,13 @@
+BOX INBOX CRIT (BODY "themanpappylove") n 0 []
+BOX INBOX CRIT (BODY "V4DBGQNN") n 0 []
+BOX INBOX CRIT (BODY "AUGpWN3w") n 0 []
+BOX INBOX CRIT (BODY "password") n 5 [b'6', b'7', b'9', b'343', b'348']
+BOX "[Gmail]/All Mail" CRIT (BODY "themanpappylove") n 1 [b'23']
+BOX "[Gmail]/All Mail" CRIT (BODY "V4DBGQNN") n 0 []
+BOX "[Gmail]/All Mail" CRIT (BODY "AUGpWN3w") n 0 []
+BOX "[Gmail]/All Mail" CRIT (BODY "password") n 5 [b'9', b'10', b'12', b'355', b'360']
+BOX "[Gmail]/Sent Mail" CRIT (BODY "themanpappylove") n 1 [b'9']
+BOX "[Gmail]/Sent Mail" CRIT (BODY "V4DBGQNN") n 0 []
+BOX "[Gmail]/Sent Mail" CRIT (BODY "AUGpWN3w") n 0 []
+BOX "[Gmail]/Sent Mail" CRIT (BODY "password") n 0 []
+H 23 Subject: Verify Your PayPal Account - SharpDocs From: SharpDocs <sharpstudentdocuments@gmail.com> Date: Sat, 11 Apr 2026 19:01:15 -0000  
