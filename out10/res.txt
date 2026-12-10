@@ -1,0 +1,110 @@
+### /
+HTTP/2 302 
+content-length: 0
+server: istio-envoy
+location: /login
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+date: Thu, 10 Dec 2026 08:49:46 GMT
+strict-transport-security: max-age=31536000
+
+
+--body--
+
+### /api/actuator/env
+HTTP/2 401 
+content-length: 0
+server: istio-envoy
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+date: Thu, 10 Dec 2026 08:49:46 GMT
+strict-transport-security: max-age=31536000
+
+
+--body--
+
+### /api/actuator/health
+HTTP/2 401 
+content-length: 0
+server: istio-envoy
+x-envoy-upstream-service-time: 2
+x-envoy-decorator-operation: :0/*
+date: Thu, 10 Dec 2026 08:49:47 GMT
+strict-transport-security: max-age=31536000
+
+
+--body--
+
+### /login
+HTTP/2 200 
+server: istio-envoy
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+content-length: 811
+date: Thu, 10 Dec 2026 08:49:47 GMT
+strict-transport-security: max-age=31536000
+
+
+--body--
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>Login</title>
+  <meta property="VDC" content="VDC_KR" />
+  <meta property="DEPLOY_ENV" content="PROD" />
+  <meta property="BASE_UR
+### /oauth2/authorization/keycloak
+HTTP/2 302 
+content-length: 0
+server: istio-envoy
+location: https://xauth.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&state=U2gzehocDBnfAz1nPa4WAgjobA1owcdldUrk9axLTk4%3D&redirect_uri=https://tms-api.coupang.com/login/oauth2/code/keycloak&nonce=aZ8yAJlE2ph3BT8gUNfABHdlJ1MgFCVrLHXChTRA0JA
+x-envoy-upstream-service-time: 2
+x-envoy-decorator-operation: :0/*
+date: Thu, 10 Dec 2026 08:49:47 GMT
+set-cookie: WEB_GATEWAY_AUTH_REQ=H4sIAAAAAAAA/62SW4/aMBCF/0uk8lQaEthykaIqXHYh0BVLw22rKjK2NzFJbGM7JcmK/14naNXSt636ZGnGPj7znXk1QKYiJkgJFGF0LYgxMCKluByYZl71PkGWcUBDfaZmVTAFBkkqTSUAlSYXTDHIEpNxTAlqQkYphqq+aXy8VX/QL5RfcKz/uGkEkCGsb8OEYKpmSPc5EBAnAeBc1wVGRGjVW3sqlU3AyY3BhIWEmqxSt81K1YxxARMGYi0joTYpjcF342rW+KFrCqjKz9oOSxwxOB7SF7e06BJ0tm54
+--body--
+
+### /robots.txt
+HTTP/2 302 
+content-length: 0
+server: istio-envoy
+location: /login
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+date: Thu, 10 Dec 2026 08:49:48 GMT
+strict-transport-security: max-age=31536000
+
+
+--body--
+
+admincli#1 :: <HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;b751c317&#46;1796892589&#46;3844f4ee
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;b751c317&#46;1796892589&#46;3844f4ee</P>
+</BODY>
+</HTML>
+admincli#2 :: <HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;b451c317&#46;1796892589&#46;910aee87
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;b451c317&#46;1796892589&#46;910aee87</P>
+</BODY>
+</HTML>
+admincli#3 :: <HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;9651c317&#46;1796892589&#46;1c46a59e
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;9651c317&#46;1796892589&#46;1c46a59e</P>
+</BODY>
+</HTML>
+done
