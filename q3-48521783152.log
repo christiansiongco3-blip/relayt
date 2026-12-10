@@ -1,0 +1,48 @@
+USERREPOS {}
+Q "info@jewelenvy.ca" 1
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "jewelenvy.ca" paypal 4
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q jewelenvy "APP-" 5
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "jewelenvy" "APPLICATION-ID" 1
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q lornestar "APP-" 6
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ APP2 APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "Muffin_1321277131" 3
+ APP2 APP-8YG236387E473230W andrewmyhre/ticketmuffin TicketMuffin.Core/Services/SiteConfigurationService.cs
+APPS {'APP-8YG236387E473230W', 'APP-3NS87937TF907760F'}
+PAY APP-3NS87937TF907760F {"responseEnvelope":{"timestamp":"2026-12-10T02:09:06.473-08:00","ack":"Failure","correlationId":"e293954a3317f","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","catego
+PAY APP-8YG236387E473230W {"responseEnvelope":{"timestamp":"2026-12-10T02:09:07.262-08:00","ack":"Failure","correlationId":"661b6115e4898","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","catego
+END
+DONE
