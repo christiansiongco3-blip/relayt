@@ -1,0 +1,222 @@
+===== sharp_student_documents/sharp_student_documents/paypal.py =====
+import logging
+from typing import Any, Dict, Optional
+
+import requests
+from django.conf import settings
+
+logger = logging.getLogger(__name__)
+
+
+def paypal_api_base() -> str:
+    mode = getattr(settings, "PAYPAL_MODE", "sandbox")
+    return "https://api-m.sandbox.paypal.com" if mode == "sandbox" else "https://api-m.paypal.com"
+
+
+def paypal_access_token(*, timeout_s: int = 20) -> str:
+    client_id = getattr(settings, "PAYPAL_CLIENT_ID", None)
+    client_secret = getattr(settings, "PAYPAL_CLIENT_SECRET", None)
+    if not client_id or not client_secret:
+        raise ValueError("Missing PAYPAL_CLIENT_ID/PAYPAL_CLIENT_SECRET")
+
+    resp = requests.post(
+        f"{paypal_api_base()}/v1/oauth2/token",
+        auth=(client_id, client_secret),
+        data={"grant_type": "client_credentials"},
+        timeout=timeout_s,
+    )
+    resp.raise_for_status()
+    return resp.json()["access_token"]
+
+
+def verify_paypal_webhook_signature(
+    *,
+    request,
+    webhook_event: Dict[str, Any],
+    timeout_s: int = 20,
+) -> bool:
+    """
+    Verify a PayPal webhook via PayPal's verify-webhook-signature endpoint.
+    Returns True only when PayPal responds with verification_status == SUCCESS.
+    """
+    webhook_id = getattr(settings, "PAYPAL_WEBHOOK_ID", None)
+    if not webhook_id:
+        logger.error("PAYPAL_WEBHOOK_ID not configured; rejecting webhook")
+        return False
+
+    meta = getattr(request, "META", {}) or {}
+    required: Dict[str, Optional[str]] = {
+        "auth_algo": meta.get("HTTP_PAYPAL_AUTH_ALGO"),
+        "cert_url": meta.get("HTTP_PAYPAL_CERT_URL"),
+        "transmission_id": meta.get("HTTP_PAYPAL_TRANSMISSION_ID"),
+        "transmission_sig": meta.get("HTTP_PAYPAL_TRANSMISSION_SIG"),
+        "transmission_time": meta.get("HTTP_PAYPAL_TRANSMISSION_TIME"),
+    }
+    if any(not v for v in required.values()):
+        logger.warning("Missing PayPal signature headers; rejecting webhook")
+        return False
+
+    try:
+        token = paypal_access_token(timeout_s=timeout_s)
+    except Exception:
+        logger.exception("Failed to obtain PayPal access token for webhook verification")
+        return False
+
+    payload = {
+        **required,
+        "webhook_id": webhook_id,
+        "webhook_event": webhook_event,
+    }
+
+    try:
+        resp = requests.post(
+            f"{paypal_api_base()}/v1/notifications/verify-webhook-signature",
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            json=payload,
+            timeout=timeout_s,
+        )
+        resp.raise_for_status()
+        return resp.json().get("verification_status") == "SUCCESS"
+    except Exception:
+        logger.exception("PayPal webhook signature verification failed")
+        return False
+
+
+===== sharp_student_documents/payments/services.py =====
+# payments/services.py
+import stripe
+import paypalrestsdk
+from django.conf import settings
+
+# Stripe setup
+stripe.api_key = settings.STRIPE_SECRET_KEY
+
+def create_stripe_session(order):
+    session = stripe.checkout.Session.create(
+        payment_method_types=["card"],
+        line_items=[{
+            "price_data": {
+                "currency": "usd",
+                "product_data": {"name": order.document.title},
+                "unit_amount": int(order.document.price * 100),
+            },
+            "quantity": 1,
+        }],
+        mode="payment",
+        success_url=f"{settings.SITE_URL}/payments/success/{order.id}/",
+        cancel_url=f"{settings.SITE_URL}/payments/cancel/{order.id}/",
+    )
+    return session
+
+# PayPal setup
+paypalrestsdk.configure({
+    "mode": settings.PAYPAL_MODE,
+    "client_id": settings.PAYPAL_CLIENT_ID,
+    "client_secret": settings.PAYPAL_CLIENT_SECRET,
+})
+
+def create_paypal_payment(order):
+    payment = paypalrestsdk.Payment({
+        "intent": "sale",
+        "payer": {"payment_method": "paypal"},
+        "redirect_urls": {
+            "return_url": f"{settings.SITE_URL}/payments/paypal-success/{order.id}/",
+            "cancel_url": f"{settings.SITE_URL}/payments/paypal-cancel/{order.id}/",
+        },
+        "transactions": [{
+            "item_list": {
+                "items": [{
+                    "name": order.document.title,
+                    "sku": str(order.document.id),
+                    "price": str(order.document.price),
+                    "currency": "USD",
+                    "quantity": 1,
+                }]
+            },
+            "amount": {
+                "total": str(order.document.price),
+                "currency": "USD"
+            },
+            "description": f"Purchase of {order.document.title}"
+        }]
+    })
+    if payment.create():
+        return payment
+    return None
+
+===== sharp_student_documents/withdrawals/paypal_verification.py =====
+"""
+PayPal payout destination helpers.
+
+Note: Platforms generally cannot "verify" a seller's PayPal email via API.
+The platform can only attempt a payout to the provided email; if it fails,
+the seller must correct the email or their PayPal account must accept payouts.
+"""
+import logging
+
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.utils import timezone
+from django.urls import reverse
+
+logger = logging.getLogger(__name__)
+
+def validate_paypal_email(paypal_email: str):
+    """Basic validation for a PayPal payout email (syntax only)."""
+    try:
+        validate_email(paypal_email)
+        return True, "PayPal payout email saved."
+    except ValidationError:
+        return False, "Invalid email format."
+
+def send_paypal_verification_email(user, paypal_email, request=None):
+    """
+    Send verification email to user
+    """
+    from django.core.mail import send_mail
+
+    verification_path = reverse("withdrawals:verify_paypal", args=[user.id])
+    if request:
+        verification_link = request.build_absolute_uri(verification_path)
+    else:
+        verification_link = f"{getattr(settings, 'SITE_URL', 'http://127.0.0.1:8000').rstrip('/')}{verification_path}"
+    
+    subject = "Verify Your PayPal Account - SharpDocs"
+    message = f"""
+Hi {user.username},
+
+Please verify your PayPal payout email ({paypal_email}) for SharpDocs withdrawals.
+
+Click here to verify:
+{verification_link}
+
+If you did not add this payout email, you can ignore this message.
+
+Thanks,
+SharpDocs Team
+    """
+    
+    try:
+        send_mail(
+            subject,
+            message,
+            settings.DEFAULT_FROM_EMAIL,
+            [user.email],
+            fail_silently=False,
+        )
+        return True
+    except Exception as e:
+        logger.exception("Failed to send verification email")
+        return False
+
+def auto_verify_paypal_account(withdrawal_method):
+    """
+    Auto-verify PayPal account for testing/demo purposes
+    """
+    withdrawal_method.is_verified = True
+    withdrawal_method.paypal_verified = True
+    withdrawal_method.updated_at = timezone.now()
+    withdrawal_method.save()
+    return True
+
