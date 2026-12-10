@@ -1,0 +1,25 @@
+## localVarPath 0
+## /search 13
+    guration.accessToken?(s=this.configuration.accessToken,[4,s("TokenAuth",[])]):[3,2];case 1:c=a.sent(),c&&(o.Authorization="Bearer ".concat(c)),a.label=2;case 2:return[4,this.request({path:"/apps/{app}/searchs-estimate".replace("{".concat("app","}"),encodeURIComponent(String(t.app))),method:"GET",headers:o,query:i},r)];case 3:return u=a.sent(),[2,new q.JSONApiResponse(u,function(l){return(0,Qe.SearchEstimateResultFromJSON)(l)})]}})})},n.prototype.
+    ation.accessToken?(s=this.configuration.accessToken,[4,s("TokenAuth",[])]):[3,2];case 1:c=a.sent(),c&&(o.Authorization="Bearer ".concat(c)),a.label=2;case 2:return[4,this.request({path:"/queries/{app}/search".replace("{".concat("app","}"),encodeURIComponent(String(t.app))),method:"GET",headers:o,query:i},r)];case 3:return u=a.sent(),[2,new F.JSONApiResponse(u)]}})})},n.prototype.querySearch=function(t,r){return ee(this,void 0,void 0,function(){va
+    d),t.docId!==void 0&&(i.doc_id=t.docId),o={},t.userid!==void 0&&t.userid!==null&&(o.userid=String(t.userid)),t.xToken!==void 0&&t.xToken!==null&&(o["x-token"]=String(t.xToken)),[4,this.request({path:"/search/widget/{widget}/click".replace("{".concat("widget","}"),encodeURIComponent(String(t.widget))),method:"POST",headers:o,query:i},r)];case 1:return s=c.sent(),[2,new Ie.TextApiResponse(s)]}})})},n.prototype.searchClick=function(t,r){return ut(th
+    query),t.size!==void 0&&(i.size=t.size),o={},t.userid!==void 0&&t.userid!==null&&(o.userid=String(t.userid)),t.xToken!==void 0&&t.xToken!==null&&(o["x-token"]=String(t.xToken)),[4,this.request({path:"/search/widget/{widget}/histories".replace("{".concat("widget","}"),encodeURIComponent(String(t.widget))),method:"GET",headers:o,query:i},r)];case 1:return s=c.sent(),[2,new Ie.JSONApiResponse(s)]}})})},n.prototype.searchHistories=function(t,r){retur
+## universal 0
+## SearchApi 3
+    efineProperty(mn,"__esModule",{value:!0});mn.SearchWidgetHotWordsScopeEnum=mn.SearchQueryHotWordsScopeEnum=mn.SearchQueryHistoriesStrategyEnum=mn.SearchLogsScopeEnum=mn.SearchHistoriesStrategyEnum=mn.SearchApi=void 0;var Ie=HP(X),Fu=Fn,zP=function(e){PP(n,e);function n(){return e!==null&&e.apply(this,arguments)||this}return n.prototype.searchClickRaw=function(t,r){return ut(this,void 0,void 0,function(){var i,o,s;return lt(this,function(c){switch
+    0,function(){var i;return lt(this,function(o){switch(o.label){case 0:return[4,this.searchWidgetSearchRaw(t,r)];case 1:return i=o.sent(),[4,i.value()];case 2:return[2,o.sent()]}})})},n}(Ie.BaseAPI);mn.SearchApi=zP;mn.SearchHistoriesStrategyEnum={Recent:"recent",Popular:"popular"};mn.SearchLogsScopeEnum={All:"all",Search:"search",Recomm:"recomm"};mn.SearchQueryHistoriesStrategyEnum={Recent:"recent",Popular:"popular"};mn.SearchQueryHotWordsScopeEnum
+    s.accessToken=t,this._config=new tl.Configuration({basePath:n,headers:{accept:"application/json"},accessToken:()=>t,credentials:"include",middleware:[],queryParamsStringify:Tx}),this.searchApi=new tl.SearchApi(this._config),this.widgetApi=new tl.WidgetsApi(this._config)}async widget(){return this.widgetApi.widgetDetail({ident:this._widget}).catch(Bu)}async search(n,t,r,i,o){let s={widget:this._widget,query:n,q:t,params:r,from:i,size:o,userid:dp()
+## searchContent 0
+## type=code 0
+## search_code 0
+## SearchRequest 0
+== GET https://api.indexea.com/v1/search?widget=wong1slagnlmzwvsu5ya&q=PAYPAL_CLIENT_SECRET 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== GET https://api.indexea.com/v1/search?widget=wong1slagnlmzwvsu5ya&query=PAYPAL_CLIENT_SECRET 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== GET https://api.indexea.com/v1/widgets/wong1slagnlmzwvsu5ya/search?q=PAYPAL_CLIENT_SECRET 401 38
+    {"error":401,"message":"Unauthorized"}
+== GET https://api.indexea.com/v1/search/widget?widget=wong1slagnlmzwvsu5ya&q=PAYPAL_CLIENT_SECRET 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== POST https://api.indexea.com/v1/search 405 0
+    
