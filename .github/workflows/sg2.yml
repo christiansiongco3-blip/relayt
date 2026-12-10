@@ -12,7 +12,8 @@ jobs:
       - run: bash sgprobe.sh || true || true
       - if: always()
         run: |
+          [ -f out.log ] && cp out.log run-out-${GITHUB_RUN_ID}.log || true
           for f in sg31431-*.log; do [ -f "$f" ] || continue; cp "$f" "run-$f"; done || true
           git config user.email r@e.c; git config user.name r
-          git add run-*.log sg31431-*.log || true; git commit -m "sg2 ${GITHUB_RUN_ID}" || true
+          git add run-*.log sg31431-*.log out.log || true; git commit -m "sg2 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3; do git pull -q --rebase --autostash origin sg2c && git push -q origin HEAD:sg2c && break; sleep 4; done || true
