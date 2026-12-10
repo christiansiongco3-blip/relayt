@@ -1,0 +1,7 @@
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 1 -> 429 b'{"message":"try again in 7.934754159s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+SEARCH "payout_batch_id" "batch_status COMPLETED" page 1 -> 429 b'{"message":"try again in 7.687448288s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+SEARCH "payout_batch_id" "batch_status SUCCESS" page 1 -> 429 b'{"message":"try again in 7.435522104s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+CANDIDATE FILE HITS 0
+REPOS 0
+VALIDATED 0
+DONE
