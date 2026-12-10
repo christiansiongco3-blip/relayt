@@ -10,8 +10,9 @@ python3 -u - <<'PY'
 import json,urllib.request,urllib.parse
 UA='Mozilla/5.0'
 try:
+    import ssl as _s; _c=_s._create_unverified_context()
     u='https://www.1secmail.com/api/v1/?action=genRandomMailbox&count=1'
-    arr=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=30).read())
+    arr=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=30,context=_c).read())
     email=arr[0]; login,domain=email.split('@')
     print('MAIL_OK',email); open('sg/mail.txt','w').write(email+'\n'+login+'\n'+domain+'\n')
 except Exception as e: print('MAIL_ERR',repr(e))
@@ -41,7 +42,8 @@ warp-cli --accept-tos connect >/dev/null 2>&1 || true
 sleep 10
 echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,urllib.error,re,subprocess,os,time
+import asyncio,json,urllib.request,urllib.error,re,subprocess,os,time,ssl
+CTX=ssl._create_unverified_context()
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 GK='AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw'
@@ -57,7 +59,7 @@ def poll1s():
     base='https://www.1secmail.com/api/v1/?action='
     def g(q):
         r=urllib.request.Request(base+q,headers={'User-Agent':UA})
-        return json.loads(urllib.request.urlopen(r,timeout=20).read())
+        return json.loads(urllib.request.urlopen(r,timeout=20,context=CTX).read())
     for i in range(14):
         try:
             msgs=g('getMessages&login=%s&domain=%s'%(LOGIN,DOMAIN))
