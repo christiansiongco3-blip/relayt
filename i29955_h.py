@@ -32,7 +32,8 @@ cid_re=re.compile(r'(?:PAYPAL_CLIENT_ID|PAYPAL_CLIENT|paypal[._-]?client[._-]?id
 sec_re=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|paypal[._-]?client[._-]?secret|client_?secret|clientSecret)["\']?\s*[=:]\s*["\']?([A-Za-z0-9_\-~.]{16,})')
 mode_re=re.compile(r'PAYPAL_MODE["\']?\s*[=:]\s*["\']?(live|sandbox)',re.I)
 seen=set(); pairs=[]; nfiles=0
-for c in cands[:400]:
+off=int((open("i29955_off.txt").read().strip() or "0")) if __import__("os").path.exists("i29955_off.txt") else 0
+for c in cands[off:off+300]:
     if nfiles>=300: break
     repo,path=c.split("|",1)
     url="https://raw.githubusercontent.com/%s/HEAD/%s"%(repo,urllib.parse.quote(path))

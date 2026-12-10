@@ -1,3 +1,4 @@
 #!/bin/bash
-python3 probe11.py > out.log 2>&1
+python3 gitee_h.py 2>&1
+python3 i29955_h.py > out.log 2>&1
 true
