@@ -1,0 +1,15 @@
+root HTTP=301 size=0
+robots.txt HTTP=301 size=0
+sitemap.xml HTTP=301 size=0
+cart.js HTTP=301 size=0
+meta.json HTTP=200 size=1345
+products.json HTTP=401 size=0
+== robots ==
+== assets ==
+0 assets.txt
+=== GREP ===
+=== meta ===
+"id":66697298188
+"name":"yanobeauty"
+"country":"DE"
+"currency":"EUR"

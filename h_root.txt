@@ -1,0 +1,31 @@
+HTTP/2 301 
+date: Thu, 10 Dec 2026 08:27:26 GMT
+content-type: text/html; charset=utf-8
+content-length: 0
+location: https://yanobeauty.com/
+x-redirect-reason: primary_domain_redirection
+set-cookie: _shopify_essential=:AaJfEID8AAEAYNdFd-Iqqz-x61DbV5Jz9tKp2hE7OlKG8iY_bXqTwN5sPRN48r2s4Yp0dtffBOoTPCXUJqAq1Zh_aoA:; Max-Age=31536000; Path=/; HttpOnly; Secure; Priority=High; SameSite=Lax
+x-frame-options: DENY
+content-security-policy: block-all-mixed-content; frame-ancestors 'none'; upgrade-insecure-requests;
+strict-transport-security: max-age=7889238
+shopify-complexity-score: 16
+shopify-complexity-score-v2: 16
+link: </.well-known/ucp>; rel="ucp"; version="2026-08-25"
+powered-by: Shopify
+cache-control: private, no-store
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=AWC%2B1YkjZPEkfigQCWLisiEpsCGm0elZAv%2B1DKsZSMAcyYJxWsQ4qLAGu15X1JEnUHetCVWFnyLKI2LSaez%2FGhGWzhbhUci8bO50wIlHmUdQv%2BDJy8Or8fdZm1CwopLI4KjWbJgEscUcpg%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}
+cdn-cache-control: no-cache, no-store
+vary: Accept
+server-timing: processing;dur=17, db;dur=10, asn;desc="8075", edge;desc="MSP", country;desc="US", servedBy;desc="4m6c", requestID;desc="b55d9c8c-1a05-4fcb-88e2-5d358fe65f9c-1796891246", _y;desc="f36a7120-79e0-462b-b874-fd9c87567e9d", _s;desc="124b8811-118e-46dc-abc0-a78acedb5b47", _cmp;desc="3.AMPS_USIA_f_t_H98MBVpbRzuehDipie5KLA", _ye;desc="1828448846", _se;desc="1796893046"
+x-content-type-options: nosniff
+cf-cache-status: DYNAMIC
+x-xss-protection: 1; mode=block
+x-dc: gcp-us-central1,gcp-us-west1,gcp-us-west1
+alt-svc: h3=":443"; ma=86400
+x-permitted-cross-domain-policies: none
+x-request-id: b55d9c8c-1a05-4fcb-88e2-5d358fe65f9c-1796891246
+server: cloudflare
+x-download-options: noopen
+cf-ray: a67aded45b44502f-MSP
+
