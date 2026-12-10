@@ -1,7 +1,5 @@
-SRCH "CAPSOLVER_API_KEY" filename:.env 0
-SRCH "CAP-" filename:.env capsolver 0
-SRCH "CAPSOLVER_KEY" 0
-KEYS 0
-GOOD None
-NO CAP KEY
-DONE
+Traceback (most recent call last):
+  File "/home/runner/work/relayt/relayt/q33960m.py", line 41, in <module>
+    ok, bal = testkey(k)
+              ^^^^^^^
+NameError: name 'testkey' is not defined
