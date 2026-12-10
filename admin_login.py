@@ -1,6 +1,6 @@
-import urllib.request,urllib.cookiejar,urllib.parse,re,sys
+import urllib.request,http.cookiejar,urllib.parse,re,sys
 BASE="https://sharp-student-docs.onrender.com"
-cj=urllib.cookiejar.CookieJar()
+cj=http.cookiejar.CookieJar()
 op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 UA='Mozilla/5.0'
 def get(u):
