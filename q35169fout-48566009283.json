@@ -1,0 +1,3 @@
+{
+ "p_colin_sbx": "{\"responseEnvelope\":{\"timestamp\":\"2026-12-10T06:17:44.057-08:00\",\"ack\":\"Failure\",\"correlationId\":\"f4acce7502ae1\",\"build\":\"apapiserv-0.70.0_20260916110543398\"},\"error\":[{\"errorId\":\"520009\",\"domain\":\"PLATFORM\",\"subdomain\":\"Application\",\"severity\":\"Error\",\"category\":\"Application\",\"message\":\"Account Account not found.Unilateral receiver not allowed in chained payment is restricted\",\"parameter\":[\"Account not found.Unilateral receiver not allowed in chained payment\"]}]}"
+}

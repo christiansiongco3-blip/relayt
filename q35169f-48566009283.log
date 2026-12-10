@@ -1,0 +1,5 @@
+BAL_MIEKA_LIVE TIMESTAMP=2026%2d12%2d10T14%3a17%3a43Z&CORRELATIONID=8c2fd5bad88a1&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD
+BAL_MIEKA_SBX TIMESTAMP=2026%2d12%2d10T14%3a17%3a43Z&CORRELATIONID=f4acce8495d9e&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security+error&L_LONGMESSAGE0=Security+header+is+not+valid&L_SEVERITYCODE0=Error
+BAL_COLIN_SBX TIMESTAMP=2026%2d12%2d10T14%3a17%3a43Z&CORRELATIONID=f98211f5a244c&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=399%2e25&L_CURRENCYCODE0=USD
+PAY colin_sbx {"responseEnvelope":{"timestamp":"2026-12-10T06:17:44.057-08:00","ack":"Failure","correlationId":"f4acce7502ae1","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"520009","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"Account Account not found.Unilateral receiver not allowed in chained payment is restricted"
+DONE
