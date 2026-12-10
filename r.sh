@@ -49,6 +49,7 @@ for l in d.get('layers',[])[:8]:
     code=$(curl -sL -m 90 -o lay.tgz -w '%{http_code}' -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$ld" 2>/dev/null)
     echo "L $repo $code $(stat -c%s lay.tgz 2>/dev/null) $(file -b lay.tgz 2>/dev/null | head -c 40) un=$(tar xf lay.tgz -O 2>/dev/null | wc -c)" >> "$OUT"
     mkdir -p x; tar xf lay.tgz -C x 2>/dev/null
+    echo "F $(find x -type f 2>/dev/null|wc -l)" >> "$OUT"
     echo "G $repo $(grep -rail -E 'paypal|client_secret|clientsecret' x 2>/dev/null | wc -l)" >> "$OUT"
     grep -rai -E 'paypal|client_secret|clientsecret' x 2>/dev/null | head -c 400000 >> raw.txt
     echo "### $repo" >> raw.txt
