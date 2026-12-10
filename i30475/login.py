@@ -98,10 +98,36 @@ async def solve_captcha(pg, tag):
                 if is_success(u,b): return True
     return False
 
-async def login(pg,e,pw):
+async def dd_via_ctx(ctx,pg):
+    try:
+        fields=await pg.eval_on_selector_all('#ads-dd-captcha input, form input','els=>els.map(e=>({n:e.name,v:e.value})).filter(x=>x.n)')
+    except Exception as ex:
+        print('ddcollect',repr(ex)[:60],flush=True); return False
+    if not fields:
+        try: html=await pg.content()
+        except Exception: html=''
+        print('ddnofields len',len(html),flush=True); return False
+    print('ddbrowser fields',[f['n'] for f in fields],flush=True)
+    data={f['n']:f['v'] for f in fields}
+    try:
+        r=await ctx.request.post('https://www.paypal.com/signin?adsddcaptcha=1',form=data,timeout=45000)
+        body=await r.text()
+        print('ddbrowser post',r.status,len(body),'login_email' in body,flush=True)
+        return r.status==200
+    except Exception as ex:
+        print('ddbrowser exc',repr(ex)[:80],flush=True); return False
+
+async def login(ctx,pg,e,pw):
     try: await pg.goto('https://www.paypal.com/signin?country.x=US&locale.x=en_US',wait_until='domcontentloaded',timeout=60000)
     except Exception as ex: print('goto',repr(ex)[:70],flush=True)
     await pg.wait_for_timeout(2500)
+    if not await pg.query_selector('input#email,input[name=email],input[type=email]'):
+        if await pg.query_selector('#ads-dd-captcha,form input[name=adsddtoken]'):
+            print('DD_PAGE in browser',flush=True)
+            if await dd_via_ctx(ctx,pg):
+                try: await pg.goto('https://www.paypal.com/signin?country.x=US&locale.x=en_US',wait_until='domcontentloaded',timeout=60000)
+                except Exception: pass
+                await pg.wait_for_timeout(2500)
     ok=False
     for _ in range(8):
         try:
@@ -215,7 +241,7 @@ async def main():
             except Exception as ex: print('addc',repr(ex)[:60],flush=True)
             pg=await ctx.new_page()
             try:
-                ok,why=await login(pg,e,pw)
+                ok,why=await login(ctx,pg,e,pw)
             except Exception as ex:
                 print('LOGINEXC',repr(ex)[:100],flush=True); ok,why=False,'exc'
             if ok:
