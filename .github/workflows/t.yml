@@ -1,5 +1,7 @@
 name: t
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   a:
     runs-on: ubuntu-latest
@@ -8,6 +10,7 @@ jobs:
       - name: probe
         run: |
           mkdir -p out
+          echo "start $(date -u)" > out/log.txt
           for h in tms-api.tw.coupang.com go-cms.tw.coupang.com trans-bfm.tw.coupang.com; do
             for p in / /api/actuator/env /api/actuator/health /actuator/env /api/v3/api-docs; do
               fn="out/$(echo $h$p | tr '/.' '__')"
@@ -16,9 +19,8 @@ jobs:
             done
           done
       - name: commit
+        if: always()
         run: |
-          git config user.email a@b.c; git config user.name a
-          git add -A; git commit -qm "probe run $GITHUB_RUN_ID" || true
-          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:${GITHUB_REF_NAME} || true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
