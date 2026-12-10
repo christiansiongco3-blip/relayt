@@ -1,0 +1,11 @@
+HTTP/2 302 
+content-length: 0
+location: https://xauth.tw.coupang.com/auth/realms/trans/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&state=mJy7spqibuHhIBAQguQG6Ha_v8YCI5Ka2GwtsQsCuq8%3D&redirect_uri=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak&nonce=4ciWBMZmu6zPj56MnQJiHbMExM34XPgOruBQDngwNh4
+x-envoy-upstream-service-time: 8
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:43:48 GMT
+date: Thu, 10 Dec 2026 08:43:48 GMT
+set-cookie: WEB_GATEWAY_AUTH_REQ=H4sIAAAAAAAA/62SW4/aMBCF/0uk8lQ23RBgixRVy52lUK5doKoi41jJQGI7vgBhxX9fJ2jVsm9b9cnSjH3m+DvzYiGtIibgjBQwuhRgNaxIKS4btn3Ke3fqeIeZ5oiG5kzsvGYLguJE2kogKm0umGKYxTbjhEJQxoxSglVx0/p8O6BnXqhFxokZc9PwMQuIuY1jIFQNAtPnSGAS+4hzUxckAGFUbx2qRJYRh/ceYxYCtVk+wLFzYXtPMhwztDdKEhuf0mr8sq5+rd+mppDKLSVPWV3yFLa6Hw2aj9NQT3u1PvIPD+vWoDpETu+o5FS2dPrg5V8LAsjNo3iCBEqIIsIIv1iUUZzLuRiem6NNomvnya5aG9HpE/S3o85pVHFXk/CH0M1pm4bHceRal3ekZiTVRKr/nsg3QSRnVBJfmRi8nE7pCt2HwPvDvFRw8q4KpQKQ9wE8nyrt0ltmvhbg/XNkpYKm9xGWBqVSwthUpMhDkBCkQVMsGuS79dc+vIW1GyfHTlQ7lfuHGTp2u2PadJYbh+v64nkTjNM1OKsJoJTRSlynhy+L1vC8a28Pm58wqnYUzKI41dm8M3PFPTsMkkW4EvNuK0y+d52MRinaS7/qlt3h123E1k3QIq7NJ8v+6txulR+zunW5vAJSMW3TjgMAAA==; Path=/; Max-Age=86400; Expires=Fri, 11 Dec 2026 08:43:48 GMT; Secure; HttpOnly; SameSite=Lax
+strict-transport-security: max-age=31536000
+
