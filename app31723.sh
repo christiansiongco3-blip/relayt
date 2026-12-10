@@ -24,12 +24,18 @@ def fields(t):
         if n:d[n.group(1)]=v.group(1) if v else ''
     return d
 U='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
-for email in ["info@jewelenvy.ca"]:
-    op=mk(); st,t=go(op,U)
-    if 'login_email' not in t:
-        f=fields(t); st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f)
-    if 'login_email' not in t:
-        print("DD_FAIL",email,st,len(t)); continue
+email="info@jewelenvy.ca"
+op=mk(); t=""
+for attempt in range(5):
+    st,t=go(op,U)
+    print("GET",attempt,st,len(t),'login_email' in t)
+    if 'login_email' in t: break
+    f=fields(t)
+    if not f: continue
+    st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f)
+    print(" DD",st,len(t),'login_email' in t)
+    if 'login_email' in t: break
+if 'login_email' in t:
     f=fields(t); f['login_email']=email
     st2,t2=go(op,U,f,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
     print("STEP1",st2,len(t2))
@@ -38,6 +44,8 @@ for email in ["info@jewelenvy.ca"]:
     except: html=t2
     print("FIELDS",list(fields(html)))
     txt=re.sub(r'<[^>]+>',' ',html); txt=re.sub(r'\s+',' ',txt)
-    print("TEXT",txt[:900])
+    print("TEXT",txt[:1200])
+else:
+    print("DD_ALLFAIL")
 print("DONE")
 PY
