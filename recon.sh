@@ -80,7 +80,11 @@ def code_from(m):
     if len(ds)>=6: return ds[-6:]
     return ''
 async def poll_sms(pg):
-    base=firstmsg(http(SMSAPI)); bsig=sig(http(SMSAPI)); print('SMS_BASE0',json.dumps(base)[:200])
+    bsig=sig(http(SMSAPI)); bpage=http(PAGE)
+    print('SMS_BASE0',json.dumps(firstmsg(http(SMSAPI)))[:160]); print('PAGE_LEN',len(bpage))
+    if bpage and not bpage.startswith('ERR'):
+        import re as _r; m=_r.findall(r'\d{6}',bpage); print('PAGE_BASE_CODES',m[:5]); open('sg/page_base.html','w').write(bpage)
+    oldcodes=set(re.findall(r'\d{6}',bpage)) if bpage and not bpage.startswith('ERR') else set()
     for i in range(55):
         await pg.wait_for_timeout(4000)
         b=http(SMSAPI); m=firstmsg(b); ns=sig(b)
@@ -93,6 +97,10 @@ async def poll_sms(pg):
             if not c:
                 cc=re.findall(r'\d{6}',ph); c=cc[0] if cc else ''
             if c: print('CODE_PAGE',c); return c
+        p2=http(PAGE)
+        if p2 and not p2.startswith('ERR'):
+            nc=[c for c in re.findall(r'\d{6}',p2) if c not in oldcodes]
+            if nc: print('PAGE_NEW',nc[:4]); return nc[0]
         if i==12:
             try:
                 r=await pg.query_selector('button:has-text("Resend code")')
