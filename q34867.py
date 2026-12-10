@@ -49,6 +49,16 @@ async def main():
         html=await pg.content()
         log('SIGNIN_HTML',len(html),'login_email',('login_email' in html),'hcaptcha',('hcaptcha' in html.lower()))
         OUT['signin_len']=len(html)
+        if 'login_email' not in html:
+            for k in range(8):
+                try: await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
+                except Exception as ex: log('reloaderr',repr(ex)[:50])
+                await pg.wait_for_timeout(2500)
+                html=await pg.content()
+                log('RELOAD',k,len(html),'login_email' in html,'datadome',('datadome' in html.lower()))
+                if 'login_email' in html: break
+            OUT['reload_len']=len(html)
+            await shot(pg,'reloaded')
         # fill email
         filled=False
         for sel in ['input#email','input[name=login_email]','input[type=email]']:
@@ -137,4 +147,3 @@ if __name__=='__main__':
     try: asyncio.run(main())
     except Exception as e: log('ERR',repr(e))
     json.dump(OUT,open('q34867_out.json','w'),indent=1); log('DONE')
-# vfix
