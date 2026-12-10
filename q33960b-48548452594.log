@@ -1,0 +1,72 @@
+GHQ "X-PAYPAL-APPLICATION-ID" "_api1" 1 0 37
+  total 0
+GHQ "X-PAYPAL-SECURITY-USERID" "X-PAYPAL-SECURITY-SIGNATURE" "APP-" 1 0 37
+  total 0
+GHQ "application_id" "APP-" "_api1" 1 200 127118
+  total 26
+GHQ "X-PAYPAL-APPLICATION-ID" paypal "api1" 1 0 37
+  total 26
+GHQ "X-PAYPAL-SECURITY-USERID" "APP-" adaptive 1 200 494670
+GHQ "X-PAYPAL-SECURITY-USERID" "APP-" adaptive 2 0 37
+  total 124
+FILES 124
+REC freedomsponsors/www.freedomsponsors.org djangoproject/frespo/settings.py A [] U ['FP_1338073142_biz_api1.gmail.com'] P ['os.getenv'] S 1
+REC loomchild/bountyfunding conf/bountyfunding.ini.sample A [] U ['paypal-business_api1.bountyfunding.org'] P ['PRTQUFRE33AADNHW'] S 1
+REC infamily/infinity1.0 src/conf/app.py A [] U ['shamkir-facilitator_api1.gmail.com'] P [] S 1
+REC tinypay/adaptive_paypal_api config/paypal.php A ['APP-3E522411WF908144L'] U ['xxx_biz_api1.example.com'] P [] S 1
+REC alonslotky/universal_tutors universal_tutors/configs/staging/settings.py A ['APP-9G278759L8342450A'] U ['nick_api1.universaltutors.com'] P ['N86TYAFKUS34AU4B'] S 1
+REC alonslotky/universal_tutors universal_tutors/configs/production/settings.py A ['APP-27E680915L007671D'] U ['nick_api1.universaltutors.com'] P ['N86TYAFKUS34AU4B'] S 1
+REC IshaiJaffe/paypal_adaptive app/settings.py A [] U ['ishai_1303985950_biz_api1.empeeric.com'] P [] S 1
+REC codeadict/ecomarket settings.py A [] U ['tech.alerts_api1.ecomarket.com'] P [] S 1
+REC alonslotky/universal_tutors universal_tutors/configs/common/settings.py A [] U ['sandbo_1318841681_biz_api1.rawjam.co.uk'] P ['1318841709'] S 1
+REC ram-izaap/got-safety core/libraries/paypal_express/payexp/config/config-sample.php A [] U ['ramakrishnan.k_api1.izaaptech.com'] P [] S 1
+REC benfoxall/Jumble config/paypal_adaptive.yml A [] U ['benfox_1247928830_biz_api1.gmail.com'] P ['1247928840'] S 1
+REC licnep/flux pools/paypalPool/paypal/lib/Config/paypal_sdk_clientproperties.php A [] U ['platfo_1255170694_biz_api1.gmail.com', 'seller_1309852781_biz_api1.yahoo.com'] P ['INCLUDED', 'associated'] S 1
+REC soft821/ourscene .env A [] U ['ourscene.hosting_api1.gmail.com'] P ['44Z7MB9B4SEZQMYU', 'C0designate'] S 2
+REC studie-tech/theninjarpg-legacy-core3 global_libs/paypalApi/includes/config.php A [] U ['gruber_api1.mail.tele.dk', 'nano.mathias_api1.gmail.com'] P [] S 2
+REC ehsandarroudi/paypal_adaptive config/paypal_adaptive.yml A [] U ['andy_1246488382_biz_api1.lottay.com'] P ['1246488389', 'my_production_password'] S 1
+REC scheuk/test-rails-api config/gateway.yml A ['APP-76y884485P519543T'] U ['seller_1352168715_biz_api1.skillabs.com'] P [] S 1
+REC common-repository/crowd-funding crowd-funding.php A [] U ['platfo_1255077030_biz_api1.gmail.com'] P [] S 1
+REC anshizzle/KsigShop config/paypal_adaptive.yml A [] U ['mysigmashop-facilitator_api1.gmail.com', 'platts_xxxxxxxx_biz_api1.gmail.com'] P ['1371752318', 'my_production_password'] S 1
+REC freehidehide/IMA_client server/php/Slim/public/index.php A [] U ['freehidehide_api1.gmail.com'] P ['AC3BTDPQW5DWV52W', 'getCryptHash'] S 1
+REC nicolasva/boosk_exemple config/paypal_adaptive.yml A ['APP-6VU67076A76856541'] U ['dev_1347289140_biz_api1.boosket.com', 'lletourneur_api1.24h00.fr'] P ['1347289183', 'S4JMAE3E8N597VXB'] S 2
+REC rathinavel56/saloon server/php/Slim/public/index.php A [] U ['freehidehide_api1.gmail.com'] P ['AC3BTDPQW5DWV52W', 'getCryptHash'] S 1
+REC lydianblues/paypal_adaptive config/app_config.yml A [] U ['store_1233166355_biz_api1.thirdmode.com'] P ['233697837', 'ASTAK9LM53T7Z67R'] S 1
+REC mufaqar/freelanceengine-child includes/ahmar/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC mufaqar/freelanceengine-child includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC WP-Panda/masterhand.pros wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC Tribler/decentral-market tsukiji/paypal.py A [] U ['hugoreinbergen-facilitator_api1.hotmail.com'] P [] S 1
+REC WP-Panda/masterhand.pros wp-content/themes/freelanceengine/includes/escrow/ppadaptive_old.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC gistable/gistable all-gists/2491256/snippet.py A [] U ['jb-us-seller_api1.paypal.com'] P [] S 1
+REC masling/phpshoestore paypal-adaptive/paypalplatform.php A [] U ['user1_1305209813_biz_api1.gmail.com'] P [] S 1
+REC ggauravbhandari/newwileo wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC beepixl/freelance wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC 0xoc/motarjeman wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC rivasd/djPsych djpay/models.py A [] U ['cognitionlabmtl-facilitator_api1.gmail.com'] P ['exp.PayPal_API_Password'] S 1
+REC sumoq/Quentix freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC alexsmx/coto_frictionless boilerplate/lib/paypal.py A [] U ['alexsm_1352179260_biz_api1.gmail.com'] P ['1352179287', 'header_data'] S 1
+REC preethamrn/fooDrop paypal/command.txt A [] U ['leslieliang9838-facilitator_api1.g.ucla.edu'] P ['J84RNPTVRD4SQQJJ'] S 1
+REC PixelComrade/NodeBackend app/service/payment.js A [] U ['wxbh_api1.hack.com'] P [] S 1
+REC holmesal/levr_app payments.py A [] U ['alonso_1342706801_biz_api1.getlevr.com'] P ['1342706820', 'header_data'] S 1
+REC kedos/cursejar cursejar/core/views.py A [] U ['orkun.saitoglu_api1.paypal.com'] P ['BRCQECZAWSHZGCRM'] S 1
+REC preethamrn/fooDrop paypal/request.js A [] U ['leslieliang9838-facilitator_api1.g.ucla.edu'] P ['J84RNPTVRD4SQQJJ'] S 1
+REC gctomakin/renTRMNL application/libraries/Paypal.php A [] U ['rentrmnl_seller_api1.gmail.com'] P ['VHNBWK22BK67DXB8'] S 1
+REC masling/phpshoestore paypalplatform.php A [] U ['user1_1305209813_biz_api1.gmail.com'] P [] S 1
+REC CianHarford/ProArc. transaction-page/config.php A [] U ['p_byrne_api1.proarc.ie'] P [] S 1
+REC iamezell/spotaplace-public php/paypalplatform.php A [] U ['ezell_api1.ezellburke.com'] P [] S 1
+REC patrick-michelberger/seba-fresh server/api/payment/payment.controller.js A [] U ['caller_1312486258_biz_api1.gmail.com'] P [] S 1
+REC malefs/security-smell-detector-python-gist gist-src/2491256.py A [] U ['jb-us-seller_api1.paypal.com'] P [] S 1
+REC SANDIPKEDIA/ForReal_Backend2 routes/web.php A [] U ['vishal.patel-facilitator_api1.mitajacorp.com'] P ['AWV9D3FATHQN9LCF'] S 1
+REC LuisdelaVega/MatchUp server.js A [] U ['neptunolabs-facilitator_api1.gmail.com'] P ['key.toString'] S 1
+REC malefs/security-smell-detector-python-gist gist-hash/2491256/snippet.py A [] U ['jb-us-seller_api1.paypal.com'] P [] S 1
+REC bluesman/wembli-website lib/wembli/paypal.js A ['APP-19R67754B03489355'] U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P [] S 2
+REC bluesman/secondstil lib/paypal.js A ['APP-19R67754B03489355'] U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P [] S 2
+REC JosephCarrington/vinsource mu-plugins/pm-paypal.php A ['APP-8HM47177SA392642D'] U ['andrew_api1.vinsourceonline.com', 'joe_api1.vinsourceonline.com'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seedliving_sod/lib/paypalplatform.php A ['APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seedliving_orig/lib/paypalplatform.php A ['APP-4UM40760X5116022W', 'APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'mieka_api1.jumpci.com'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seeds.ca/seedliving/lib/paypalplatform.php A ['APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seedliving_orig/lib/paypalplatform_dev.php A [] U ['colin_1269826654_biz_api1.anlanda.com', 'sandbox_app_api1.seeds.ca'] P [] S 2
+REC fabiensebban/paypalAP ESGI/4B/HTTPS/PayPalAP/system/Helpers/PaypalAP.php A [] U ['teamscarpa-facilitator_api1.gmail.com'] P ['X9C6GA6JFM85GA8H'] S 1
+RECS 57
+TESTED 12
+DONE
