@@ -1,0 +1,33 @@
+name: l
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p out9
+          echo start > out9/log.txt
+          UA='Mozilla/5.0 Chrome/124.0'
+          for h in https://pay.tw.coupang.com https://pay.coupang.com; do
+            for i in $(seq 1 8); do
+              code=$(curl -sS -m 15 -A "$UA" -H 'Content-Type: application/json' -H 'X-Requested-With: XMLHttpRequest' -d '{"pgType":"CYBERSOURCE","currency":"KRW","amount":0}' -o "out9/p_$(echo $h|cut -c9-13)_$i.body" -D "out9/p_$(echo $h|cut -c9-13)_$i.hdr" -w '%{http_code}' "$h/api/coupay/auth-temporary-token" 2>/dev/null)
+              allow=$(grep -i '^allow:' "out9/p_$(echo $h|cut -c9-13)_$i.hdr"|tr -d '\r')
+              echo "P $h #$i -> $code $allow" >> out9/log.txt
+              sleep 1
+            done
+            for i in $(seq 1 4); do
+              code=$(curl -sS -m 15 -A "$UA" -H 'X-Requested-With: XMLHttpRequest' -o "out9/g_$(echo $h|cut -c9-13)_$i.body" -w '%{http_code}' "$h/api/v1/payment/unified/methods" 2>/dev/null)
+              echo "G $h #$i -> $code" >> out9/log.txt
+            done
+          done
+          for f in out9/p_*.body; do sz=$(wc -c <"$f"); echo "$f $sz $(head -c 60 "$f"|tr '\n' ' ')" >> out9/log.txt; done
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe9 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
