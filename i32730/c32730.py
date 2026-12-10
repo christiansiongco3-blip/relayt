@@ -58,7 +58,12 @@ def _try_capsolver(key):
 
 def _solve_one(srv,key):
     if srv=='2captcha':
-        return _poll('https://api.2captcha.com',key,{'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'userAgent':UA}})
+        for tt in [{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE},
+                   {'type':'HCaptchaEnterpriseTaskProxyless','websiteURL':U,'websiteKey':SITE},
+                   {'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True}]:
+            r=_poll('https://api.2captcha.com',key,{'task':tt})
+            if r: return r
+        return ''
     if srv=='yescaptcha':
         base='https://api.yescaptcha.com'
         task={'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
