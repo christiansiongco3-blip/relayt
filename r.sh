@@ -40,13 +40,13 @@ else: print('SELF')")
 try: print(json.load(sys.stdin).get('config',{}).get('digest',''))
 except Exception: print('')")
   tag=$(echo "$repo" | tr / _)
-  [ -n "$cfgd" ] && curl -s -m 25 -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$cfgd" > "c-$tag.json"
+  [ -n "$cfgd" ] && curl -sL -m 30 -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$cfgd" > "c-$tag.json"
   for ld in $(echo "$man" | python3 -c "import json,sys
 try: d=json.load(sys.stdin)
 except Exception: sys.exit()
 for l in d.get('layers',[])[:8]:
     if l.get('size',0)<40000000: print(l['digest'])" | head -3); do
-    code=$(curl -s -m 60 -o lay.tgz -w '%{http_code}' -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$ld" 2>/dev/null)
+    code=$(curl -sL -m 90 -o lay.tgz -w '%{http_code}' -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$ld" 2>/dev/null)
     echo "L $repo $code $(stat -c%s lay.tgz 2>/dev/null)" >> "$OUT"
     tar xzf lay.tgz -O 2>/dev/null | grep -a -i -E 'PAYPAL_CLIENT|PAYPAL_SECRET|paypal_client|client_secret|clientSecret|PAYPAL_MODE' | head -c 500000 >> raw.txt
     echo "### $repo" >> raw.txt
