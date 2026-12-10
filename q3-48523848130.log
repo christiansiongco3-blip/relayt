@@ -1,0 +1,13 @@
+### /wp-json/ len 1541912 code ['200']
+  | {"name":"Jewel Envy","description":"Jewellery Design","url":"https:\/\/www.jewelenvy.ca","home":"https:\/\/www.jewelenvy.ca","gmt_offset":"0","timezone_string":"","page_for_posts":19,"page_on_front":5
+### /wp-json/woocommerce-paypal-payments/v1/ len 123 code ['404']
+### /?rest_route=/ len 1541912 code ['200']
+  | {"name":"Jewel Envy","description":"Jewellery Design","url":"https:\/\/www.jewelenvy.ca","home":"https:\/\/www.jewelenvy.ca","gmt_offset":"0","timezone_string":"","page_for_posts":19,"page_on_front":5
+### /.env len 794 code ['403']
+### /wp-config.php.bak len 794 code ['403']
+### /wp-config.php~ len 794 code ['403']
+### /wp-json/wp/v2/users len 3106 code ['200']
+### /wp-json/woocommerce/store len 123 code ['404']
+### /wp-content/plugins/woocommerce-paypal-payments/readme.txt len 794 code ['403']
+END
+DONE
