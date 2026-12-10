@@ -5,7 +5,6 @@ set -x
 python3 -m pip install --quiet playwright
 python3 -m playwright install --with-deps chromium >/dev/null 2>&1
 mkdir -p sg
-# --- mailbox + phone ---
 python3 -u - <<'PY'
 import json,urllib.request,random,string
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
@@ -17,8 +16,8 @@ try:
     addr='sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(9))+'@'+dom
     pw='Str0ng!'+''.join(random.choice(string.ascii_letters+string.digits) for _ in range(8))
     rq('https://api.mail.tm/accounts',{'address':addr,'password':pw})
-    tok=json.loads(rq('https://api.mail.tm/token',{'address':addr,'password':pw}).read())['token']
-    print('MAIL_OK',addr,pw,tok[:20]); open('sg/mail.txt','w').write(addr+'\n'+pw+'\n'+tok+'\n')
+    j=json.loads(rq('https://api.mail.tm/token',{'address':addr,'password':pw}).read()); tok=j['token']; aid=j.get('id','')
+    print('MAIL_OK',addr,pw,tok[:20]); open('sg/mail.txt','w').write(addr+'\n'+pw+'\n'+tok+'\n'+aid+'\n')
 except Exception as e: print('MAIL_ERR',repr(e))
 try:
     j=json.loads(rq('https://getvirtualphonenumber.com/api/v1/numbers?country=usa&limit=80').read())
@@ -28,35 +27,39 @@ try:
     if nums: open('sg/phone.txt','w').write(nums[0]['number']+'\n'); print('PHONE_OK',nums[0]['number'])
 except Exception as e: print('PHONE_ERR',repr(e))
 PY
-# --- Cloudflare WARP (stable egress) ---
-WR=""
-if (. /etc/os-release; echo $UBUNTU_CODENAME) >/dev/null 2>&1; then
-  sudo mkdir -p /usr/share/keyrings
-  (curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg 2>/dev/null | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg 2>/dev/null) || true
-  echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release; echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null
-  sudo apt-get update -q >/dev/null 2>&1 || true
-  sudo apt-get install -y cloudflare-warp >/dev/null 2>&1 || true
-  if command -v warp-cli >/dev/null 2>&1; then
-    warp-cli --accept-tos registration new >/dev/null 2>&1 || true
-    warp-cli --accept-tos connect >/dev/null 2>&1 || true
-    sleep 10
-    echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
-    warp-cli --accept-tos status 2>&1 | head -3
-  fi
+# inbox snapshot BEFORE warp
+python3 -u - <<'PY'
+import json,urllib.request
+try:
+    L=open('sg/mail.txt').read().split('\n'); tok=L[2].strip()
+    r=urllib.request.Request('https://api.mail.tm/messages',headers={'Authorization':'Bearer '+tok,'Accept':'application/ld+json','User-Agent':'Mozilla/5.0'})
+    d=json.loads(urllib.request.urlopen(r,timeout=30).read()); print('PRE_INBOX',d.get('hydra:totalItems') if isinstance(d,dict) else '?')
+except Exception as e: print('PRE_INBOX_ERR',repr(e))
+PY
+# WARP
+sudo mkdir -p /usr/share/keyrings
+(curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg 2>/dev/null | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg 2>/dev/null) || true
+echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release; echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list >/dev/null
+sudo apt-get update -q >/dev/null 2>&1 || true
+sudo apt-get install -y cloudflare-warp >/dev/null 2>&1 || true
+if command -v warp-cli >/dev/null 2>&1; then
+  warp-cli --accept-tos registration new >/dev/null 2>&1 || true
+  warp-cli --accept-tos connect >/dev/null 2>&1 || true
+  sleep 10
+  echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
 fi
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,re,subprocess,random
+import asyncio,json,urllib.request,re,subprocess
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 GK='AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw'
 W={'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','seven':'7','eight':'8','nine':'9','oh':'0'}
-def read(f):
-    try: return open(f).read().split('\n')[0].strip()
-    except: return ''
-EMAIL=read('sg/mail.txt')
-try: PWD=open('sg/mail.txt').read().split('\n')[1].strip()
-except: PWD=''
-PHONE=read('sg/phone.txt')
+def readl(f):
+    try: return open(f).read().split('\n')
+    except: return []
+L=readl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''
+PWD=L[1].strip() if len(L)>1 else 'Pw!aB3'+'x'*6
+PHONE=(readl('sg/phone.txt')[0].strip() if readl('sg/phone.txt') else '')
 def digits(t):
     o=''
     for tk in re.split(r'[^a-z0-9]+',t.lower()):
@@ -75,12 +78,6 @@ def stt(path):
                 for a in rr['alternative']: txt+=' '+a['transcript']
         except: pass
     return digits(txt),txt
-async def nform(pg):
-    try: return await pg.eval_on_selector_all('input,select','e=>e.length')
-    except: return 0
-async def hasemail(pg):
-    try: return await pg.eval_on_selector_all('input[name=email],input#email','e=>e.length')
-    except: return 0
 async def getcf(pg):
     for fr in pg.frames:
         try:
@@ -88,137 +85,133 @@ async def getcf(pg):
         except: pass
     return None
 async def solve(cf,pg):
-    await cf.click('#captcha__audio__button'); print('AUDIO')
-    await pg.wait_for_timeout(1400)
+    await cf.click('#captcha__audio__button'); print('AUDIO'); await pg.wait_for_timeout(1400)
     try: await cf.click('.audio-captcha-play-button'); print('PLAY')
     except: pass
     await pg.wait_for_timeout(900)
     src=await cf.eval_on_selector('audio.audio-captcha-track','a=>a.src')
-    raw=urllib.request.urlopen(urllib.request.Request(src,headers={'User-Agent':UA}),timeout=30).read()
-    open('sg/c.wav','wb').write(raw); dg,t=stt('sg/c.wav'); print('DIG',dg,repr(t[:50]))
+    raw=urllib.request.urlopen(urllib.request.Request(src,headers={'User-Agent':UA}),timeout=30).read(); open('sg/c.wav','wb').write(raw)
+    dg,t=stt('sg/c.wav'); print('DIG',dg,repr(t[:40]))
     ins=await cf.query_selector_all('input.audio-captcha-inputs')
     for i,ch in enumerate(dg[:len(ins)]):
         await ins[i].click(); await ins[i].type(ch,delay=120)
     try: await cf.click('button:has-text("Verify")',timeout=4000); print('VBTN')
-    except Exception as e: print('vbe',e)
-async def fill_form(pg):
+    except: pass
+async def dump(pg,tag):
+    try:
+        inp=await pg.eval_on_selector_all('input,select,textarea','e=>e.map(x=>({t:x.tagName,n:x.name,id:x.id,ty:x.type,ph:x.placeholder,v:(x.value||"").slice(0,20),sel:(x.tagName==="SELECT"?x.options[x.selectedIndex]?x.options[x.selectedIndex].text:"" :"")}))')
+        btn=await pg.eval_on_selector_all('button,a[role=button],input[type=submit]','e=>e.map(x=>(x.innerText||x.value||"").trim()).filter(t=>t).slice(0,15)')
+        txt=(await pg.inner_text('body'))[:260].replace('\n',' | ')
+        print('STEP',tag,'URL',pg.url[:110]); print('  BTN',json.dumps(btn)[:500]); print('  INP',json.dumps(inp)[:1400]); print('  TXT',txt)
+        await pg.screenshot(path=f'sg/st_{tag}.png',full_page=True)
+    except Exception as e: print('dump_err',repr(e)[:60])
+async def doit(pg):
     async def fill(sel,val):
         try:
             el=await pg.query_selector(sel)
-            if el: await el.click(); await el.fill(''); await el.type(val,delay=35); return True
-        except: return False
+            if el:
+                cur=await el.get_attribute('value')
+                if cur: return False
+                await el.click(); await el.type(val,delay=30); return True
+        except: pass
+        return False
+    # country select -> United States
     try:
-        c=await pg.query_selector('select#country,select[name=country],select[name=countryCode]')
-        if c: await c.select_option('US'); print('SETCOUNTRY')
-    except: pass
-    await fill('input#email,input[name=email]',EMAIL); await fill('input#password,input[name=password]',PWD)
-    if PHONE: await fill('input#phone,input[name=phone]',PHONE)
-    await fill('input#firstName,input[name=firstName]','John'); await fill('input#lastName,input[name=lastName]','Smith')
-    await pg.screenshot(path='sg/v.png',full_page=True)
+        sel=await pg.query_selector('select[name*=ountry],select#country')
+        if sel:
+            opts=await sel.eval_on_selector_all('option','o=>o.map(x=>[x.value,x.text])')
+            pick=None
+            for v,t in opts:
+                if 'United States' in t: pick=v; break
+            if pick is not None:
+                await sel.select_option(pick); print('COUNTRY_SET',pick)
+    except Exception as e: print('country_err',repr(e)[:50])
+    for sel,val in [('input[type=email],input[name*=mail]',EMAIL),('input[type=password],input[name*=assword]',PWD),('input[name*=phone],input[type=tel]',PHONE),('input[name*=irst]','John'),('input[name*=ast]','Smith')]:
+        if await fill(sel,val): print('FILLED',sel)
+    # click primary
+    for t in ['Continue','Next','Agree','Create','Sign Up','Submit','Continue to']:
+        try:
+            b=await pg.query_selector(f'button:has-text("{t}")')
+            if b:
+                await b.click(); print('CLICK',t); return
+        except: pass
     try:
-        sb=await pg.query_selector('button[type=submit],button:has-text("Next"),button:has-text("Continue"),button:has-text("Sign Up"),button:has-text("Create")')
-        if sb: await sb.click(); print('SUBMIT_CLICK')
-    except Exception as e: print('submit',e)
-    await pg.wait_for_timeout(6000)
-    cf=await getcf(pg)
-    if cf:
-        try: await solve(cf,pg)
-        except Exception as e: print('solve2',repr(e)[:60])
-    try: print('AFTER_TXT',(await pg.inner_text('body'))[:450].replace('\n',' | '))
+        b=await pg.query_selector('button[type=submit]');
+        if b: await b.click(); print('CLICK submit')
     except: pass
-    print('AFTER_URL',pg.url[:150]); await pg.wait_for_timeout(4000)
-    await pg.screenshot(path='sg/after.png',full_page=True)
-async def attempt(p,proxy,tag):
-    kw={}
-    if proxy: kw['proxy']={'server':'http://'+proxy}
-    b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
-    ctx=await b.new_context(user_agent=UA,viewport={'width':1366,'height':950},locale='en-US',timezone_id='America/New_York',
-        extra_http_headers={'Accept-Language':'en-US,en;q=0.9'},**kw)
-    await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});Object.defineProperty(navigator,'languages',{get:()=>['en-US','en']});Object.defineProperty(navigator,'plugins',{get:()=>[1,2,3,4,5]});")
-    pg=await ctx.new_page()
+async def run(pg):
     try:
         await pg.goto('https://www.paypal.com/signup?country.x=US&locale.x=en_US',wait_until='domcontentloaded',timeout=30000)
-    except Exception as e:
-        print('GOTOERR',tag,repr(e)[:60]); await b.close(); return 'err'
+    except Exception as e: print('GOTOERR',repr(e)[:60]); return
     await pg.wait_for_timeout(3500)
-    # interstitial?
-    for _ in range(5):
-        if await hasemail(pg): break
+    for _ in range(4):
         try:
-            btn=await pg.query_selector('button:has-text("Continue on Web"),a:has-text("Continue on Web")')
-            if btn: await btn.click(); print('COW',tag); await pg.wait_for_timeout(3000); continue
+            b=await pg.query_selector('button:has-text("Continue on Web"),a:has-text("Continue on Web")')
+            if b: await b.click(); print('COW'); await pg.wait_for_timeout(3000); continue
         except: pass
         break
-    if await hasemail(pg):
-        print('FORM',tag); await fill_form(pg); await b.close(); return 'form'
     cf=await getcf(pg)
     if cf:
-        txt=''
-        try: txt=await cf.inner_text('body')
+        t=''
+        try: t=await cf.inner_text('body')
         except: pass
-        if 'blocked' in txt:
-            print('BLOCKED',tag); await b.close(); return 'blocked'
-        print('CF_OK',tag)
-        try: await solve(cf,pg)
-        except Exception as e: print('s1',repr(e)[:40])
-        for i in range(8):
-            await pg.wait_for_timeout(2500)
-            if await hasemail(pg): break
-        if await hasemail(pg): await fill_form(pg); await b.close(); return 'cf_form'
-        try: print('AFTER_CF',(await pg.inner_text('body'))[:250].replace('\n',' '))
-        except: pass
-        await pg.screenshot(path=f'sg/cf_{tag}.png',full_page=True); await b.close(); return 'cf_other'
-    if await nform(pg)>0:
-        print('NFORM',tag); await fill_form(pg); await b.close(); return 'nform'
-    print('UNK',tag,pg.url[:80]); await b.close(); return 'unk'
+        if 'blocked' in t: print('BLOCKED')
+        else:
+            try: await solve(cf,pg)
+            except Exception as e: print('s1',repr(e)[:40])
+            await pg.wait_for_timeout(3000)
+    for step in range(8):
+        await pg.wait_for_timeout(2500)
+        cf=await getcf(pg)
+        if cf:
+            t=''
+            try: t=await cf.inner_text('body')
+            except: pass
+            if 'blocked' not in t:
+                try: await solve(cf,pg)
+                except: pass
+                await pg.wait_for_timeout(3000)
+        await dump(pg,'s%d'%step)
+        try: await doit(pg)
+        except Exception as e: print('doit_err',repr(e)[:60])
+        await pg.wait_for_timeout(4500)
+        try:
+            body=(await pg.inner_text('body')).lower()
+        except: body=''
+        for m in ['verify your email','check your email','confirm your email','we sent','verification code','enter the code','security code','welcome to paypal','add your','let\u2019s get started',"let's get started"]:
+            if m in body: print('MARKER',m)
+        if 'verify your email' in body or 'check your email' in body or 'we sent' in body or 'verification code' in body:
+            print('EMAIL_VERIFY_STEP'); return
+    await pg.screenshot(path='sg/final.png',full_page=True)
 async def main():
     print('EMAIL',EMAIL,'PHONE',PHONE)
     if not EMAIL: return
     async with async_playwright() as p:
-        for tag,proxy in [('direct',None),('warp',None),('direct2',None)]:
-            try:
-                r=await attempt(p,proxy,tag); print('RESULT',tag,r)
-                if r in ('form','cf_form','nform'): return
-            except Exception as e: print('att_err',tag,repr(e)[:60])
-        # fallback: pre-test free proxies via ipify, use live ones
-        try:
-            import urllib.request as U2
-            pl=[l.strip() for l in open('sg/proxies.txt')] if False else []
-        except: pl=[]
-        try:
-            tu='https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=http&proxy_format=ipport&format=text&country=us&ssl=yes'
-            t=U2.urlopen(U2.Request(tu,headers={'User-Agent':UA}),timeout=20).read().decode('utf-8','ignore')
-            cand=[l.strip() for l in t.split('\n') if ':' in l and l.count('.')==3][:200]
-        except Exception as e: cand=[]; print('plerr',e)
-        random.shuffle(cand); live=0
-        for proxy in cand:
-            try:
-                pr=U2.ProxyHandler({'http':'http://'+proxy,'https':'http://'+proxy})
-                op=U2.build_opener(pr)
-                op.open('https://api.ipify.org',timeout=6).read(); live+=1
-            except: continue
-            try:
-                r=await attempt(p,proxy,'px'); print('RESULT px',proxy,r)
-                if r in ('form','cf_form','nform'): return
-            except Exception as e: print('pxerr',proxy,repr(e)[:40])
-            if live>=12: break
-        print('LIVE_PROXIES',live)
+        b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
+        ctx=await b.new_context(user_agent=UA,viewport={'width':1366,'height':950},locale='en-US',timezone_id='America/New_York',extra_http_headers={'Accept-Language':'en-US,en;q=0.9'})
+        await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});Object.defineProperty(navigator,'languages',{get:()=>['en-US','en']});Object.defineProperty(navigator,'plugins',{get:()=>[1,2,3,4,5]});")
+        pg=await ctx.new_page()
+        await run(pg)
+        await pg.wait_for_timeout(2000)
+        await b.close()
 asyncio.run(main())
 PY
 xvfb-run -a python3 -u sg/x.py
 python3 -u - <<'PY'
-import json,urllib.request
-try:
-    lines=open('sg/mail.txt').read().split('\n'); tok=lines[2].strip()
-    req=urllib.request.Request('https://api.mail.tm/messages',headers={'Authorization':'Bearer '+tok,'Accept':'application/json','User-Agent':'Mozilla/5.0'})
-    d=json.loads(urllib.request.urlopen(req,timeout=30).read())
-    n=d.get('hydra:totalItems') if isinstance(d,dict) else (len(d) if isinstance(d,list) else '?')
-    open('sg/inbox.json','w').write(json.dumps(d)[:40000]); print('INBOX_N',n)
-except Exception as e: print('INBOX_ERR',repr(e))
+import json,urllib.request,time
+L=open('sg/mail.txt').read().split('\n'); tok=L[2].strip()
+for attempt in range(4):
+    try:
+        r=urllib.request.Request('https://api.mail.tm/messages',headers={'Authorization':'Bearer '+tok,'Accept':'application/ld+json','User-Agent':'Mozilla/5.0'})
+        d=json.loads(urllib.request.urlopen(r,timeout=30).read())
+        n=d.get('hydra:totalItems') if isinstance(d,dict) else (len(d) if isinstance(d,list) else '?')
+        open('sg/inbox.json','w').write(json.dumps(d)[:40000]); print('INBOX_N',n); break
+    except Exception as e:
+        print('INBOX_ERR',repr(e)[:50]); time.sleep(4)
 PY
 R=$(date +%s)
 git config user.email r@e.c; git config user.name r
 git add -A sg out.log 2>/dev/null
-git commit -m "sgw $R" 2>&1|tail -1
+git commit -m "sgd $R" 2>&1|tail -1
 git push -f origin HEAD:refs/heads/sg29831 2>&1|tail -2
 echo DONE_SG
