@@ -1,0 +1,62 @@
+start Thu Dec 10 11:56:07 UTC 2026
+27 out5/list.txt
+J dist-v2/gpayment/pages/coupang/home.js -> 200 460970
+J dist-v2/gpayment/pages/home/home.js -> 200 2751
+J dist-v2/gpayment/pages/payerAuthentication/applepay.js -> 200 212082
+J dist-v2/gpayment/pages/payerAuthentication/card.js -> 200 313913
+J dist-v2/gpayment/pages/payerAuthentication/cardHolder.js -> 200 149362
+J dist-v2/gpayment/pages/payerAuthentication/ctbcAuth.js -> 200 82917
+J dist-v2/gpayment/pages/payerAuthentication/ctbcBankAuth.js -> 200 163022
+J dist-v2/gpayment/pages/payerAuthentication/cybersourceAuth.js -> 200 194476
+J dist-v2/gpayment/pages/payerAuthentication/gmoAuth.js -> 200 117478
+J dist-v2/gpayment/pages/payerAuthentication/jkopayAuthResult.js -> 200 216783
+J dist-v2/gpayment/pages/payerAuthentication/kcpAuth.js -> 200 73528
+J dist-v2/gpayment/pages/payerAuthentication/linepayAuthResult.js -> 200 221072
+J dist-v2/gpayment/pages/payerAuthentication/ncccAuth.js -> 200 72833
+J dist-v2/gpayment/pages/payerAuthentication/worldpayAuth.js -> 200 133518
+J dist-v2/gpayment/pages/registration/card.js -> 200 371316
+J dist-v2/gpayment/pages/registration/ctbc-bank.js -> 200 361794
+J dist-v2/gpayment/pages/registration/ctbcBankAuthResult.js -> 200 415765
+J dist-v2/gpayment/pages/registration/jkopay.js -> 200 244789
+J dist-v2/gpayment/pages/registration/linepay.js -> 200 227162
+J dist-v2/gpayment/pages/registration/payTypeSelection.js -> 200 435557
+J dist-v2/gpayment/pages/remove/cardCheck.js -> 200 126901
+J dist-v2/gpayment/pages/update/card.js -> 200 324812
+J dist-v2/gpayment/pages/update/cardCheck.js -> 200 204008
+J dist-v2/gpayment/pages/walletAuthentication/gmoAuth.js -> 200 179865
+J dist-v2/gpayment/pages/walletRegistration/gmoAuth.js -> 200 162435
+J dist-v2/gpayment/pages/walletRegistration/gmoResult.js -> 200 161513
+J dist-v2/gpayment/tailwind/tailwind.js -> 200 64
+--- api paths ---
+/api/card/bin
+/api/cms/document/latest/
+/api/coupay/auth-temporary-token
+/api/rsa/public-key
+/api/v
+/api/v1/bank-account/authenticate/otp-result
+/api/v1/bank-account/authenticate/resend
+/api/v1/card/check-duplicate
+/api/v1/card/register/init
+/api/v1/ctbc-bank/bind-request
+/api/v1/ctbc-bank/bind-request/
+/api/v1/jkopay
+/api/v1/linepay/register
+/api/v1/payer-authentication/check-enrollment
+/api/v1/payer-authentication/check-enrollment/worldpay
+/api/v1/payment-methods/remove
+/api/v1/payment/unified/merchant-validation
+/api/v1/wallet/order/status-by-token/
+/api/v2/card-register
+/api/v2/payer-authentication/card-registration/check-enrollment/ctbc
+/api/v2/payer-authentication/card-registration/setup
+/api/v2/payer-authentication/card-registration/setup/worldpay
+/api/v3/card-register
+/api/v3/payer-authentication/card-registration/check-enrollment/gmo
+/api/v3/payer-authentication/card-registration/check-enrollment/nccc
+/api/v3/payer-authentication/card-registration/check-enrollment/worldpay
+--- merchantId / keys ---
+57 out5/grep.txt
+--- auth-temporary-token usage ---
+out5/dist-v2_gpayment_pages_payerAuthentication_card.js:31:tion e(t){var r,n;return Ur().wrap(function(e){for(;;)switch(e.prev=e.next){case 0:return e.next=1,Zs({url:"/api/coupay/auth-temporary-token",data:t});case 1:if(n=e.sent,Tl({status:n.success?"success":"failure"}),!n.success){e.next=2;break}return e.abrupt("return",Vo(n.content));case 2:return e.abru
+out5/dist-v2_gpayment_pages_registration_card.js:31:tion e(t){var r,n;return Qt().wrap(function(e){for(;;)switch(e.prev=e.next){case 0:return e.next=1,Va({url:"/api/coupay/auth-temporary-token",data:t});case 1:if(n=e.sent,xr({status:n.success?"success":"failure"}),!n.success){e.next=2;break}return e.abrupt("return",hr(n.content));case 2:return e.abru
+out5/dist-v2_gpayment_pages_update_card.js:31:tion e(t){var r,n;return Xt().wrap(function(e){for(;;)switch(e.prev=e.next){case 0:return e.next=1,Ha({url:"/api/coupay/auth-temporary-token",data:t});case 1:if(n=e.sent,Pr({status:n.success?"success":"failure"}),!n.success){e.next=2;break}return e.abrupt("return",fr(n.content));case 2:return e.abru

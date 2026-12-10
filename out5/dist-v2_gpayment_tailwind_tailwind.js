@@ -1,0 +1,1 @@
+var controller;window.__ffe_webpack_public_path__,controller={};
