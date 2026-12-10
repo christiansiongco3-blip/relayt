@@ -1,0 +1,44 @@
+Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+|                                                                                |   0% of 199.3 MiB
+|■■■■■■■■                                                                        |  10% of 199.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+|                                                                                |   0% of 2.2 MiB
+|■■■■■■■■                                                                        |  10% of 2.2 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+|                                                                                |   0% of 125.7 MiB
+|■■■■■■■■                                                                        |  10% of 125.7 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+T 0 forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1'] iframes ['https://geo.ddc.paypal.com/captcha/?initialCid=AHrlqAAAAAMADHKXH5oZBpkAFGPs6g%3D%3D&hash=C992DCAFEE25FA95C6492C61EB3328&cid=P8NgOZgox2boYGj6N2zgLvklNAgWejwug7NoVTeTVT6sP5UTUiAYi4~olszvStfs5Iq3EdTE1J8f1wfLGe0XbUu2GJupI316sw4kfwxydE5vfwQtSZMcbNol1XVGysEE&t=fe&referer=https%3A%2F%2Fwww.paypal.com%2Fsignin%3Fcountry.x%3DUS%26locale.x%3Den_US&s=55902&e=aa0e8cace5937e0a57293cba5f1c34811aa9575b880d60f30aa67c154859420b3f66ff5bfe852fc8147090d71491c340&dm=cd']
+  canvas []
+  imgs []
+CAPHTML <form id="ads-dd-captcha" action="/signin?country.x=US&amp;locale.x=en_US&amp;YWRzZGRjYXB0Y2hh=1" type="submit" method="post">     <input type="hidden" value="U2FsdGVkX19oFsE/Nn3YhJEkGTUGqeONrbs0L27TEB9/wPz8sCKDiXk3zS9OyrPTwqI7Wl4VfINnQ/KAjSkTxVjHRqYmDT4INkVZ2P7gA/Mbn49VYipuyyqFfqK0/NNNny8Gz++GPBapegWazG0oJuU48c0XgmHOyd7ecOWFhrm9mAu5OGvZ4akrdRkaA4ChWRcUqmkWrtl7m4UZm1R6ezvtTXVVhwHlj56Gh5xcdEkU6m8pa4gUOc8qeqtb2kWQa08U4QDvixE1k5udKCIgwAwMSIwmqtxwjowSsULpY4Ek5cAJV6gFt4lPWl2d5C04qJm6mu20hq07Ow0EzGoPaIzlxZOQytjdaWS93OUN5QF/VCNzcbPRWuw7BODrUavjYQcM0bLiIiTOd1+kmfWMVKcbM3rCD+jALTIaHwwboRhTHYiQkPj8NaWJDmMQFGDrltKr7EYDzYLdn3gw2HtMwx53+OBKDUAtbxespSJrIpqTPcitxAtlXHvHpC8G0CJUMp93XHoN3swyx04D8khQvKIYZG/NPd12cC2KUQ5Xgi+8Xp1SAiAZaWMP1SXs6nHBiMDzgTodm9sFRSfCpBtkNLo0DIQT6zZ57CsHK8a+fkRXU5bmYzI/P71pzgwY5kWpVOEHKBq4KzZKokjWWKiXjd6JINttighzCmqI2zAYLNfS4KDZYThDHnZyjDI0UAAbCUM9+sQZH4DiV9Ovegr3gGgCDLn8ryKcFJPBFVJMmIc0COL0WDpXpWoDcRAvWBRF7+GQEbEqY6v2xN56cL3iZa3pdES6t18IagmigZERecpL8mY1ae3Lq+PXkGPzuh3XKXS66BMOSciuAptXBuBS18YdfZkraQRWi1DEQpROHcVRIJrjdFECIKv5YAPUMKWriSd7L7mChGzVwK/1tPtLfiqEGUhblQkDg+8DXa06z9Nu1TkfA0DKG4ofNHx2OQgjKqQDSH/ErX0J6mrvAyR65LpnIHlKdPQGJqVbN8vu3mg3TBNdQ/86bFvzoSdWJT8Jb+PJx+R87kawV8M1p
+DONE
