@@ -1,0 +1,18 @@
+BLOCKS 5
+  lorne_1261162854_biz_api1.lornestar.com 126116 Ag4nejYcMq
+  lorne_1261162854_biz_api1.lornestar.com 126116 Ag4nejYcMq
+  info_api1.jewelenvy.ca A22THS A62K1O2NI-
+  karen.grant_api1.angelonenetwork.ca DRARRD AFcWxV21C7
+  lorne_1261162854_biz_api1.lornestar.com 126116 Ag4nejYcMq
+APPS set()
+BLOCKBAL lorne_1261162854_biz_api1.lornestar.com False -
+BLOCKBAL lorne_1261162854_biz_api1.lornestar.com False -
+BLOCKBAL info_api1.jewelenvy.ca True 1357
+ PAY info_api1.jewelenvy.ca APP-3NS87937TF907760F {"responseEnvelope":{"timestamp":"2026-12-10T02:05:44.228-08:00","ack":"Failure","correlationId":"16e544534b30b","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","sever
+ PAY info_api1.jewelenvy.ca APP-80W284485P519543T {"responseEnvelope":{"timestamp":"2026-12-10T02:05:44.823-08:00","ack":"Failure","correlationId":"9915f5ce6dac7","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain":"Application","sever
+BLOCKBAL karen.grant_api1.angelonenetwork.ca True 0
+ PAY karen.grant_api1.angelonenetwork.ca APP-3NS87937TF907760F {"responseEnvelope":{"timestamp":"2026-12-10T02:05:45.937-08:00","ack":"Failure","correlationId":"e2624f92afa10","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","sever
+ PAY karen.grant_api1.angelonenetwork.ca APP-80W284485P519543T {"responseEnvelope":{"timestamp":"2026-12-10T02:05:46.461-08:00","ack":"Failure","correlationId":"23797a7174ff6","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain":"Application","sever
+BLOCKBAL lorne_1261162854_biz_api1.lornestar.com False -
+END
+DONE
