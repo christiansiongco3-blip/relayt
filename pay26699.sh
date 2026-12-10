@@ -8,3 +8,4 @@ echo "start $(date -u) gtlen=${#GT}"
 python3 -u m28054.py || true
 echo "=== pairs ==="; cat m28054_pairs.txt 2>/dev/null | head -400
 echo "=== win ==="; cat m28054_WIN.txt 2>/dev/null
+# rev2
