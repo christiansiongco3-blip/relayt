@@ -1,0 +1,22 @@
+name: w35489
+on:
+  push:
+    paths: ['w35489.sh']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        run: bash w35489.sh || true
+      - if: always()
+        run: |
+          set -x
+          cp w35489.log "w35489-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git config user.email a@b.c; git config user.name relay
+          git add w35489* 2>/dev/null || true
+          git commit -m "w35489 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
