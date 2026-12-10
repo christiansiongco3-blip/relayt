@@ -1,4 +1,4 @@
 #!/bin/bash
-exec > out.log 2>&1
-python3 a33239.py || true
-echo DONE
+python3 -u a33239.py > i33239/a33239.log 2>&1 || true
+echo DONE >> i33239/a33239.log
+# trig3 1796906090

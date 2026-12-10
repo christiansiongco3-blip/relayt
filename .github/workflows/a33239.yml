@@ -10,12 +10,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: bash a33239.sh || true
+      - name: run
+        run: bash a33239.sh || true
       - if: always()
         run: |
-          cp out.log "a33239-${GITHUB_RUN_ID}.log" 2>/dev/null || true
-          git config user.email r@e.c; git config user.name r
-          git add "a33239-${GITHUB_RUN_ID}.log" i33239/ 2>/dev/null || true
-          git commit -m "a33239 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push origin HEAD:main && break; sleep 4; done || true
-          git add -A 2>/dev/null; git commit -m "a33239b ${GITHUB_RUN_ID}" 2>/dev/null | tail -1 || true
+          git config user.email a@b.c; git config user.name relay
+          git add i33239 2>/dev/null || true; git commit -m "a33239 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
