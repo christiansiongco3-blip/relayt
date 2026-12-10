@@ -1,0 +1,13 @@
+GET /1/wp-content/debug.log 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="sty
+GET /1/wp-content/plugins/woocommerce-paypal-payments/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+GET /1/wp-content/plugins/woocommerce/readme.txt 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+GET /1/wp-content/plugins/ 200 0 | 
+GET /1/wp-content/uploads/2025/ 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="sty
+GET /1/wp-content/uploads/2024/ 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="sty
+GET /1/wp-content/uploads/2023/ 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="sty
+GET /1/wp-content/backups/ 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+GET /1/wp-content/ai1wm-backups/ 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+GET /1/wp-content/uploads/backup.zip 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+GET /1/wp-content/uploads/dump.sql 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+GET /1/wp-content/updraft/ 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <meta charset="UTF-8"/>         
+DONE C
