@@ -1,0 +1,19 @@
+name: i30998
+on:
+  push:
+    paths: ['p30998.sh','p30998.py']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash p30998.sh || true
+      - if: always()
+        run: |
+          cp out.log "p30998-${GITHUB_RUN_ID}.log" || true
+          git config user.email r@e.c; git config user.name r
+          git add "p30998-${GITHUB_RUN_ID}.log" || true
+          git commit -m "p30998 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash origin i30998 && git push origin i30998 && break; sleep 4; done || true
