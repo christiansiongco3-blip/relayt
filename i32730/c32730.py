@@ -48,7 +48,9 @@ def solve():
     return _try_capsolver(CAPKEY)
 
 def _try_capsolver(key):
+    base={'websiteURL':U,'websiteKey':SITE,'userAgent':UA}
     for tt in [{'type':'HCaptchaTaskProxyLess'},{'type':'HCaptchaTaskProxyLess','isEnterprise':True},{'type':'HCaptchaTask'}]:
+        tt=dict(tt); tt.update(base)
         lg('CAPV',json.dumps(tt))
         r=_poll('https://api.capsolver.com',key,{'task':tt})
         if r: return r
