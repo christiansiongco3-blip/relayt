@@ -1,41 +1,42 @@
 #!/usr/bin/env bash
-mkdir -p out2
-exec > >(tee out2.log) 2>&1
+mkdir -p out3
+exec > >(tee out3.log) 2>&1
 echo "start $(date -u) ip=$(curl -sS -m 10 https://api.ipify.org)"
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-P="pay.""tw.coupang.com"
 RT="pay-tw-coupang-com.translate.goog"
+PK="pay.coupang.com"
 f(){ lbl=$1; url=$2
-  fn="out2/$(echo "$lbl" | tr '/.:?=&' '_________')"
-  code=$(curl -sS -m 25 -A "$UA" -L --max-redirs 3 -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download} %{remote_ip} %{url_effective}' "$url" || echo FAIL)
+  fn="out3/$(echo "$lbl" | tr '/.:?=&' '_________')"
+  code=$(curl -sS -m 25 -A "$UA" -L --max-redirs 2 -o "${fn}.body" -D "${fn}.hdr" -w '%{http_code} %{size_download} %{remote_ip}' "$url" || echo FAIL)
   echo "$lbl -> $code"
 }
 R=/resources/20261207125033/dist-v2
-for js in "$R/gpayment/pages/home/home.js" "$R/gpayment/pages/home/home.js.map" "$R/lang/COUPANG/zh_TW.js"; do
-  n=$(echo "$js"|tr '/' '_')
-  f "pay_$n" "https://$P$js"
-  f "tgp_$n" "https://$RT$js?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en"
-  f "acdn_$n" "https://assets.coupangcdn.com$js"
-  f "fcdn_$n" "https://front.coupangcdn.com$js"
-  f "paykr_$n" "https://pay.coupang.com$js"
+# passthrough translate (sl==tl) full HTML for join route
+for q in "_x_tr_sl=zh-TW&_x_tr_tl=zh-TW" "_x_tr_sl=auto&_x_tr_tl=zh-TW" "_x_tr_sl=en&_x_tr_tl=en"; do
+  lbl="pj_$(echo $q|md5sum|cut -c1-6)"
+  f "$lbl" "https://$RT/join/loyalty/loyalty-registration?$q"
 done
-for u in \
- "https://$RT/join/loyalty/loyalty-registration?_x_tr_sl=zh-TW&_x_tr_tl=en&_x_tr_hl=en" \
- "https://$RT/join/loyalty/loyalty-registration?_x_tr_sl=auto&_x_tr_tl=en" \
- "https://$RT/join/?_x_tr_sl=auto&_x_tr_tl=en" \
- "https://pay.coupang.com/join/loyalty/loyalty-registration" \
- "https://pay.coupang.com/" ; do
-  lbl=$(echo "$u"|md5sum|cut -c1-8)
-  f "j_$lbl" "$u"
+f "pj_root_zh" "https://$RT/?_x_tr_sl=zh-TW&_x_tr_tl=zh-TW"
+# guess page JS modules on KR pay host (same build)
+for g in \
+ "gpayment/pages/join/loyalty/loyalty-registration.js" \
+ "gpayment/pages/join/loyalty-registration.js" \
+ "gpayment/pages/join/join.js" \
+ "gpayment/pages/loyalty/loyalty-registration.js" \
+ "gpayment/pages/loyalty/registration.js" \
+ "gpayment/pages/register/register.js" \
+ "gpayment/pages/join/loyalty/loyaltyRegistration.js" ; do
+  f "pk_$(echo $g|md5sum|cut -c1-6)" "https://$PK$R/$g"
 done
-for g in "gpayment/pages/join/join.js" "gpayment/pages/join/loyalty/loyalty-registration.js" "gpayment/pages/loyalty/loyalty-registration.js" "gpayment/pages/join/loyalty-registration.js" "gpayment/pages/home/join.js"; do
-  for o in "https://assets.coupangcdn.com$R/$g" "https://front.coupangcdn.com$R/$g" "https://$RT$R/$g?_x_tr_sl=auto&_x_tr_tl=en"; do
-    f "g_$(echo "$o"|md5sum|cut -c1-8)" "$o"
-  done
+# also common gpayment globals
+for g in "gpayment/common.js" "gpayment/app.js" "gpayment/main.js" "gpayment/runtime.js" "gpayment/vendor.js"; do
+  f "pk_$(echo $g|md5sum|cut -c1-6)" "https://$PK$R/$g"
 done
-echo "--- bodies summary ---"
-for b in out2/*.body; do sz=$(wc -c <"$b"); hd=$(head -c 80 "$b" | tr '\n' ' '); echo "$b $sz :: $hd"; done
-echo "--- secret grep ---"
-grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|paypay|linepay|jko|ctbc|worldpay|apikey|api_key|accessToken|secretKey' out2/ --include='*.js' --include='*.body' 2>/dev/null | grep -v 'out2.log' | head -200 > out2/grep.txt
-wc -l out2/grep.txt
+echo "--- summary ---"
+for b in out3/*.body; do sz=$(wc -c <"$b"); hd=$(head -c 70 "$b" | tr '\n' ' '); echo "$b $sz :: $hd"; done
+echo "--- script srcs in html ---"
+grep -hoE '<script[^>]*src="[^"]*"|src="[^"]*\.js[^"]*"' out3/*.body 2>/dev/null | sort -u | head -40
+echo "--- grep ---"
+grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|paypay|linepay|jko|ctbc|worldpay|apikey|api_key|accessToken|secretKey|paymentMethod|isGlobalPayment' out3/ --include='*.js' --include='*.body' 2>/dev/null | grep -v 'out3.log' | head -200 > out3/grep.txt
+wc -l out3/grep.txt
 echo done $(date -u)
