@@ -18,7 +18,7 @@ jobs:
         run: |
           cp out.log "i32731-${GITHUB_RUN_ID}.log" 2>/dev/null || true
           git config user.email r@e.c; git config user.name r
-          git checkout -b i32731 || true
-          git add "i32731-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          gzip -c "i32731-${GITHUB_RUN_ID}.log" > "i32731-${GITHUB_RUN_ID}.log.gz" 2>/dev/null || true
+          git add "i32731-${GITHUB_RUN_ID}.log.gz" 2>/dev/null || true
           git commit -m "i32731 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in 1 2 3; do git push -f origin HEAD:i32731 && break; sleep 4; done || true
+          for i in $(seq 1 12); do git pull --rebase --autostash -q >/dev/null 2>&1; if git push -q origin main; then echo PUSHED; break; fi; sleep 3; done || true
