@@ -1,0 +1,7 @@
+SRCH "CAPSOLVER_API_KEY" filename:.env 0
+SRCH "CAP-" filename:.env capsolver 0
+SRCH "CAPSOLVER_KEY" 0
+KEYS 0
+GOOD None
+NO CAP KEY
+DONE
