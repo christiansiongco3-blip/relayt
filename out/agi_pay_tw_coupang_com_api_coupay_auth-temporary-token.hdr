@@ -8,7 +8,7 @@ reporting-endpoints: csp-endpoint="https://pay.tw.coupang.com/api/csp/report"
 content-language: en-US
 x-content-type-options: nosniff
 cache-control: max-age=0
-expires: Thu, 10 Dec 2026 11:51:50 GMT
-date: Thu, 10 Dec 2026 11:51:50 GMT
+expires: Thu, 10 Dec 2026 11:54:49 GMT
+date: Thu, 10 Dec 2026 11:54:49 GMT
 strict-transport-security: max-age=31536000
 
