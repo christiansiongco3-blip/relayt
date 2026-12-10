@@ -1,0 +1,19 @@
+Q0 code=200 matches=200 parsed=128
+Q1 code=200 matches=1 parsed=1
+Q2 code=200 matches=13 parsed=6
+Q3 code=200 matches=0 parsed=0
+Q4 code=200 matches=200 parsed=112
+Q5 code=200 matches=0 parsed=0
+cand files 235 hosts [('github.com', 232), ('gitlab.com', 3)]
+pairs_from_lines 0
+files 140 rawok 140 pairs 9
+==TOK PAYPAL_CLIENT_SECRET github.com/better-auth/better-auth ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK AVOWeybtlJY6DJCDIu6LO6 github.com/thewca/worldcubeassociation.org ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK EMAIL_NOTIFICATION github.com/swisskyrepo/PayloadsAllTheThings ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK paypal_client_id github.com/juspay/hyperswitch ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK AUVEihBfbBCQzLxaTjNdhz github.com/phimpme/phimpme-generator sandbox code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK PAYPAL_CLIENT_ID github.com/phimpme/phimpme-generator ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK __paypalCredential github.com/teleporthq/teleport-code-generators ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK resolvePaypalEnv github.com/teleporthq/teleport-code-generators ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK trustedrouter-paypal-c github.com/Lore-Hex/quill-router ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+done
