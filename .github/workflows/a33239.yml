@@ -17,4 +17,5 @@ jobs:
           git config user.email r@e.c; git config user.name r
           git add "a33239-${GITHUB_RUN_ID}.log" i33239/ 2>/dev/null || true
           git commit -m "a33239 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in 1 2 3; do git push -f origin HEAD:b33239 2>&1 | tail -1 && break; sleep 4; done
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push origin HEAD:main && break; sleep 4; done || true
+          git add -A 2>/dev/null; git commit -m "a33239b ${GITHUB_RUN_ID}" 2>/dev/null | tail -1 || true
