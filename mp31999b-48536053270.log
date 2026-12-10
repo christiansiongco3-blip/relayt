@@ -1,0 +1,74 @@
++ AP=https://svcs.paypal.com/AdaptivePayments/Pay
++ NVP=https://api-3t.paypal.com/nvp
++ APP=APP-3NS87937TF907760F
+++ date -u
++ echo 'START Thu Dec 10 11:30:29 UTC 2026'
+START Thu Dec 10 11:30:29 UTC 2026
++ test_triple karen.grant_api1.angelonenetwork.ca DRARRDSKL5DCCBLM AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw karen
++ U=karen.grant_api1.angelonenetwork.ca
++ P=DRARRDSKL5DCCBLM
++ S=AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw
++ TAG=karen
++ echo '=== TRIPLE karen'
+=== TRIPLE karen
++ echo '--- BAL karen ---'
+--- BAL karen ---
++ curl -sS -m 20 https://api-3t.paypal.com/nvp -d 'USER=karen.grant_api1.angelonenetwork.ca&PWD=DRARRDSKL5DCCBLM&SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1'
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a29Z&CORRELATIONID=363667e489332&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD+ echo
+
++ echo '--- MP USD karen ---'
+--- MP USD karen ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=karen.grant_api1.angelonenetwork.ca --data-urlencode PWD=DRARRDSKL5DCCBLM --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw --data-urlencode METHOD=MassPay --data-urlencode VERSION=119 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=USD --data-urlencode 'EMAILSUBJECT=yanobeauty 9usd' --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=USD --data-urlencode L_NOTE0=karen-masspay
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a29Z&CORRELATIONID=dd8b0f238e069&ACK=Failure&VERSION=119&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error+ echo
+
++ echo '--- MP CAD karen ---'
+--- MP CAD karen ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=karen.grant_api1.angelonenetwork.ca --data-urlencode PWD=DRARRDSKL5DCCBLM --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw --data-urlencode METHOD=MassPay --data-urlencode VERSION=93 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=CAD --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=CAD
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a30Z&CORRELATIONID=e4547bbd4085e&ACK=Failure&VERSION=93&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error+ echo
+
++ echo '--- ADAPTIVE karen APP-3NS87937TF907760F ---'
+--- ADAPTIVE karen APP-3NS87937TF907760F ---
++ curl -sS -m 30 https://svcs.paypal.com/AdaptivePayments/Pay -H 'X-PAYPAL-SECURITY-USERID: karen.grant_api1.angelonenetwork.ca' -H 'X-PAYPAL-SECURITY-PASSWORD: DRARRDSKL5DCCBLM' -H 'X-PAYPAL-SECURITY-SIGNATURE: AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw' -H 'X-PAYPAL-APPLICATION-ID: APP-3NS87937TF907760F' -H 'X-PAYPAL-REQUEST-DATA-FORMAT: NV' -H 'X-PAYPAL-RESPONSE-DATA-FORMAT: JSON' --data-urlencode requestEnvelope.errorLanguage=en_US --data-urlencode actionType=PAY --data-urlencode currencyCode=USD --data-urlencode cancelUrl=https://example.com/c --data-urlencode returnUrl=https://example.com/r --data-urlencode 'receiverList.receiver(0).email=support@yanobeauty.com' --data-urlencode 'receiverList.receiver(0).amount=9.00'
+{"responseEnvelope":{"timestamp":"2026-12-10T03:30:30.447-08:00","ack":"Failure","correlationId":"7d9e3d5d1c5dc","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}+ echo
+
++ sleep 8
++ test_triple lorne_1261162854_biz_api1.lornestar.com 1261162857 Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7 lorne
++ U=lorne_1261162854_biz_api1.lornestar.com
++ P=1261162857
++ S=Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7
++ TAG=lorne
++ echo '=== TRIPLE lorne'
+=== TRIPLE lorne
++ echo '--- BAL lorne ---'
+--- BAL lorne ---
++ curl -sS -m 20 https://api-3t.paypal.com/nvp -d 'USER=lorne_1261162854_biz_api1.lornestar.com&PWD=1261162857&SIGNATURE=Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1'
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a38Z&CORRELATIONID=57d6213980f22&ACK=Failure&VERSION=93&BUILD=000000&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security+error&L_LONGMESSAGE0=Security+header+is+not+valid&L_SEVERITYCODE0=Error+ echo
+
++ echo '--- MP USD lorne ---'
+--- MP USD lorne ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=lorne_1261162854_biz_api1.lornestar.com --data-urlencode PWD=1261162857 --data-urlencode SIGNATURE=Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7 --data-urlencode METHOD=MassPay --data-urlencode VERSION=119 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=USD --data-urlencode 'EMAILSUBJECT=yanobeauty 9usd' --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=USD --data-urlencode L_NOTE0=lorne-masspay
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a38Z&CORRELATIONID=c9ade8a1b1b1e&ACK=Failure&VERSION=204%2e0&BUILD=53356671&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security%20error&L_LONGMESSAGE0=Security%20header%20is%20not%20valid&L_SEVERITYCODE0=Error+ echo
+
++ echo '--- MP CAD lorne ---'
+--- MP CAD lorne ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=lorne_1261162854_biz_api1.lornestar.com --data-urlencode PWD=1261162857 --data-urlencode SIGNATURE=Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7 --data-urlencode METHOD=MassPay --data-urlencode VERSION=93 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=CAD --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=CAD
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a39Z&CORRELATIONID=20ac91ee0ccec&ACK=Failure&VERSION=91%2e0&BUILD=53356671&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security%20error&L_LONGMESSAGE0=Security%20header%20is%20not%20valid&L_SEVERITYCODE0=Error+ echo
+
++ echo '--- ADAPTIVE lorne APP-3NS87937TF907760F ---'
+--- ADAPTIVE lorne APP-3NS87937TF907760F ---
++ curl -sS -m 30 https://svcs.paypal.com/AdaptivePayments/Pay -H 'X-PAYPAL-SECURITY-USERID: lorne_1261162854_biz_api1.lornestar.com' -H 'X-PAYPAL-SECURITY-PASSWORD: 1261162857' -H 'X-PAYPAL-SECURITY-SIGNATURE: Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7' -H 'X-PAYPAL-APPLICATION-ID: APP-3NS87937TF907760F' -H 'X-PAYPAL-REQUEST-DATA-FORMAT: NV' -H 'X-PAYPAL-RESPONSE-DATA-FORMAT: JSON' --data-urlencode requestEnvelope.errorLanguage=en_US --data-urlencode actionType=PAY --data-urlencode currencyCode=USD --data-urlencode cancelUrl=https://example.com/c --data-urlencode returnUrl=https://example.com/r --data-urlencode 'receiverList.receiver(0).email=support@yanobeauty.com' --data-urlencode 'receiverList.receiver(0).amount=9.00'
+{"responseEnvelope":{"timestamp":"2026-12-10T03:30:39.449-08:00","ack":"Failure","correlationId":"866f803cf9873","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"520003","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"Authentication failed. API credentials are incorrect."}]}+ echo
+
++ sleep 8
++ echo '=== TXSEARCH karen ==='
+=== TXSEARCH karen ===
+++ date -u -d '-3 hour' +%Y-%m-%dT%H:%M:%SZ
++ SD=2026-12-10T08:30:47Z
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=karen.grant_api1.angelonenetwork.ca --data-urlencode PWD=DRARRDSKL5DCCBLM --data-urlencode SIGNATURE=AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw --data-urlencode METHOD=TransactionSearch --data-urlencode VERSION=93 --data-urlencode STARTDATE=2026-12-10T08:30:47Z --data-urlencode TRANSACTIONCLASS=ALL
++ head -c 3000
+TIMESTAMP=2026%2d12%2d10T11%3a30%3a47Z&CORRELATIONID=260b11341a81c&ACK=Success&VERSION=93&BUILD=000000+ echo
+
++ echo END
+END
++ echo DONE
+DONE
