@@ -1,0 +1,15 @@
+SIGNIN 200 True
+EMA 0 200 24835
+EMA 1 200 4801
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+WAIT 0 0
+WAIT 5 0
+WAIT 10 0
+WAIT 15 0
+WAIT 20 0
+WAIT 25 0
+WAIT 30 0
+WAIT 35 0
+WAIT 40 0
+TOK 0
+nosolve
