@@ -1,0 +1,5 @@
+JSON http=200 len=932
+KEYS ['c', 'success', 'error-codes']
+pass None type None
+c {'type': 'hsw', 'req': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJmIjowLCJzIjo0LCJ0IjoidyIsImQiOiJ0VTQxcmxhcDhJL0FGRmFtUFo
+DONE
