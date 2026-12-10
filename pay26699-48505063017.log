@@ -11,3 +11,21 @@ URL2 https://www.paypal.com/signin
 BODY 
 DONE_IN
 + cp out.log pay26699-48505063017.log
++ git config user.email r@e.c
++ git config user.name r
++ git add -A pay26699-48505063017.log sg
++ git commit -m 'ap26699 48505063017'
++ tail -1
+ create mode 100644 sg/login.png
++ for i in 1 2 3
++ git pull --rebase --autostash origin main
+From https://github.com/christiansiongco3-blip/relayt
+ * branch            main       -> FETCH_HEAD
+   a76fa48..6406e51  main       -> origin/main
+Rebasing (1/1)Successfully rebased and updated refs/heads/main.
++ git push
+To https://github.com/christiansiongco3-blip/relayt
+   6406e51..5853799  main -> main
++ break
++ echo ALLDONE
+ALLDONE
