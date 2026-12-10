@@ -21,15 +21,24 @@ async def mint(pg,html):
         try: tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
         except Exception: tok=''
         if tok: print('TOKEN',len(tok),flush=True); break
-        if i in (2,6,12,20,30,40):
+        if i>=1:
             for fr in pg.frames:
                 try: fu=fr.url or ''
                 except Exception: fu=''
                 if 'hcaptcha' in fu:
-                    for sel in ['#checkbox','div#checkbox','[role=checkbox]','label','iframe']:
+                    # try JS click on checkbox inside the frame
+                    try:
+                        r=await fr.evaluate("()=>{const c=document.querySelector('#checkbox')||document.querySelector('[role=checkbox]')||document.querySelector('div#checkbox');if(c){c.click();return true;}return false;}")
+                        if r: print(f'[{i}]jsclick',flush=True)
+                    except Exception: pass
+                    for sel in ['#checkbox','div#checkbox','[role=checkbox]','label']:
                         try:
                             el=await fr.query_selector(sel)
-                            if el: await el.click(timeout=3000); print(f'[{i}]click {sel}',flush=True); break
+                            if el:
+                                bb=await el.bounding_box()
+                                if bb: await pg.mouse.move(bb['x']+bb['width']/2,bb['y']+bb['height']/2); await pg.wait_for_timeout(150); await pg.mouse.click(bb['x']+bb['width']/2,bb['y']+bb['height']/2)
+                                else: await el.click(timeout=3000)
+                                print(f'[{i}]click {sel}',flush=True); break
                         except Exception: pass
                     break
     try: await pg.unroute('https://www.paypal.com/signin*')
@@ -38,7 +47,7 @@ async def mint(pg,html):
 
 async def main(email,pw):
     async with async_playwright() as p:
-        b=await p.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        b=await p.chromium.launch(headless=(os.environ.get('HL','1')=='1'),args=['--no-sandbox','--disable-dev-shm-usage'])
         ctx=await b.new_context(locale='en-US',**{k:v for k,v in IPHONE.items() if k in ('user_agent','viewport','device_scale_factor','is_mobile','has_touch')},timezone_id='America/New_York')
         await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
         pg=await ctx.new_page()
