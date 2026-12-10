@@ -1,22 +1,19 @@
 #!/bin/bash
 rm -f out.log
-python3 - <<'PY' 2>&1 | tee out.log
-import imaplib, email
-U='sharpstudentdocuments@gmail.com'; P='ggbitqgcmhnzprew'
-M=imaplib.IMAP4_SSL('imap.gmail.com',993,timeout=40); M.login(U,P)
-M.select('"[Gmail]/All Mail"',readonly=True)
-for i in [b'9',b'10',b'12',b'355',b'360']:
-    typ,dd=M.fetch(i,'(RFC822)')
-    for p in dd:
-        if isinstance(p,tuple):
-            msg=email.message_from_bytes(p[1])
-            print('=====',i.decode(),'SUBJ',msg.get('Subject'),'FROM',msg.get('From'),'DATE',msg.get('Date'))
-            body=''
-            if msg.is_multipart():
-                for part in msg.walk():
-                    if part.get_content_type()=='text/plain':
-                        body=part.get_payload(decode=True).decode(errors='replace'); break
-            else:
-                body=msg.get_payload(decode=True).decode(errors='replace') if msg.get_payload(decode=True) else str(msg.get_payload())
-            print(body[:700])
-PY
+B=https://api-m.paypal.com
+CID='AUGpWN3wOKFQyZLqKq732wz3cFz_-yMkJ29uqD6xeWOiZvK8I_qs7hkgimdrY2F4amTEMSGOc7UpV4x-'
+SEC='EFoVS9591_nr7fWJuSRkxYUg38POcOH-n2BR1ogdIeZtlC3iIVNs7SWNr7CyvNVaQrTSvaohBPb2uI0k'
+T=$(date +%s)
+echo "== TOKEN"
+curl -sS -o /tmp/tok -w 'TOK %{http_code}\n' -u "$CID:$SEC" -d grant_type=client_credentials $B/v1/oauth2/token | tee -a out.log
+head -c 300 /tmp/tok; echo
+AT=$(python3 -c "import json;print(json.load(open('/tmp/tok')).get('access_token',''))")
+echo "scope: $(python3 -c "import json;print(json.load(open('/tmp/tok')).get('scope',''))")"
+echo "== BAL"
+curl -sS -o /tmp/b -w 'BAL %{http_code}\n' -H "Authorization: Bearer $AT" $B/v1/reporting/balances | tee -a out.log
+head -c 400 /tmp/b; echo
+echo "== PAYOUT 9.00"
+curl -sS -o /tmp/p -w 'PAYOUT %{http_code}\n' -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' \
+ -d "{\"sender_batch_header\":{\"sender_batch_id\":\"st$T\",\"email_subject\":\"9usd\"},\"items\":[{\"recipient_type\":\"EMAIL\",\"amount\":{\"value\":\"9.00\",\"currency\":\"USD\"},\"receiver\":\"support@yanobeauty.com\",\"note\":\"payout\",\"sender_item_id\":\"i$T\"}]}" \
+ $B/v1/payments/payouts | tee -a out.log
+head -c 900 /tmp/p; echo
