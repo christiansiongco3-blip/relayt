@@ -162,7 +162,7 @@ async def main():
         await pg.wait_for_timeout(2500); await dump(pg,'form')
         await rfill(pg,'input#paypalAccountData_email','', 'warm')
         eok=await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
-        await rfill(pg,'input#paypalAccountData_password',(L[1].strip() and 'Aa!2'+LOGIN[:6]) or 'Aa!2xyZ9','password')
+        await rfill(pg,'input#paypalAccountData_password',(L[1].strip() and 'Aa!2'+((SID or EMAIL)[:6])) or 'Aa!2xyZ9','password')
         await pg.wait_for_timeout(800)
         c=await click(pg,['Next','Continue','Sign Up','Agree']); print('CLICKED',c,'emailok',eok)
         await pg.wait_for_timeout(7000); await dump(pg,'afterform')
