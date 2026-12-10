@@ -1,0 +1,11 @@
+=== universal app test ===
+BAL bob_api1.greatmoods.com True TIMESTAMP=2026%2d12%2d10T09%3a23%3a17Z&CORRELATIONID=40d80e41a0500&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=
+PAY universal APP-80W284485P519543T {"responseEnvelope":{"timestamp":"2026-12-10T01:23:17.480-08:00","ack":"Failure","correlationId":"f7ce5c237eec3","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The X-PAYPAL-APPLICATION-ID hea
+BAL louisstow_api1.gmail.com True TIMESTAMP=2026%2d12%2d10T09%3a23%3a17Z&CORRELATIONID=dd334bd75859f&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=
+PAY universal APP-80W284485P519543T {"responseEnvelope":{"timestamp":"2026-12-10T01:23:18.175-08:00","ack":"Failure","correlationId":"2ef2c634252e7","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The X-PAYPAL-APPLICATION-ID hea
+Q "X-PAYPAL-SECURITY-PASSWORD" pushed:>2019-01-01 hits 0
+Q "api_signature" "api_username" pushed:>2019-01-01 hits 0
+Q "X-PAYPAL-SECURITY-SIGNATURE" pushed:>2021-01-01 hits 0
+CANDS 0
+END seen 0
+DONE
