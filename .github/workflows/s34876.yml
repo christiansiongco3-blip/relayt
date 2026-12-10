@@ -23,7 +23,7 @@ jobs:
           git config user.email r@e.c; git config user.name r
           SL=$(echo "${GITHUB_REF_NAME}" | sed 's/.*-//')
           cp out.log "s34876-${GITHUB_RUN_ID}-s${SL}.log" 2>/dev/null || true
-          cp seeds7_out_${SL}.json "s34876out-${GITHUB_RUN_ID}-s${SL}.json" 2>/dev/null || true
+          cp seeds8_out_${SL}.json "s34876out-${GITHUB_RUN_ID}-s${SL}.json" 2>/dev/null || true
           git add -f "s34876-${GITHUB_RUN_ID}-s${SL}.log" "s34876out-${GITHUB_RUN_ID}-s${SL}.json" 2>/dev/null || true
           git commit -m "s34876 ${GITHUB_RUN_ID} s${SL}" || true
           R="s34876res-${GITHUB_RUN_ID}-s${SL}"
