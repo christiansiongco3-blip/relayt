@@ -1,0 +1,9 @@
+=== APP-0DG25441D42344257
+{"responseEnvelope":{"timestamp":"2026-12-10T03:52:18.343-08:00","ack":"Failure","correlationId":"0dce359925e4a","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}
+=== APP-7KR335967N254033H
+{"responseEnvelope":{"timestamp":"2026-12-10T03:52:21.712-08:00","ack":"Failure","correlationId":"a15e8ec2d0656","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}
+=== APP-4UM40760X5116022W
+{"responseEnvelope":{"timestamp":"2026-12-10T03:52:25.100-08:00","ack":"Failure","correlationId":"48de3e00a1df1","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}
+=== APP-3NS87937TF907760F
+{"responseEnvelope":{"timestamp":"2026-12-10T03:52:28.495-08:00","ack":"Failure","correlationId":"05ac8692dba8b","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}
+DONE
