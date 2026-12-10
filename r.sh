@@ -33,7 +33,7 @@ done < npml.txt
 say "npm done $(find npk -type f|wc -l)"
 
 : > dkl.txt
-for q in paypal paypal-checkout mercadopago ecommerce loja; do
+for q in paypal paypal-rest wordpress woocommerce magento ecommerce loja; do
   enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")
   curl -s -m 30 -A "$UA" "https://hub.docker.com/v2/search/repositories/?query=$enc&page_size=100" \
    | python3 -c "
@@ -78,9 +78,9 @@ for l in d.get('layers',[])[:8]:
     sleep 1
   done
 }
-grep -i -E 'shop|store|loja|ecommerce|paypal|mercado' dkl.txt > dk2.txt
+grep -i -E 'shop|store|loja|ecommerce|paypal|mercado|wordpress|woocommerce|magento|php' dkl.txt > dk2.txt
 i=0
-while read -r r; do i=$((i+1)); [ $i -gt 18 ] && break; grab "$r"; done < dk2.txt
+while read -r r; do i=$((i+1)); [ $i -gt 26 ] && break; grab "$r"; done < dk2.txt
 say "docker done rawlines=$(wc -l < raw.txt 2>/dev/null)"
 head -25 raw.txt >> "$OUT"
 
@@ -132,7 +132,7 @@ for (a,b2),src in sorted(out.items()):
 import json
 json.dump(sample, open('sample.json','w'))
 PY
-say "files $(cat cnt.txt 2>/dev/null)"
+say "files $(cat cnt.txt 2>/dev/null) grepc=$(grep -rl "PAYPAL_CLIENT" . 2>/dev/null|wc -l) paypalstr=$(grep -rli "paypal" npk 2>/dev/null|wc -l)"
 python3 -c "import json;[print('S',x) for x in json.load(open('sample.json'))[:25]]" >> "$OUT" 2>/dev/null
 say "pairs $(wc -l < pairs.txt)"
 head -20 pairs.txt >> "$OUT"
