@@ -2,6 +2,15 @@ BAL 200 {"balance":0.0002,"errorId":0,"packages":[]}
 SIGNIN 200 True
 EMAILSTEP 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
 CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CAPV {"type": "HCaptchaTaskProxyLess"}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: websiteKey is necessary","errorId":1}
+CRERR {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: websiteKey is necessary","errorId":1}
+CAPV {"type": "HCaptchaTaskProxyLess", "isEnterprise": true}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: websiteKey is necessary","errorId":1}
+CRERR {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: websiteKey is necessary","errorId":1}
+CAPV {"type": "HCaptchaTask"}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: websiteKey is necessary","errorId":1}
+CRERR {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"invalid task data: websiteKey is necessary","errorId":1}
 TOK 0 
 PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"hcaptcha\" data-disable-aut
-MYACC 403 6131 False False
+MYACC 403 6111 False False
