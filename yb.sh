@@ -1,6 +1,7 @@
 #!/bin/bash
+pip install -q playwright 2>&1 | tail -2; python3 -m playwright install chromium 2>&1 | tail -3
 exec > out.log 2>&1
-python3 - <<'PY'
+python3 - <<"PY"
 import json,re,urllib.parse
 from playwright.sync_api import sync_playwright
 B="https://yanobeauty.myshopify.com"
