@@ -1,0 +1,41 @@
+name: k
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p out8
+          echo "start $(date -u)" > out8/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          B='https://pay.tw.coupang.com'
+          T="$B/api/coupay/auth-temporary-token"
+          J=out8/cj.txt
+          # prime cookies via root and via a GET api
+          curl -sS -m 20 -A "$UA" -c $J -o /dev/null -w 'PRIME_ROOT %{http_code}\n' "https://pay.coupang.com/" 2>>out8/err.txt >> out8/log.txt
+          curl -sS -m 20 -A "$UA" -c $J -b $J -o out8/g1.body -w 'PREGET %{http_code} %{size_download}\n' "$B/api/v1/payment/unified" 2>>out8/err.txt >> out8/log.txt
+          echo "cookies:" >> out8/log.txt; cat $J >> out8/log.txt 2>/dev/null
+          SH=(-H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'X-LIGHTSPEED-ACCESS-TOKEN;' -H 'X-Requested-With: XMLHttpRequest' -H 'Accept: application/json' -H "Origin: $B" -H "Referer: $B/" -H 'Sec-Fetch-Mode: cors' -H 'Sec-Fetch-Site: same-origin' -H 'Sec-Fetch-Dest: empty')
+          for body in '{"pgType":"CYBERSOURCE","currency":"KRW","amount":0}' '{}'; do
+            curl -sS -m 20 -A "$UA" -b $J -c $J "${SH[@]}" -H 'Content-Type: application/json' -d "$body" -o "out8/p_$(echo $body|md5sum|cut -c1-4).body" -D "out8/p_$(echo $body|md5sum|cut -c1-4).hdr" -w "POST $body -> %{http_code} %{size_download}\n" "$T" 2>>out8/err.txt >> out8/log.txt
+            grep -iE '^allow:' "out8/p_$(echo $body|md5sum|cut -c1-4).hdr" >> out8/log.txt 2>/dev/null
+          done
+          for p in /api/v1/payment/unified/merchant-validation /api/v1/payment/unified/methods; do
+            curl -sS -m 20 -A "$UA" -b $J "${SH[@]}" -H 'Content-Type: application/json' -d '{"merchantId":"COUPANG","serviceType":"COUPANG"}' -o "out8/x_$(echo $p|tr '/' '_').body" -D "out8/x_$(echo $p|tr '/' '_').hdr" -w "POST2 $p -> %{http_code} %{size_download}\n" "$B$p" 2>>out8/err.txt >> out8/log.txt
+            grep -iE '^allow:' "out8/x_$(echo $p|tr '/' '_').hdr" >> out8/log.txt 2>/dev/null
+          done
+          # also try GET the token endpoint with jar
+          curl -sS -m 20 -A "$UA" -b $J "${SH[@]}" -o out8/tget.body -D out8/tget.hdr -w 'TGET %{http_code} %{size_download}\n' "$T" 2>>out8/err.txt >> out8/log.txt
+          grep -iE '^allow:' out8/tget.hdr >> out8/log.txt 2>/dev/null; head -c 150 out8/tget.body >> out8/log.txt
+          echo "--- bodies ---" >> out8/log.txt
+          for f in out8/p_*.body out8/x_*.body; do echo "== $f"; head -c 250 "$f"; echo; done >> out8/log.txt 2>/dev/null
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probe8 ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
