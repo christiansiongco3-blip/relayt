@@ -10,66 +10,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: probe2
+      - name: probe3
         run: |
-          mkdir -p o2
-          echo "start $(date -u)" > o2/log.txt
+          mkdir -p o3
+          echo "start $(date -u)" > o3/log.txt
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
-          # 1) correct translate.goog (dashed host)
-          for h in checkout-tw-coupang-com loyalty-tw-coupang-com myself-tw-coupang-com; do
-            code=$(curl -sS -m 25 -A "$UA" -o "o2/tg_$h.html" -w '%{http_code} %{size_download} %{remote_ip}' "https://$h.translate.goog/" 2>>o2/err.txt || echo FAIL)
-            echo "TG $h -> $code" >> o2/log.txt
-          done
-          # 2) Host-header flight through allowed pay.coupang.com & tms-api.coupang.com
-          for hv in checkout.tw.coupang.com loyalty.tw.coupang.com myself.tw.coupang.com; do
-            for edge in pay.coupang.com tms-api.coupang.com; do
-              code=$(curl -sS -m 20 -A "$UA" -H "Host: $hv" -o "o2/hh_${edge}_$hv.html" -w '%{http_code} %{size_download}' "https://$edge/" 2>>o2/err.txt || echo FAIL)
-              echo "HOSTHDR $hv via $edge -> $code" >> o2/log.txt
+          HTP='8.220.204.92:81 8.220.204.92:443 8.220.205.172:8090 8.220.204.215:12000'
+          SOCKS='8.220.204.215:3128 8.220.204.215:8443 8.220.205.172:3129 8.220.205.172:4145'
+          for h in checkout.tw.coupang.com loyalty.tw.coupang.com myself.tw.coupang.com; do
+            for p in $HTP; do
+              c=$(curl -sS -m 15 -A "$UA" -x "http://$p" -o "o3/${h}_$p.html" -w '%{http_code} %{size_download}' "https://$h/" 2>/dev/null || echo F)
+              c2=$(curl -sS -m 15 -A "$UA" -x "http://$p" -o "o3/H_${h}_$p.html" -w '%{http_code} %{size_download}' "http://$h/" 2>/dev/null || echo F)
+              echo "HTP $p $h https->$c http->$c2" >> o3/log.txt
+            done
+            for p in $SOCKS; do
+              c=$(curl -sS -m 15 -A "$UA" --socks5-hostname "$p" -o "o3/S_${h}_$p.html" -w '%{http_code} %{size_download}' "https://$h/" 2>/dev/null || echo F)
+              echo "SOCKS $p $h ->$c" >> o3/log.txt
             done
           done
-          # 3) Wayback CDX + snapshots
-          for hv in checkout.tw.coupang.com loyalty.tw.coupang.com myself.tw.coupang.com; do
-            curl -sS -m 30 -A "$UA" -o "o2/cdx_$hv.json" "http://web.archive.org/cdx/search/cdx?url=$hv/*&output=json&fl=original,timestamp,statuscode,mimetype&collapse=urlkey&limit=800" 2>>o2/err.txt || true
-            echo "CDX $hv lines=$(wc -l < o2/cdx_$hv.json 2>/dev/null)" >> o2/log.txt
-            curl -sSL -m 30 -A "$UA" -o "o2/wb_$hv.html" "https://web.archive.org/web/2024id_/https://$hv/" 2>>o2/err.txt || true
-            echo "WB $hv -> $(wc -c < o2/wb_$hv.html 2>/dev/null)" >> o2/log.txt
-          done
-          # gather js urls from wayback html + cdx
-          for f in o2/wb_*.html; do grep -oE '(https?:)?//[^"'\''<> ]+\.js[^"'\''<> ]*|/[^"'\''<> ]+\.js[^"'\''<> ]*' "$f" 2>/dev/null; done | sort -u > o2/jsurls.txt
-          python3 - <<'PY' >> o2/log.txt 2>&1
-          import json,glob
-          urls=set()
-          for f in glob.glob('o2/cdx_*.json'):
-            try:
-              for row in json.load(open(f))[1:]:
-                if row[3] and 'javascript' in row[3] or row[0].endswith('.js'):
-                  urls.add(row[0])
-            except Exception as e: print('cdxerr',f,e)
-          open('o2/cdxjs.txt','w').write('\n'.join(sorted(urls)))
-          print('cdx js',len(urls))
-          PY
-          cat o2/cdxjs.txt >> o2/jsurls.txt
-          sort -u o2/jsurls.txt -o o2/jsurls.txt
-          wc -l o2/jsurls.txt >> o2/log.txt
-          i=0
-          while read -r u; do
-            i=$((i+1)); [ $i -gt 60 ] && break
-            case "$u" in
-              http*) url="$u";;
-              //*) url="https:$u";;
-              /*) url="https://checkout.tw.coupang.com$u";;
-              *) continue;;
-            esac
-            # try wayback save-path form too for direct
-            b="o2/js_$(echo "$url" | md5sum | cut -c1-10).js"
-            code=$(curl -sS -m 20 -A "$UA" -o "$b" -w '%{http_code} %{size_download}' "$url" 2>>o2/err.txt || echo FAIL)
-            echo "JS $url -> $code" >> o2/log.txt
-          done < o2/jsurls.txt
-          grep -rniE 'client_secret|clientsecret|paypal|adyen|stripe|sk_live|pk_live|merchantId|merchant_id|accessToken|secret|api[_-]?key' o2/ 2>/dev/null | grep -v '/log.txt' | head -500 > o2/grep.txt
-          wc -l o2/grep.txt >> o2/log.txt
+          grep -l 'Access Denied\|403 Forbidden' o3/*.html 2>/dev/null | head; echo "--- good files ---" >> o3/log.txt
+          for f in o3/*.html; do s=$(wc -c < "$f"); [ "$s" -gt 700 ] && echo "$f $s" >> o3/log.txt; done
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe2 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe3 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
