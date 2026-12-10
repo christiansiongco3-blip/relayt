@@ -1,0 +1,6 @@
+TOK 200
+PAYID-NMNHC5I2JK971404L0252445 200 {"id":"PAYID-NMNHC5I2JK971404L0252445","intent":"sale","state":"created","cart":"1KH962235X812370L","transactions":[{"amount":{"total":"9.00","currency":"USD"},"payee":{"merchant_id":"NTQFL6JU8DJKA","email":"support@yanobeauty.com"},"description":"id30998","related_resources":[]}],"redirect_urls":{"return_url":"https://example.com/r?paymentId=PAYID-NMNHC5I2JK971404L0252445","cancel_url":"https://example.com/c"},"create_time":"2026-12-10T09:31:33Z","update_time":"2026-12-10T11:12:05Z","links":[{"href":"https://api.paypal.com/v1/payments/payment/PAYID-NMNHC5I2JK971404L0252445","rel":"self","meth
+  LINK self https://api.paypal.com/v1/payments/payment/PAYID-NMNHC5I2JK971404L0252445
+  LINK execute https://api.paypal.com/v1/payments/payment/PAYID-NMNHC5I2JK971404L0252445/execute
+  LINK approval_url https://www.paypal.com/cgi-bin/webscr?cmd=_express-checkout&token=EC-1KH962235X812370L
+PAYID-NMNHC6A4MS281755P519591T 403 {"name":"PERMISSION_DENIED","message":"No permission for the requested operation","information_link":"https://developer.paypal.com/docs/api/payments/v1/#error-PERMISSION_DENIED","debug_id":"3b11debf3c364"}
