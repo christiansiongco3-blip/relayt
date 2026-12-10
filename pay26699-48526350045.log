@@ -1,0 +1,11 @@
+len 1439807
+== /api/[a-z0-9/_-]{2,60} 0
+== https://[a-z.]*paypal\.com/[A-Za-z0-9/_.-]{3,80} 0
+== signin[A-Za-z/?=&%_-]* 4
+   signin
+   signin%
+   signin?returnUri=https%
+   signing
+== authorize[A-Za-z/?=&%_-]* 1
+   authorize?redirect_uri=https
+DONE
