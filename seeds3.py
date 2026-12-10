@@ -22,6 +22,8 @@ SL={
      ("/1/wp-content/uploads/2025/",4000),("/1/wp-content/uploads/2024/",4000),
      ("/1/wp-content/uploads/2023/",4000),("/1/wp-content/backups/",4000),("/1/wp-content/ai1wm-backups/",4000),
      ("/1/wp-content/uploads/backup.zip",2000),("/1/wp-content/uploads/dump.sql",2000),("/1/wp-content/updraft/",3000)],
+"D":[("/feed/",4000),("/1/wp-content/plugins/timeline-and-history-slider/readme.txt",6000),("/1/wp-content/plugins/timeline-and-history-slider/changelog.txt",8000),("/wp-json/?_fields=namespaces",12000),("/wp-json/wp/v2/posts?per_page=3",5000),("/.git/description",2000),("/.git/refs/heads/master",2000),("/1/wp-content/plugins/gallery-videos/changelog.txt",10000)],
+"E":[("/login/",20000),("/office/",12000),("/app/",8000),("/seedfinder/",8000),("/p.php",4000),("/site.php",4000),("/1/wp-content/plugins/timeline-and-history-slider/readme.txt",6000),("/feed/",4000),("/wp-content/plugins/gallery-videos/readme.txt",4000)],
 }
 items=SL[sl]; out={"slice":sl,"res":{}}
 for p,cap in items:
