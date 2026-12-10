@@ -1,0 +1,11 @@
+OK: select username,email,last_login,is_superuser from accounts_customuser order by last_login
+   ('BestAcademic', 'nyakshangel310@gmail.com', datetime.datetime(2026, 9, 12, 6, 43, 44, 648737, tzinfo=datetime.timezone.utc), False)
+   ('JRipperPadre', 'githagajohn1@gmail.com', datetime.datetime(2026, 9, 6, 8, 32, 43, 861835, tzinfo=datetime.timezone.utc), False)
+   ('woqjdkrole', 'uorozofm@immenseignite.info', datetime.datetime(2026, 9, 4, 21, 2, 14, 562605, tzinfo=datetime.timezone.utc), False)
+   ('pro-dan', 'cynthiadaniel7834@gmail.com', datetime.datetime(2026, 8, 6, 9, 50, 21, 654748, tzinfo=datetime.timezone.utc), False)
+   ('Johnny', '53@gmail.com', datetime.datetime(2026, 8, 4, 22, 54, 51, 288598, tzinfo=datetime.timezone.utc), False)
+   ('Carlson', 'examsguide3@gmail.com', datetime.datetime(2026, 8, 4, 22, 53, 28, 357785, tzinfo=datetime.timezone.utc), True)
+   ('A+student', 'g.kira1@yahoo.com', datetime.datetime(2026, 7, 28, 23, 6, 48, 691150, tzinfo=datetime.timezone.utc), False)
+   ('Bestexams', 'mwangimunene133@gmail.com', datetime.datetime(2026, 7, 21, 8, 15, 40, 381019, tzinfo=datetime.timezone.utc), False)
+ERR select id,user_id,balance,currency from sales_wallet order b UndefinedColumn('column "currency" does not exist\nLINE 1: select id,user_id,balance,currency from sales_wallet order b.
+OK: select id,user_id,amount,status,requested_at from withdrawal_requests where requested_at >
