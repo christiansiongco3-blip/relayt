@@ -42,25 +42,30 @@ async def main(html):
         pg=await ctx.new_page()
         await ctx.route('https://www.paypal.com/signin*', lambda r: r.fulfill(status=200,content_type='text/html',body=html))
         await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded')
-        for i in range(40):
+        done=False
+        for i in range(60):
             await pg.wait_for_timeout(2000)
+            try: ptok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
+            except Exception: ptok=''
+            if ptok: print('TOKEN',len(ptok)); open('i30475/token.txt','w').write(ptok); done=True; break
             for fr in pg.frames:
                 try: fu=fr.url or ''
                 except Exception: fu=''
-                if 'hcaptcha.html' in fu:
-                    try: bt=await fr.inner_text('body')
-                    except Exception: bt=''
-                    if 'matching' in bt or 'I am human' in bt:
-                        if 'matching' in bt:
-                            try: await fr.locator('body').screenshot(path='i30475/grid.png')
-                            except Exception as ex: print('shote',repr(ex)[:60])
-                            try:
-                                h=await fr.evaluate("()=>document.body.innerHTML")
-                                open('i30475/grid.html','w').write(h)
-                                print('GRIDHTML',len(h))
-                                print('BT',bt[:200].replace('\n',' | '))
-                            except Exception as ex: print('htmle',repr(ex)[:60])
-                            await b.close(); return
-            print(i,'waiting')
+                if 'hcaptcha.html' not in fu: continue
+                try: bt=await fr.inner_text('body')
+                except Exception: bt=''
+                try: ni=await fr.evaluate("()=>document.querySelectorAll('img,div[role=checkbox],[data-testid]').length")
+                except Exception: ni=0
+                if i%5==0: print(i,'fbody',repr(bt[:80]),'n',ni)
+                if 'matching' in bt or 'number' in bt or ni>0:
+                    try: await fr.locator('body').screenshot(path='i30475/grid.png')
+                    except Exception as ex: print('shote',repr(ex)[:50])
+                    try:
+                        h=await fr.evaluate("()=>document.body.innerHTML")
+                        open('i30475/grid.html','w').write(h); print('GRIDHTML',len(h))
+                        print('BT',bt[:220].replace(chr(10),' | '))
+                    except Exception as ex: print('htmle',repr(ex)[:50])
+                    done=True; break
+            if done: break
         await b.close()
 asyncio.run(main(html))
