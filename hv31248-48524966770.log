@@ -1,0 +1,12 @@
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 1 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 2 -> 429 b'{"message":"try again in 1.509995213s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+SEARCH "batch_status":"COMPLETED" "payout_batch_id" page 1 -> 429 b'{"message":"try again in 266.437428364s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+SEARCH "batch_status":"SUCCESS" "payout_batch_id" page 1 -> 429 b'{"message":"try again in 211.360008368s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+SEARCH "payout_batch_id" "receiver" "USD" "sender_batch_header" page 1 -> 429 b'{"message":"try again in 156.323082336s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+SEARCH "payout_batch_id" "PAYPAL_SECRET" page 1 -> 429 b'{"message":"try again in 101.12205852s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+CANDIDATE FILE HITS 100
+REPOS 89
+REPO Veeresh-Math/chama-ai pairs 1 new 1
+  TOK Axxxxxxxxxxxxxxx FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+VALIDATED 0
+DONE
