@@ -1,144 +1,124 @@
 + sudo apt-get install -y -q xvfb ffmpeg
++ true
 + python3 -m pip install --quiet playwright
 + python3 -m playwright install --with-deps chromium
 + mkdir -p sg
 + python3 -u -
-MAIL_OK sg35ocu4ztg@euploading.com Str0ng!wzKb1Lds eyJ0eXAiOiJKV1QiLCJh
-PHONES [('+14093151259', 99), ('+18309868995', 99), ('+15747869758', 100), ('+13375538083', 101), ('+13199420555', 102), ('+18304171721', 103), ('+17349339280', 104), ('+15392716463', 148)]
-PHONE_OK +14093151259
+PHONES [('+17349339280', '2026-12-10T12:05:53.304Z'), ('+15392716463', '2026-12-10T10:24:01.391Z'), ('+18309868995', '2026-12-10T08:23:03.466Z'), ('+18304171721', '2026-12-10T01:19:46.815Z'), ('+14093151259', '2026-12-09T23:06:43.538Z'), ('+13375538083', '2026-12-09T20:39:21.188Z')]
+PHONE_OK +17349339280 https://getvirtualphonenumber.com/api/v1/sms?number=%2B17349339280
++ sudo mkdir -p /usr/share/keyrings
++ curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg
++ sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
++ sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+++ . /etc/os-release
++++ PRETTY_NAME='Ubuntu 26.04.1 LTS'
++++ NAME=Ubuntu
++++ VERSION_ID=26.04
++++ VERSION='26.04.1 LTS (Resolute Raccoon)'
++++ VERSION_CODENAME=resolute
++++ ID=ubuntu
++++ ID_LIKE=debian
++++ HOME_URL=https://www.ubuntu.com/
++++ SUPPORT_URL=https://help.ubuntu.com/
++++ BUG_REPORT_URL=https://bugs.launchpad.net/ubuntu/
++++ PRIVACY_POLICY_URL=https://www.ubuntu.com/legal/terms-and-policies/privacy-policy
++++ UBUNTU_CODENAME=resolute
++++ LOGO=ubuntu-logo
+++ echo resolute
++ echo 'deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ resolute main'
++ sudo apt-get update -q
++ sudo apt-get install -y cloudflare-warp
++ warp-cli --accept-tos registration new
++ warp-cli --accept-tos connect
++ sleep 10
++ echo WARP_TRACE:
+WARP_TRACE:
++ tr '\n' ' '
++ curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace
+fl=119f213 h=www.cloudflare.com ip=2a09:bac5:b1bb:4aa::77:8d ts=1796913135.000 visit_scheme=https uag=curl/8.18.0 colo=PDX sliver=none http=http/2 loc=US tls=TLSv1.3 sni=plaintext warp=on gateway=off rbi=off kex=X25519MLKEM768 + echo
+
 + cat
 + xvfb-run -a python3 -u sg/x.py
-EMAIL sg35ocu4ztg@euploading.com PHONE +14093151259
-ATTEMPT 0 https://www.paypal.com/signup?country.x=US&locale.x=en_US
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT Confirm you’re human |  | This visual verification may not be accessible to you. Use the audio
-AUDIO
-PLAY
-DIG 161375 ' please type the numbers you hear one six one thre'
-VALS ['1', '6', '1', '3', '7', '5']
-VBTN
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 1 https://www.paypal.com/welcome/signup?country.x=US&locale.x=en_US&skipAppDownload=true
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 2 https://www.paypal.com/us/webapps/mpp/account-selection
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 3 https://www.paypal.com/signup?country.x=US&locale.x=en_US
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 4 https://www.paypal.com/welcome/signup?country.x=US&locale.x=en_US&skipAppDownload=true
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT 
-noaudio
-CFT 
-noaudio
-CFT 
-noaudio
-CFT 
-noaudio
-CFT 
-noaudio
-ATTEMPT 5 https://www.paypal.com/us/webapps/mpp/account-selection
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 6 https://www.paypal.com/signup?country.x=US&locale.x=en_US
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 7 https://www.paypal.com/welcome/signup?country.x=US&locale.x=en_US&skipAppDownload=true
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-ATTEMPT 8 https://www.paypal.com/us/webapps/mpp/account-selection
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-BLOCKED_RELOAD
-FORM_N 4 URL https://www.paypal.com/us/webapps/mpp/account-selection
-FIELDS [{"tag": "INPUT", "ty": "hidden", "n": "adsddtoken", "id": "", "ph": "", "opts": null}, {"tag": "INPUT", "ty": "hidden", "n": "adsddsign", "id": "", "ph": "", "opts": null}, {"tag": "INPUT", "ty": "hidden", "n": "adsddm", "id": "", "ph": "", "opts": null}, {"tag": "INPUT", "ty": "hidden", "n": "adsddcaptcha", "id": "", "ph": "", "opts": null}]
-CFT You have been blocked. |  | We couldn’t load the security challenge. |  | Having trouble? Submit f
-AFTER_TXT 
-AFTER_URL https://www.paypal.com/us/webapps/mpp/account-selection
-+ python3 -u -
-INBOX_ERR AttributeError("'list' object has no attribute 'get'")
+PHONE +17349339280 SMSAPI https://getvirtualphonenumber.com/api/v1/sms?number=%2B17349339280
+EMAIL sharpstudentdocuments+sglnm6tvmq@gmail.com PWD PP!rugmzNXf49a
+ATTEMPT 1
+STEP form https://www.paypal.com/us/welcome/signup/#/login_info
+ BTN ["Log In", "Show password", "Next"]
+ INP [{"id": "dropdownMenuSelect_Selectcountry/regionofresidence", "ty": "select-one", "v": "US"}, {"id": "paypalAccountData_email", "ty": "email", "v": ""}, {"id": "paypalAccountData_password", "ty": "password", "v": ""}, {"id": "", "ty": "hidden", "v": "uv7IR6r1Zg"}, {"id": "fn_sync_data", "ty": "hidden", "v": ""}]
+SETPW 'PP!rugmzNXf
+STEP afterform https://www.paypal.com/us/welcome/signup/#/login_info_phone
+ BTN ["Next"]
+ INP [{"id": "paypalAccountData_ph___", "ty": "tel", "v": ""}, {"id": "", "ty": "hidden", "v": "UX1yz9ECHP"}, {"id": "fn_sync_data", "ty": "hidden", "v": "%7B%22SC_V"}]
+PHONE_STEP
+STEP postphone https://www.paypal.com/us/welcome/signup/#/login_info_phone
+ BTN ["Next", "close sheet", "Resend code"]
+ INP [{"id": "paypalAccountData_ph___", "ty": "tel", "v": "7349339280"}, {"id": "ci-completePhoneConfirmation-0", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-1", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-2", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-3", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-4", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-5", "ty": "number", "v": ""}, {"id": "", "ty": "hidden", "v": "nQWXQ1liPH"}, {"id": "fn_sync_data", "ty": "hidden", "v": "%7B%22SC_V"}]
+SMS_OTP_STEP
+SMS_BASE0 {"service": "Gmail", "from": null, "text": "Your Google verification code is \u00b7\u00b7\u00b7\u00b772.", "code": null, "received": "2026-12-10T12:05:53.304Z",
+PAGE_LEN 87627
+PAGE_BASE_CODES ['114856', '734933', '734933', '000000', '000000']
+SMSPOLL 0 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 1 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 2 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 3 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 4 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 5 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 6 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 7 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 8 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 9 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 10 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 11 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 12 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 13 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 14 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 15 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 16 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 17 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 18 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 19 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 20 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 21 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 22 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 23 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 24 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 25 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 26 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 27 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 28 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 29 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 30 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 31 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 32 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 33 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 34 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 35 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 36 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 37 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 38 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 39 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 40 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 41 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 42 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 43 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 44 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 45 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 46 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 47 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 48 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 49 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 50 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 51 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 52 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 53 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+SMSPOLL 54 same first= "Your Google verification code is \u00b7\u00b7\u00b7\u00b772."
+GOT_SMS ''
+NSTAT 105 2026-12-10T12:05:53.304Z 2 h ago
+STEP cont0 https://www.paypal.com/us/welcome/signup/#/login_info_phone
+ BTN ["Next", "close sheet", "Resend code"]
+ INP [{"id": "paypalAccountData_ph___", "ty": "tel", "v": "7349339280"}, {"id": "ci-completePhoneConfirmation-0", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-1", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-2", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-3", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-4", "ty": "number", "v": ""}, {"id": "ci-completePhoneConfirmation-5", "ty": "number", "v": ""}, {"id": "", "ty": "hidden", "v": "nQWXQ1liPH"}, {"id": "fn_sync_data", "ty": "hidden", "v": "%7B%22SC_V"}]
 ++ date +%s
-+ R=1796896506
++ R=1796913448
 + git config user.email r@e.c
 + git config user.name r
 + git add -A sg out.log
