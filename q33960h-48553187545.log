@@ -1,0 +1,13 @@
+EXEC AP-5EX56685JA165434P {"responseEnvelope":{"timestamp":"2026-12-10T05:09:50.217-08:00","ack":"Failure","correlationId":"f1f2ff6f07cb6","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550001","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"User is not
+  status CREATED
+EXEC AP-1N487299938690902 {"responseEnvelope":{"timestamp":"2026-12-10T05:09:51.947-08:00","ack":"Failure","correlationId":"d6925612777c5","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550001","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"User is not
+  status CREATED
+CREATE {"responseEnvelope":{"timestamp":"2026-12-10T05:09:53.952-08:00","ack":"Success","correlationId":"30277e6324913","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-7N5134989K984672S","paymentExecStatus":"CREATED"}
+EXEC2 AP-7N5134989K984672S {"responseEnvelope":{"timestamp":"2026-12-10T05:09:54.580-08:00","ack":"Failure","correlationId":"67347b04d7582","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550001","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"User is not
+D 0 CREATED
+D 1 CREATED
+D 2 CREATED
+D 3 CREATED
+D 4 CREATED
+PAGE 65818  You need to enable JavaScript to run this app. 
+DONE
