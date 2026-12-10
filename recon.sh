@@ -64,40 +64,41 @@ def http(u):
         try: return 'HTTP%d:'%e.code+e.read().decode('utf-8','ignore')[:200]
         except: return 'HTTP%d'%e.code
     except Exception as e: return 'ERR:'+repr(e)[:80]
-def norm(b): return re.sub(r'\d{4}-\d\d-\d\dT[\d:.]+Z','',b)[-1200:]
-def extract(b):
+def firstmsg(b):
     try:
         j=json.loads(b); arr=j if isinstance(j,list) else j.get('messages') or j.get('sms') or []
-        for it in arr:
-            c=it.get('code')
-            if c and re.fullmatch(r'\d{4,8}',str(c)): return str(c)
-            t=it.get('text') or ''
-            m=re.findall(r'\b(\d{6})\b',t)
-            if m: return m[-1]
+        if arr: return arr[0]
     except: pass
-    m=re.findall(r'\b(\d{6})\b',b); return m[-1] if m else ''
+    return {}
+def sig(b):
+    m=firstmsg(b); return (str(m.get('text'))+'|'+str(m.get('received'))+'|'+str(m.get('ago')))
+def code_from(m):
+    c=m.get('code')
+    if c and re.fullmatch(r'\d{4,8}',str(c)): return str(c)
+    t=m.get('text') or ''
+    ds=re.sub(r'[^0-9]','',t)
+    if len(ds)>=6: return ds[-6:]
+    return ''
 async def poll_sms(pg):
-    base=norm(http(SMSAPI)); print('SMS_BASE',base[-400:])
-    for i in range(50):
+    base=firstmsg(http(SMSAPI)); bsig=sig(http(SMSAPI)); print('SMS_BASE0',json.dumps(base)[:200])
+    for i in range(55):
         await pg.wait_for_timeout(4000)
-        b=http(SMSAPI); n=norm(b)
-        print('SMSPOLL',i,'same' if n==base else 'CHANGED')
-        if n!=base:
-            print('SMS_RAW',b[-400:]); c=extract(b)
-            if c: return c
-        if i==10:
-            # also check page html for full text
-            ph=http(PAGE); 
-            if ph and not ph.startswith('ERR'):
-                cc=re.findall(r'\b(\d{6})\b',ph); print('PAGE_CODES',cc[-3:])
-                if cc: return cc[-1]
-        if i==18:
-            print('RESEND_CLICK')
+        b=http(SMSAPI); m=firstmsg(b); ns=sig(b)
+        print('SMSPOLL',i,'same' if ns==bsig else 'CHANGED','first=',json.dumps(m.get('text'))[:70])
+        if ns!=bsig:
+            c=code_from(m)
+            if c: print('CODE',c); return c
+            ph=http(PAGE); pm=firstmsg(ph) if ph.strip().startswith('{') else {}
+            c=code_from(pm) if pm else ''
+            if not c:
+                cc=re.findall(r'\d{6}',ph); c=cc[0] if cc else ''
+            if c: print('CODE_PAGE',c); return c
+        if i==12:
             try:
-                r=await pg.query_selector('button:has-text("Resend code"),a:has-text("Resend code")')
+                r=await pg.query_selector('button:has-text("Resend code")')
                 if r: await r.click()
             except: pass
-    return ''
+    return code_from(firstmsg(http(SMSAPI)))
 def numstatus():
     try:
         j=json.loads(http('https://getvirtualphonenumber.com/api/v1/numbers?country=usa&limit=120'))
@@ -163,13 +164,16 @@ async def main():
             if await pg.query_selector('input[id*=PhoneConfirmation]'):
                 print('SMS_OTP_STEP')
                 code=await poll_sms(pg); print('GOT_SMS',repr(code)); numstatus()
-                boxes=await pg.query_selector_all('input[id*=PhoneConfirmation]')
-                if code and len(boxes)>=6:
-                    for i,ch in enumerate(code[:len(boxes)]):
-                        try: await boxes[i].click(); await boxes[i].type(ch,delay=80)
-                        except: pass
-                    await pg.wait_for_timeout(400); await pg.keyboard.press('Enter')
-                    c=await click(pg,['Next','Continue','Verify','Submit']); print('SMS_SUBMIT',c)
+                if code:
+                    for i,ch in enumerate(code[:6]):
+                        try:
+                            el=pg.locator('#ci-completePhoneConfirmation-'+str(i))
+                            await el.click(); await el.fill(ch); await el.type(ch,delay=60)
+                            print('BOX',i,repr(await el.input_value()))
+                        except Exception as e: print('boxerr',i,repr(e)[:30])
+                    await pg.wait_for_timeout(600)
+                    try: await pg.locator('button:has-text("Next")').first.click(force=True)
+                    except Exception as e: print('submit_err',repr(e)[:40])
                     await pg.wait_for_timeout(7000); await dump(pg,'postsms')
         for i in range(10):
             await pg.wait_for_timeout(2500); await dump(pg,'cont%d'%i)
