@@ -1,0 +1,21 @@
+TRACE:
+fl=72f253 h=www.cloudflare.com ip=2a09:bac1:76a0:260::48:e3 ts=1796915326.000 visit_scheme=https uag=curl/8.18.0 colo=MSP sliver=none http=http/2 loc=US tls=TLSv1.3 sni=plaintext warp=on gateway=off rbi=off kex=X25519MLKEM768 
+EMAIL 0 200 4801 challenge
+EMAIL 0 200 32276 pwpage
+PWPAGE 32276
+LINKS ['https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US&pwrMayflyId=pwr%3Adc24fd9c08d64c6494d2d14a816418b8&redirectUri=%252Fsignin%253Fcountry.x%253DUS%2526amp%253Blocale.x%253Den_US', 'https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US&pwrMayflyId=pwr%3Adc24fd9c08d64c6494d2d14a816418b8&redirectUri=%252Fsignin%253Fcountry.x%253DUS%2526amp%253Blocale.x%253Den_US', 'https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US&pwrMayflyId=pwr%3Adc24fd9c08d64c6494d2d14a816418b8&redirectUri=%252Fsignin%253Fcountry.x%253DUS%2526amp%253Blocale.x%253Den_US']
+IMAPBASE 1438
+RECGET 200 4812 hcap False
+ TXT {"htmlResponse":" Security Challenge Please wait while we perform security check Continue ","sys":{"locality":{"timezone":{"determiner":"viaCowPrimary","value":"America/New_York"},"country":"US","locale":"en_US","language":"en","directionality":"ltr"},"links":
+ FIELDS [] ACT []
+POLL 0 max 1438 new []
+POLL 1 max 1438 new []
+POLL 2 max 1438 new []
+POLL 3 max 1438 new []
+POLL 4 max 1438 new []
+POLL 5 max 1438 new []
+POLL 6 max 1438 new []
+POLL 7 max 1438 new []
+POLL 8 max 1438 new []
+POLL 9 max 1438 new []
+DONE
