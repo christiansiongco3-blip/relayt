@@ -1,0 +1,16 @@
+js 200 998074
+CTX idget),"useUrl"in x&&t(11,c=x.useUrl)},e.$$.update=()=>{e.$$.dirty&8194&&t(2,r=d(s,i.search)),e.$$.dirty&4100&&p(r)},[o,s,r,u,a,h,m,g,S,v,D,c,l,i,L,R,_,w,k,M,E]}class TV extends Nt{constructor(n){super(),Ct(this,n,xV,bV,Et,{indexea:0,widget:1,useUrl:11})}}const EV="wong1slagnlmzwvsu5ya",kV="https://so.gitee.com/v1",eS={widget:EV,api:kV};function RV(e){let n,t;return n=new Ex({}),{c(){mt(n.$$.fragment)},m(r,i){it(n,r,i),t=!0},p:ve,i(r){t||(W(n.$$.fragment,r),t=!0)},o(r){Y(n.$$.fragment,r),t=!1},d(r){ot(n,r)}}}function OV(e){let n,t;return n=new kx({props:{msg:e[1]}}),{c(){mt(n.$$.fragment)},m(r
+---
+PAT ["\'](/v1/[a-zA-Z0-9_\-/]*)["\']
+PAT ["\'](/[a-zA-Z0-9_\-/]*(?:search|query)[a-zA-Z0-9_\-/]*)["\']
+PAT baseURL[:=]["\'][^"\']+["\']
+== https://so.gitee.com/v1/search?q=PAYPAL_CLIENT_SECRET&type=code 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== https://so.gitee.com/v1/search/code?q=PAYPAL_CLIENT_SECRET 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== https://so.gitee.com/v1/query?q=PAYPAL_CLIENT_SECRET&type=code 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== https://so.gitee.com/v1/search?q=PAYPAL_CLIENT_SECRET 200 357
+    <!DOCTYPE html> <html lang="zh"> <head>     <meta charset="utf-8"/>     <meta name="viewport" content="width=device-width,initial-scale=1"/>     <title>Indexea</title>     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>     <link rel="icon" type="image/png" href="/static/logo.png"/> </head> <body> <p>Welcome to Indexea</p> </body> </html> 
+== https://so.gitee.com/v1?q=PAYPAL_CLIENT_SECRET&type=code 200 411
+    <!DOCTYPE html> <html lang="zh">  <head>     <meta charset="utf-8" />     <meta name="viewport" content="width=device-width,initial-scale=1" />     <title>Indexea</title>     <link rel="icon" type="image/png" href="/static/logo.png" />        <script type="module" crossorigin src="/assets/index-4a5ecc0a.js"></script>   <link rel="stylesheet" href="/assets/index-14edafd3.css"> </head>  <body> </body> </html> 
