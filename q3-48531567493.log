@@ -1,0 +1,9 @@
+PAGE https://www.jewelenvy.ca/checkout/ 152757
+PAGE https://www.jewelenvy.ca/cart/ 152757
+PAGE https://www.jewelenvy.ca/ 164820
+FOUND set()
+WB https://web.archive.org/web/2021id_/https://jewelenvy.ca/ 147474
+WB https://web.archive.org/web/2018id_/https://www.jewelenvy.ca/ 20612
+ALL set()
+END
+DONE
