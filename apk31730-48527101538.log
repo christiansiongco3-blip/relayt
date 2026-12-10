@@ -1,0 +1,13 @@
+PAGE https://coupang.en.uptodown.com/android
+ http=200 size=168330
+ DL-HREFS:
+href="https://coupang.en.uptodown.com/android/download"
+href="https://coupang.en.uptodown.com/android/versions"
+ DOWNLOAD-TOKENS:
+/android/download
+PAGE https://coupang.uptodown.com/android
+ http=200 size=169167
+ DL-HREFS:
+href="https://coupang.uptodown.com/android/versions"
+ DOWNLOAD-TOKENS:
+FAIL uptodown com.coupang.mobile
