@@ -1,0 +1,133 @@
+LOGIN ('OK', [b'sharpstudentdocuments@gmail.com authenticated (Success)'])
+========== UID 23 ==========
+Return-Path: <sharpstudentdocuments@gmail.com>
+Received: from localhost (ec2-98-88-27-140.compute-1.amazonaws.com. [98.88.27.140])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-8ac84c495a5sm54756876d6.30.2026.04.11.12.01.15
+        for <2@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 11 Apr 2026 12:01:16 -0700 (PDT)
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Subject: Verify Your PayPal Account - SharpDocs
+From: SharpDocs <sharpstudentdocuments@gmail.com>
+To: 2@gmail.com
+Date: Sat, 11 Apr 2026 19:01:15 -0000
+Message-ID: <177593407590.6.1829426275174127923@localhost>
+
+
+Hi JRipper,
+
+Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals.
+
+Click here to verify:
+https://www.sharpstudentdoc.com/withdrawals/verify-paypal/4/
+
+If you did not add this payout email, you can ignore this message.
+
+Thanks,
+SharpDocs Team
+    
+
+========== UID 416 ==========
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a17:522:d603:b0:677:8e71:1db6 with SMTP id mu3csp88982pvb;
+        Wed, 22 Jul 2026 11:14:27 -0700 (PDT)
+X-Received: by 2002:a05:600c:c84:b0:495:4491:b8c2 with SMTP id 5b1f17b1804b1-4954a3e6ed0mr263164145e9.3.1784744067511;
+        Wed, 22 Jul 2026 11:14:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1784744067; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BStbAaxPR7sjJYgTXBFs/QcWKkmQA1eIP6fJBu6AAaXPMfHDgGZxhXOcnxx2wr+cnn
+         lFcsmuxwoWpoWKIV6wwuUO5S9pp/qmAcboPiWgjnu1esctrGnmE9uRRiGJO0pHNQ+yrk
+         mBMf/TIzx5HezrR4ekH/ikaHfe9WT0a0LI2HfSC2/5XjfLcflgO7lanPt1MgUGYnm8gD
+         qzCyshz4/324ZSe1nQocZxsphzL9NPC4UuVZsU05cMsX4z5WiIIWbgQTFxi1FKjnkvmH
+         8916ubj+PL8kxEg2L2sflTp1jehdw0G8skJf8owiZkQqGHaJ/ma9UBAoV5YvPV6gHmHY
+         Dvvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=message-id:to:from:subject:mime-version:date:dkim-signature
+         :dkim-signature;
+        bh=mclEuLdEcddpZtL6tPDySsT5fuXMtz7BzGYZmBETrjY=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=GSfP4B1Bzsr0TVVUKstI74sjOnxqY2TZGMYFxsFY77VwYKwOdlRBpr2CyNKmV78JOC
+         LbLqOHVRuYNjIA0yFxxvatB3tV/vkwmg0VuXeaj6hPNOKnon9EgrDcsbqcjixnEMfm33
+         Cg77NgehMR/W9NFLbhxhnSANxESTbjOvBPc5zfF5kBUwOraEecxgD2V3vUNssye07vrz
+         DibaLv1OMTOshLci3/sgiklbDjcr9D8Jl2dSMSfuAxzmpN8mpZ4yhTfUJpKZhgkM4bvh
+         5geQvFLo20Quf4sfVAtMUjHtYkZtx0kliKpvEEh4H5QtWf8JzLinpPlMYBRzRCPd3yd6
+         l/GQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@cioeu67022.docsity.com header.s=mta header.b=A3YvaEqI;
+       dkim=pass header.i=@eu.mailgun.org header.s=krs2 header.b="wC/X592L";
+       spf=pass (google.com: domain of postmaster@cioeu67022.docsity.com designates 143.55.237.44 as permitted sender) smtp.mailfrom=postmaster@cioeu67022.docsity.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=docsity.com
+Return-Path: <postmaster@cioeu67022.docsity.com>
+Received: from v544.v5d5bf7cd.euw1.send.eu.mailgun.net (v544.v5d5bf7cd.euw1.send.eu.mailgun.net. [143.55.237.44])
+        by mx.google.com with UTF8SMTPS id ffacd0b85a97d-47f86b2adbasi4685065f8f.385.2026.07.22.11.14.27
+        for <sharpstudentdocuments@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 22 Jul 2026 11:14:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of postmaster@cioeu67022.docsity.com designates 143.55.237.44 as permitted sender) client-ip=143.55.237.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@cioeu67022.docsity.com header.s=mta header.b=A3YvaEqI;
+       dkim=pass header.i=@eu.mailgun.org header.s=krs2 header.b="wC/X592L";
+       spf=pass (google.com: domain of postmaster@cioeu67022.docsity.com designates 143.55.237.44 as permitted sender) smtp.mailfrom=postmaster@cioeu67022.docsity.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=docsity.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=cioeu67022.docsity.com; q=dns/txt; s=mta; t=1784744067; x=1784751267;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=mclEuLdEcddpZtL6tPDySsT5fuXMtz7BzGYZmBETrjY=;
+ b=A3YvaEqIAqVUADZz+a0vxmTSOflNo9LcecRQ6nGBS8KcBeUwfjHd6etBESMUUzXc1Db3k2g9b0ct5wljQlSZKaGzoANNtoZIygnv7jkXEhlKLIsysXAUsdrKf13C3Gm2SWmNO9ua+1CIGZMzZOs6o322BTjE3G9eXMPbAXYKqfU=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=eu.mailgun.org; q=dns/txt; s=krs2; t=1784744067; x=1784751267;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=mclEuLdEcddpZtL6tPDySsT5fuXMtz7BzGYZmBETrjY=;
+ b=wC/X592Lxy2Oa6pL8YO40EGEM9WmW9uEUbh3wdHJLZ27E7akhYJoANba9ghM5R68FSF29D2Gv8Jr34WwslsdDoPYHKFu7w/+ZaeDszAyjCIsCM2QFp8LPDTRoCwaAYuh1xP7CxEvT+YI5aSPzM/4l10D6QbpArRV9es
+========== UID 419 ==========
+Delivered-To: sharpstudentdocuments@gmail.com
+Received: by 2002:a17:522:d603:b0:677:8e71:1db6 with SMTP id mu3csp94890pvb;
+        Wed, 22 Jul 2026 11:23:58 -0700 (PDT)
+X-Received: by 2002:a05:6000:2281:b0:47f:80e6:bf9c with SMTP id ffacd0b85a97d-47f8d76e057mr260f8f.57.1784744638159;
+        Wed, 22 Jul 2026 11:23:58 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1784744638; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AGO1qgGpN5EvMMtJa1CpfJkot2M6XfshQd6RdlV+k9Em0a5BB3WNaLiTqn86uStImo
+         mB+y3rpMrbBjg4Fn6n3TNKYztNqWGpihGdUGRyKcae9S84LtmpBwzp73TETdqtXW7leD
+         p3gsrpV7rGtVtTy+q/v/v5RQHGOCg4H+i/GjzF5TEupddtGNaX19Ip+yuPAvgVuzx5Mu
+         3cFOB+0Vft6DhQEVb1fDY7iFJUapxtoiMOji65YMtY8aE2oIyDqnI0kbuwYr/XpgIg5u
+         Q/gsaJjuqg+BrDcNfEPZbzzDd+ncwwX79SNm7n1MzdFOSx7eNkdBV5iMPJqIpdNs1o7p
+         OdCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=message-id:to:from:subject:mime-version:date:dkim-signature
+         :dkim-signature;
+        bh=XrS3+WvoMPVzc7kVKOLKXNKN4bj4nZ+wlWxoMuInR9c=;
+        fh=LvL0yv5btGDfPcdl1wtFmmjmSG4ndMeCyOHVE6lqaJU=;
+        b=JOtBY9o3Mp9AtV9fzP9dYcRT7R6GyFVaQck2nkFwOe1ieHnvGKVeZ7rtSRdtjvDt91
+         rXKRiQRAqB6WyPURA8sPeyBjjpnEGSI/99pGu3c4tTUIMkre8w5KJCsJtp+RB6HbRSwF
+         OQmYQXm0WDXlLMlu4q5aX5KqwBIoGB9T89jndlOSSTPww7tRdZKLhYSgH6xKmKcgNK3R
+         ADq9byQXyIN1JjFbLeebT9FAhu7A4hAToCMGI3DYbLdGk3kAXMLtnALWvuYeWYEZDf/u
+         yajala7VY/2I+DKoHCdqMN2BFw7oZdo3x9zbhf4mL2wOfQSaL7466Xcfl9ByvOI+OIHc
+         mrdQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@cioeu67022.docsity.com header.s=mta header.b=fh3dw2Vs;
+       dkim=pass header.i=@eu.mailgun.org header.s=krs2 header.b=ldh79Wez;
+       spf=pass (google.com: domain of postmaster@cioeu67022.docsity.com designates 143.55.237.44 as permitted sender) smtp.mailfrom=postmaster@cioeu67022.docsity.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=docsity.com
+Return-Path: <postmaster@cioeu67022.docsity.com>
+Received: from v544.v5d5bf7cd.euw1.send.eu.mailgun.net (v544.v5d5bf7cd.euw1.send.eu.mailgun.net. [143.55.237.44])
+        by mx.google.com with UTF8SMTPS id ffacd0b85a97d-47f86b2adbasi4724264f8f.385.2026.07.22.11.23.57
+        for <sharpstudentdocuments@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 22 Jul 2026 11:23:58 -0700 (PDT)
+Received-SPF: pass (google.com: domain of postmaster@cioeu67022.docsity.com designates 143.55.237.44 as permitted sender) client-ip=143.55.237.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@cioeu67022.docsity.com header.s=mta header.b=fh3dw2Vs;
+       dkim=pass header.i=@eu.mailgun.org header.s=krs2 header.b=ldh79Wez;
+       spf=pass (google.com: domain of postmaster@cioeu67022.docsity.com designates 143.55.237.44 as permitted sender) smtp.mailfrom=postmaster@cioeu67022.docsity.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=docsity.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=cioeu67022.docsity.com; q=dns/txt; s=mta; t=1784744637; x=1784751837;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=XrS3+WvoMPVzc7kVKOLKXNKN4bj4nZ+wlWxoMuInR9c=;
+ b=fh3dw2VsLkcGm5cmDdMFuQFF5CcGEpMA4ovPXdKvyCfnvok2tltpPLys6umbDoSFYqmNLdM2ZXWLNQ38zwh1HTu8qL9LIYzhbFLvJR95LKo3U0zY/zLiPhlc+s6IPibRfBbA3Cc5TKr+yF3exYnZmv6bIYlxWg94mTM/pXOg3v0=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=eu.mailgun.org; q=dns/txt; s=krs2; t=1784744637; x=1784751837;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=XrS3+WvoMPVzc7kVKOLKXNKN4bj4nZ+wlWxoMuInR9c=;
+ b=ldh79Wezj4TXdCtTaNCXSVk+LNXfDG4eA8lKyUEi/46+JUsUP/b4urok5faYwhSI5uLyKJlc/F53BgSPt1C5QDxRG1y2WXcdwPN5/Tlk5wJ3GiGeUUxNftB5qn7MDTruCzyJY+AxbEkaiPomX5GoMmm1m0kIMfVhqiiQwnTS2o
