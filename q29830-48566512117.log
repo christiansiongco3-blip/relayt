@@ -1,0 +1,55 @@
+#### URL https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US
+ GET 0 403 4000 False
+ POST2 0 200 8280 False
+ GET 1 403 4832 False
+ POST2 1 200 8187 False
+ GET 2 403 4832 False
+ POST2 2 200 8176 False
+ GET 3 403 4832 False
+ POST2 3 200 8187 False
+ GET 4 403 4832 False
+ POST2 4 200 8176 False
+ GET 5 403 4832 False
+ POST2 5 200 8176 False
+ GET 6 403 4832 False
+ POST2 6 200 8176 False
+ GET 7 403 4832 False
+ POST2 7 200 8187 False
+ NOFORM
+#### URL https://www.paypal.com/signin/forgot-password?country.x=US&locale.x=en_US
+ GET 0 403 3675 False
+ POST2 0 403 4635 False
+ GET 1 403 4591 False
+ POST2 1 403 4655 False
+ GET 2 403 4591 False
+ POST2 2 403 4655 False
+ GET 3 403 4591 False
+ POST2 3 403 4655 False
+ GET 4 403 4591 False
+ POST2 4 403 4655 False
+ GET 5 403 4591 False
+ POST2 5 403 4655 False
+ GET 6 403 4591 False
+ POST2 6 403 4655 False
+ GET 7 403 4591 False
+ POST2 7 403 4655 False
+ NOFORM
+#### URL https://www.paypal.com/authflow/recovery/?country.x=US&locale.x=en_US
+ GET 0 403 3991 False
+ POST2 0 403 4599 False
+ GET 1 403 4803 False
+ POST2 1 403 4599 False
+ GET 2 403 4803 False
+ POST2 2 403 4599 False
+ GET 3 403 4803 False
+ POST2 3 403 4599 False
+ GET 4 403 4803 False
+ POST2 4 403 4599 False
+ GET 5 403 4803 False
+ POST2 5 403 4599 False
+ GET 6 403 4803 False
+ POST2 6 403 4599 False
+ GET 7 403 4803 False
+ POST2 7 403 4599 False
+ NOFORM
+DONE
