@@ -1,0 +1,93 @@
+GET https://seeds.ca/ 200 108973 | Seeds of Diversity &#8211; People Protecting the People&#039;s Seeds | wp-content,wp-json,WordPress,WooCommerce
+GET https://seeds.ca/robots.txt 200 354 |  | 
+GET https://seeds.ca/sitemap.xml 200 622 |  | 
+GET https://seeds.ca/feed/ 200 852 | Seeds of Diversity | WordPress
+GET https://seeds.ca/wp-json/ 200 228234 |  | wp-json,WordPress
+GET https://seeds.ca/wp-json/wp/v2/users 200 1400 |  | wp-json
+GET https://seeds.ca/wp-login.php 200 13058 | Log In &lsaquo; Seeds of Diversity &#8212; WordPress | wp-content,WordPress
+GET https://seeds.ca/xmlrpc.php 405 42 |  | 
+GET https://seeds.ca/.git/config 403 2363 | Error | 
+ERR https://seeds.ca/.git/HEAD ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'
+GET https://seeds.ca/.env 403 2363 | Error | 
+GET https://seeds.ca/.env.bak 403 2363 | Error | 
+GET https://seeds.ca/wp-config.php.bak 403 2363 | Error | 
+GET https://seeds.ca/wp-config.php~ 403 2363 | Error | 
+GET https://seeds.ca/wp-content/debug.log 403 2363 | Error | 
+GET https://seeds.ca/wp-content/uploads/ 403 2363 | Error | 
+GET https://seeds.ca/.well-known/security.txt 404 82178 | Page not found &#8211; Seeds of Diversity | wp-content,wp-json,WordPress,WooCommerce
+GET https://seeds.ca/readme.html 200 7407 | WordPress &#8250; ReadMe | WordPress
+GET https://seeds.ca/license.txt 200 19903 |  | WordPress
+GET https://seeds.ca/composer.json 404 82178 | Page not found &#8211; Seeds of Diversity | wp-content,wp-json,WordPress,WooCommerce
+GET https://seeds.ca/wp-json/wc/store 403 107 |  | 
+GET https://seeds.ca/wp-json/woocommerce-paypal-payments 403 107 |  | 
+GET https://seeds.ca/wp-content/plugins/ 403 107 |  | 
+GET https://seeds.ca/checkout/ 403 107 |  | 
+GET https://seeds.ca/shop/ 403 107 |  | 
+GET https://seeds.ca/my-account/ 403 107 |  | 
+GET https://seeds.ca/cart/ 403 107 |  | 
+GET https://seeds.ca/?rest_route=/ 403 107 |  | 
+GET https://seeds.ca/wp-sitemap.xml 403 107 |  | 
+GET https://seeds.ca/seeds_def1.php 403 107 |  | 
+GET https://seeds.ca/_config/seeds_def1.php 403 107 |  | 
+GET https://seeds.ca/config/seeds_def1.php 403 107 |  | 
+GET https://seeds.ca/app/ 403 107 |  | 
+GET https://seeds.ca/office/ 403 107 |  | 
+GET https://seeds.ca/login/ 403 107 |  | 
+GET https://seeds.ca/seedfinder/ 403 107 |  | 
+GET https://seeds.ca/phpinfo.php 403 107 |  | 
+GET https://seeds.ca/info.php 403 107 |  | 
+GET https://seeds.ca/.htaccess 403 107 |  | 
+GET https://seeds.ca/package.json 403 107 |  | 
+GET https://seeds.ca/wp-json/wp/v2/pages 403 107 |  | 
+GET https://seeds.ca/wp-json/wp/v2/posts 403 107 |  | 
+GET https://seeds.ca/wp-json/ppcp/v1/ 403 107 |  | 
+GET https://seeds.ca/?wc-ajax=ppc-sdk-v6-client-token 403 107 |  | 
+POST https://seeds.ca/?wc-ajax=ppc-sdk-v6-client-token 403 107 | 
+POST https://seeds.ca/?wc-ajax=ppc-sdk-v6-client-token&_locale=user 403 107 | 
+GET https://www.seeds.ca/ 403 107 |  | 
+GET https://www.seeds.ca/robots.txt 403 107 |  | 
+GET https://www.seeds.ca/sitemap.xml 403 107 |  | 
+GET https://www.seeds.ca/feed/ 403 107 |  | 
+GET https://www.seeds.ca/wp-json/ 403 107 |  | 
+GET https://www.seeds.ca/wp-json/wp/v2/users 403 107 |  | 
+GET https://www.seeds.ca/wp-login.php 403 107 |  | 
+GET https://www.seeds.ca/xmlrpc.php 403 107 |  | 
+GET https://www.seeds.ca/.git/config 403 2363 | Error | 
+GET https://www.seeds.ca/.git/HEAD 403 2363 | Error | 
+GET https://www.seeds.ca/.env 403 2363 | Error | 
+GET https://www.seeds.ca/.env.bak 403 2363 | Error | 
+GET https://www.seeds.ca/wp-config.php.bak 403 107 |  | 
+GET https://www.seeds.ca/wp-config.php~ 403 107 |  | 
+GET https://www.seeds.ca/wp-content/debug.log 403 107 |  | 
+GET https://www.seeds.ca/wp-content/uploads/ 403 107 |  | 
+GET https://www.seeds.ca/.well-known/security.txt 403 107 |  | 
+GET https://www.seeds.ca/readme.html 403 107 |  | 
+GET https://www.seeds.ca/license.txt 403 107 |  | 
+GET https://www.seeds.ca/composer.json 403 107 |  | 
+GET https://www.seeds.ca/wp-json/wc/store 403 107 |  | 
+GET https://www.seeds.ca/wp-json/woocommerce-paypal-payments 403 107 |  | 
+GET https://www.seeds.ca/wp-content/plugins/ 403 107 |  | 
+GET https://www.seeds.ca/checkout/ 403 107 |  | 
+GET https://www.seeds.ca/shop/ 403 107 |  | 
+GET https://www.seeds.ca/my-account/ 403 107 |  | 
+GET https://www.seeds.ca/cart/ 403 107 |  | 
+GET https://www.seeds.ca/?rest_route=/ 403 107 |  | 
+GET https://www.seeds.ca/wp-sitemap.xml 403 107 |  | 
+GET https://www.seeds.ca/seeds_def1.php 403 107 |  | 
+GET https://www.seeds.ca/_config/seeds_def1.php 403 107 |  | 
+GET https://www.seeds.ca/config/seeds_def1.php 403 107 |  | 
+GET https://www.seeds.ca/app/ 403 107 |  | 
+GET https://www.seeds.ca/office/ 403 107 |  | 
+GET https://www.seeds.ca/login/ 403 107 |  | 
+GET https://www.seeds.ca/seedfinder/ 403 107 |  | 
+GET https://www.seeds.ca/phpinfo.php 403 107 |  | 
+GET https://www.seeds.ca/info.php 403 107 |  | 
+GET https://www.seeds.ca/.htaccess 403 107 |  | 
+GET https://www.seeds.ca/package.json 403 107 |  | 
+GET https://www.seeds.ca/wp-json/wp/v2/pages 403 107 |  | 
+GET https://www.seeds.ca/wp-json/wp/v2/posts 403 107 |  | 
+GET https://www.seeds.ca/wp-json/ppcp/v1/ 403 107 |  | 
+GET https://www.seeds.ca/?wc-ajax=ppc-sdk-v6-client-token 403 107 |  | 
+POST https://www.seeds.ca/?wc-ajax=ppc-sdk-v6-client-token 403 107 | 
+POST https://www.seeds.ca/?wc-ajax=ppc-sdk-v6-client-token&_locale=user 403 107 | 
+DONE seeds1

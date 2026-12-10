@@ -1,0 +1,782 @@
+{
+ "https://seeds.ca": {
+  "/": {
+   "s": 200,
+   "len": 108973,
+   "ct": "text/html; charset=UTF-8",
+   "title": "Seeds of Diversity &#8211; People Protecting the People&#039;s Seeds",
+   "marks": [
+    "wp-content",
+    "wp-json",
+    "WordPress",
+    "WooCommerce"
+   ],
+   "head": "     <!DOCTYPE html> <html itemscope=\"itemscope\" itemtype=\"http://schema.org/WebPage\"lang=\"en-CA\">     <head>         <meta charset=\"UTF-8\"/>         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>         <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/> \t\t<title>Seeds of Diversity &#8211; People Protecting the People&#039;s Seeds</title> <meta name='robots' content='",
+   "body": "\n    <!DOCTYPE html>\n<html itemscope=\"itemscope\" itemtype=\"http://schema.org/WebPage\"lang=\"en-CA\">\n    <head>\n        <meta charset=\"UTF-8\"/>\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n        <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/>\n\t\t<title>Seeds of Diversity &#8211; People Protecting the People&#039;s Seeds</title>\n<meta name='robots' content='max-image-preview:large' />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Seeds of Diversity &raquo; Feed\" href=\"https://seeds.ca/feed/\" />\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Seeds of Diversity &raquo; Comments Feed\" href=\"https://seeds.ca/comments/feed/\" />\n<link rel=\"alternate\" title=\"oEmbed (JSON)\" type=\"application/json+oembed\" href=\"https://seeds.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fseeds.ca%2F\" />\n<link rel=\"alternate\" title=\"oEmbed (XML)\" type=\"text/xml+oembed\" href=\"https://seeds.ca/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fseeds.ca%2F&#038;format=xml\" />\n\t\t<!-- This site uses the Google Analytics by MonsterInsights plugin v8.27.0 - Using Analytics tracking - https://www.monsterinsights.com/ -->\n\t\t<!-- Note: MonsterInsights is not currently configured on this site. The site owner needs to authenticate with Google Analytics in the MonsterInsights settings panel. -->\n\t\t\t\t\t<!-- No tracking code set -->\n\t\t\t\t<!-- / Google Analytics by MonsterInsights -->\n\t\t<style id=\"wp-img-auto-sizes-contain-inline-css\">\nimg:is([sizes=auto i],[sizes^=\"auto,\" i]){contain-intrinsic-size:3000px 1500px}\n/*# sourceURL=wp-img-auto-sizes-contain-inline-css */\n</style>\n<link rel='stylesheet' id='eventsMap-css-css' href='https://seeds.ca/app/ev/dist/jqvmap.css' media='all' />\n<link rel='stylesheet' id='ts-vgallery-block-css-css' href='https://seeds.ca/1/wp-content/plugins/gallery-videos/CSS/ts-vgallery-block.css' media='all' />\n<style id=\"wp-emoji-styles-inline-css\">\n\n\timg.wp-smiley, img.emoji {\n\t\tdisplay: inline !important;\n\t\tborder: none !important;\n\t\tbox-shadow: none !important;\n\t\theight: 1em !important;\n\t\twidth: 1em !important;\n\t\tmargin: 0 0.07em !important;\n\t\tvertical-align: -0.1em !important;\n\t\tbackground: none !important;\n\t\tpadding: 0 !important;\n\t}\n/*# sourceURL=wp-emoji-styles-inline-css */\n</style>\n<style id=\"wp-block-library-inline-css\">\n:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{back"
+  },
+  "/robots.txt": {
+   "s": 200,
+   "len": 354,
+   "ct": "text/plain",
+   "title": "",
+   "marks": [],
+   "head": "# SemrushBot User-agent: SemrushBot Disallow: / User-agent: SiteAuditBot Disallow: / User-agent: SemrushBot-BA Disallow: / User-agent: SemrushBot-SI Disallow: / User-agent: SemrushBot-SWA Disallow: / User-agent: SemrushBot-CT Disallow: / User-agent: SemrushBot-BM Disallow: / User-agent: SplitSignalBot Disallow: / User-agent: SemrushBot-COUB Disallow: /",
+   "body": "# SemrushBot\nUser-agent: SemrushBot\nDisallow: /\nUser-agent: SiteAuditBot\nDisallow: /\nUser-agent: SemrushBot-BA\nDisallow: /\nUser-agent: SemrushBot-SI\nDisallow: /\nUser-agent: SemrushBot-SWA\nDisallow: /\nUser-agent: SemrushBot-CT\nDisallow: /\nUser-agent: SemrushBot-BM\nDisallow: /\nUser-agent: SplitSignalBot\nDisallow: /\nUser-agent: SemrushBot-COUB\nDisallow: /"
+  },
+  "/sitemap.xml": {
+   "s": 200,
+   "len": 622,
+   "ct": "application/xml; charset=UTF-8",
+   "title": "",
+   "marks": [],
+   "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://seeds.ca/wp-sitemap-posts-page-1.xml</loc></sitemap><sitemap><loc>https://seeds.ca/wp-sitemap-posts-timeline_slider_post-1.xml</loc></sitemap><sitemap><loc>https://seeds.ca/wp-sitemap-posts-te_announcements-1.xml</loc></sitemap><sitemap><loc>https://seeds.ca/wp-sitemap-pos"
+  },
+  "/feed/": {
+   "s": 200,
+   "len": 852,
+   "ct": "application/rss+xml; charset=UTF-8",
+   "title": "Seeds of Diversity",
+   "marks": [
+    "WordPress"
+   ],
+   "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" \txmlns:content=\"http://purl.org/rss/1.0/modules/content/\" \txmlns:wfw=\"http://wellformedweb.org/CommentAPI/\" \txmlns:dc=\"http://purl.org/dc/elements/1.1/\" \txmlns:atom=\"http://www.w3.org/2005/Atom\" \txmlns:sy=\"http://purl.org/rss/1.0/modules/syndication/\" \txmlns:slash=\"http://purl.org/rss/1.0/modules/slash/\" \t>  <channel> \t<title>Seeds of Divers"
+  },
+  "/wp-json/": {
+   "s": 200,
+   "len": 228234,
+   "ct": "application/json; charset=UTF-8",
+   "title": "",
+   "marks": [
+    "wp-json",
+    "WordPress"
+   ],
+   "head": "{\"name\":\"Seeds of Diversity\",\"description\":\"People Protecting the People&#039;s Seeds\",\"url\":\"https:\\/\\/seeds.ca\\/1\",\"home\":\"https:\\/\\/seeds.ca\",\"gmt_offset\":-5,\"timezone_string\":\"America\\/Toronto\",\"page_for_posts\":616,\"page_on_front\":7,\"show_on_front\":\"page\",\"namespaces\":[\"oembed\\/1.0\",\"wp-toolkit\\/api\",\"redirection\\/v1\",\"monsterinsights\\/v1\",\"wp\\/v2\",\"wp-site-health\\/v1\",\"wp-block-editor\\/v1\",\"w",
+   "body": "{\"name\":\"Seeds of Diversity\",\"description\":\"People Protecting the People&#039;s Seeds\",\"url\":\"https:\\/\\/seeds.ca\\/1\",\"home\":\"https:\\/\\/seeds.ca\",\"gmt_offset\":-5,\"timezone_string\":\"America\\/Toronto\",\"page_for_posts\":616,\"page_on_front\":7,\"show_on_front\":\"page\",\"namespaces\":[\"oembed\\/1.0\",\"wp-toolkit\\/api\",\"redirection\\/v1\",\"monsterinsights\\/v1\",\"wp\\/v2\",\"wp-site-health\\/v1\",\"wp-block-editor\\/v1\",\"wp-abilities\\/v1\"],\"authentication\":{\"application-passwords\":{\"endpoints\":{\"authorization\":\"https:\\/\\/seeds.ca\\/1\\/wp-admin\\/authorize-application.php\"}}},\"routes\":{\"\\/\":{\"namespace\":\"\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"context\":{\"default\":\"view\",\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/\"}]}},\"\\/batch\\/v1\":{\"namespace\":\"\",\"methods\":[\"POST\"],\"endpoints\":[{\"methods\":[\"POST\"],\"args\":{\"validation\":{\"type\":\"string\",\"enum\":[\"require-all-validate\",\"normal\"],\"default\":\"normal\",\"required\":false},\"requests\":{\"type\":\"array\",\"maxItems\":25,\"items\":{\"type\":\"object\",\"properties\":{\"method\":{\"type\":\"string\",\"enum\":[\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"default\":\"POST\"},\"path\":{\"type\":\"string\",\"required\":true},\"body\":{\"type\":\"object\",\"properties\":[],\"additionalProperties\":true},\"headers\":{\"type\":\"object\",\"properties\":[],\"additionalProperties\":{\"type\":[\"string\",\"array\"],\"items\":{\"type\":\"string\"}}}}},\"required\":true}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/batch\\/v1\"}]}},\"\\/oembed\\/1.0\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"default\":\"oembed\\/1.0\",\"required\":false},\"context\":{\"default\":\"view\",\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/oembed\\/1.0\"}]}},\"\\/oembed\\/1.0\\/embed\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"description\":\"The URL of the resource for which to fetch oEmbed data.\",\"type\":\"string\",\"format\":\"uri\",\"required\":true},\"format\":{\"default\":\"json\",\"required\":false},\"maxwidth\":{\"default\":600,\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/oembed\\/1.0\\/embed\"}]}},\"\\/oembed\\/1.0\\/proxy\":{\"namespace\":\"oembed\\/1.0\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"url\":{\"description\":\"The URL of the resource for which to fetch oEmbed data.\",\"type\":\"string\",\"format\":\"uri\",\"required\":true},\"format\":{\"description\":\"The oEmbed format to use.\",\"type\":\"string\",\"default\":\"json\",\"enum\":[\"json\",\"xml\"],\"required\":false},\"maxwidth\":{\"description\":\"The maximum width of the embed frame in pixels.\",\"type\":\"integer\",\"default\":600,\"required\":false},\"maxheight\":{\"description\":\"The maximum height of the embed frame in pixels.\",\"type\":\"integer\",\"required\":false},\"discover\":{\"description\":\"Whether to perform an oEmbed discovery request for non-whitelisted providers.\",\"type\":\"boolean\",\"default\":true,\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/oembed\\/1.0\\/proxy\"}]}},\"\\/wp-toolkit\\/api\":{\"namespace\":\"wp-toolkit\\/api\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"default\":\"wp-toolkit\\/api\",\"required\":false},\"context\":{\"default\":\"view\",\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/wp-toolkit\\/api\"}]}},\"\\/wp-toolkit\\/api\\/analytics\\/settings\":{\"namespace\":\"wp-toolkit\\/api\",\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"endpoints\":[{\"methods\":[\"POST\",\"PUT\",\"PATCH\"],\"args\":[]}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/wp-toolkit\\/api\\/analytics\\/settings\"}]}},\"\\/wp-toolkit\\/api\\/(?P<slug>.+)\":{\"namespace\":\"wp-toolkit\\/api\",\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"endpoints\":[{\"methods\":[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\"],\"args\":[]}]},\"\\/redirection\\/v1\":{\"namespace\":\"redirection\\/v1\",\"methods\":[\"GET\"],\"endpoints\":[{\"methods\":[\"GET\"],\"args\":{\"namespace\":{\"default\":\"redirection\\/v1\",\"required\":false},\"context\":{\"default\":\"view\",\"required\":false}}}],\"_links\":{\"self\":[{\"href\":\"https:\\/\\/seeds.ca\\/wp-json\\/redirection\\/v1\"}]}},\""
+  },
+  "/wp-json/wp/v2/users": {
+   "s": 200,
+   "len": 1400,
+   "ct": "application/json; charset=UTF-8",
+   "title": "",
+   "marks": [
+    "wp-json"
+   ],
+   "head": "[{\"id\":1,\"name\":\"bob\",\"url\":\"https:\\/\\/seeds.ca\\/1\",\"description\":\"\",\"link\":\"https:\\/\\/seeds.ca\\/author\\/bob\\/\",\"slug\":\"bob\",\"avatar_urls\":{\"24\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bcc110d38f8569fe28b3e3247ffe0ef31495e67f79572e2257af314501ede482?s=24&d=mm&r=g\",\"48\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bcc110d38f8569fe28b3e3247ffe0ef31495e67f79572e2257af314501ede482?s=48&d=mm&r=g\",\"96\":\"http"
+  },
+  "/wp-login.php": {
+   "s": 200,
+   "len": 13058,
+   "ct": "text/html; charset=UTF-8",
+   "title": "Log In &lsaquo; Seeds of Diversity &#8212; WordPress",
+   "marks": [
+    "wp-content",
+    "WordPress"
+   ],
+   "head": "<!DOCTYPE html> \t<html lang=\"en-CA\"> \t<head> \t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" /> \t<title>Log In &lsaquo; Seeds of Diversity &#8212; WordPress</title> \t<meta name='robots' content='max-image-preview:large, noindex, noarchive' /> <script id=\"jquery-core-js\" src=\"https://seeds.ca/1/wp-includes/js/jquery/jquery.min.js\"></script> <script id=\"jquery-migrate-js\" src=\"ht"
+  },
+  "/xmlrpc.php": {
+   "s": 405,
+   "len": 42,
+   "ct": "text/plain;charset=UTF-8",
+   "title": "",
+   "marks": [],
+   "head": "XML-RPC server accepts POST requests only."
+  },
+  "/.git/config": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/.git/HEAD": {
+   "err": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  },
+  "/.env": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4",
+   "body": "<!doctype html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>Error</title>\r\n<link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r\n\r\n<style>\r\n    html, body {\r\n        box-sizing: border-box;\r\n        height: 100vh;\r\n        width: 100vw;\r\n        padding: 0;\r\n        margin: 0;\r\n        font-family: 'Open Sans', sans-serif;\r\n    }\r\n    html {\r\n        background: #e4ffa5;\r\n        background: -moz-radial-gradient(center, ellipse cover, #e4ffa5 0%, #afcc37 100%);\r\n        background: -webkit-radial-gradient(center, ellipse cover, #e4ffa5 0%,#afcc37 100%);\r\n        background: radial-gradient(ellipse at center, #e4ffa5 0%,#afcc37 100%);\r\n        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e4ffa5', endColorstr='#afcc37',GradientType=1 );\r\n    }\r\n    body {\r\n        background-image: url(\"/img-sys/texture.png\");\r\n        padding: 20px;\r\n    }\r\n    #container {\r\n        display: block;\r\n        margin: 10% auto 0;\r\n        background: #fff;\r\n        max-width: 400px;\r\n        padding:40px;\r\n        -webkit-border-radius: 8px;\r\n        border-radius: 8px;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        text-align: center;\r\n    }\r\n    p {\r\n        padding: 0;\r\n        margin: 0;\r\n    }\r\n    p a {\r\n        display: inline-block;\r\n        margin-top: 30px;\r\n        padding: 12px 30px;\r\n        background: #AFCC37;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-border-radius: 4px;\r\n        border-radius: 4px;\r\n        text-decoration: none;\r\n        color: #000;\r\n        transition: all 0.3s ease;\r\n    }\r\n    p a:hover {\r\n        background: #748917;\r\n        margin-top: 25px;\r\n        margin-bottom: 5px;\r\n        -webkit-box-shadow: 0 5px 10px 2px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 10px 2px rgba(82,96,24,0.3);\r\n    }\r\n    p img {\r\n        display: block;\r\n        width: 100%;\r\n        max-width: 208px;\r\n        margin: 0 auto 30px;\r\n    }\r\n</style>\r\n\r\n</head>\r\n<body>\r\n<div id=\"container\">\r\n    <p><img src=\"/img-sys/pw-logo.png\" alt=\"PeaceWorks Technology Solutions\" />Error code: 403 - Forbidden <br /><br />Access to this resource has been forbidden. <a href=\"https://peaceworks.ca\">Visit The PeaceWorks Website</a></p>\r\n</div>\r\n</body>\r\n</html>\r\n"
+  },
+  "/.env.bak": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/wp-config.php.bak": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4",
+   "body": "<!doctype html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>Error</title>\r\n<link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r\n\r\n<style>\r\n    html, body {\r\n        box-sizing: border-box;\r\n        height: 100vh;\r\n        width: 100vw;\r\n        padding: 0;\r\n        margin: 0;\r\n        font-family: 'Open Sans', sans-serif;\r\n    }\r\n    html {\r\n        background: #e4ffa5;\r\n        background: -moz-radial-gradient(center, ellipse cover, #e4ffa5 0%, #afcc37 100%);\r\n        background: -webkit-radial-gradient(center, ellipse cover, #e4ffa5 0%,#afcc37 100%);\r\n        background: radial-gradient(ellipse at center, #e4ffa5 0%,#afcc37 100%);\r\n        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e4ffa5', endColorstr='#afcc37',GradientType=1 );\r\n    }\r\n    body {\r\n        background-image: url(\"/img-sys/texture.png\");\r\n        padding: 20px;\r\n    }\r\n    #container {\r\n        display: block;\r\n        margin: 10% auto 0;\r\n        background: #fff;\r\n        max-width: 400px;\r\n        padding:40px;\r\n        -webkit-border-radius: 8px;\r\n        border-radius: 8px;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        text-align: center;\r\n    }\r\n    p {\r\n        padding: 0;\r\n        margin: 0;\r\n    }\r\n    p a {\r\n        display: inline-block;\r\n        margin-top: 30px;\r\n        padding: 12px 30px;\r\n        background: #AFCC37;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-border-radius: 4px;\r\n        border-radius: 4px;\r\n        text-decoration: none;\r\n        color: #000;\r\n        transition: all 0.3s ease;\r\n    }\r\n    p a:hover {\r\n        background: #748917;\r\n        margin-top: 25px;\r\n        margin-bottom: 5px;\r\n        -webkit-box-shadow: 0 5px 10px 2px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 10px 2px rgba(82,96,24,0.3);\r\n    }\r\n    p img {\r\n        display: block;\r\n        width: 100%;\r\n        max-width: 208px;\r\n        margin: 0 auto 30px;\r\n    }\r\n</style>\r\n\r\n</head>\r\n<body>\r\n<div id=\"container\">\r\n    <p><img src=\"/img-sys/pw-logo.png\" alt=\"PeaceWorks Technology Solutions\" />Error code: 403 - Forbidden <br /><br />Access to this resource has been forbidden. <a href=\"https://peaceworks.ca\">Visit The PeaceWorks Website</a></p>\r\n</div>\r\n</body>\r\n</html>\r\n"
+  },
+  "/wp-config.php~": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/wp-content/debug.log": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/wp-content/uploads/": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/.well-known/security.txt": {
+   "s": 404,
+   "len": 82178,
+   "ct": "text/html; charset=UTF-8",
+   "title": "Page not found &#8211; Seeds of Diversity",
+   "marks": [
+    "wp-content",
+    "wp-json",
+    "WordPress",
+    "WooCommerce"
+   ],
+   "head": "     <!DOCTYPE html> <html itemscope=\"itemscope\" itemtype=\"http://schema.org/WebPage\"lang=\"en-CA\">     <head>         <meta charset=\"UTF-8\"/>         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>         <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/> \t\t<title>Page not found &#8211; Seeds of Diversity</title> <meta name='robots' content='max-image-preview:large' />"
+  },
+  "/readme.html": {
+   "s": 200,
+   "len": 7407,
+   "ct": "text/html",
+   "title": "WordPress &#8250; ReadMe",
+   "marks": [
+    "WordPress"
+   ],
+   "head": "<!DOCTYPE html> <html lang=\"en\"> <head> \t<meta name=\"viewport\" content=\"width=device-width\" /> \t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /> \t<meta name=\"robots\" content=\"noindex,nofollow\" /> \t<title>WordPress &#8250; ReadMe</title> \t<link rel=\"stylesheet\" href=\"wp-admin/css/install.css?ver=20100228\" /> </head> <body> <h1 id=\"logo\"> \t<a href=\"https://wordpress.org/\"><img a"
+  },
+  "/license.txt": {
+   "s": 200,
+   "len": 19903,
+   "ct": "text/plain",
+   "title": "",
+   "marks": [
+    "WordPress"
+   ],
+   "head": "WordPress - Web publishing software\r \r Copyright 2011-2026 by the contributors\r \r This program is free software; you can redistribute it and/or modify\r it under the terms of the GNU General Public License as published by\r the Free Software Foundation; either version 2 of the License, or\r (at your option) any later version.\r \r This program is distributed in the hope that it will be useful,\r but WIT"
+  },
+  "/composer.json": {
+   "s": 404,
+   "len": 82178,
+   "ct": "text/html; charset=UTF-8",
+   "title": "Page not found &#8211; Seeds of Diversity",
+   "marks": [
+    "wp-content",
+    "wp-json",
+    "WordPress",
+    "WooCommerce"
+   ],
+   "head": "     <!DOCTYPE html> <html itemscope=\"itemscope\" itemtype=\"http://schema.org/WebPage\"lang=\"en-CA\">     <head>         <meta charset=\"UTF-8\"/>         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>         <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"/> \t\t<title>Page not found &#8211; Seeds of Diversity</title> <meta name='robots' content='max-image-preview:large' />"
+  },
+  "/wp-json/wc/store": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/woocommerce-paypal-payments": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-content/plugins/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/checkout/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/shop/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/my-account/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/cart/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/?rest_route=/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-sitemap.xml": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/seeds_def1.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/_config/seeds_def1.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "/config/seeds_def1.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/app/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/office/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/login/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/seedfinder/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/phpinfo.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/info.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/.htaccess": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/package.json": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/wp/v2/pages": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/wp/v2/posts": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/ppcp/v1/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/?wc-ajax=ppc-sdk-v6-client-token": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "POST /?wc-ajax=ppc-sdk-v6-client-token": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "POST /?wc-ajax=ppc-sdk-v6-client-token&_locale=user": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  }
+ },
+ "https://www.seeds.ca": {
+  "/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "/robots.txt": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "/sitemap.xml": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/feed/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "/wp-json/wp/v2/users": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-login.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/xmlrpc.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/.git/config": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/.git/HEAD": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/.env": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4",
+   "body": "<!doctype html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>Error</title>\r\n<link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r\n\r\n<style>\r\n    html, body {\r\n        box-sizing: border-box;\r\n        height: 100vh;\r\n        width: 100vw;\r\n        padding: 0;\r\n        margin: 0;\r\n        font-family: 'Open Sans', sans-serif;\r\n    }\r\n    html {\r\n        background: #e4ffa5;\r\n        background: -moz-radial-gradient(center, ellipse cover, #e4ffa5 0%, #afcc37 100%);\r\n        background: -webkit-radial-gradient(center, ellipse cover, #e4ffa5 0%,#afcc37 100%);\r\n        background: radial-gradient(ellipse at center, #e4ffa5 0%,#afcc37 100%);\r\n        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e4ffa5', endColorstr='#afcc37',GradientType=1 );\r\n    }\r\n    body {\r\n        background-image: url(\"/img-sys/texture.png\");\r\n        padding: 20px;\r\n    }\r\n    #container {\r\n        display: block;\r\n        margin: 10% auto 0;\r\n        background: #fff;\r\n        max-width: 400px;\r\n        padding:40px;\r\n        -webkit-border-radius: 8px;\r\n        border-radius: 8px;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        text-align: center;\r\n    }\r\n    p {\r\n        padding: 0;\r\n        margin: 0;\r\n    }\r\n    p a {\r\n        display: inline-block;\r\n        margin-top: 30px;\r\n        padding: 12px 30px;\r\n        background: #AFCC37;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-border-radius: 4px;\r\n        border-radius: 4px;\r\n        text-decoration: none;\r\n        color: #000;\r\n        transition: all 0.3s ease;\r\n    }\r\n    p a:hover {\r\n        background: #748917;\r\n        margin-top: 25px;\r\n        margin-bottom: 5px;\r\n        -webkit-box-shadow: 0 5px 10px 2px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 10px 2px rgba(82,96,24,0.3);\r\n    }\r\n    p img {\r\n        display: block;\r\n        width: 100%;\r\n        max-width: 208px;\r\n        margin: 0 auto 30px;\r\n    }\r\n</style>\r\n\r\n</head>\r\n<body>\r\n<div id=\"container\">\r\n    <p><img src=\"/img-sys/pw-logo.png\" alt=\"PeaceWorks Technology Solutions\" />Error code: 403 - Forbidden <br /><br />Access to this resource has been forbidden. <a href=\"https://peaceworks.ca\">Visit The PeaceWorks Website</a></p>\r\n</div>\r\n</body>\r\n</html>\r\n"
+  },
+  "/.env.bak": {
+   "s": 403,
+   "len": 2363,
+   "ct": "text/html",
+   "title": "Error",
+   "marks": [],
+   "head": "<!doctype html>\r <html>\r <head>\r <meta charset=\"utf-8\">\r <title>Error</title>\r <link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r \r <style>\r     html, body {\r         box-sizing: border-box;\r         height: 100vh;\r         width: 100vw;\r         padding: 0;\r         margin: 0;\r         font-family: 'Open Sans', sans-serif;\r     }\r     html {\r         background: #e4"
+  },
+  "/wp-config.php.bak": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "/wp-config.php~": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-content/debug.log": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-content/uploads/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/.well-known/security.txt": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/readme.html": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/license.txt": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/composer.json": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/wc/store": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/woocommerce-paypal-payments": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-content/plugins/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/checkout/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/shop/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/my-account/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/cart/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/?rest_route=/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-sitemap.xml": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/seeds_def1.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/_config/seeds_def1.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "/config/seeds_def1.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/app/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/office/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/login/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/seedfinder/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/phpinfo.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/info.php": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/.htaccess": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/package.json": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/wp/v2/pages": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/wp/v2/posts": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/wp-json/ppcp/v1/": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "/?wc-ajax=ppc-sdk-v6-client-token": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{ \t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\" }"
+  },
+  "POST /?wc-ajax=ppc-sdk-v6-client-token": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  },
+  "POST /?wc-ajax=ppc-sdk-v6-client-token&_locale=user": {
+   "s": 403,
+   "len": 107,
+   "ct": "application/json",
+   "title": "",
+   "marks": [],
+   "head": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}",
+   "body": "{\n\t\"message\": \"Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted\"\n}"
+  }
+ }
+}
