@@ -1,0 +1,13 @@
+VAR ca 200 form
+  BOTH 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"contain
+  EMAIL 200 {"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","pr
+  PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\">
+  HOME 403 6111 
+VAR us-return 200 form
+  BOTH 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"contain
+  EMAIL 200 {"cdnHostName":"www.paypalobjects.com","paypalDomain":"paypal.com","viewName":"contextualLoginView/signin","pr
+  PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\">
+  HOME 403 6131 
+VAR android 0 The read operation timed out
+VAR root 0 The read operation timed out
+DONE
