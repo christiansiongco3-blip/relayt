@@ -1,0 +1,15 @@
+HTTP/2 200 
+last-modified: Mon, 07 Dec 2026 03:57:56 GMT
+x-robots-tag: none
+content-security-policy: frame-ancestors *.translate.goog
+content-type: application/javascript; charset=utf-8
+cross-origin-opener-policy: unsafe-none
+cross-origin-resource-policy: cross-origin
+date: Thu, 10 Dec 2026 11:45:44 GMT
+server: ESF
+x-xss-protection: 0
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+accept-ranges: none
+vary: Accept-Encoding
+

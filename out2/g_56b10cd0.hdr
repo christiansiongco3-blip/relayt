@@ -1,0 +1,14 @@
+HTTP/2 403 
+server: CloudFront
+date: Thu, 10 Dec 2026 11:45:53 GMT
+content-length: 13
+x-cache: FunctionGeneratedResponse from cloudfront
+via: 1.1 f94123e0b4460d470f6e215cac438692.cloudfront.net (CloudFront)
+x-amz-cf-pop: DFW56-P1
+x-amz-cf-id: RTyrm9TXrpCti3n3diXOAPo2m-_Y41nVMI2m33X9SJIr0jDR_e9KLQ==
+x-xss-protection: 1; mode=block
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+strict-transport-security: max-age=31536000
+

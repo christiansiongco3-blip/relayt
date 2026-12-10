@@ -1,0 +1,11 @@
+HTTP/2 403 
+content-type: application/xml
+date: Thu, 10 Dec 2026 11:45:57 GMT
+server: AmazonS3
+strict-transport-security: max-age=31536000;
+x-cache: Error from cloudfront
+via: 1.1 b572f6c1b5efbd2fea3247497fa7717a.cloudfront.net (CloudFront)
+x-amz-cf-pop: DFW56-P11
+x-amz-cf-id: NLLah7vUZk7rRuAiVgERgijxuYYYsNkxX3oJtqOLPNLkp2cs-owIFg==
+vary: Origin
+

@@ -1,0 +1,75 @@
+start Thu Dec 10 11:45:43 UTC 2026 ip=52.248.45.161
+pay__resources_20261207125033_dist-v2_gpayment_pages_home_home.js -> 403 464 23.221.220.16 https://pay.tw.coupang.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js
+tgp__resources_20261207125033_dist-v2_gpayment_pages_home_home.js -> 200 2751 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/home/home.js?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en
+acdn__resources_20261207125033_dist-v2_gpayment_pages_home_home.js -> 403 467 23.219.87.236 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js
+fcdn__resources_20261207125033_dist-v2_gpayment_pages_home_home.js -> 403 111 13.224.187.52 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js
+paykr__resources_20261207125033_dist-v2_gpayment_pages_home_home.js -> 200 2751 23.221.220.25 https://pay.coupang.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js
+pay__resources_20261207125033_dist-v2_gpayment_pages_home_home.js.map -> 403 476 23.221.220.29 https://pay.tw.coupang.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js.map
+tgp__resources_20261207125033_dist-v2_gpayment_pages_home_home.js.map -> 400 5954 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/home/home.js.map?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en
+acdn__resources_20261207125033_dist-v2_gpayment_pages_home_home.js.map -> 403 13 108.138.159.28 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js.map
+fcdn__resources_20261207125033_dist-v2_gpayment_pages_home_home.js.map -> 403 111 13.224.187.60 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js.map
+paykr__resources_20261207125033_dist-v2_gpayment_pages_home_home.js.map -> 403 3082 23.221.220.25 https://pay.coupang.com/resources/20261207125033/dist-v2/gpayment/pages/home/home.js.map
+pay__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW.js -> 403 456 23.221.220.29 https://pay.tw.coupang.com/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js
+tgp__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW.js -> 200 11481 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en
+acdn__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW.js -> 403 13 108.138.159.28 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js
+fcdn__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW.js -> 403 111 13.224.187.52 https://front.coupangcdn.com/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js
+paykr__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW.js -> 200 11481 23.221.220.25 https://pay.coupang.com/resources/20261207125033/dist-v2/lang/COUPANG/zh_TW.js
+j_dd994ae0 -> 400 5924 142.250.114.132 https://pay-tw-coupang-com.translate.goog/join/loyalty/loyalty-registration?_x_tr_sl=zh-TW&_x_tr_tl=en&_x_tr_hl=en
+j_b151219f -> 400 5907 142.250.114.132 https://pay-tw-coupang-com.translate.goog/join/loyalty/loyalty-registration?_x_tr_sl=auto&_x_tr_tl=en
+j_b5292707 -> 400 5879 142.250.114.132 https://pay-tw-coupang-com.translate.goog/join/?_x_tr_sl=auto&_x_tr_tl=en
+j_f124e47f -> 401 89 23.221.220.26 https://pay.coupang.com/join/loyalty/loyalty-registration
+j_327a2907 -> 200 17851 23.221.220.25 https://pay.coupang.com/
+g_56b10cd0 -> 403 13 108.138.159.109 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/join/join.js
+g_303c5b6a -> 403 111 13.224.187.52 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/join/join.js
+g_79a590e8 -> 400 5934 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/join/join.js?_x_tr_sl=auto&_x_tr_tl=en
+g_5aa354d8 -> 403 13 108.138.159.28 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/join/loyalty/loyalty-registration.js
+g_4869c798 -> 403 111 13.224.187.33 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/join/loyalty/loyalty-registration.js
+g_7ca5d6c7 -> 400 5958 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/join/loyalty/loyalty-registration.js?_x_tr_sl=auto&_x_tr_tl=en
+g_7d30146c -> 403 13 108.138.159.28 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/loyalty/loyalty-registration.js
+g_222db8c0 -> 403 111 13.224.187.33 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/loyalty/loyalty-registration.js
+g_2e4e52b1 -> 400 5953 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/loyalty/loyalty-registration.js?_x_tr_sl=auto&_x_tr_tl=en
+g_4f1a9a51 -> 403 13 108.138.159.109 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/join/loyalty-registration.js
+g_661bb327 -> 403 111 13.224.187.115 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/join/loyalty-registration.js
+g_87bbff3a -> 400 5950 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/join/loyalty-registration.js?_x_tr_sl=auto&_x_tr_tl=en
+g_d50b4d13 -> 403 13 108.138.159.50 https://assets.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/home/join.js
+g_045ea1c0 -> 403 111 13.224.187.33 https://front.coupangcdn.com/resources/20261207125033/dist-v2/gpayment/pages/home/join.js
+g_d3fc843e -> 400 5934 142.250.114.132 https://pay-tw-coupang-com.translate.goog/resources/20261207125033/dist-v2/gpayment/pages/home/join.js?_x_tr_sl=auto&_x_tr_tl=en
+--- bodies summary ---
+out2/acdn__resources_20261207125033_dist-v2_gpayment_pages_home_home_js.body 467 :: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>  
+out2/acdn__resources_20261207125033_dist-v2_gpayment_pages_home_home_js_map.body 13 :: 403 Forbidden
+out2/acdn__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW_js.body 13 :: 403 Forbidden
+out2/fcdn__resources_20261207125033_dist-v2_gpayment_pages_home_home_js.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/fcdn__resources_20261207125033_dist-v2_gpayment_pages_home_home_js_map.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/fcdn__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW_js.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/g_045ea1c0.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/g_222db8c0.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/g_2e4e52b1.body 5953 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/g_303c5b6a.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/g_4869c798.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/g_4f1a9a51.body 13 :: 403 Forbidden
+out2/g_56b10cd0.body 13 :: 403 Forbidden
+out2/g_5aa354d8.body 13 :: 403 Forbidden
+out2/g_661bb327.body 111 :: <?xml version="1.0" encoding="UTF-8"?> <Error><Code>AccessDenied</Code><Message>
+out2/g_79a590e8.body 5934 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/g_7ca5d6c7.body 5958 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/g_7d30146c.body 13 :: 403 Forbidden
+out2/g_87bbff3a.body 5950 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/g_d3fc843e.body 5934 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/g_d50b4d13.body 13 :: 403 Forbidden
+out2/j_327a2907.body 17851 ::         <!doctype html> <html lang="zh-TW"> <head>   <meta charset="UTF-8">   <m
+out2/j_b151219f.body 5907 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/j_b5292707.body 5879 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/j_dd994ae0.body 5924 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/j_f124e47f.body 89 :: {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","conte
+out2/pay__resources_20261207125033_dist-v2_gpayment_pages_home_home_js.body 464 :: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>  
+out2/pay__resources_20261207125033_dist-v2_gpayment_pages_home_home_js_map.body 476 :: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>  
+out2/pay__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW_js.body 456 :: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>  
+out2/paykr__resources_20261207125033_dist-v2_gpayment_pages_home_home_js.body 2751 :: var controller;!function(){var e={cw:function(e){var r;return function(){if(e){v
+out2/paykr__resources_20261207125033_dist-v2_gpayment_pages_home_home_js_map.body 3082 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.or
+out2/paykr__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW_js.body 11481 :: var controller;!function(){var e={d:function(A,r){for(var t in r)e.o(r,t)&&!e.o(
+out2/tgp__resources_20261207125033_dist-v2_gpayment_pages_home_home_js.body 2751 :: var controller;!function(){var e={cw:function(e){var r;return function(){if(e){v
+out2/tgp__resources_20261207125033_dist-v2_gpayment_pages_home_home_js_map.body 5954 :: <!DOCTYPE html><html><head><script>window['ppConfig'] = {productName: 'a89246f01
+out2/tgp__resources_20261207125033_dist-v2_lang_COUPANG_zh_TW_js.body 11481 :: var controller;!function(){var e={d:function(A,r){for(var t in r)e.o(r,t)&&!e.o(
+--- secret grep ---
+3 out2/grep.txt
+done Thu Dec 10 11:45:59 UTC 2026
