@@ -1,0 +1,157 @@
+Q "X-PAYPAL-APPLICATION-ID" "_api1" len 485442 {"total_count":103,"incomplete_results":false,"items":[{"name":"paypal.py","path":"tsukiji/paypal.py
+  added 100 total 103
+Q "X-PAYPAL-SECURITY-USERID" "APP-" len 495610 {"total_count":196,"incomplete_results":false,"items":[{"name":"adaptive_spec.moon","path":"spec/pay
+  added 56 total 196
+Q "X-PAYPAL-SECURITY-SIGNATURE" "APP-" len 496261 {"total_count":194,"incomplete_results":false,"items":[{"name":"paypal.py","path":"tsukiji/paypal.py
+  added 2 total 194
+Q "application_id" "APP-" paypal len 496285 {"total_count":1062,"incomplete_results":false,"items":[{"name":"PayPal.php","path":"dso/paypal/PayP
+  added 97 total 1062
+Q "APP-" "_api1" X-PAYPAL len 486026 {"total_count":107,"incomplete_results":false,"items":[{"name":"paypal.py","path":"tsukiji/paypal.py
+  added 5 total 107
+  HTTP 403 {
+	"message": "API rate limit exceeded for user ID 112771659. If you reach out to GitHub Support for help, please includ
+Q AdaptivePayments "APP-" len 499196 {"total_count":429,"incomplete_results":false,"items":[{"name":"AdaptivePayments.java","path":"src/c
+  added 45 total 429
+FILES 305
+REC Tribler/decentral-market tsukiji/paypal.py A [] U ['hugoreinbergen-facilitator_api1.hotmail.com'] P [] S 1
+REC gistable/gistable all-gists/2491256/snippet.py A [] U ['jb-us-seller_api1.paypal.com'] P [] S 1
+REC preethamrn/fooDrop paypal/command.txt A [] U ['leslieliang9838-facilitator_api1.g.ucla.edu'] P ['J84RNPTVRD4SQQJJ'] S 1
+REC gctomakin/renTRMNL application/libraries/Paypal.php A [] U ['rentrmnl_seller_api1.gmail.com'] P ['VHNBWK22BK67DXB8'] S 1
+REC moshbitten/paypal_permissions spec/gateway_spec.rb A [] U ['caller_1327459669_biz_api1.moshbit.com'] P ['1327459694', 'option'] S 1
+REC PixelComrade/NodeBackend app/service/payment.js A [] U ['wxbh_api1.hack.com'] P [] S 1
+REC preethamrn/fooDrop paypal/request.js A [] U ['leslieliang9838-facilitator_api1.g.ucla.edu'] P ['J84RNPTVRD4SQQJJ'] S 1
+REC holmesal/levr_app payments.py A [] U ['alonso_1342706801_biz_api1.getlevr.com'] P ['1342706820', 'header_data'] S 1
+REC kedos/cursejar cursejar/core/views.py A [] U ['orkun.saitoglu_api1.paypal.com'] P ['BRCQECZAWSHZGCRM'] S 1
+REC malefs/security-smell-detector-python-gist gist-src/2491256.py A [] U ['jb-us-seller_api1.paypal.com'] P [] S 1
+REC bluesman/wembli-website lib/wembli/paypal.js A ['APP-19R67754B03489355'] U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P [] S 2
+REC CianHarford/ProArc. transaction-page/config.php A [] U ['p_byrne_api1.proarc.ie'] P [] S 1
+REC malefs/security-smell-detector-python-gist gist-hash/2491256/snippet.py A [] U ['jb-us-seller_api1.paypal.com'] P [] S 1
+REC bluesman/secondstil lib/paypal.js A ['APP-19R67754B03489355'] U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P [] S 2
+REC alexsmx/coto_frictionless boilerplate/lib/paypal.py A [] U ['alexsm_1352179260_biz_api1.gmail.com'] P ['1352179287', 'header_data'] S 1
+REC rivasd/djPsych djpay/models.py A [] U ['cognitionlabmtl-facilitator_api1.gmail.com'] P ['exp.PayPal_API_Password'] S 1
+REC patrick-michelberger/seba-fresh server/api/payment/payment.controller.js A [] U ['caller_1312486258_biz_api1.gmail.com'] P [] S 1
+REC LuisdelaVega/MatchUp server.js A [] U ['neptunolabs-facilitator_api1.gmail.com'] P ['key.toString'] S 1
+REC SANDIPKEDIA/ForReal_Backend2 routes/web.php A [] U ['vishal.patel-facilitator_api1.mitajacorp.com'] P ['AWV9D3FATHQN9LCF'] S 1
+REC WaSQL/php apps/site_ecommerce.xml A [] U ['sandbox_api1.basgetti.com'] P ['9B77WNVSCVAZPLZV'] S 1
+REC ChapResearch/Online-Orders-Database DataBase/paypalFns.php A [] U ['thechapr_api1.gmail.com'] P [] S 1
+REC masling/phpshoestore paypalplatform.php A [] U ['user1_1305209813_biz_api1.gmail.com'] P [] S 1
+REC JosephCarrington/vinsource mu-plugins/pm-paypal.php A ['APP-8HM47177SA392642D'] U ['andrew_api1.vinsourceonline.com', 'joe_api1.vinsourceonline.com'] P [] S 2
+REC fabiensebban/paypalAP ESGI/4B/HTTPS/PayPalAP/system/Helpers/PaypalAP.php A [] U ['teamscarpa-facilitator_api1.gmail.com'] P ['X9C6GA6JFM85GA8H'] S 1
+REC freehidehide/IMA_client server/php/Slim/public/index.php A [] U ['freehidehide_api1.gmail.com'] P ['AC3BTDPQW5DWV52W', 'getCryptHash'] S 1
+REC mufaqar/freelanceengine-child includes/ahmar/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC WP-Panda/masterhand.pros wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC rathinavel56/saloon server/php/Slim/public/index.php A [] U ['freehidehide_api1.gmail.com'] P ['AC3BTDPQW5DWV52W', 'getCryptHash'] S 1
+REC WP-Panda/masterhand.pros wp-content/themes/freelanceengine/includes/escrow/ppadaptive_old.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC mufaqar/freelanceengine-child includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC priyankush-siloria/django-web-app-for-shopify-with-rest-apis magento/views.py A [] U ['pankaj_kumarsharma_api1.esferasoft.com'] P ['binascii.hexlify', 'email_obj'] S 1
+REC liangdev/shopinterest quickstart/application/services/StoreService.php A [] U ['sell1_1337294519_biz_api1.gmail.com'] P ['1337294544'] S 1
+REC iamezell/spotaplace-public php/paypalplatform.php A [] U ['ezell_api1.ezellburke.com'] P [] S 1
+REC masling/phpshoestore paypal-adaptive/paypalplatform.php A [] U ['user1_1305209813_biz_api1.gmail.com'] P [] S 1
+REC ggauravbhandari/newwileo wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC beepixl/freelance wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC SANDIPKEDIA/ForReal_Backend2 app/Http/Controllers/UserInterface/RentedController.php A [] U ['vishal.patel-facilitator_api1.mitajacorp.com'] P ['AWV9D3FATHQN9LCF'] S 1
+REC seeds-of-diversity/seedsx obsolete/seedliving_sod/lib/paypalplatform.php A ['APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seedliving_orig/lib/paypalplatform.php A ['APP-0DG25441D42344257', 'APP-4UM40760X5116022W'] U ['mail_api1.seeds.ca', 'mieka_api1.jumpci.com'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seeds.ca/seedliving/lib/paypalplatform.php A ['APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P [] S 2
+REC seeds-of-diversity/seedsx obsolete/seedliving_orig/lib/paypalplatform_dev.php A [] U ['colin_1269826654_biz_api1.anlanda.com', 'sandbox_app_api1.seeds.ca'] P [] S 2
+REC DAdawit/Mozivol app/Http/Controllers/TestController.php A [] U ['sb-tlvyu24541_api1.business.example.com'] P [] S 1
+REC rahul765/tensorflow-language-classification FileTypeData/Prog_Data_train/php/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P [] S 3
+REC Michael-ael/ecommerce app/Http/Controllers/TestController.php A [] U ['sb-tlvyu24541_api1.business.example.com'] P [] S 1
+REC 0xoc/motarjeman wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC sumoq/Quentix freelanceengine/includes/escrow/ppadaptive.php A [] U ['dinhle1987-biz_api1.yahoo.com'] P [] S 1
+REC robmcvey/cakephp-paypal Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P [] S 3
+REC ehsandarroudi/paypal_adaptive test/preapproval_test.rb A [] U ['andy_1246488382_biz_api1.lottay.com'] P ['1246488389'] S 1
+REC Gameonn/Cantina test_paypal.php A [] U ['jindal.ankit89-facilitator_api1.gmail.com'] P [] S 1
+REC erlandmuchasaj/emcmsrental app/Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P [] S 3
+REC markdevries/sdk-core-java src/test/java/com/paypal/core/nvp/PlatformAPICallPreHandlerTest.java A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC 3dlink/3dlinkweb Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P [] S 3
+REC lnanek/BattleHack sdk-core-java/src/test/java/com/paypal/core/nvp/PlatformAPICallPreHandlerTest.java A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC kishoreGehlot/newexamdemo app/Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P [] S 3
+REC chardy/paypal-payment spec/fixtures/invoice/send/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/cancel/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/search/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/update/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/create/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/create/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/update/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/details/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/mark_as_paid/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/mark_as_paid/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/paypal_connect.yml A ['APP-8V434817UH486471B'] U ['paypal_api1.upandsell.me'] P [] S 0
+REC chardy/paypal-payment spec/fixtures/invoice/mark_as_unpaid/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/create_and_send/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/create_and_send/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/invoice/mark_as_refunded/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/service_paypal_pay.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/service_paypal_refund.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/pay/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/pay/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/service_paypal_connect.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/paypal_connect_complete.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/service_paypal_pay_error.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/create/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/create/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/refund/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/refund/failure.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/pay/preapproval.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/details/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/paypal_connect_incomplete.yml A ['APP-8V434817UH486471B'] U ['paypal_api1.upandsell.me'] P [] S 0
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/service_paypal_connect_url.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment/pay/with_pay_key.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC roccogalluzzo/upandsell spec/fixtures/vcr_cassettes/service_paypal_refund_error.yml A [] U ['paypal_api1.galluzzo.me'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/preapproval/create/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/payment_options/set/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC chardy/paypal-payment spec/fixtures/adaptive_payments/preapproval/details/success.yml A [] U ['chardy_api1.gmail.com'] P [] S 1
+REC licnep/flux pools/paypalPool/paypal/lib/Config/paypal_sdk_clientproperties.php A [] U ['platfo_1255170694_biz_api1.gmail.com', 'seller_1309852781_biz_api1.yahoo.com'] P ['INCLUDED', 'associated'] S 1
+REC tinypay/adaptive_paypal_api config/paypal.php A ['APP-3E522411WF908144L'] U ['xxx_biz_api1.example.com'] P [] S 1
+REC freedomsponsors/www.freedomsponsors.org djangoproject/frespo/settings.py A [] U ['FP_1338073142_biz_api1.gmail.com'] P ['os.getenv'] S 1
+REC leafo/lua-payments README.md A ['APP-1234HELLOWORLD'] U [] P ['123456789'] S 0
+REC ehsandarroudi/paypal_adaptive config/paypal_adaptive.yml A [] U ['andy_1246488382_biz_api1.lottay.com'] P ['1246488389', 'my_production_password'] S 1
+REC ram-izaap/got-safety core/libraries/paypal_express/payexp/config/config-sample.php A [] U ['ramakrishnan.k_api1.izaaptech.com'] P [] S 1
+REC loomchild/bountyfunding conf/bountyfunding.ini.sample A [] U ['paypal-business_api1.bountyfunding.org'] P ['PRTQUFRE33AADNHW'] S 1
+REC codeadict/ecomarket settings.py A [] U ['tech.alerts_api1.ecomarket.com'] P [] S 1
+REC infamily/infinity1.0 src/conf/app.py A [] U ['shamkir-facilitator_api1.gmail.com'] P [] S 1
+REC EhsanFox/lua-payments README.md A ['APP-1234HELLOWORLD'] U [] P ['123456789'] S 0
+REC studie-tech/theninjarpg-legacy-core3 global_libs/paypalApi/includes/config.php A [] U ['gruber_api1.mail.tele.dk', 'nano.mathias_api1.gmail.com'] P [] S 2
+REC IshaiJaffe/paypal_adaptive app/settings.py A [] U ['ishai_1303985950_biz_api1.empeeric.com'] P [] S 1
+REC MonkDev/paypal-sdk-core-php tests/PPAPIServiceTest.php A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC SynPat-New/experts.synpat.com manager/paypal_merchant/vendor/paypal/sdk-core-php/tests/PPAPIServiceTest.php A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC khadim-nu/m-cars application/libraries/paypal_adaptive_payments/vendor/paypal/sdk-core-php/tests/PPAPIServiceTest.php A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC genius-crm/responsive_opencrm supporto/plugins/paypalintegration/lib/vendor/paypal/paypal-sdk-core-php-016a8e4/tests/PPAPIServiceTest.php A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC thanhtaifs/dungcuyte includes/class/PayPal/vendor/paypal/paypal-sdk-core-php-bfbb2da/tests/PPAPIServiceTest.php A [] U ['certuser_biz_api1.paypal.com', 'jb-us-seller_api1.paypal.com'] P [] S 1
+REC jpablobr/active_paypal_adaptive_payment README.md A [] U ['acutio_1313133342_biz_api1.gmail.com'] P ['1255043567'] S 1
+REC btshrewsbury/schooldU payment/samples/web/AdaptivePayments/PayReceipt.php A ['APP-1JE4291016473214C'] U [] P [] S 0
+REC btshrewsbury/schooldU payment/samples/web/AdaptivePayments/CreatePayReceipt.php A ['APP-1JE4291016473214C'] U [] P [] S 0
+REC GageBachik/soldfy app/routes/pay.js A ['APP-21S092056P239643G'] U ['gbachik_api1.gmail.com'] P [] S 1
+REC mixtapemadness/mm-api src/config/default.js A [] U ['giorgivobi_api1.gmail.com'] P [] S 1
+REC wp-premium/ignitiondeck-crowdfunding ignitiondeck.php A ['APP-1JE4291016473214C'] U [] P ['VARCHAR'] S 0
+REC zoopcommerce/commerce-payment-module config/module.config.php A ['APP-28903957F1859293N'] U ['paypal_api1.completepurchase.com'] P [] S 1
+REC jordoh/sdk-core-ruby DEV.md A [] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 1
+REC urazovm/pipedeveloper app/models/paypal_gateway.rb A [] U ['jb-us-seller_api1.paypal.com', 'mark-facilitator_api1.transcendentconcepts.com'] P ['5ALXTL7EXBKXDM69', 'WX4WTU3S8MY44S7F'] S 2
+REC richmondgozarin/seat-geek app/settings.py A [] U ['richmond.gozarin-facilitator_api1.gmail.com'] P [] S 1
+REC SANDIPKEDIA/ForReal_Backend2 config/constant.php A [] U ['dupentalent_api1.gmail.com', 'vishal.patel-facilitator_api1.mitajacorp.com'] P [] S 2
+REC wp-premium/ignitiondeck-crowdfunding ignitiondeck-functions.php A ['APP-1JE4291016473214C'] U [] P [] S 0
+REC bit-thuynt/cap app/controllers/products_controller.rb A [] U ['jb-us-seller_api1.paypal.com', 'normallstory-merchant_api1.gmail.com'] P ['URI.escape', 'WX4WTU3S8MY44S7F'] S 2
+REC christopherreay/freeFreeCrowdfunding_ignitiondeck_crowdfunding ignitiondeck.php A ['APP-1JE4291016473214C'] U [] P ['VARCHAR'] S 0
+RECS 120 REPOS_withA 74 REPOS_withT 23
+CLASS APP-19R67754B03489355 {"responseEnvelope":{"timestamp":"2026-12-10T01:03:36.816-08:00","ack":"Failure","correlationId":"cba061211188f","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-19R67754B03489355 {"responseEnvelope":{"timestamp":"2026-12-10T01:03:37.451-08:00","ack":"Failure","correlationId":"813b0beaf833c","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-8HM47177SA392642D {"responseEnvelope":{"timestamp":"2026-12-10T01:03:38.029-08:00","ack":"Failure","correlationId":"3c0480a8628c9","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-0DG25441D42344257 {"responseEnvelope":{"timestamp":"2026-12-10T01:03:38.672-08:00","ack":"Failure","correlationId":"3fe6c0126b093","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-4UM40760X5116022W {"responseEnvelope":{"timestamp":"2026-12-10T01:03:39.290-08:00","ack":"Failure","correlationId":"b701ede307c11","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-7KR335967N254033H {"responseEnvelope":{"timestamp":"2026-12-10T01:03:39.951-08:00","ack":"Failure","correlationId":"f4ef2f310414a","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-7KR335967N254033H {"responseEnvelope":{"timestamp":"2026-12-10T01:03:40.587-08:00","ack":"Failure","correlationId":"53f56b921a100","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-7KR335967N254033H {"responseEnvelope":{"timestamp":"2026-12-10T01:03:41.204-08:00","ack":"Failure","correlationId":"746501d0ee068","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-7KR335967N254033H {"responseEnvelope":{"timestamp":"2026-12-10T01:03:41.787-08:00","ack":"Failure","correlationId":"e03e5793e6584","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-7KR335967N254033H {"responseEnvelope":{"timestamp":"2026-12-10T01:03:42.434-08:00","ack":"Failure","correlationId":"9005c263820db","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-8V434817UH486471B {"responseEnvelope":{"timestamp":"2026-12-10T01:03:43.171-08:00","ack":"Failure","correlationId":"a2d77bbfd91a4","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-3E522411WF908144L {"responseEnvelope":{"timestamp":"2026-12-10T01:03:43.629-08:00","ack":"Failure","correlationId":"809273fb2cd0c","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-1234HELLOWORLD {"responseEnvelope":{"timestamp":"2026-12-10T01:03:44.075-08:00","ack":"Failure","correlationId":"1f72368ac1d64","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PL
+CLASS APP-1234HELLOWORLD {"responseEnvelope":{"timestamp":"2026-12-10T01:03:44.653-08:00","ack":"Failure","correlationId":"2200662b604f7","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PL
+CLASS APP-1JE4291016473214C {"responseEnvelope":{"timestamp":"2026-12-10T01:03:45.073-08:00","ack":"Failure","correlationId":"0dfcfbcfb89bd","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PL
+CLASS APP-21S092056P239643G {"responseEnvelope":{"timestamp":"2026-12-10T01:03:45.631-08:00","ack":"Failure","correlationId":"332cdd9bb0d37","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PL
+CLASS APP-1JE4291016473214C {"responseEnvelope":{"timestamp":"2026-12-10T01:03:46.166-08:00","ack":"Failure","correlationId":"b6cb171df9c89","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PL
+CLASS APP-28903957F1859293N {"responseEnvelope":{"timestamp":"2026-12-10T01:03:46.820-08:00","ack":"Failure","correlationId":"1c1c7c0841b47","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PL
+CLASS APP-1JE4291016473214C {"responseEnvelope":{"timestamp":"2026-12-10T01:03:47.483-08:00","ack":"Failure","correlationId":"83b6479f1f528","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PL
+TESTED 0
+DONE
