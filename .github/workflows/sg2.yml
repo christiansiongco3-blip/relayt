@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: sg2c}
-      - run: python3 sg31431.py || true
+      - run: bash sgprobe.sh || true || true
       - if: always()
         run: |
           for f in sg31431-*.log; do [ -f "$f" ] || continue; cp "$f" "run-$f"; done || true
