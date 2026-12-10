@@ -1,0 +1,4 @@
+== /authflow/forgotpassword/ st 403 len 3925 adsdd True email False captcha True title ['paypal.com']
+== /signin/forgotpassword?country.x=US&locale.x=en_US st 403 len 5294 adsdd True email False captcha True title ['paypal.com']
+== /forgotpassword st 403 len 5827 adsdd True email False captcha True title ['paypal.com']
+== /signin?country.x=US&locale.x=en_US&runRedirect=true&redirectMeTo=/authflow/forgotpassword/ st 403 len 5635 adsdd True email False captcha True title ['paypal.com']
