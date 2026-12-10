@@ -8,13 +8,13 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: run
         env:
           GH: ${{ secrets.GITHUB_TOKEN }}
-          BUDGET: '1200'
+          BUDGET: '2000'
         run: python3 h32927.py || true
       - name: persist
         if: always()

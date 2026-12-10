@@ -137,9 +137,9 @@ def handle_repo(rp,files):
         cl=classify(d); classes[cl]=classes.get(cl,0)+1; log('  PAYFAIL',cl,cid[:16])
     return 0
 QUERIES=[
- ('BD_PAIR',['"payout_batch_id" "PAYPAL_CLIENT_SECRET"'],4),
  ('BD_SENDB',['"sender_batch_header" "PAYPAL_CLIENT_SECRET"'],3),
  ('BD_SUCCESS',['"batch_status":"SUCCESS" "PAYPAL_CLIENT_SECRET"'],3),
+ ('BD_PAIR',['"payout_batch_id" "PAYPAL_CLIENT_SECRET"'],4),
  ('SCOPEP',['"payments/payouts" "PAYPAL_CLIENT_SECRET"'],4),
  ('LIVEMODE',['PAYPAL_CLIENT_SECRET filename:.env "PAYPAL_MODE=live"'],6),
  ('PRODMODE',['PAYPAL_CLIENT_SECRET filename:.env "PAYPAL_ENVIRONMENT=production" "PAYPAL_CLIENT_ID"'],5),
