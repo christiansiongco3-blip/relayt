@@ -1,0 +1,10 @@
+HTTP/2 403 
+mime-version: 1.0
+content-type: text/html
+content-length: 388
+x-reference-error: 18.486bdc17.1796902821.12cb8697
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 11:40:21 GMT
+date: Thu, 10 Dec 2026 11:40:21 GMT
+strict-transport-security: max-age=31536000
+

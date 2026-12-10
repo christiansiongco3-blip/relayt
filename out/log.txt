@@ -1,0 +1,198 @@
+start Thu Dec 10 11:39:35 UTC 2026 b00ad3c
+root_checkout.coupang.com -> 200 93150 23.53.35.135
+root_rocketpay.coupang.com -> 403 375 23.53.35.142
+root_cart.coupang.com -> 200 93158 23.221.227.199
+root_login.coupang.com -> 403 371 23.205.104.134
+root_www.coupang.com -> 403 369 23.205.104.152
+root_member.tw.coupang.com -> 403 379 23.53.35.143
+rootT_member.tw.coupang.com -> 400 5847 142.251.16.132
+root_pay.tw.coupang.com -> 403 374 23.212.250.217
+rootT_pay.tw.coupang.com -> 400 5844 142.251.111.132
+root_pay.coupang.com -> 200 17851 23.48.203.141
+rootT_pay.coupang.com -> 400 5841 172.253.122.132
+art_checkout.coupang.com/config.js -> 404 111 23.53.35.133
+art_checkout.coupang.com/config.json -> 404 111 23.53.35.140
+art_checkout.coupang.com/runtime-config.js -> 404 111 23.53.35.141
+art_checkout.coupang.com/.env -> 403 382 23.53.35.133
+art_checkout.coupang.com/.git/config -> 404 111 23.53.35.137
+art_checkout.coupang.com/.git/HEAD -> 404 111 23.53.35.133
+art_checkout.coupang.com/actuator -> 403 382 23.53.35.143
+art_checkout.coupang.com/actuator/env -> 403 390 23.53.35.133
+art_checkout.coupang.com/actuator/configprops -> 403 398 23.53.35.140
+art_checkout.coupang.com/actuator/health -> 403 393 23.53.35.147
+art_checkout.coupang.com/api/rsa/public-key -> 404 111 23.53.35.147
+art_checkout.coupang.com/robots.txt -> 404 3328 23.53.35.133
+art_checkout.coupang.com/manifest.json -> 404 111 23.53.35.143
+art_checkout.coupang.com/.well-known/security.txt -> 404 111 23.53.35.135
+art_rocketpay.coupang.com/config.js -> 403 388 23.53.35.135
+art_rocketpay.coupang.com/config.json -> 403 390 23.53.35.137
+art_rocketpay.coupang.com/runtime-config.js -> 403 400 23.53.35.133
+art_rocketpay.coupang.com/.env -> 403 383 23.53.35.143
+art_rocketpay.coupang.com/.git/config -> 403 394 23.53.35.143
+art_rocketpay.coupang.com/.git/HEAD -> 403 392 23.53.35.140
+art_rocketpay.coupang.com/actuator -> 403 383 23.53.35.143
+art_rocketpay.coupang.com/actuator/env -> 403 391 23.53.35.137
+art_rocketpay.coupang.com/actuator/configprops -> 403 393 23.53.35.137
+art_rocketpay.coupang.com/actuator/health -> 403 394 23.53.35.144
+art_rocketpay.coupang.com/api/rsa/public-key -> 403 405 23.53.35.140
+art_rocketpay.coupang.com/robots.txt -> 403 389 23.53.35.133
+art_rocketpay.coupang.com/manifest.json -> 403 392 23.53.35.135
+art_rocketpay.coupang.com/.well-known/security.txt -> 403 415 23.53.35.135
+art_cart.coupang.com/config.js -> 404 111 23.221.227.204
+art_cart.coupang.com/config.json -> 404 111 23.221.227.204
+art_cart.coupang.com/runtime-config.js -> 404 111 23.221.227.228
+art_cart.coupang.com/.env -> 403 378 23.221.227.219
+art_cart.coupang.com/.git/config -> 404 111 23.221.227.219
+art_cart.coupang.com/.git/HEAD -> 404 111 23.221.227.210
+art_cart.coupang.com/actuator -> 403 378 23.221.227.210
+art_cart.coupang.com/actuator/env -> 403 386 23.221.227.228
+art_cart.coupang.com/actuator/configprops -> 403 394 23.221.227.197
+art_cart.coupang.com/actuator/health -> 403 389 23.221.227.203
+art_cart.coupang.com/api/rsa/public-key -> 404 111 23.221.227.197
+art_cart.coupang.com/robots.txt -> 403 382 23.221.227.224
+art_cart.coupang.com/manifest.json -> 404 111 23.221.227.199
+art_cart.coupang.com/.well-known/security.txt -> 404 111 23.221.227.228
+art_member.tw.coupang.com/config.js -> 403 392 23.53.35.132
+art_member.tw.coupang.com/config.json -> 403 394 23.53.35.132
+art_member.tw.coupang.com/runtime-config.js -> 403 404 23.53.35.132
+art_member.tw.coupang.com/.env -> 403 387 23.53.35.143
+art_member.tw.coupang.com/.git/config -> 403 398 23.53.35.132
+art_member.tw.coupang.com/.git/HEAD -> 403 396 23.53.35.143
+art_member.tw.coupang.com/actuator -> 403 387 23.53.35.132
+art_member.tw.coupang.com/actuator/env -> 403 395 23.53.35.143
+art_member.tw.coupang.com/actuator/configprops -> 403 403 23.53.35.143
+art_member.tw.coupang.com/actuator/health -> 403 398 23.53.35.132
+art_member.tw.coupang.com/api/rsa/public-key -> 403 409 23.53.35.132
+art_member.tw.coupang.com/robots.txt -> 403 393 23.53.35.132
+art_member.tw.coupang.com/manifest.json -> 403 396 23.53.35.143
+art_member.tw.coupang.com/.well-known/security.txt -> 403 419 23.53.35.132
+agi_checkout.coupang.com/api/v1/payment/unified -> 403 408 23.53.35.137
+agi_checkout.coupang.com/api/v1/payment/unified/merchant-validation -> 404 111 23.53.35.147
+agi_checkout.coupang.com/api/v1/payment/unified/methods -> 404 3328 23.53.35.141
+agi_checkout.coupang.com/api/v1/payment/unified/config -> 404 111 23.53.35.133
+agi_checkout.coupang.com/api/v1/payment/unified/merchants -> 404 3328 23.205.104.150
+agi_checkout.coupang.com/api/v1/payment/unified/agreements -> 404 111 23.205.104.143
+agi_checkout.coupang.com/api/v1/payment/unified/payment-methods -> 404 111 23.205.104.154
+agi_checkout.coupang.com/api/v1/payment/unified/merchant -> 404 111 23.48.203.140
+agi_checkout.coupang.com/api/coupay/auth-temporary-token -> 404 3328 23.48.203.132
+agi_checkout.coupang.com/api/rsa/public-key -> 404 111 23.48.203.144
+pgi_checkout.coupang.commv -> 404 915 23.48.203.143
+pgi_checkout.coupang.comcfg -> 404 915 23.48.203.147
+agi_cart.coupang.com/api/v1/payment/unified -> 404 3328 23.205.104.142
+agi_cart.coupang.com/api/v1/payment/unified/merchant-validation -> 404 111 23.205.104.137
+agi_cart.coupang.com/api/v1/payment/unified/methods -> 404 3328 23.205.104.142
+agi_cart.coupang.com/api/v1/payment/unified/config -> 404 3328 23.205.104.137
+agi_cart.coupang.com/api/v1/payment/unified/merchants -> 404 111 23.205.104.137
+agi_cart.coupang.com/api/v1/payment/unified/agreements -> 404 3328 23.205.104.139
+agi_cart.coupang.com/api/v1/payment/unified/payment-methods -> 404 111 23.205.104.153
+agi_cart.coupang.com/api/v1/payment/unified/merchant -> 404 111 23.205.104.155
+agi_cart.coupang.com/api/coupay/auth-temporary-token -> 404 111 23.205.104.140
+agi_cart.coupang.com/api/rsa/public-key -> 404 111 23.205.104.140
+pgi_cart.coupang.commv -> 404 915 23.205.104.150
+pgi_cart.coupang.comcfg -> 404 3328 23.205.104.137
+agi_member.tw.coupang.com/api/v1/payment/unified -> 403 413 23.48.203.139
+agi_member.tw.coupang.com/api/v1/payment/unified/merchant-validation -> 403 441 23.48.203.142
+agi_member.tw.coupang.com/api/v1/payment/unified/methods -> 403 425 23.48.203.142
+agi_member.tw.coupang.com/api/v1/payment/unified/config -> 403 424 23.48.203.142
+agi_member.tw.coupang.com/api/v1/payment/unified/merchants -> 403 427 23.48.203.142
+agi_member.tw.coupang.com/api/v1/payment/unified/agreements -> 403 428 23.48.203.142
+agi_member.tw.coupang.com/api/v1/payment/unified/payment-methods -> 403 437 23.48.203.139
+agi_member.tw.coupang.com/api/v1/payment/unified/merchant -> 403 426 23.48.203.142
+agi_member.tw.coupang.com/api/coupay/auth-temporary-token -> 403 426 23.48.203.142
+agi_member.tw.coupang.com/api/rsa/public-key -> 403 409 23.48.203.142
+pgi_member.tw.coupang.commv -> 403 441 23.48.203.142
+pgi_member.tw.coupang.comcfg -> 403 424 23.48.203.139
+agi_pay.tw.coupang.com/api/v1/payment/unified -> 401 89 23.48.203.139
+agi_pay.tw.coupang.com/api/v1/payment/unified/merchant-validation -> 405 902 23.48.203.139
+agi_pay.tw.coupang.com/api/v1/payment/unified/methods -> 401 89 23.48.203.139
+agi_pay.tw.coupang.com/api/v1/payment/unified/config -> 401 89 23.48.203.139
+agi_pay.tw.coupang.com/api/v1/payment/unified/merchants -> 401 89 23.48.203.141
+agi_pay.tw.coupang.com/api/v1/payment/unified/agreements -> 401 89 23.48.203.139
+agi_pay.tw.coupang.com/api/v1/payment/unified/payment-methods -> 401 89 23.48.203.141
+agi_pay.tw.coupang.com/api/v1/payment/unified/merchant -> 401 89 23.48.203.141
+agi_pay.tw.coupang.com/api/coupay/auth-temporary-token -> 405 902 23.48.203.141
+agi_pay.tw.coupang.com/api/rsa/public-key -> 401 89 23.48.203.139
+pgi_pay.tw.coupang.commv -> 405 902 23.48.203.141
+pgi_pay.tw.coupang.comcfg -> 405 902 23.48.203.139
+join_direct/join -> 403 378 23.48.203.139
+join_tg/join -> 400 5894 142.251.111.132
+join_ho/join -> 403 380 23.205.104.147
+join_direct/join/loyalty -> 403 392 23.48.203.139
+join_tg/join/loyalty -> 400 5902 142.251.111.132
+join_ho/join/loyalty -> 403 392 23.205.104.153
+join_direct/join/loyalty/loyalty-registration -> 403 421 23.48.203.141
+join_tg/join/loyalty/loyalty-registration -> 400 5923 142.251.111.132
+join_ho/join/loyalty/loyalty-registration -> 403 421 23.205.104.140
+join_direct/join/enroll -> 403 391 23.48.203.141
+join_tg/join/enroll -> 400 5901 142.251.111.132
+join_ho/join/enroll -> 403 391 23.205.104.137
+join_direct/join/payment -> 403 392 23.48.203.139
+join_tg/join/payment -> 400 5902 142.251.111.132
+join_ho/join/payment -> 403 392 23.205.104.147
+join_direct/join/loyalty/enroll -> 403 401 23.48.203.139
+join_tg/join/loyalty/enroll -> 400 5909 142.251.111.132
+join_ho/join/loyalty/enroll -> 403 403 23.205.104.153
+join_direct/join/signup -> 403 389 23.48.203.141
+join_tg/join/signup -> 400 5901 142.251.111.132
+join_ho/join/signup -> 403 391 23.205.104.139
+ho_root_checkout.tw.coupang.com -> 403 381 23.205.104.147
+ho_cfg_checkout.tw.coupang.com -> 403 394 23.205.104.150
+ho_env_checkout.tw.coupang.com -> 403 389 23.205.104.142
+ho_act_checkout.tw.coupang.com -> 403 397 23.205.104.150
+ho_root_loyalty.tw.coupang.com -> 403 380 23.205.104.153
+ho_cfg_loyalty.tw.coupang.com -> 403 393 23.205.104.137
+ho_env_loyalty.tw.coupang.com -> 403 388 23.212.251.83
+ho_act_loyalty.tw.coupang.com -> 403 396 23.212.251.83
+ho_root_myself.tw.coupang.com -> 403 379 23.212.251.73
+ho_cfg_myself.tw.coupang.com -> 403 390 23.212.251.91
+ho_env_myself.tw.coupang.com -> 403 385 23.212.251.91
+ho_act_myself.tw.coupang.com -> 403 395 23.212.251.73
+ho_root_member.tw.coupang.com -> 403 379 23.212.251.73
+ho_cfg_member.tw.coupang.com -> 403 392 23.212.251.78
+ho_env_member.tw.coupang.com -> 403 385 23.212.251.91
+ho_act_member.tw.coupang.com -> 403 395 23.212.251.86
+--- jsurl scan ---
+1 out/jsurls.txt
+JS https://www.google-analytics.com/analytics.js -> 200 52310
+MAP https://www.google-analytics.com/analytics.js.map -> 404 1577
+--- grep ---
+1 out/grep.txt
+--- tokens ---
+A1eBhJJ3IdTE2X3VSCzdH71igBt32YuEFxr92GeAbevApotj39Za
+ABCDEFGHIJKLMNOPQRSTUVWXYZ
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345678
+ABILITY_SESSION_CONFIG__
+ACY_CONTAINER_STARTING
+AHe7tVLXrGlFJxU8BCIFm5tnpWq9B8Q
+AIzaSyA65lEHUEizIsNtlbNo-l2K18dT680nsaM
+ALIZATION_FEATURE_TW_ONLY
+AN8SPfr5A_Q1uED1A72FnQgyIjBiwtt_pw
+ANFM12v0JKJbYitpH3jvajW2Hzl7Y0fne_tNrreIPMq5xm7azIg
+APPLE_CARE_SERVICE_V3
+APPLE_CARE_SERVICE_V4
+ARD_CAROUSEL_TITLE_LOGO
+ARD_CASHBACK_UPPERBOUND
+ART_PAYMENT_COUPAY_MONEY
+ART_PAYMENT_PASSCODE_LOCK
+ASHBACK_REWARD_PERCENTAGE
+ASHXBPaYV2EU0qub0W5ei0apBxYRkXz
+AUTHENTICITY_AMORE_PACIFIC
+AUTHENTICITY_BIOTHERM
+AUTHENTICITY_BOBBI_BROWN
+AUTHENTICITY_CHANTECAILLE
+AUTHENTICITY_CLINIQUE
+AUTHENTICITY_ESTEE_LAUDER
+AUTHENTICITY_LAB_SERIES
+AUTHENTICITY_LOCCITANE
+AUTHENTICITY_SHISEIDO
+AUTHENTICITY_SULWHASOO
+AUTHENTICITY_URBAN_DECAY
+AccommodationBenefitInfo
+AccommodationPropertyInfo
+AdPersonalizationSignals
+AfterTomorrowOverNight
+AppleSDGothicNeo-Light
+AppreciationCouponApplied
+AreDisplayedInYourCart
+AutofillCallbackHandler
+AvailableQuantityHasBeenChanged

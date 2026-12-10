@@ -1,0 +1,22 @@
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+x-accel-expires: 0
+cache-control: no-store, no-cache, must-revalidate,max-age=86400
+server: envoy
+x-amz-cf-pop: ICN80-P2
+x-amz-cf-id: _JNOPoqF-oTS2mGbMlHwhUqa7hQewOObfXlQ5S3S-VDOWXXQ20hLwQ==
+x-xss-protection: 1; mode=block
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-envoy-upstream-service-time: 21
+date: Thu, 10 Dec 2026 11:40:04 GMT
+content-length: 915
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 11:40:04 GMT; Path=/; Domain=coupang.com
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 11:40:04 GMT; Path=/; Domain=coupang.com
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 11:40:04 GMT; Path=/; Domain=coupang.com; HTTPOnly
+content-security-policy: upgrade-insecure-requests;
+strict-transport-security: max-age=31536000
+set-cookie: _abck=723DA4FB0034D8434C3EB4528EEFDD3F~-1~YAAQj9zaF9UpdxuiAQAAz93AXxF1UR8VXZ5y5tFpIGRgX17pX/E3JK8bMJSa73iPecVH1S+8b7fQcUvn6ZPGg0EfuBRuWJ8w6ZD/a5Q9bU1dAjNg0gCUbtPtxhCxup4GW7gJk6qe8EFdyERnK7fEa8rTq68Ivd650Lc/dTJ987E+KwZ7MA105py8YKNasUGeeuquk53DlxaHETKULH9u8HH06U0Cp6eMS5ht7JETVjIc/hKze8HZY+ljSo/kDEtEOntNYfznghhrpGczpdTEE06X2DFc6G2H/tjR8ucRaRQRIIup/fmbygUbnW1BjkGmW2N8QXJNxCMHVAfB06t8DV63wItK1U8z/Xoiy2Hg9TvshaKTHVSqyaqmRDaAdf9SIwt82ChmPLhAUZ5RQF6IX5ivz1SZGv7q+rOqv7az32kUriVczaw/NCBMSwHD6ZWvKzrJWyxXsgcP~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 11:40:04 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=A18421EA34B44C90FEC2D953061462AA~YAAQj9zaF9YpdxuiAQAAz93AXwI1xrebDQksWTRh2HXvaKoMNsLNVI+yVo+Zg6JesFKzyf46+ASwWreu/4fuSxdKmuHz77y4S3VUPzHytwVb7i/pSDh+TrYJXIrUx6fIiTwbLlH/znOrYjOk0N+cLRTWqX8ysROqjsaFa5pGObxnUJDsPsqLP84mRo7z4Q78wFD3TyaL7AnTV9gfsOMNpfvSGl50QJuHuhJEkKhScFL+agm9q4dIB8rwfkpT1DUEsSHio0tXrmMgZ21vXgfzIFHj1dXqdZOhsROAlNn6thhES+hbOVji9RCekUAUlWapyHPfo35CWIMPtO/Iw3R8PQtzoyfsubJ0PxPK3nhg0CUZHLWP/YM3F7Kz~3552307~3420981; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 15:40:04 GMT; Max-Age=14400
+

@@ -1,0 +1,10 @@
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 369
+expires: Thu, 10 Dec 2026 11:39:38 GMT
+x-reference-error: 18.95dcda17.1796902778.3db684d5
+date: Thu, 10 Dec 2026 11:39:38 GMT
+strict-transport-security: max-age=31536000
+
