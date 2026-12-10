@@ -1,0 +1,19 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ python3 login31723b.py info@jewelenvy.ca A22THS64KHCU4VQF
+TRY info@jewelenvy.ca A22THS64KHCU4VQF
+SIGNIN 200 True
+EMAILSTEP 200 27902
+CAPFIELDS [] hcap False
+NO_CAP 
+RESULT False
++ python3 login31723b.py info@jewelenvy.ca 1261162857
+TRY info@jewelenvy.ca 1261162857
+SIGNIN 200 True
+EMAILSTEP 200 4796
+CAPFIELDS ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd'] hcap True
+[2] CLK iframe
+TOKLEN 0
+RESULT False
++ echo DONE
+DONE
