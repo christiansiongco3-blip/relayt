@@ -1,0 +1,12 @@
++ python3 qh.py
+Q X-PAYPAL-APPLICATION-ID len 37 ERR:HTTP Error 429: Too Many Requests
+Q X-PAYPAL-SECURITY-USERID len 37 ERR:HTTP Error 429: Too Many Requests
+Q "X-PAYPAL-SECURITY-SIGNATURE" "APP-" len 37 ERR:HTTP Error 429: Too Many Requests
+Q AdaptivePayments "APP-" len 37 ERR:HTTP Error 429: Too Many Requests
+Q paypal_application_id "APP-" len 37 ERR:HTTP Error 429: Too Many Requests
+Q "APP-" "_api1" len 37 ERR:HTTP Error 429: Too Many Requests
+FILES 0
+RECS 0 REPOS_withA 0 REPOS_withT 0
+TESTED 0
++ echo DONE
+DONE
