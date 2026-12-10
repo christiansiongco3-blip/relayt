@@ -1,0 +1,21 @@
+=== 200 116622 https://developer.paypal.com/
+  text:  PayPal Developer | APIs, SDKs &amp; Integration Docs Business Platforms and marketplaces Platforms Enterprise Search... Log In Sign Up Help APIs &amp; SDKs Business Platforms and marketplaces Enterprise Sections Busines
+  loginish: ['https://www.paypal.com/signin?returnUri=https%3A%2F%2Fdeveloper.paypal.com%2Fdashboard%2F&amp;intent=developer&amp;ctxId=ul1796898725585']
+  pw: True email: True
+=== 403 4994 https://developer.paypal.com/developer/applications
+  text:  paypal.com Please enable JS and disable any ad blocker 
+  loginish: []
+  pw: False email: False
+=== 403 4997 https://developer.paypal.com/developer/applications/
+  text:  paypal.com Please enable JS and disable any ad blocker 
+  loginish: []
+  pw: False email: False
+=== 200 1439792 https://developer.paypal.com/dashboard/
+  text:  Developer Dashboard You need to enable JavaScript to run this app. 
+  loginish: ['https://www.paypalobjects.com/weblogin/41.js', 'https://www.paypalobjects.com/weblogin/274.js', 'https://www.paypalobjects.com/weblogin/329.js', 'https://www.paypalobjects.com/weblogin/422.js', 'https://www.paypalobjects.com/weblogin/880.js', 'https://www.paypalobjects.com/weblogin/563.js']
+  pw: True email: True
+=== 200 116622 https://developer.paypal.com/
+  text:  PayPal Developer | APIs, SDKs &amp; Integration Docs Business Platforms and marketplaces Platforms Enterprise Search... Log In Sign Up Help APIs &amp; SDKs Business Platforms and marketplaces Enterprise Sections Busines
+  loginish: ['https://www.paypal.com/signin?returnUri=https%3A%2F%2Fdeveloper.paypal.com%2Fdashboard%2F&amp;intent=developer&amp;ctxId=ul1796898727257']
+  pw: True email: True
+DONE
