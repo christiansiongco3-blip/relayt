@@ -1,0 +1,19 @@
+VC CP 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC coupang 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC Coupang 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC FLEX 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC flex 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC WOW 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC wow 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC quick 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+VC QFLX 400 {"messages":"유효하지 않은 벤더 코드 입니다.","errorCode":null}
+SMS /verification/v1/sms/send-code {'phoneNumber': '0912345678'} 200 {"messages":"SUCCESS","errorCode":null,"data":null}
+SMS /sign-up/v3/sms-code/send {'phoneNumber': '0912345678'} 404 
+SMS /verification/v1/sms/send-code {'phoneNumber': '01012345678'} 200 {"messages":"Please enter the correct phone number.","errorCode":"PHONE_NUMBER_INVALID","data":null}
+SMS /sign-up/v3/sms-code/send {'phoneNumber': '01012345678'} 404 
+SMS /verification/v1/sms/send-code {'phoneNumber': '0912345678', 'type': 'SIGN_UP'} 200 {"messages":"SUCCESS","errorCode":null,"data":null}
+SMS /sign-up/v3/sms-code/send {'phoneNumber': '0912345678', 'type': 'SIGN_UP'} 404 
+REG {'loginId': 'testabc', 'password': 'Test1234!', 'confirmPassword': 'Test1234!', 'name': 'Test', 'phoneNumber': '0912345678', 'vendorCode': 'CP'} 405 {"messages":"JSON parse error: Instantiation of [simple type, class com.coupang.fluid.domain.signup.UserRegistrationByVendorFormV3] value failed for JSON property birthdate due to missing (therefore NULL) value for creator parameter birthdate which is a non-nullable type","errorCode":null}
+REG {'loginId': 'testabc', 'password': 'Test1234!', 'confirmPassword': 'Test1234!', 'name': 'Test', 'phoneNumber': '0912345678', 'smsCode': '123456', 'vendorCode': 'CP'} 405 {"messages":"JSON parse error: Instantiation of [simple type, class com.coupang.fluid.domain.signup.UserRegistrationByVendorFormV3] value failed for JSON property birthdate due to missing (therefore NULL) value for creator parameter birthdate which is a non-nullable type","errorCode":null}
+DONE
+DONE2
