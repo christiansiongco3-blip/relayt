@@ -1,29 +1,58 @@
 #!/bin/bash
 exec > out.log 2>&1
-set -u
-B=https://yanobeauty.myshopify.com
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
-echo "=== redirect map ==="
-for p in "" robots.txt sitemap.xml cart.js; do
-  echo "-- $p"; curl -sS -m 25 -A "$UA" -o /dev/null -D - "$B/$p" 2>&1 | grep -iE '^(HTTP/|location:)' | head -4
-done
-echo "=== follow ==="
-curl -sS -L -m 30 -A "$UA" "$B/" -D h_root.txt -o root.html -w 'root HTTP=%{http_code} final=%{url_effective} size=%{size_download}\n'
-curl -sS -L -m 30 -A "$UA" "$B/cart.js" -o p_cart.js -w 'cart HTTP=%{http_code} final=%{url_effective} size=%{size_download}\n'
-curl -sS -L -m 30 -A "$UA" "$B/robots.txt" -o p_robots.txt -w 'robots HTTP=%{http_code} size=%{size_download}\n'
-curl -sS -L -m 30 -A "$UA" "$B/sitemap.xml" -o p_sitemap.xml -w 'sitemap HTTP=%{http_code} size=%{size_download}\n'
-echo "== robots =="; head -40 p_robots.txt 2>/dev/null
-echo "== cart =="; head -c 400 p_cart.js
-echo "== html config =="; grep -aoiE '<title>[^<]*|Shopify\.[A-Za-z.]+|"shopId":[0-9]+|"permanent_domain":"[^"]*"|"paymentSettings":\{[^}]{0,250}|"country":"[^"]*"|"currency":"[^"]*"' root.html 2>/dev/null | head -20
-grep -oE 'https?://[^"'"'"' ]+\.js[^"'"'"' <]*' root.html | sort -u > assets.txt
-grep -oE '"[^"]*\.js[^"]*"' root.html | tr -d '"' | sort -u >> assets.txt
-sort -u assets.txt -o assets.txt
-echo "== assets =="; wc -l assets.txt; head -60 assets.txt
-i=0
-while read -r a; do
-  i=$((i+1)); [ $i -gt 80 ] && break
-  case "$a" in http*) u="$a";; /*) u="https://yanobeauty.myshopify.com$a";; *) u="https://yanobeauty.myshopify.com/$a";; esac
-  curl -sS -L -m 30 -A "$UA" "$u" -o "a_$i.js" -w "asset HTTP=%{http_code} final=%{url_effective} size=%{size_download}\n"
-done < assets.txt
-echo "=== GREP PAYPAL/PSP ==="
-grep -aoiE 'paypal[a-z._/]{0,40}|client_id["'"'"':= ]{0,4}[A-Za-z0-9_-]{10,}|client_secret["'"'"':= ]{0,4}[A-Za-z0-9_-]{10,}|pk_live_[A-Za-z0-9]+|pk_test_[A-Za-z0-9]+|sk_live_[A-Za-z0-9]+|merchant[_-]?id["'"'"':= ]{0,4}[A-Za-z0-9_.-]{4,}|paypalobjects\.com[^"'"'"' <]*' root.html a_*.js p_cart.js 2>/dev/null | sort -u | head -150
+python3 - <<'PY'
+import json,re,urllib.parse
+from playwright.sync_api import sync_playwright
+B="https://yanobeauty.myshopify.com"
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+assets=set(); arts={}
+with sync_playwright() as p:
+    br=p.chromium.launch(headless=True,args=["--no-sandbox"])
+    ctx=br.new_context(user_agent=UA,viewport={"width":1366,"height":900},locale="en-US")
+    pg=ctx.new_page()
+    def onresp(r):
+        u=r.url
+        if ".js" in u or ".json" in u: assets.add(u)
+    pg.on("response",onresp)
+    for path in ["/","/robots.txt","/sitemap.xml"]:
+        try:
+            resp=pg.goto(B+path,wait_until="networkidle",timeout=45000)
+            print("URL",path,"status",resp.status if resp else None,"title",pg.title()[:60])
+            arts[path]=pg.content()
+            if path=="/": 
+                # grab inline html scripts too
+                html=pg.content()
+                for m in re.findall(r'src="([^"]+\.js[^"]*)"',html): assets.add(urllib.parse.urljoin(B,m))
+                for m in re.findall(r'href="([^"]+\.css[^"]*)"',html): assets.add(urllib.parse.urljoin(B,m))
+        except Exception as e:
+            print("ERR",path,e)
+    # cart.js + meta via request
+    for path in ["/cart.js","/meta.json","/products.json"]:
+        try:
+            r=ctx.request.get(B+path,timeout=30000)
+            arts[path]=r.text()
+            print("REQ",path,r.status,len(arts[path]))
+        except Exception as e: print("ERRQ",path,e)
+    # fetch assets
+    n=0
+    for u in sorted(assets):
+        n+=1
+        if n>120: break
+        try:
+            r=ctx.request.get(u,timeout=30000)
+            arts[u]=r.text()
+            print("A",r.status,len(arts[u]),u[:120])
+        except Exception as e: print("AE",u[:80],e)
+    br.close()
+blob="\n".join(f"### {k}\n{v}" for k,v in arts.items())
+open("all.txt","w").write(blob)
+for k in ["/","/robots.txt"]:
+    if k in arts: open("s_"+k.strip("/").replace("/","_") or "root",'w').write(arts[k])
+pat=re.compile(r"(paypal[a-z._/]{0,40}|client_id[\"':= ]{0,4}[A-Za-z0-9_\-]{10,}|client_secret[\"':= ]{0,4}[A-Za-z0-9_\-]{10,}|pk_live_[A-Za-z0-9]+|pk_test_[A-Za-z0-9]+|sk_live_[A-Za-z0-9]+|merchant[_-]?id[\"':= ]{0,4}[A-Za-z0-9_.\-]{4,}|paypalobjects\.com[^\"' <]*|permanent_domain[\"':= ]{0,4}[^\"' ]+|paymentSettings[^}]{0,300})",re.I)
+seen=set()
+for k,v in arts.items():
+    for m in pat.findall(v):
+        s=m if isinstance(m,str) else m[0]
+        if s.lower() not in seen:
+            seen.add(s.lower()); print("HIT",k[:60],"::",s[:200])
+PY
