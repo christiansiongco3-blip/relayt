@@ -5,6 +5,8 @@ UA='Mozilla/5.0'
 T0=time.time()
 BUDGET=int(os.environ.get('BUDGET','1500'))
 LOG=open('out.log','w',buffering=1)
+json.dump({'stage':'start'},open('live.json','w'))
+open('WINNER.json','w').write('{}')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); LOG.write(s+'\n'); LOG.flush()
 def req(url,method='GET',body=None,h=None,timeout=25):
@@ -163,5 +165,5 @@ for name,qs,pages in QUERIES:
         except Exception as e: log('ERR',rp,repr(e)[:80])
     log('STAGE',name,'done live',len(live),'classes',json.dumps(classes))
     json.dump({'live':live,'classes':classes},open('live.json','w'),indent=1)
-    os.system('git add -f out.log live.json WINNER.json 2>/dev/null; git -c user.email=r@e.c -c user.name=r commit -q -m "hb" >/dev/null 2>&1; git push -f origin HEAD:refs/heads/hv32927res-%s >/dev/null 2>&1'%os.environ.get('GITHUB_RUN_ID','x'))
+    os.system('git add -f out.log live.json WINNER.json 2>/dev/null; git add -f out.log; git add -f live.json; git add -f WINNER.json; git -c user.email=r@e.c -c user.name=r commit -q -m "hb" >/dev/null 2>&1; git push -f origin HEAD:refs/heads/hv32927res-%s >/dev/null 2>&1'%os.environ.get('GITHUB_RUN_ID','x'))
 log('FINAL live',len(live),'classes',json.dumps(classes),'confirmed',confirmed); log('DONE')

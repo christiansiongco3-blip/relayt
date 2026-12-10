@@ -20,7 +20,7 @@ jobs:
         if: always()
         run: |
           git config user.email r@e.c; git config user.name r
-          git add -f out.log live.json WINNER.json 2>/dev/null || true
+          git add -f out.log; git add -f live.json; git add -f WINNER.json
           git commit -m "hv32927 ${GITHUB_RUN_ID}" || true
           R="hv32927res-${GITHUB_RUN_ID}"
           for i in 1 2 3 4 5; do git push -f origin HEAD:refs/heads/$R && break || sleep 4; done || true
