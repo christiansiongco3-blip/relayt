@@ -1,0 +1,472 @@
+[
+{
+"src": "JosephCarrington/vinsource::mu-plugins/pm-paypal.php",
+"apps": [
+"APP-8HM47177SA392642D"
+],
+"users": [
+"andrew_api1.vinsourceonline.com",
+"joe_api1.vinsourceonline.com"
+],
+"sigs": [
+"AMrrXcTNzBdED44nEtAn8ZAoEyAqA70LUvwYDfdj2E1DLxsfILdV.pWc",
+"AoMbFTZjKYXM8pKp9fqDsF0bVSbTAGh4ugFT0F0.KiC7FmddxckHKWMk"
+],
+"pws": [
+"1386196412",
+"36AHC63HZHQM7CGH"
+]
+},
+{
+"src": "seeds-of-diversity/seedsx::obsolete/seedliving_sod/lib/paypalplatform.php",
+"apps": [
+"APP-0DG25441D42344257"
+],
+"users": [
+"mail_api1.seeds.ca",
+"sandbox_app_api1.seeds.ca"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o",
+"AyiVaks0elqn2FrChgZT8yo3b37jAlEX80RJFmAq4vAAqq9MsqpHxtD3"
+],
+"pws": [
+"1368634570",
+"SUABBYQHDK62TD6M"
+]
+},
+{
+"src": "seeds-of-diversity/seedsx::obsolete/seedliving_orig/lib/paypalplatform.php",
+"apps": [
+"APP-0DG25441D42344257",
+"APP-4UM40760X5116022W"
+],
+"users": [
+"mail_api1.seeds.ca",
+"mieka_api1.jumpci.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o",
+"AHBj96XPvBqvVuWAGbdfIBb16PWdAPQWsK-6RbU55TG-FKtQcp-fyN6S"
+],
+"pws": [
+"KLE23JWS47UW8B5W",
+"SUABBYQHDK62TD6M"
+]
+},
+{
+"src": "seeds-of-diversity/seedsx::obsolete/seeds.ca/seedliving/lib/paypalplatform.php",
+"apps": [
+"APP-0DG25441D42344257"
+],
+"users": [
+"mail_api1.seeds.ca",
+"sandbox_app_api1.seeds.ca"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o",
+"AyiVaks0elqn2FrChgZT8yo3b37jAlEX80RJFmAq4vAAqq9MsqpHxtD3"
+],
+"pws": [
+"1368634570",
+"SUABBYQHDK62TD6M"
+]
+},
+{
+"src": "bluesman/wembli-website::lib/wembli/paypal.js",
+"apps": [
+"APP-19R67754B03489355"
+],
+"users": [
+"tom_1335745142_biz_api1.wembli.com",
+"tom_api1.wembli.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31AK0GAY8LboD4gv2r0uqIjQVQp.Gt",
+"AiPC9BjkCyDFQXbSkoZcgqH3hpacA-YI8WxKPtNEsIK87tcyyvdJQEkB"
+],
+"pws": [
+"1335745175",
+"AFZA4EWYCF53P7W8"
+]
+},
+{
+"src": "bluesman/secondstil::lib/paypal.js",
+"apps": [
+"APP-19R67754B03489355"
+],
+"users": [
+"tom_1335745142_biz_api1.wembli.com",
+"tom_api1.wembli.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31AK0GAY8LboD4gv2r0uqIjQVQp.Gt",
+"AiPC9BjkCyDFQXbSkoZcgqH3hpacA-YI8WxKPtNEsIK87tcyyvdJQEkB"
+],
+"pws": [
+"1335745175",
+"AFZA4EWYCF53P7W8"
+]
+},
+{
+"src": "Lornestar/Eventomatic::Addons/PaypalMethods.cs",
+"apps": [
+"APP-3NS87937TF907760F"
+],
+"users": [
+"info_api1.jewelenvy.ca",
+"karen.grant_api1.angelonenetwork.ca",
+"lorne_1261162854_biz_api1.lornestar.com"
+],
+"sigs": [
+"A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R",
+"AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw",
+"Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7"
+],
+"pws": [
+"1261162857",
+"A22THS64KHCU4VQF",
+"APIPassword",
+"DRARRDSKL5DCCBLM",
+"System.Configuration.ConfigurationSettin"
+]
+},
+{
+"src": "CianHarford/ProArc.::transaction-page/config.php",
+"apps": [],
+"users": [
+"p_byrne_api1.proarc.ie"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31AZjs2bjlFRQQ2vuN2XidJCPxDNjw"
+],
+"pws": [
+"4V5ENPJX5PGLH9FE"
+]
+},
+{
+"src": "masling/phpshoestore::paypalplatform.php",
+"apps": [],
+"users": [
+"user1_1305209813_biz_api1.gmail.com"
+],
+"sigs": [
+"Au13XZzsK0eay1sGpIk2HrgtTXcmAldnWlLh8suEN8lfNt3kTmSgCgj4"
+],
+"pws": [
+"CCQJTNWSFPJU2XC6"
+]
+},
+{
+"src": "masling/phpshoestore::paypal-adaptive/paypalplatform.php",
+"apps": [],
+"users": [
+"user1_1305209813_biz_api1.gmail.com"
+],
+"sigs": [
+"Au13XZzsK0eay1sGpIk2HrgtTXcmAldnWlLh8suEN8lfNt3kTmSgCgj4"
+],
+"pws": [
+"CCQJTNWSFPJU2XC6"
+]
+},
+{
+"src": "WP-Panda/masterhand.pros::wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "iamezell/spotaplace-public::php/paypalplatform.php",
+"apps": [],
+"users": [
+"ezell_api1.ezellburke.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31AfhHzZM7M-IXQ2wOLZa-ESptdzfR"
+],
+"pws": [
+"GEWF7KFHB3MP793Z"
+]
+},
+{
+"src": "rivasd/djPsych::djpay/models.py",
+"apps": [],
+"users": [
+"cognitionlabmtl-facilitator_api1.gmail.com"
+],
+"sigs": [
+"A2wsm0d1Grf2DPtNCD3y37yNpEx0A3sK5M8zW3I.GFkKB7Gad0bvN3bA"
+],
+"pws": [
+"MD6PBHCRAL4VZH9X",
+"password"
+]
+},
+{
+"src": "mufaqar/freelanceengine-child::includes/ahmar/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "WP-Panda/masterhand.pros::wp-content/themes/freelanceengine/includes/escrow/ppadaptive_old.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "mufaqar/freelanceengine-child::includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "seeds-of-diversity/seedsx::obsolete/seedliving_orig/lib/paypalplatform_dev.php",
+"apps": [],
+"users": [
+"colin_1269826654_biz_api1.anlanda.com",
+"sandbox_app_api1.seeds.ca"
+],
+"sigs": [
+"Aaak5hACF1GPVs-uBDZOqo70Ds33AehZ.JgUSYH66QKHdcZ3HRicDvlP",
+"AyiVaks0elqn2FrChgZT8yo3b37jAlEX80RJFmAq4vAAqq9MsqpHxtD3"
+],
+"pws": [
+"1269826660",
+"1368634570"
+]
+},
+{
+"src": "ggauravbhandari/newwileo::wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "beepixl/freelance::wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "0xoc/motarjeman::wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "sumoq/Quentix::freelanceengine/includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "marcovega/fsrcore::wp-content/themes/freelanceengine/includes/escrow/ppadaptive.php",
+"apps": [],
+"users": [
+"dinhle1987-biz_api1.yahoo.com"
+],
+"sigs": [
+"A6LFoneN6dpKOQkj2auJBwoVZBiLAE-QivfFWXkjxrvJZ6McADtMu8Pe"
+],
+"pws": [
+"1362804968",
+"password"
+]
+},
+{
+"src": "moshbitten/paypal_permissions::spec/gateway_spec.rb",
+"apps": [],
+"users": [
+"caller_1327459669_biz_api1.moshbit.com"
+],
+"sigs": [
+"AkzCUa2Iv085jJrg3I3gi7lOC61mAp59Sx7.lboUrlIi9ovIdVHk9PCr"
+],
+"pws": [
+"1327459694",
+"invalid_password"
+]
+},
+{
+"src": "holmesal/levr_app::payments.py",
+"apps": [],
+"users": [
+"alonso_1342706801_biz_api1.getlevr.com"
+],
+"sigs": [
+"Ahg-X6mZSS2MSKURJRVuRWFSIDuxAANmXWOAcd2gn4N1rF0KQmzwCfUt"
+],
+"pws": [
+"1342706820"
+]
+},
+{
+"src": "alexsmx/coto_frictionless::boilerplate/lib/paypal.py",
+"apps": [],
+"users": [
+"alexsm_1352179260_biz_api1.gmail.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31AzzgIWZ2ho59zLjdU9Y9TeYyx4.i"
+],
+"pws": [
+"1352179287"
+]
+},
+{
+"src": "patrick-michelberger/seba-fresh::server/api/payment/payment.controller.js",
+"apps": [],
+"users": [
+"caller_1312486258_biz_api1.gmail.com"
+],
+"sigs": [
+"AbtI7HV1xB428VygBUcIhARzxch4AL65.T18CTeylixNNxDZUu0iO87e"
+],
+"pws": [
+"1312486294"
+]
+},
+{
+"src": "liangdev/shopinterest::quickstart/application/services/StoreService.php",
+"apps": [],
+"users": [
+"sell1_1337294519_biz_api1.gmail.com"
+],
+"sigs": [
+"AxeDM5CBme1UxyARHqIkNHGjcCaTA6sEt7NQpqdYwI7o-CqOPCkaOqN4"
+],
+"pws": [
+"1337294544"
+]
+},
+{
+"src": "edenduthie/okapied::okapied/src/okapied/service/paypal_sdk_client.properties",
+"apps": [],
+"users": [
+"eduthi_1302073966_biz_api1.gatorlogic.com"
+],
+"sigs": [
+"AGk1m4tKVFzsjbUFyTt62snhpWizAUyDpUusIGGpHR3m6h0ahmAu4ii8"
+],
+"pws": [
+"11111111",
+"1302073974",
+"password"
+]
+},
+{
+"src": "ehsandarroudi/paypal_adaptive::test/preapproval_test.rb",
+"apps": [],
+"users": [
+"andy_1246488382_biz_api1.lottay.com"
+],
+"sigs": [
+"AHCkey.eVc0sNgG3SP.iiLKXx5EmALu43DmEPM6wmWg.snEFzyBrSfE2"
+],
+"pws": [
+"1246488389"
+]
+},
+{
+"src": "markdevries/sdk-core-java::src/test/java/com/paypal/core/nvp/PlatformAPICallPreHandlerTest.java",
+"apps": [],
+"users": [
+"certuser_biz_api1.paypal.com",
+"jb-us-seller_api1.paypal.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31A7yDhhsPUU2XhtMoZXsWHFxu-RWy"
+],
+"pws": [
+"D6JNKKULHN3G5B8A",
+"WX4WTU3S8MY44S7F",
+"accessToken",
+"portName",
+"tokenSecret"
+]
+},
+{
+"src": "lnanek/BattleHack::sdk-core-java/src/test/java/com/paypal/core/nvp/PlatformAPICallPreHandlerTest.java",
+"apps": [],
+"users": [
+"certuser_biz_api1.paypal.com",
+"jb-us-seller_api1.paypal.com"
+],
+"sigs": [
+"AFcWxV21C7fd0v3bYYYRCpSSRl31A7yDhhsPUU2XhtMoZXsWHFxu-RWy"
+],
+"pws": [
+"D6JNKKULHN3G5B8A",
+"WX4WTU3S8MY44S7F",
+"accessToken",
+"portName",
+"tokenSecret"
+]
+}
+]
