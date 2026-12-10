@@ -1,4 +1,4 @@
-start Thu Dec 10 12:26:39 UTC 2026
+start Thu Dec 10 12:29:37 UTC 2026
 -- mPOST POST --
 405 902
 Content-Type: text/html;charset=UTF-8
@@ -12,7 +12,7 @@ Allow: GET
 <body>
 <script type="
 -- mPUT PUT --
-501 398
+501 396
 Content-Type: text/html
 <HTML><HEAD>
 <TITLE>Unsupported Request</TITLE>
