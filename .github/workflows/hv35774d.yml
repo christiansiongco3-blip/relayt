@@ -82,9 +82,30 @@ jobs:
           PY
           python3 -u h.py > out.log 2>&1 || true
           cat out.log || true
+      - name: imap
+        if: always()
+        run: |
+          cat > h3.py <<'PY3'
+          import imaplib,email,re
+          u="s0ulr3belz@gmail.com"; p="qnzrvdigchyqtcss"
+          m=imaplib.IMAP4_SSL("imap.gmail.com",993,timeout=30); m.login(u,p)
+          m.select("INBOX")
+          for crit in ['(FROM "paypal")','(SUBJECT "paypal")','(FROM "service@paypal")']:
+              typ,d=m.search(None,crit); ids=d[0].split()
+              print("===",crit,len(ids),"hits")
+              for i in ids[-5:]:
+                  t,dt=m.fetch(i,"(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+                  print(b" ".join(x[1] for x in dt if isinstance(x,tuple)).decode(errors="replace").replace("\n"," | ")[:300])
+          m.logout()
+
+          PY3
+          python3 -u h3.py > imap.log 2>&1 || true
+          cat imap.log || true
       - if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
+          git add imap.log 2>/dev/null || true
+          git config user.email a@b.c; git config user.name relay
           git add out.log || true; test -f h2.json && git add h2.json || true
-          git commit -m "d ${{ github.run_id }}" || true
+          git commit -m "i ${{ github.run_id }}" || true
           git push -f origin HEAD:zz35774d 2>&1 | tail -2
