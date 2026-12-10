@@ -1,0 +1,11 @@
+GET 0 403 3659 False
+ POST2 400 15 False
+GET 1 403 5303 False
+ POST2 200 42241 True
+EMAIL 200 7541
+INPUTS {"_csrf": "hidden", "_requestId": "hidden", "_hash": "hidden", "hcaptcha_eval_start_time_utc": "hidden", "_sessionID": "hidden", "jsd": "hidden"}
+FORMS [('/auth/validatecaptcha', 'challenge', 'post')]
+LINKS []
+SNIP  --> (function(){ if(typeof PAYPAL.analytics != "undefined"){ PAYPAL.core = PAYPAL.core || {}; PAYPAL.core['pta'] = PAYPAL.analytics.setup({data:'pgrp=authchallengenodeweb%2Flayouts%2Fmaster.html.dust&page=authchallengenodeweb%2Flayouts%2Fmaster.html.dust&qual=&comp=authchallengenodeweb&tsrce=unifie
+HAS {'pw': False, 'pwd': False, 'hcap': True}
+DONE
