@@ -1,0 +1,13 @@
++ sudo apt-get install -y -q xvfb ffmpeg
++ python3 -m pip install --quiet playwright
++ python3 -m playwright install --with-deps chromium
++ mkdir -p sg
++ cat
++ xvfb-run -a python3 -u sg/ap.py
+TOKEN 200 A21AAOympx
+DD_BLOCKED
+URL1 https://www.paypal.com/signin
+URL2 https://www.paypal.com/signin
+BODY 
+DONE_IN
++ cp out.log pay26699-48505063017.log
