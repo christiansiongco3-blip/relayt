@@ -5,46 +5,32 @@ OUT=out.log; : > "$OUT"
 say(){ echo "$@" | tee -a "$OUT"; }
 P="${1:-com.coupang.mobile}"
 SLUG="${2:-coupang}"
-d="/tmp/apk_$P"; mkdir -p "$d"
-got=""
-for base in "https://${SLUG}.en.uptodown.com/android" "https://${SLUG}.uptodown.com/android"; do
-  say "PAGE $base"
-  code=$(curl -sSL -m 45 -A "$UA" "$base" -o "$d/p.html" -w '%{http_code}' 2>>"$OUT")
-  say " http=$code size=$(stat -c%s "$d/p.html" 2>/dev/null)"
-  cp "$d/p.html" "./res_${P}_p.html" 2>/dev/null
-  say " DL-PAGE $base/download"
-  code=$(curl -sSL -m 60 -A "$UA" -H "Referer: $base" "$base/download" -o "$d/dl.html" -w '%{http_code}' 2>>"$OUT")
-  say "  dl http=$code size=$(stat -c%s "$d/dl.html" 2>/dev/null)"
-  cp "$d/dl.html" "./res_${P}_dl.html" 2>/dev/null
-  grep -oE '(https://[a-z0-9.]*uptodown\.com/(dwn|download)/[^"'"'"' <>]+|data-url="[^"]+")' "$d/dl.html" 2>/dev/null | sort -u | head -8 | tee -a "$OUT"
-  for nx in $(grep -oE 'https://[a-z0-9.]*uptodown\.com/dwn/[^"'"'"' <>]+' "$d/dl.html" 2>/dev/null | sort -u | head -4); do
-    say "  DLFILE $nx"
-    code=$(curl -sSL -m 400 -A "$UA" -H "Referer: $base/download" "$nx" -o "$d/a.bin" -w '%{http_code}' 2>>"$OUT")
-    say "   http=$code size=$(stat -c%s "$d/a.bin" 2>/dev/null)"
-    if head -c 2 "$d/a.bin" 2>/dev/null | grep -q PK; then got="$d/a.bin"; break 2; fi
+d="/tmp/apk_$P"; mkdir -p "$d"; got=""
+base="https://${SLUG}.en.uptodown.com/android"
+curl -sSL -m 45 -A "$UA" "$base" -o "$d/p.html" 2>>"$OUT"
+say "page=$(stat -c%s "$d/p.html" 2>/dev/null)"
+ids=$( { grep -oE 'data-file-id="[0-9]+"' "$d/p.html"; grep -oE 'data-version-id="[0-9]+"' "$d/p.html"; } 2>/dev/null | grep -oE '[0-9]+' | sort -u )
+say "ids=$ids"
+for id in $ids; do
+  for path in "download/$id" "download/$id/" "download/$id/x" ; do
+    u="$base/$path"
+    code=$(curl -sSL -m 120 -A "$UA" -H "Referer: $base" -o "$d/r.bin" -w '%{http_code}' "$u" 2>>"$OUT")
+    sz=$(stat -c%s "$d/r.bin" 2>/dev/null)
+    magic=$(head -c 4 "$d/r.bin" 2>/dev/null | xxd -p)
+    say "TRY $u http=$code size=$sz magic=$magic"
+    if head -c 2 "$d/r.bin" 2>/dev/null | grep -q PK; then got="$d/r.bin"; say "GOT via $u"; break 2; fi
+    # if html/json, look for dw url
+    dw=$(grep -aoE 'https://[a-z0-9.]*uptodown\.com/(dwn|download)/[^"'"'"' <>\\]+' "$d/r.bin" 2>/dev/null | head -3)
+    if [ -n "$dw" ]; then say "  found $dw"; for x in $dw; do
+        c2=$(curl -sSL -m 300 -A "$UA" -H "Referer: $u" -o "$d/a.bin" -w '%{http_code}' "$x" 2>>"$OUT"); s2=$(stat -c%s "$d/a.bin" 2>/dev/null)
+        say "  file http=$c2 size=$s2 $x"; if head -c 2 "$d/a.bin" 2>/dev/null|grep -q PK; then got="$d/a.bin"; break 2; fi
+      done; fi
+    # meta refresh / location
+    r=$(grep -aoE '(https?:)?//[^"'"'"' <>]*(dw|dwn)[^"'"'"' <>]*' "$d/r.bin" 2>/dev/null|head -2)
+    [ -n "$r" ] && say "  refresh? $r"
   done
-  [ -n "$got" ] && break
-  # log any download-ish hrefs
-  say " DL-HREFS:"; grep -oE 'href="[^"]+"' "$d/p.html" 2>/dev/null | grep -iE 'download|version' | sort -u | head -15 | tee -a "$OUT"
-  say " DOWNLOAD-TOKENS:"; grep -oE '/android/[^"'"'"' <>]*download[^"'"'"' <>]*' "$d/p.html" 2>/dev/null | sort -u | head -10 | tee -a "$OUT"
-  cand=$(grep -oE 'https?://[^"'"'"' <>]*/android/download/[0-9]+' "$d/p.html" 2>/dev/null | sort -u | head -3)
-  [ -z "$cand" ] && cand=$(grep -oE '/android/download/[0-9]+' "$d/p.html" 2>/dev/null | sed "s#^#https://${SLUG}.en.uptodown.com#" | sort -u | head -3)
-  for dl in $cand; do
-    say " DLPAGE $dl"
-    curl -sSL -m 45 -A "$UA" -H "Referer: $base" "$dl" -o "$d/d.html" 2>>"$OUT"
-    say "  d.html=$(stat -c%s "$d/d.html" 2>/dev/null)"
-    cp "$d/d.html" "./res_${P}_d.html" 2>/dev/null
-    for nx in $(grep -oE 'https://[a-z0-9.]*uptodown\.com/dwn/[^"'"'"' <>]+' "$d/d.html" 2>/dev/null | sed 's/\\//g;s/&amp;/\&/g' | sort -u | head -4) $(grep -oE 'https://dw\.uptodown\.com/[^"'"'"' <>]+' "$d/d.html" 2>/dev/null | sort -u | head -4); do
-      say "  FILE $nx"
-      code=$(curl -sSL -m 400 -A "$UA" -H "Referer: $dl" "$nx" -o "$d/a.bin" -w '%{http_code}' 2>>"$OUT")
-      say "  http=$code size=$(stat -c%s "$d/a.bin" 2>/dev/null)"
-      if head -c 2 "$d/a.bin" 2>/dev/null | grep -q PK; then got="$d/a.bin"; break 2; fi
-    done
-    [ -n "$got" ] && break
-  done
-  [ -n "$got" ] && break
 done
-[ -z "$got" ] && { say "FAIL uptodown $P"; exit 1; }
-say "GOT size=$(stat -c%s "$got")"
+[ -z "$got" ] && { say "FAIL $P"; exit 1; }
+say "GOTfile size=$(stat -c%s "$got")"; cp "$got" "./res_${P}.apk"; ls -la "res_${P}.apk"
 mkdir -p "$d/x"; ( cd "$d/x" && unzip -oq "$got" 2>>"$OUT" )
-say "unzipped $(find "$d/x" -type f | wc -l) files"
+say "unzipped $(find "$d/x" -type f|wc -l) files"
