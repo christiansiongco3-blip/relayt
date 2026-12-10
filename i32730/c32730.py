@@ -44,6 +44,14 @@ def solve():
         srv,key=ent[0],ent[1]
         tok=_solve_one(srv,key)
         if tok: return tok
+    # always try local capsolver key with type variants
+    return _try_capsolver(CAPKEY)
+
+def _try_capsolver(key):
+    for tt in [{'type':'HCaptchaTaskProxyLess'},{'type':'HCaptchaTaskProxyLess','isEnterprise':True},{'type':'HCaptchaTask'}]:
+        lg('CAPV',json.dumps(tt))
+        r=_poll('https://api.capsolver.com',key,{'task':tt})
+        if r: return r
     return ''
 
 def _solve_one(srv,key):
