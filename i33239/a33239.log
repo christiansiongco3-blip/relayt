@@ -1,0 +1,20 @@
+BAL 200 {"balance":0.0002,"errorId":0,"packages":[]}
+SIGNIN 200 True
+##### TRY a2empowerment@gmail.com
+EMAILSTEP a2empowerment@gmail.com 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorId":1}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+TOK 0 
+PWD_nocap a2empowerment@gmail.com 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+##### TRY a2empowerment_api1.gmail.com
+EMAILSTEP a2empowerment_api1.gmail.com 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorId":1}
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId":1}
+TOK 0 
+PWD_nocap a2empowerment_api1.gmail.com 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+DONE
+DONE
