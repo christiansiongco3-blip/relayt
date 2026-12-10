@@ -1,0 +1,6 @@
+GET 403 3738 form /signin/forgotpassword?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1
+F ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+POST https://www.paypal.com/signin/forgotpassword?country.x=US&locale.x=en_US&adsddcaptcha=1 -> 403 4699 email False cap True invalid False
+POST https://www.paypal.com/signin/forgotpassword?adsddcaptcha=1 -> 403 4699 email False cap True invalid False
+POST https://www.paypal.com/signin/forgotpassword?country.x=US&locale.x=en_US?adsddcaptcha=1 -> 403 4699 email False cap True invalid False
+POST https://www.paypal.com/signin/forgotpassword?adsddcaptcha=1 -> 403 4719 email False cap True invalid False
