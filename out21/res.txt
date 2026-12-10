@@ -1,0 +1,14 @@
+9424 out21/auth.html
+action="https://xauth.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=N6DwO1GoIEV6ldRtjY7goEstKVLZ81aRzhuPKyfzJnk&amp;execution=66858647-e636-4200-b6f1-24b60b094fcd&amp;client_id=parcel_app&amp;tab_id=wrIO6lwFHHU&amp;client_data=eyJydSI6Imh0dHBzOi8vdG1zLWFwaS5jb3VwYW5nLmNvbS9sb2dpbi9vYXV0aDIvY29kZS9rZXljbG9hayIsInJ0IjoiY29kZSJ9"
+kc-form-login
+-- form/inputs --
+<input tabindex="3" class="fda-cta-button" name="login" id="kc-login" type="submit" value="다음"/>
+-- links --
+href="/BxOhysfR/mku/xMf/OOPrVyfwJS/GpErV1/aRx0UQ/DE9xO09/lXWtX"
+href="/auth/resources/f2je1/common/keycloak/lib/pficon/pficon.css"
+href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly-additions.min.css"
+href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css"
+href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/app.css"
+href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/base.css"
+href="/auth/resources/f2je1/login/fda-prod/css/login.css"
+href="https://img1a.coupangcdn.com/image/coupang/favicon/v2/favicon.ico"

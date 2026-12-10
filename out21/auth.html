@@ -1,0 +1,217 @@
+  <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+  <html xmlns="http://www.w3.org/1999/xhtml">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="https://img1a.coupangcdn.com/image/coupang/favicon/v2/favicon.ico"/>
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Flex Delivery</title>
+            <link href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/base.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/web_modules/@patternfly/react-core/dist/styles/app.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly.min.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/node_modules/patternfly/dist/css/patternfly-additions.min.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/common/keycloak/lib/pficon/pficon.css" rel="stylesheet"/>
+            <link href="/auth/resources/f2je1/login/fda-prod/css/login.css" rel="stylesheet"/>
+  </head>
+
+
+  <body>
+  <div class="login-pf-page">
+    <div class="card-pf">
+      <header class="login-pf-header">
+        <div class="fda-header-layer">
+          <div class="fda-login-close-button" onclick="onClose()">
+            <img src="/auth/resources/f2je1/login/fda-prod/img/icon-button-close-thick-black.svg">
+          </div>
+        </div>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+      <div id="kc-form">
+        <div id="kc-form-wrapper">
+          <div class="fda-login-title-layer">
+            <div class="fda-login-title"><span id="region" class="region">[KR] </span>쿠팡 플렉스에 오신 것을 환영합니다.</div>
+            <div class="fda-login-subtitle">안전배송 하세요 :)</div>
+          </div>
+
+              <form id="kc-form-login" onsubmit="login.disabled = true; return true;" action="https://xauth.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=N6DwO1GoIEV6ldRtjY7goEstKVLZ81aRzhuPKyfzJnk&amp;execution=66858647-e636-4200-b6f1-24b60b094fcd&amp;client_id=parcel_app&amp;tab_id=wrIO6lwFHHU&amp;client_data=eyJydSI6Imh0dHBzOi8vdG1zLWFwaS5jb3VwYW5nLmNvbS9sb2dpbi9vYXV0aDIvY29kZS9rZXljbG9hayIsInJ0IjoiY29kZSJ9" method="post" autocomplete="on" autocapitalize="none">
+                <div class="form-group ">
+                      <input tabindex="1" id="username" class="fda-form-control__input" name="username" type="text" autofocus
+                             aria-invalid=""
+                             placeholder="아이디를 입력해주세요."
+                             required
+                      />
+                  <label for="username" class="fda-label">
+                    <span class="label-text">아이디</span>
+                  </label>
+                </div>
+                <div class="form-group ">
+                  <input tabindex="2" id="password" class="fda-form-control__input" name="password" type="password"
+                         aria-invalid=""
+                         placeholder="비밀번호를 입력해주세요."
+                         required
+                  />
+                  <label for="password" class="fda-label">
+                    <span class="label-text">비밀번호</span>
+                  </label>
+                  <style>
+                      #password-controls {
+                          position: absolute;
+                          right: calc(5 / 3.6 * 1vw);
+                          bottom: calc(5 / 3.6 * 1vw);
+                          display: none;
+                      }
+
+                      #password-controls button {
+                          border: 0;
+                          background: transparent;
+                          font-size: calc(12 / 3.6 * 1vw);
+                          line-height: calc(14 / 3.6 * 1vw);
+                      }
+                  </style>
+                  <div id="password-controls">
+                    <button id="show-password" type="button">
+                        보이기
+                    </button>
+                    <button id="reset-password" type="button">
+                      <img src="/auth/resources/f2je1/login/fda-prod/img/icon-input-reset.svg" alt="clear password input">
+                    </button>
+                  </div>
+                </div>
+                <div id="kc-form-buttons" class="form-group">
+                  <input type="hidden" id="id-hidden-input" name="credentialId"
+                         />
+                  <input tabindex="3" class="fda-cta-button" name="login" id="kc-login" type="submit" value="다음"/>
+                </div>
+              </form>
+
+          <div>
+            <div class="fda-etc-button-layer">
+              <a id="find-login-id" tabindex="4">
+                  아이디 찾기
+              </a>
+              <div class="vertical-border"></div>
+              <a id="find-password" tabindex="5">
+                  비밀번호 찾기
+              </a>
+              <div class="vertical-border"></div>
+              <a id="sign-up" tabindex="6">
+                회원가입
+              </a>
+            </div>
+
+            <div class="privacy-policy-layer">
+              <a
+                      id="privacy-policy-btn"
+                      tabindex="7"
+              >
+                  개인정보 처리방침
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        // TW 
+        const hostname = window.location.hostname;
+        const isTWDomain = hostname.includes('tw');
+        if(isTWDomain){
+          const links = document.querySelectorAll('a[href^="https://dfs.coupang.com"]');
+          links.forEach(link => {
+            link.href = link.href.replace('https://dfs.coupang.com', 'https://dfs.tw.coupang.com');
+          })
+          const region = document.getElementById('region');
+          region.innerText = '[TW] ';
+        }
+
+        const btnShowPassword = document.getElementById('show-password');
+        const inputPassword = document.getElementById('password');
+        const btnResetPassword = document.getElementById('reset-password');
+        const divPasswordControls = document.getElementById('password-controls');
+        const findLoginIdLink = document.getElementById('find-login-id');
+        const findPasswordLink = document.getElementById('find-password');
+        const signUpLink = document.getElementById('sign-up');
+        const privacyPolicyBtn = document.getElementById('privacy-policy-btn');
+
+        function postFlutterEvent(eventId) {
+          const message = JSON.stringify({
+            eventId,
+            version: 'v1',
+          });
+          window.FlutterApi?.postMessage?.(message);
+        }
+
+        findLoginIdLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goFindId');
+        });
+
+        findPasswordLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goFindPassword');
+        });
+
+        signUpLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goSignup');
+        });
+
+        privacyPolicyBtn?.addEventListener('click', (e) => {
+            if (window?.FlutterApi) {
+                const message = JSON.stringify({
+                    eventId: 'openBrowser',
+                    version: 'v1',
+                    payload: { url: isTWDomain ? 'https://privacy.coupang.com/tc/privacynotice/goa/' : 'https://privacy.coupang.com/ko/land/flex/' },
+                });
+                window.FlutterApi.postMessage?.(message);
+            }
+        });
+
+        btnShowPassword?.addEventListener('click', (e) => {
+          const type = inputPassword?.getAttribute('type');
+          inputPassword?.setAttribute('type', type === 'password' ? 'text' : 'password');
+        });
+
+        btnResetPassword?.addEventListener('click', (e) => {
+          inputPassword.value = '';
+        });
+
+
+        function onChangePassword(e) {
+          if (e.target.value) {
+            divPasswordControls.style.display = 'block';
+          } else {
+            divPasswordControls.style.display = 'none';
+          }
+        }
+
+        inputPassword?.addEventListener('keydown', onChangePassword);
+        inputPassword?.addEventListener('blur', onChangePassword);
+      </script>
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <link rel="stylesheet" type="text/css"  href="/BxOhysfR/mku/xMf/OOPrVyfwJS/GpErV1/aRx0UQ/DE9xO09/lXWtX"><script  src="/BxOhysfR/mku/xMf/OOPrVyfwJS/O7ErV1/aRx0UQ/XGRmWRh/MQRIp" async defer></script><div id="sec-overlay" style="display:none;"><div id="sec-container"></div></div></body>
+  <script>
+    function onClose(e) {
+      e?.preventDefault?.();
+
+      if (window?.FlutterApi) {
+        const message = JSON.stringify({
+          eventId: 'closeWebview',
+          version: 'v1',
+        });
+        window.FlutterApi.postMessage?.(message);
+      } else {
+        window?.dfsMobileApi?.closeWebview?.();
+      }
+    }
+  </script>
+  </html>
