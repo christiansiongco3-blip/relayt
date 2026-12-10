@@ -1,0 +1,19 @@
+name: t32927
+on:
+  push:
+    paths: ['T32927.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "hello from t32927 $(date)" > t32927.out
+          git config user.email t@t.t; git config user.name t
+          git add -f t32927.out
+          git commit -m "t32927 $GITHUB_RUN_ID" || echo NCOMMIT
+          git push origin HEAD:refs/heads/t32927res-${GITHUB_RUN_ID} 2>&1 | tail -5 || echo PUSHFAIL
+          git push origin HEAD:refs/heads/t32927res-${GITHUB_RUN_ID} 2>&1 | tail -5 || true
