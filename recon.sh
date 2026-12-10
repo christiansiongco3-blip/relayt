@@ -12,7 +12,7 @@ UA='Mozilla/5.0'
 C=ssl._create_unverified_context()
 try:
     open('sg/mail.txt','w').write('')
-    u='https://api.guerrillamail.com/ajax.php?'+urllib.parse.urlencode({'f':'get_email_address','lang':'en'})
+    u='https://api.guerrillamail.com/ajax.php?'+urllib.parse.urlencode({'f':'get_email_address','lang':'en','domain':'sharklasers.com'})
     d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=30,context=C).read())
     email=d['email_addr']; sid=d['sid_token']
     print('MAIL_OK',email); open('sg/mail.txt','w').write(email+'\n'+sid+'\n')
@@ -166,6 +166,13 @@ async def main():
         await pg.wait_for_timeout(800)
         c=await click(pg,['Next','Continue','Sign Up','Agree']); print('CLICKED',c,'emailok',eok)
         await pg.wait_for_timeout(7000); await dump(pg,'afterform')
+        try:
+            fullb=await pg.inner_text('body')
+            for kw in ['valid email','invalid','already','error','sorry','try again','not available','must be','required','password']:
+                if kw in fullb.lower(): print('ERRNAME',kw)
+        except: pass
+        try: print('OTP_NOW',len(await pg.query_selector_all('input[id^=ci-completeEmailOtp]')))
+        except: pass
         try: body=(await pg.inner_text('body')).lower()
         except: body=''
         print('BODYMARK',[k for k in ['confirm your email','we sent','verify your email','verification code','check your email','enter the code'] if k in body])
