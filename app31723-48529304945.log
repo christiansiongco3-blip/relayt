@@ -1,0 +1,12 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ python3 login31723b.py info@jewelenvy.ca A22THS64KHCU4VQF
+TRY info@jewelenvy.ca A22THS64KHCU4VQF
+SIGNIN 403 False
+RESULT False
++ python3 login31723b.py info@jewelenvy.ca 1261162857
+TRY info@jewelenvy.ca 1261162857
+SIGNIN 403 False
+RESULT False
++ echo DONE
+DONE
