@@ -41,6 +41,14 @@ def sh(c): os.system(c)
 def warp(on): sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
 def create_mail():
     global EMAIL,PWD,MTOK
+    for _try in range(3):
+        try:
+            return _create_mail1()
+        except Exception as e:
+            print('CREATE_RETRY',_try,repr(e)[:50]); time.sleep(3)
+
+def _create_mail1():
+    global EMAIL,PWD,MTOK
     def rq(url,data=None):
         h={'User-Agent':UA,'Content-Type':'application/json','Accept':'application/json'}
         return urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(data).encode() if data else None,headers=h,method='POST' if data else 'GET'),timeout=25,context=CTX)
@@ -52,7 +60,7 @@ def create_mail():
         rq('https://api.mail.gw/accounts',{'address':EMAIL,'password':PWD})
         MTOK=json.loads(rq('https://api.mail.gw/token',{'address':EMAIL,'password':PWD}).read())['token']
         open('sg/mail.txt','w').write(EMAIL+'\n'+PWD+'\n'+MTOK+'\n'); print('CREATE_OK',EMAIL)
-    except Exception as e: print('CREATE_ERR',repr(e)[:60])
+    except Exception as e: print('CREATE_ERR',repr(e)[:60]); raise
 def _get(path,token):
     try:
         r=urllib.request.Request('https://api.mail.gw'+path,headers={'Authorization':'Bearer '+token,'Accept':'application/ld+json','User-Agent':UA})
@@ -65,7 +73,7 @@ def poll_mail():
     for i in range(14):
         code,res=_get('/messages',tok)
         if code in (401,403) and not off:
-            off=True; time.sleep(3); code,res=_get('/messages',tok)
+            off=True; warp(False); time.sleep(5); code,res=_get('/messages',tok)
         if code!=200:
             print('POLL',i,'code',code,str(res)[:70]); time.sleep(4); continue
         items=res.get('hydra:member',res if isinstance(res,list) else [])
@@ -163,7 +171,7 @@ async def main():
             except: pass
         await pg.wait_for_timeout(2000); await dump(pg,'form')
         # create mailbox LATE (fresh), then reconnect warp
-        create_mail()
+        warp(False); time.sleep(6); create_mail(); warp(True)
         print('USEMAIL',EMAIL)
         await rfill(pg,'input#paypalAccountData_email','','warm')
         eok=await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
