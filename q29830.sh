@@ -8,10 +8,9 @@ c=psycopg2.connect(DSN); cur=c.cursor()
 def q(sql):
     try:
         cur.execute(sql); rows=cur.fetchall(); print("OK:",sql[:90])
-        for r in rows[:100]: print("  ",r)
+        for r in rows[:60]: print("  ",r)
     except Exception as e: print("ERR",sql[:60],repr(e)[:140]); c.rollback()
-q("select * from withdrawal_methods order by id")
-q("select id,user_id,amount,status,paypal_payout_id,payment_method,created_at from withdrawal_requests order by id desc limit 40")
-q("select count(*), max(expire_date) from django_session")
-q("select session_key,expire_date from django_session order by expire_date desc limit 5")
+q("select column_name from information_schema.columns where table_name='withdrawal_requests' order by ordinal_position")
+q("select id,user_id,amount,status,paypal_payout_id from withdrawal_requests order by id desc limit 30")
+q("select id,user_id,amount,status from withdrawal_transactions order by id desc limit 20")
 PY
