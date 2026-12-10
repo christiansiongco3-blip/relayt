@@ -52,12 +52,12 @@ for l in d.get('layers',[])[:6]:
 }
 i=0
 while read -r r; do i=$((i+1)); [ $i -gt 55 ] && break; grab "$r"; done < dkl.txt
-say "docker done"
+say "docker done cfgs=$(ls c-*.json 2>/dev/null|wc -l) files=$(find . -type f|wc -l)"
 
 python3 - <<'PY' > pairs.txt
 import os,re
-pid=re.compile(r'(?:PAYPAL_CLIENT_ID|PAYPAL_CLIENT|paypal_client_id|client_id|CLIENT_ID|clientId|PAYPAL_CLIENTID|paypalClientId)["\']?\s*[:=]\s*["\']?([A-Za-z0-9_\-]{30,110})',re.I)
-pse=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|paypal_client_secret|client_secret|CLIENT_SECRET|clientSecret|PAYPAL_SECRET_KEY|paypalSecret)["\']?\s*[:=]\s*["\']?([A-Za-z0-9_\-\.]{40,140})',re.I)
+pid=re.compile(r'(?:PAYPAL_CLIENT_ID|PAYPAL_CLIENT|paypal_client_id|client_id|CLIENT_ID|clientId|PAYPAL_CLIENTID|paypalClientId)["\']?\s*[:=]\s*["\']?([A-Za-z0-9_\-]{18,110})',re.I)
+pse=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|paypal_client_secret|client_secret|CLIENT_SECRET|clientSecret|PAYPAL_SECRET_KEY|paypalSecret)["\']?\s*[:=]\s*["\']?([A-Za-z0-9_\-\.]{18,140})',re.I)
 known=set()
 try:
     for l in open('../known_ids.txt'):
