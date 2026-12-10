@@ -1,0 +1,26 @@
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=5&params={"type":"code"} 200 3159
+    {"took":100,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4649824,"hits":[{"_index":1027,"_id":"36033339","_score":0.4649824,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=5&params=type:code 200 3157
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4649824,"hits":[{"_index":1027,"_id":"36033339","_score":0.4649824,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely-B
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=5&params=code 200 3157
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4649824,"hits":[{"_index":1027,"_id":"36033339","_score":0.4649824,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely-B
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=5&params={"type":"repository"} 200 3157
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4649824,"hits":[{"_index":1027,"_id":"36033339","_score":0.4649824,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely-B
+== https://api.indexea.com/v1/search/widget/wong1slagnlmzwvsu5ya?q=PAYPAL_CLIENT_SECRET&from=0&size=5&type=code 200 3157
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4649824,"hits":[{"_index":1027,"_id":"36033339","_score":0.4649824,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for Multi-Platform Media Extraction"],"count.star":[1],"title":["hechao/TubeSavely-B
+==QID 1028 200 2227
+    {"took":56,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for
+==QID 1029 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
+==QID 1030 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
+==QID 1031 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
+==QID 1032 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
+==QID 1033 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
+==QID 988 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
+==QID 1000 200 2226
+    {"took":0,"hits":{"total":{"value":6,"relation":"eq"},"max_score":0.4667266,"hits":[{"_index":1027,"_id":"36033339","_score":0.4667266,"fields":{"last_push_at":["2026-12-09 17:28:00"],"description":["FastAPI Backend for 
