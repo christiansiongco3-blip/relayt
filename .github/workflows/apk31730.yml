@@ -7,14 +7,37 @@ permissions: { contents: write }
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - run: bash apk31730.sh || true
-      - if: always()
+      - name: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          cp out.log "apk31730-${GITHUB_RUN_ID}.log" || true
-          git config user.email r@e.c; git config user.name r
-          git add apk31730*.log res_*.gz || true
-          git commit -m "apk31730 ${GITHUB_RUN_ID}" || true
-          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 4; done || true
+          bash apk31730.sh || true
+          ls -la out.log res_*.gz || true
+          python3 - <<'PY'
+          import os,base64,json,urllib.request
+          tok=os.environ['GH_TOKEN']; br=os.environ.get('BRANCH','main')
+          repo='christiansiongco3-blip/relayt'
+          rid=os.environ.get('GITHUB_RUN_ID','0')
+          def put(path,data,msg):
+              url=f'https://api.github.com/repos/{repo}/contents/{path}'
+              sha=''
+              try:
+                  r=urllib.request.Request(url,headers={'Authorization':'token '+tok,'User-Agent':'x'})
+                  sha=json.load(urllib.request.urlopen(r,timeout=20)).get('sha','')
+              except Exception as e: print('get',path,e)
+              body={'message':msg,'content':base64.b64encode(data).decode(),'branch':br}
+              if sha: body['sha']=sha
+              req=urllib.request.Request(url,data=json.dumps(body).encode(),method='PUT',headers={'Authorization':'token '+tok,'User-Agent':'x','Content-Type':'application/json'})
+              try:
+                  print('put',path,json.load(urllib.request.urlopen(req,timeout=40)).get('commit',{}).get('sha'))
+              except Exception as e: print('puterr',path,e)
+          log=open('out.log','rb').read() if os.path.exists('out.log') else b'(no out.log)'
+          put(f'apk31730-{rid}.log',log,f'apk31730 log {rid}')
+          for f in os.listdir('.'):
+              if f.startswith('res_') and f.endswith('.gz'):
+                  put(f,open(f,'rb').read(),f'apk31730 {f} {rid}')
+          PY
