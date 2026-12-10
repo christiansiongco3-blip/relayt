@@ -1,0 +1,17 @@
+OK: select * from withdrawal_methods order by id
+   (1, 'paypal', True, True, None, None, 'themanpappylove@gmail.com', True, None, None, None, datetime.datetime(2026, 4, 11, 19, 1, 15, 494000, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 4, 11, 19, 1, 26, 357000, tzinfo=datetime.timezone.utc), 4)
+   (2, 'paypal', True, False, None, None, 'seller@paypal.com', False, None, None, None, datetime.datetime(2026, 7, 15, 19, 21, 15, 53952, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 7, 15, 19, 21, 15, 53967, tzinfo=datetime.timezone.utc), 23)
+   (3, 'paypal', True, False, None, None, 'seller@paypal.com', False, None, None, None, datetime.datetime(2026, 7, 15, 19, 23, 22, 801688, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 7, 15, 19, 23, 22, 801712, tzinfo=datetime.timezone.utc), 23)
+   (4, 'paypal', True, False, None, None, 'seller@paypal.com', False, None, None, None, datetime.datetime(2026, 7, 15, 19, 27, 59, 279987, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 7, 15, 19, 27, 59, 279997, tzinfo=datetime.timezone.utc), 23)
+   (5, 'paypal', True, False, None, None, 'seller@paypal.com', False, None, None, None, datetime.datetime(2026, 7, 15, 19, 30, 35, 37099, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 7, 15, 19, 30, 35, 37113, tzinfo=datetime.timezone.utc), 23)
+   (6, 'paypal', True, False, None, None, 'seller@paypal.com', False, None, None, None, datetime.datetime(2026, 7, 15, 19, 32, 10, 88511, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 7, 15, 19, 32, 10, 88534, tzinfo=datetime.timezone.utc), 23)
+   (7, 'paypal', True, False, None, None, 'seller@paypal.com', False, None, None, None, datetime.datetime(2026, 7, 15, 19, 41, 22, 883538, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 7, 15, 19, 41, 22, 883565, tzinfo=datetime.timezone.utc), 23)
+ERR select id,user_id,amount,status,paypal_payout_id,payment_met UndefinedColumn('column "payment_method" does not exist\nLINE 1: select id,user_id,amount,status,paypal_payout_id,payment_met...\n          
+OK: select count(*), max(expire_date) from django_session
+   (45, datetime.datetime(2026, 9, 26, 6, 43, 44, 695124, tzinfo=datetime.timezone.utc))
+OK: select session_key,expire_date from django_session order by expire_date desc limit 5
+   ('a25bwgr42zv17ieg72a2vqu3euz18dzw', datetime.datetime(2026, 9, 26, 6, 43, 44, 695124, tzinfo=datetime.timezone.utc))
+   ('jqbwaa3t0igru6nx9l8ppms8am1pmpl0', datetime.datetime(2026, 9, 18, 21, 2, 14, 606304, tzinfo=datetime.timezone.utc))
+   ('u27tlj70ugqnlfhuhvfd60pbp20ngit8', datetime.datetime(2026, 8, 20, 9, 50, 21, 684695, tzinfo=datetime.timezone.utc))
+   ('dfdp8gwgveavp4yuy54crzf7mddu940b', datetime.datetime(2026, 8, 19, 12, 46, 54, 320440, tzinfo=datetime.timezone.utc))
+   ('qaumutyvx61q17258bkz655wdhyicumn', datetime.datetime(2026, 8, 19, 2, 18, 31, 655139, tzinfo=datetime.timezone.utc))
