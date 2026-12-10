@@ -1,0 +1,43 @@
+SITE https://jewelenvy.com 179791
+SITE https://www.jewelenvy.com 179791
+CDX len 0
+ urls 0
+CDX len 0
+ urls 0
+Q jewelenvy.com "APP-" 0
+Q "jewelenvy.ca" "APP-" 4
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "info@jewelenvy"  1
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "A22THS64KHCU4VQF" 1
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "A62K1O2NI" 1
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+ CODEAPP APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+FOUND {'APP-3NS87937TF907760F'}
+PAY APP-3NS87937TF907760F 550006 {"responseEnvelope":{"timestamp":"2026-12-10T02:40:10.642-08:00","ack":"Failure","correlationId":"683d0e338872e","build":"apapiserv-0.70.0_20260916110543398"},"
+END
+DONE
