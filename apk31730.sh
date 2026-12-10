@@ -35,6 +35,7 @@ for id in $ids; do
   done
   [ -n "$got" ] && break
 done
+cp out.log "./res_${P}_out.log" 2>/dev/null || true
 [ -z "$got" ] && { say "FAIL $P"; exit 1; }
 say "GOTfile size=$(stat -c%s "$got")"; cp "$got" "./res_${P}.apk"; ls -la "res_${P}.apk"
 mkdir -p "$d/x"; ( cd "$d/x" && unzip -oq "$got" 2>>"$OUT" ); say "unzipped $(find "$d/x" -type f|wc -l) files"
