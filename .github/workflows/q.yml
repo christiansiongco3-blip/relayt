@@ -1,0 +1,40 @@
+name: q
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p oute
+          echo start > oute/log.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+          CH=(-H 'Accept: application/json' -H 'Accept-Language: ko-KR,ko;q=0.9' -H 'Content-Type: application/json' -H 'X-Requested-With: XMLHttpRequest' -H 'X-LIGHTSPEED-LOCALE: ko_KR' -H 'X-LIGHTSPEED-ACCESS-TOKEN;' -H 'X-XSRF-TOKEN: c3f1' -H 'Sec-Fetch-Mode: cors' -H 'Sec-Fetch-Site: same-origin' -H 'Sec-Fetch-Dest: empty' -H 'Sec-Ch-Ua: "Chromium";v="124"' -H 'Sec-Ch-Ua-Platform: "Windows"')
+          p(){ base=$1; lbl=$2; url=$3; ref=$4
+            code=$(curl -sS -m 16 -A "$UA" -X POST -b oute/cj.txt -c oute/cj.txt "${CH[@]}" -H "Origin: $base" -H "Referer: $ref" -d '{"pgType":"CYBERSOURCE","merchantId":"COUPANG","serviceType":"COUPANG","currency":"KRW","amount":0}' -o "oute/$lbl.body" -D "oute/$lbl.hdr" -w '%{http_code} %{size_download}' "$url" 2>/dev/null || echo FAIL)
+            al=$(grep -i '^allow:' "oute/$lbl.hdr" 2>/dev/null|tr -d '\r')
+            echo "P $lbl -> $code $al" >> oute/log.txt; head -c 90 "oute/$lbl.body" >> oute/log.txt; echo >> oute/log.txt
+          }
+          curl -sS -m 15 -A "$UA" -c oute/cj.txt -o /dev/null "https://pay.coupang.com/" 2>/dev/null
+          p 'https://pay.coupang.com' 'pc_tok' 'https://pay.coupang.com/api/coupay/auth-temporary-token' 'https://pay.coupang.com/'
+          p 'https://pay.coupang.com' 'pc_mv' 'https://pay.coupang.com/api/v1/payment/unified/merchant-validation' 'https://pay.coupang.com/'
+          p 'https://pay.tw.coupang.com' 'pt_tok' 'https://pay.tw.coupang.com/api/coupay/auth-temporary-token' 'https://pay.tw.coupang.com/'
+          # accept html on token
+          for h in pay.tw.coupang.com pay.coupang.com; do
+            code=$(curl -sS -m 15 -A "$UA" -X POST -H 'Accept: text/html' -H 'Content-Type: application/json' -d '{}' -o "oute/ah_$h.body" -D "oute/ah_$h.hdr" -w '%{http_code} %{size_download}' "https://$h/api/coupay/auth-temporary-token" 2>/dev/null)
+            echo "AH $h -> $code" >> oute/log.txt
+          done
+          # GET merchant-validation with query + dummy token
+          for h in pay.tw.coupang.com pay.coupang.com; do
+            code=$(curl -sS -m 15 -A "$UA" -H 'X-LIGHTSPEED-ACCESS-TOKEN: x' -o "oute/gmv_$h.body" -w '%{http_code} %{size_download}' "https://$h/api/v1/payment/unified/merchant-validation?merchantId=COUPANG&serviceType=COUPANG" 2>/dev/null)
+            echo "GMV $h -> $code $(head -c 100 oute/gmv_$h.body)" >> oute/log.txt
+          done
+      - name: commit
+        if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add -A; git commit -m "probee ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
