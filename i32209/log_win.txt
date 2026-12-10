@@ -1,0 +1,5 @@
+PROBE https://newassets.hcaptcha.com/ 200 9
+PROBE https://hcaptcha.com/ 200 194845
+PROBE https://www.paypalobjects.com/web/res/ ERR <HTTPError 403: 'Forbidden'>
+SIGNIN 403 False
+SIGNIN_FAIL2
