@@ -1,0 +1,28 @@
+start 08:33:23Z cands 349
+harvested pairs 22
+==TOK AeSkyqjm-ougOcCu AhmedYahyaE/laravel-multi-vendor-e-commerce-application code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK tu_paypal_client AlumnoSoloYolo/cometa-films-despliegue code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AZkb46ztiMqzmUEm Appigle/INFO8589-S25-G3-INCLASS-TASK5 code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK your_paypal_clie CarlosSaulCS/code-solutions-studio-v2 code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AW3-LJicgmGWy41r CodeCrow/talesofvalor_python code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK your_production_ afnanahmadtariq/e-commerce-store code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK your_live_client bulletbait604/SDHQCC code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AbubWI5Cc-21tFJn giabachhop/DemoWinvip code= 200 b'{"scope":"https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/disputes/read-buyer '
+   scope= https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/disputes/update-seller https://uri.paypal.com/services/payments/payment/authcapture openid https://uri.paypal.com/services/disputes/read-seller https://uri.paypal.com/services/payments/refund https://api.paypal.com/v1/vault/credit-card https://api.paypal.com/v1/payments/.* https://uri.paypal.com/payments/payouts https://api.paypal.com/v1/vault/credit-card/.* https://uri.paypal.com/services/subscriptions https://uri.paypal.com/services/applications/webhooks
+   BAL 403 b'{"name":"NOT_AUTHORIZED","debug_id":"cb75059c0158f","message":"Authorization failed due to insufficient permissions.","details":[{"issue":"NOT_AUTHORIZED","description":"Authorization failed due to in'
+   PAYOUT 403 b'{"name":"SENDER_RESTRICTED","message":"Authorization error occurred.","debug_id":"aeb265771f67f","information_link":"https://developer.paypal.com/docs/api/payments.payouts-batch/#errors","links":[]}'
+==TOK AakUAPg0hA5WSN5I giabachhop/DemoWinvip code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AZ0R98CGD1CsFH13 hamizanzafri/boiss code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK test_paypal_clie kwstx/translator code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK Af5Ned1IJsEFE4gl mehedi-iitdu/graduate-verification code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AWvDMJV9yU5i0-SO nguyenThang2302/morent-api code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AdiB6oyH7bZehRaZ pablocybernetic/married2wine code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK paypal_client_id podkrepi-bg/api code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK resolvePaypalCli rolla511/awroadside-fire-backend code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK paypalClientIdEn rolla511/awroadside-fire-backend code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK REPLACE_WITH_PAY tedwelld/AppIt code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK changeme_in_loca thm-ops/autoteile26 code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AczP22Ffp_fn0_rT tony-ojeda/global-professional-business code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AWFzSsbK-t-cIR6t udemyx897/jobx code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+==TOK AZntn8ZRYBvr2IDM yaakua/ai-outpainting-com code= 401 b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+done
