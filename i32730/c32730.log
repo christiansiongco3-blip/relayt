@@ -2,8 +2,8 @@ BAL 200 {"balance":0.0002,"errorId":0,"packages":[]}
 SIGNIN 200 True
 EMAILSTEP 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
 CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
-2C_CREATE 200 {"status":0,"request":"ERROR_BAD_TOKEN_OR_PAGEURL","error_text":"incorrect parameters host and googlekey."}
-2C_ERR {"status":0,"request":"ERROR_WRONG_CAPTCHA_ID","error_text":"Id parameter is missing in your request
+CR api.2captcha.com 200 {"errorId":110,"errorCode":"ERROR_BAD_PARAMETERS","errorDescription":"The required captcha parameters in your reques are missing or have incorrect for
+CRERR {"errorId":110,"errorCode":"ERROR_BAD_PARAMETERS","errorDescription":"The required captcha parameters in your reques are
 CAPV {"type": "HCaptchaTaskProxyLess", "websiteURL": "https://www.paypal.com/signin?country.x=US&locale.x=en_US", "websiteKey": "bf07db68-5c2e-42e8-8779-ea8384890eea", "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1"}
 CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId"
 CRERR {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
@@ -14,5 +14,5 @@ CAPV {"type": "HCaptchaTask", "websiteURL": "https://www.paypal.com/signin?count
 CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId"
 CRERR {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
 TOK 0 
-PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"hcaptcha\" data-disable-aut
-MYACC 403 6131 False False
+PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"recaptcha\" data-disable-au
+MYACC 403 4723 False False
