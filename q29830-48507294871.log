@@ -1,0 +1,15 @@
++ UA=Mozilla/5.0
++ GB=https://api-3t.paypal.com/nvp
++ AP=https://svcs.paypal.com/AdaptivePayments/Pay
++ python3 -
+Q "X-PAYPAL-APPLICATION-ID" "_api1" len 37 ERR:HTTP Error 429: Too Many Requests
+Q "X-PAYPAL-SECURITY-USERID" "APP-" len 37 ERR:HTTP Error 429: Too Many Requests
+Q "application_id" "APP-" "SIGNATURE" len 37 ERR:HTTP Error 429: Too Many Requests
+Q AdaptivePayments "APP-" "_api1" len 37 ERR:HTTP Error 429: Too Many Requests
+Q "APP-" "X-PAYPAL-SECURITY-SIGNATURE" len 37 ERR:HTTP Error 429: Too Many Requests
+Q "getPayKey" "APP-" len 37 ERR:HTTP Error 429: Too Many Requests
+FILES 0
+RECS 0 REPOS_withA 0 REPOS_withT 0
+TESTED 0
++ echo DONE
+DONE
