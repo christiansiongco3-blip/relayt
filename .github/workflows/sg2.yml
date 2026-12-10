@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: sg2c}
-      - run: bash sgprobe.sh || true || true
+      - run: python3 sg31431.py || true
       - if: always()
         run: |
           [ -f out.log ] && cp out.log run-out-${GITHUB_RUN_ID}.log || true

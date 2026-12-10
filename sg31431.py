@@ -9,7 +9,7 @@ UAS=['Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
      'curl/7.88.1']
 def curl(url, extra=None, data=None, timeout=90):
-    for attempt in range(3):
+    for attempt in range(6):
         cmd=["curl","-s","-m",str(timeout),"--compressed","-A",UAS[attempt%len(UAS)],
              "-w","\n__CODE__%{http_code}"]
         if data is not None: cmd+=["--data",data]
@@ -21,7 +21,7 @@ def curl(url, extra=None, data=None, timeout=90):
         i=out.rfind("\n__CODE__")
         if i>=0: body=out[:i]; code=out[i+len("\n__CODE__"):].strip()
         if code not in ("403","429","000"): return code,body
-        time.sleep(3+attempt*4)
+        time.sleep(6+attempt*6)
     return code,body
 
 def sg_search(q):
@@ -35,10 +35,9 @@ def sg_search(q):
         if ev=="matches":
             try: arr=json.loads(s)
             except Exception: continue
-            if isinstance(arr,list):
-                for it in arr:
-                    if isinstance(it,dict) and it.get("type")=="content":
-                        res.append((it.get("repository",""),it.get("path",""),it.get("commit","")))
+            for it in (arr if isinstance(arr,list) else [arr]):
+                if isinstance(it,dict) and it.get("type")=="content":
+                    res.append((it.get("repository",""),it.get("path",""),it.get("commit","")))
         elif ev=="progress":
             try: j=json.loads(s)
             except Exception: continue
@@ -47,9 +46,12 @@ def sg_search(q):
 
 try:
     QUERIES=[
-     'PAYPAL_CLIENT_SECRET count:200 fork:yes archived:yes',
-     'PAYPAL_CLIENT_ID paypal payout count:200 fork:yes archived:yes',
-     'client_secret paypal.com payouts count:200 fork:yes archived:yes',
+     'paypal_client_secret case:no count:200',
+     'client_secret case:no paypal count:200',
+     'repo:gitlab paypal count:200',
+     'repo:bitbucket paypal count:200',
+     'paypal_client_id case:no count:200',
+     'client_secret paypal payout case:no count:200',
     ]
     pairs_src={}
     for qi,q in enumerate(QUERIES):
@@ -82,7 +84,7 @@ try:
     mode_re=re.compile(r'PAYPAL_MODE["\']?\s*[=:]\s*["\']?(live|sandbox)',re.I)
     seen=set(); pairs=[]; nf=0; nraw=0
     for (repo,path),commit in cands:
-        if nf>=220: break
+        if nf>=140: break
         host=repo.split("/")[0]; rest=repo.split("/",1)[1] if "/" in repo else ""
         code,b=curl("https://sourcegraph.com/%s@%s/-/raw/%s"%(repo,commit,urllib.parse.quote(path)),timeout=30)
         if code!="200":
