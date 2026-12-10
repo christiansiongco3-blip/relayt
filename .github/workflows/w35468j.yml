@@ -1,0 +1,20 @@
+name: w35468j
+on:
+  push:
+    paths: ['s35468j.sh']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash s35468j.sh || true
+      - if: always()
+        run: |
+          git config user.email r@e.c; git config user.name r
+          cp out.log "s35468j-${GITHUB_RUN_ID}.log" || true
+          git add "s35468j-${GITHUB_RUN_ID}.log" || true
+          git commit -m "w35468j ${GITHUB_RUN_ID}" || true
+          for i in $(seq 1 10); do git pull --rebase --autostash -q origin main >/dev/null 2>&1; git push -f origin HEAD:i35468own 2>&1 | tail -1 && break; sleep 5; done || true
