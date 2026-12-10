@@ -1,0 +1,16 @@
+start Thu Dec 10 08:33:19 UTC 2026
+tms-api.tw.coupang.com / -> 302 0 23.59.88.235
+tms-api.tw.coupang.com /api/actuator/env -> 401 0 23.59.88.235
+tms-api.tw.coupang.com /api/actuator/health -> 401 0 23.59.88.235
+tms-api.tw.coupang.com /actuator/env -> 403 400 23.59.88.235
+tms-api.tw.coupang.com /api/v3/api-docs -> 403 411 23.59.88.230
+go-cms.tw.coupang.com / -> 403 381 23.41.4.81
+go-cms.tw.coupang.com /api/actuator/env -> 403 405 23.41.4.81
+go-cms.tw.coupang.com /api/actuator/health -> 403 408 23.41.4.70
+go-cms.tw.coupang.com /actuator/env -> 403 397 23.41.4.81
+go-cms.tw.coupang.com /api/v3/api-docs -> 403 410 23.41.4.81
+trans-bfm.tw.coupang.com / -> 403 384 23.41.4.70
+trans-bfm.tw.coupang.com /api/actuator/env -> 403 408 23.41.4.70
+trans-bfm.tw.coupang.com /api/actuator/health -> 403 411 23.41.4.81
+trans-bfm.tw.coupang.com /actuator/env -> 403 400 23.41.4.70
+trans-bfm.tw.coupang.com /api/v3/api-docs -> 403 411 23.41.4.70
