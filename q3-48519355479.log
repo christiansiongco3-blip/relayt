@@ -1,0 +1,12 @@
+Q "AdaptivePayments/Pay" "receiverList" total 113 added 100
+Q "payKey" "svcs.paypal.com" "APP-" total 105 added 85
+Q "X-PAYPAL-SECURITY-USERID" "receiverList.receiver" total 112 added 22
+Q "X-PAYPAL-SECURITY-SIGNATURE" "payKey" total 243 added 40
+Q "AdaptivePayments" "cancelUrl" "returnUrl" "APP-" total 177 added 29
+Q "X-PAYPAL-SECURITY-PASSWORD" "X-PAYPAL-APPLICATION-ID" total 391 added 30
+FILES 306
+LIVE iamezell/spotaplace-public | ezell_api1.ezellburke.com | GEWF7KFHB3MP793Z | AFcWxV21C7fd0v3bYYYRCpSSRl31AfhHzZM7M-IXQ2wOLZa-ESptdzfR | [] | 0
+APPSOF iamezell/spotaplace-public []
+LIVES 1
+END
+DONE
