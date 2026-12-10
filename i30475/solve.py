@@ -49,15 +49,33 @@ async def solve(html):
         try: await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded',timeout=60000)
         except Exception as ex: print('goto',repr(ex)[:80],flush=True)
         tok=''
-        for i in range(40):
+        for i in range(70):
             await pg.wait_for_timeout(2000)
             try:
                 tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]')||document.querySelector('[name=authchallenge_response]');return e?e.value:'';}")
             except Exception: tok=''
-            try: bt=await pg.inner_text('body')
-            except Exception: bt=''
-            if i%5==0: print(f'[{i}] tok{len(tok)} frames{len(pg.frames)} body{bt[:120]!r}',flush=True)
+            if i in (2,6,12,20,30,40):
+                print(f'[{i}] tok{len(tok)} urls',flush=True)
+                for fr in pg.frames:
+                    try: print('   FR',fr.url[:110],flush=True)
+                    except Exception: pass
             if tok: break
+            if i in (4,10,18,28,40):
+                for fr in pg.frames:
+                    try: fu=fr.url or ''
+                    except Exception: fu=''
+                    if 'hcaptcha' in fu:
+                        for sel in ['#checkbox','div#checkbox','.checkbox','[role=checkbox]']:
+                            try:
+                                el=await fr.query_selector(sel)
+                                if el:
+                                    await el.click(timeout=3000); print(f'[{i}] CLICK {sel}',flush=True); break
+                            except Exception: pass
+                        try:
+                            bt2=await fr.inner_text('body')
+                            print(f'[{i}] FRBODY {bt2[:140]!r}',flush=True)
+                        except Exception: pass
+                        break
         # also check frames for a token in case
         if not tok:
             try:
