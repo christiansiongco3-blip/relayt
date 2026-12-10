@@ -42,26 +42,29 @@ async def mint(pg, html):
         info=await pg.evaluate("()=>({n:document.querySelectorAll('input').length,names:[...document.querySelectorAll('input')].map(e=>e.name+':'+(e.value||'').slice(0,10)),forms:[...document.querySelectorAll('form')].map(f=>f.name+'->'+f.action),txt:(document.body?document.body.innerText:'').slice(0,200)})")
         print('CHDOM',json.dumps(info)[:600],flush=True)
     except Exception as ex: print('chdom',repr(ex)[:60],flush=True)
-    for i in range(60):
+    # list frames once
+    try:
+        print('FRAMES',[ (f.url or '')[:70] for f in pg.frames],flush=True)
+    except Exception: pass
+    clicked=0
+    for i in range(50):
         await pg.wait_for_timeout(2000)
         try:
-            tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
+            tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e&&e.value? e.value : (document.querySelector('input[name=authchallenge]')&&document.querySelector('input[name=authchallenge]').value)||'';}")
         except Exception: tok=''
         if tok: print('TOKEN',len(tok),flush=True); break
-        # click checkbox in frames
-        for fr in pg.frames:
-            try: fu=fr.url or ''
-            except Exception: fu=''
-            if 'hcaptcha' in fu and 'frame=checkbox' in fu:
-                try:
-                    bb=await fr.evaluate("()=>{const c=document.querySelector('#checkbox');if(!c)return null;const r=c.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];}")
-                    if bb: await pg.mouse.click(bb[0],bb[1]); print(f'[{i}]click cb {bb}',flush=True)
-                except Exception: pass
-            elif 'hcaptcha' in fu:
-                try:
-                    await fr.evaluate("()=>{const c=document.querySelector('#checkbox')||document.querySelector('[role=checkbox]');if(c)c.click();}")
-                except Exception: pass
-        if i%6==5:
+        # click the checkbox element inside its own frame (Playwright handles offset)
+        if clicked<6:
+            for fr in pg.frames:
+                try: fu=fr.url or ''
+                except Exception: fu=''
+                if 'hcaptcha' in fu:
+                    try:
+                        el=await fr.query_selector('#checkbox') or await fr.query_selector('[role=checkbox]') or await fr.query_selector('div.checkbox')
+                        if el:
+                            await el.click(timeout=3000); clicked+=1; print(f'[{i}]elclick',flush=True); break
+                    except Exception as e: print(f'[{i}]cerr',repr(e)[:40],flush=True)
+        if i%5==4:
             try: await pg.screenshot(path='i31723_cap.png',full_page=True)
             except Exception: pass
     try: await pg.unroute('https://www.paypal.com/signin*')
@@ -92,38 +95,61 @@ async def run(email,pw,ua):
             if form: break
         if not form: print('NOFORM',flush=True); await b.close(); return False
         print('FORM',len(form),flush=True)
-        base=fields(form); 
-        if 'login_email' not in base: print('NOEMAILFIELD',list(base)[:6],flush=True); base['login_email']=email
+        base=fields(form)
+        if 'login_email' not in base: print('NOEMAILFIELD',list(base)[:6],flush=True)
         base['login_email']=email
         body='&'.join(k+'='+str(v) for k,v in base.items())
         st,resp=(await pg.evaluate(JS_POST,[U,body,True]))
         print('EMAIL',st,len(resp),flush=True)
-        try: cfg=json.loads(resp)
-        except: cfg={}
-        html=cfg.get('htmlResponse','') if isinstance(cfg,dict) else ''
-        if cfg.get('pageQualifier')=='input_password' or (cfg.get('profile') or {}).get('email') or 'login_password' in str(cfg):
-            d=dict(base); d['login_password']=pw; d['splitLoginContext']='inputPassword'
-            body2='&'.join(k+'='+str(v) for k,v in d.items())
-            st3,r3=(await pg.evaluate(JS_POST,[U,body2,True]))
-            print('PWD',st3,len(r3),flush=True)
-            open('i31723_pwdresp.txt','w').write(r3)
-            try: c3=json.loads(r3); h3=c3.get('htmlResponse','') or json.dumps(c3)
-            except: h3=r3
-            if 'hcaptcha' in h3.lower() or 'authchallenge' in h3.lower():
-                tok=await mint(pg,h3)
+        done_pw=False; solved=0
+        for step in range(6):
+            try: j=json.loads(resp)
+            except: j={}
+            html=j.get('htmlResponse','') if isinstance(j,dict) else ''
+            txt=(html or str(j)).lower()
+            # logged in?
+            if re.search(r'log ?out|myaccount|welcome back|logged in',txt) and 'challenge' not in txt[:80]:
+                h=await send(pg); open('i31723_myacc.html','w').write(h or '')
+                print('LOGGEDIN',flush=True); await b.close(); return True
+            ispwd = ('login_password' in html) or (j.get('pageQualifier')=='input_password') or ((j.get('profile') or {}).get('email') and j.get('pageQualifier'))
+            iscap = ('hcaptcha' in txt) or ('authchallenge_response' in html) or (j.get('pageQualifier')=='captcha')
+            if ispwd and not done_pw:
+                d=dict(base); d['login_password']=pw; d['splitLoginContext']='inputPassword'
+                body2='&'.join(k+'='+str(v) for k,v in d.items())
+                st3,r3=(await pg.evaluate(JS_POST,[U,body2,True]))
+                resp=r3; done_pw=True
+                print('PWD',st3,len(r3),flush=True); open('i31723_pwdresp.txt','w').write(r3)
+                continue
+            if iscap:
+                src = html if html else str(j)
+                tok=await mint(pg,src)
                 print('TOK',len(tok),flush=True)
-                if tok:
-                    cf=fields(h3); cf['authchallenge_response']=tok
-                    body3='&'.join(k+'='+str(v) for k,v in cf.items())
-                    st4,r4=(await pg.evaluate(JS_POST,['https://www.paypal.com/auth/validatecaptcha',body3,True]))
-                    print('CAPPOST',st4,len(r4),r4[:160].replace(chr(10),' '),flush=True)
-                    open('i31723_capresp.txt','w').write(r4)
-                    if re.search(r'log ?out|logged in|myaccount|welcome back|redirect',r4.lower()):
-                        h=await send(pg); open('i31723_myacc.html','w').write(h or '')
-                        await b.close(); return True
-            await b.close(); return False
-        if 'hcaptcha' in html.lower() or 'authchallenge' in html.lower():
-            tok=await mint(pg,html); print('ETOK',len(tok),flush=True)
+                cf=fields(src)
+                if tok: cf['authchallenge_response']=tok
+                # extract challenge form fields from source if any
+                body3='&'.join(k+'='+str(v) for k,v in cf.items()) if cf else ''
+                if not body3:
+                    body3='jse='
+                st4,r4=(await pg.evaluate(JS_POST,['https://www.paypal.com/auth/validatecaptcha',body3,True]))
+                resp=r4; solved+=1
+                print('CAPPOST',st4,len(r4),r4[:180].replace(chr(10),' '),flush=True)
+                open('i31723_capresp.txt','w').write(r4)
+                if solved>=2: break
+                continue
+            # unknown -> try password then break
+            if not done_pw:
+                d=dict(base); d['login_password']=pw; d['splitLoginContext']='inputPassword'
+                body2='&'.join(k+'='+str(v) for k,v in d.items())
+                st3,r3=(await pg.evaluate(JS_POST,[U,body2,True]))
+                resp=r3; done_pw=True; print('PWD?',st3,len(r3),flush=True)
+                continue
+            break
+        # final check
+        try: txt=str(resp).lower()
+        except: txt=''
+        if re.search(r'log ?out|myaccount|welcome back|logged in',txt):
+            h=await send(pg); open('i31723_myacc.html','w').write(h or '')
+            await b.close(); return True
         await b.close(); return False
 
 email=sys.argv[1]; pw=sys.argv[2]
