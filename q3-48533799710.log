@@ -1,0 +1,5 @@
+PAY useCred {"responseEnvelope":{"timestamp":"2026-12-10T03:17:03.164-08:00","ack":"Failure","correlationId":"9997a130fedf9","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550001","domain":"PL
+PAY useCred+fees {"responseEnvelope":{"timestamp":"2026-12-10T03:17:04.292-08:00","ack":"Failure","correlationId":"8a8b821d0ae53","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550001","domain":"PL
+PAY useCred+email {"responseEnvelope":{"timestamp":"2026-12-10T03:17:04.661-08:00","ack":"Failure","correlationId":"8c4427049c4b3","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"580001","domain":"PL
+END
+DONE
