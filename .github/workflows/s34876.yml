@@ -11,11 +11,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m pip install -q requests urllib3
-      - run: bash s34876.sh || true
+      - name: install-and-run
+        run: |
+          python3 -m pip install -q requests urllib3 || true
+          bash s34876.sh || true
         env:
           B: ${{ github.ref_name }}
       - if: always()
+        name: persist
         run: |
           git config user.email r@e.c; git config user.name r
           SL=$(echo "${GITHUB_REF_NAME}" | sed 's/.*-//')
