@@ -1,0 +1,19 @@
+name: k33564
+on:
+  push:
+    paths: ['k33564d.sh']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash k33564d.sh || true
+      - if: always()
+        run: |
+          ls -la out.log act_* 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add -A
+          git commit -m "k33564 ${GITHUB_RUN_ID}" || true
+          git push origin HEAD:k33564-${GITHUB_RUN_ID} || true
