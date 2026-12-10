@@ -109,7 +109,7 @@ async def main(email,pw):
             print('GOTFORM',cyc,len(form),flush=True)
             base=fields(form); base['login_email']=email
             body='&'.join(k+'='+v for k,v in base.items())
-            resp=await pg.evaluate(JS_POST,[U,body,True])[1]
+            resp=(await pg.evaluate(JS_POST,[U,body,True]))[1]
             print('EMAILSTEP',cyc,len(resp),flush=True)
             if len(resp)>2000: break
         try: cfg=json.loads(resp)
