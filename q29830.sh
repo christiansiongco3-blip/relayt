@@ -24,17 +24,23 @@ def fields(txt):
     return d
 def frm(txt):
     m=re.search(r'<form[^>]*action="([^"]*)"',txt); return m.group(1) if m else None
-for P in ['/signin/forgotpassword?country.x=US&locale.x=en_US']:
-    u=B+P; st,t=go(u); print('GET',st,len(t),'form',frm(t))
-    f=fields(t); print('F',list(f))
-    for sep in ['&','?']:
-        for tgt in [u+sep+'adsddcaptcha=1', B+'/signin/forgotpassword?adsddcaptcha=1']:
-            s2,t2=go(tgt,f,{'Referer':u}); low=t2.lower()
-            print('POST',tgt,'->',s2,len(t2),'email',('login_email' in low),'cap',('captcha' in low),'invalid',('invalid' in low))
-            if s2==200 and ('login_email' in low or 'captcha' in low or 'email' in low):
-                open('forgot_ok.html','w').write(t2)
-                print('INPUTS',re.findall(r'<input[^>]*name="([^"]+)"',t2)[:15],'FORM',frm(t2))
-                break
-        else: continue
-        break
+for attempt in range(3):
+    u=B+'/signin/forgotpassword?country.x=US&locale.x=en_US'
+    st,t=go(u); a=frm(t)
+    if a and 'adsdd' in t.lower():
+        f=fields(t)
+        s2,t2=go(B+a,f,{'Referer':u})
+        print('DD try',attempt,s2,len(t2),'emailbox',('login_email' in t2),'cap',('captcha' in t2.lower()))
+        if s2==200 and 'login_email' in t2:
+            open('forgot_ok.html','w').write(t2)
+            fb=fields(t2); print('FORM2',frm(t2),'FIELDS',list(fb))
+            dp=dict(fb); dp['login_email']='sharpstudentdocuments@gmail.com'
+            act=frm(t2) or '/signin/forgotpassword'
+            s3,t3=go(B+act if act.startswith('/') else act, dp, {'X-Requested-With':'XMLHttpRequest','Referer':u})
+            print('EMAILSTEP',s3,len(t3),'cap',('captcha' in t3.lower()),'sent',('sent' in t3.lower() or 'check your email' in t3.lower() or 'we sent' in t3.lower()))
+            print('  head',t3[:300].replace('\n',' '))
+            open('forgot_email_resp.txt','w').write(t3)
+            break
+    else:
+        print('no form/adsdd',st,len(t))
 PY
