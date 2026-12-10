@@ -13,8 +13,7 @@ jobs:
       - if: always()
         run: |
           ls -la out.log act_* 2>/dev/null || true
-          cp out.log "k33564-${GITHUB_RUN_ID}.log" || true
           git config user.email r@e.c; git config user.name r
-          git add "k33564-${GITHUB_RUN_ID}.log" act_* 2>/dev/null || true
+          git add -A
           git commit -m "k33564 ${GITHUB_RUN_ID}" || true
-          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push origin HEAD:main && break; sleep 4; done || true
+          git push origin HEAD:k33564-${GITHUB_RUN_ID} || true
