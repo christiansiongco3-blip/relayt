@@ -11,18 +11,21 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p out24
+          mkdir -p out25
+          curl -s -m 15 -o out25/bfm_login.html "https://trans-bfm.coupang.com/login"
+          curl -s -m 15 -o out25/gocms_root.txt "https://go-cms.coupang.com/"
+          curl -s -m 15 -o out25/gocms_404.html "https://go-cms.coupang.com/nope"
           for H in go-cms.coupang.com trans-bfm.coupang.com; do
-            for p in /health /healthz /health/live /version /config /config.json /config.js /env /info /status /metrics /package.json /.env /.git/config /api-docs /swagger.json /openapi.json /v1 /api/v1 /admin /index.html /robots.txt /graphql /debug /routes /api/cms /cms /api/health /api/v1/health /actuator/health /actuator/info /manage/health /internal/health; do
+            for p in /cms-web-api/actuator/env /cms-web-api/health /cms-web-api/ /api/v1/cms/health /v1/cms/health /bfm/actuator/env /bfm/health /api/actuator/health/liveness /api/health/liveness /api/ping /api/version /api/status /api/actuator /api/env /api/config /api/info /api/metrics /api/docs; do
               c=$(curl -s -m 12 -o /tmp/b -w '%{http_code} %{size_download}' "https://$H$p" 2>&1)
-              printf '%s %s -> %s :: %s\n' "$H" "$p" "$c" "$(head -c 60 /tmp/b|tr -d '\n')" >> out24/res.txt
+              printf '%s %s -> %s :: %s\n' "$H" "$p" "$c" "$(head -c 70 /tmp/b|tr -d '\n')" >> out25/res.txt
             done
           done
-          printf 'end\n' >> out24/res.txt
+          printf 'end\n' >> out25/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe24 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe25 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 5; done || true
