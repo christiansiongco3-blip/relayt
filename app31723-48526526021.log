@@ -1,0 +1,7 @@
++ python3 -
+GET 0 403 5084 False
+ DD 200 42001 True
+STEP1 200 4801
+FIELDS ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+TEXT  Security Challenge Continue 
+DONE
