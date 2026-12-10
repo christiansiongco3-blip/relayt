@@ -14,8 +14,10 @@ try:
     nums.sort(key=lambda n:n.get('last_sms') or '',reverse=True)
     print('PHONES',[(n['number'],n.get('last_sms')) for n in nums[:6]])
     if nums:
-        open('sg/phone.txt','w').write(nums[0]['number']+'\n'); print('PHONE_OK',nums[0]['number'])
-        open('sg/smsapi.txt','w').write(nums[0]['sms_api']+'\n'); print('SMSAPI',nums[0]['sms_api'])
+        open('sg/phone.txt','w').write(nums[0]['number']+'\n')
+        open('sg/smsapi.txt','w').write(nums[0]['sms_api']+'\n')
+        open('sg/pagesms.txt','w').write((nums[0].get('page') or '')+'\n')
+        print('PHONE_OK',nums[0]['number'],nums[0]['sms_api'])
 except Exception as e: print('PHONE_ERR',repr(e))
 PY
 sudo mkdir -p /usr/share/keyrings
@@ -41,6 +43,7 @@ def rl(f):
     except: return []
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
 SA=rl('sg/smsapi.txt'); SMSAPI=SA[0].strip() if SA else ''
+PG=rl('sg/pagesms.txt'); PAGE=PG[0].strip() if PG else ''
 EMAIL=''; PWD=''
 def sh(c): os.system(c)
 def reip():
@@ -56,16 +59,15 @@ def mkemail():
     PWD='PP!'+''.join(random.choice(string.ascii_letters+string.digits) for _ in range(9))+'9a'
     print('EMAIL',EMAIL,'PWD',PWD)
 def http(u):
-    try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA,'Accept':'application/json'}),timeout=20,context=CTX).read().decode('utf-8','ignore')
+    try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA,'Accept':'application/json,text/html'}),timeout=20,context=CTX).read().decode('utf-8','ignore')
     except urllib.error.HTTPError as e:
         try: return 'HTTP%d:'%e.code+e.read().decode('utf-8','ignore')[:200]
         except: return 'HTTP%d'%e.code
     except Exception as e: return 'ERR:'+repr(e)[:80]
-def norm(b): return re.sub(r'\d{4}-\d\d-\d\dT[\d:.]+Z','',b)[-800:]
+def norm(b): return re.sub(r'\d{4}-\d\d-\d\dT[\d:.]+Z','',b)[-1200:]
 def extract(b):
     try:
-        j=json.loads(b)
-        arr=j if isinstance(j,list) else j.get('messages') or j.get('sms') or []
+        j=json.loads(b); arr=j if isinstance(j,list) else j.get('messages') or j.get('sms') or []
         for it in arr:
             c=it.get('code')
             if c and re.fullmatch(r'\d{4,8}',str(c)): return str(c)
@@ -74,22 +76,34 @@ def extract(b):
             if m: return m[-1]
     except: pass
     m=re.findall(r'\b(\d{6})\b',b); return m[-1] if m else ''
-def poll_sms():
-    base=norm(http(SMSAPI)); print('SMS_BASE',base[-500:])
-    if base: 
-        c=extract(base); 
-    sent_resend=False
-    for i in range(42):
-        time.sleep(4)
+async def poll_sms(pg):
+    base=norm(http(SMSAPI)); print('SMS_BASE',base[-400:])
+    for i in range(50):
+        await pg.wait_for_timeout(4000)
         b=http(SMSAPI); n=norm(b)
         print('SMSPOLL',i,'same' if n==base else 'CHANGED')
         if n!=base:
             print('SMS_RAW',b[-400:]); c=extract(b)
-            if c: print('CODE',c); return c
-        if i==15 and not sent_resend:
-            sent_resend=True; print('RESEND')
-            subprocess.run(['curl','-s','-o','/dev/null'],capture_output=True)
-    return extract(http(SMSAPI))
+            if c: return c
+        if i==10:
+            # also check page html for full text
+            ph=http(PAGE); 
+            if ph and not ph.startswith('ERR'):
+                cc=re.findall(r'\b(\d{6})\b',ph); print('PAGE_CODES',cc[-3:])
+                if cc: return cc[-1]
+        if i==18:
+            print('RESEND_CLICK')
+            try:
+                r=await pg.query_selector('button:has-text("Resend code"),a:has-text("Resend code")')
+                if r: await r.click()
+            except: pass
+    return ''
+def numstatus():
+    try:
+        j=json.loads(http('https://getvirtualphonenumber.com/api/v1/numbers?country=usa&limit=120'))
+        for n in j.get('numbers',[]):
+            if n.get('number')==PHONE: print('NSTAT',n.get('sms_total'),n.get('last_sms'),n.get('last_sms_ago'))
+    except Exception as e: print('NSTERR',repr(e)[:50])
 async def dump(pg,tag):
     try:
         inp=await pg.eval_on_selector_all('input,select','e=>e.map(x=>({id:x.id,ty:x.type,v:(x.value||"").slice(0,10)}))')
@@ -100,7 +114,7 @@ async def dump(pg,tag):
 async def setpw(pg,val):
     try:
         await pg.eval_on_selector('input#paypalAccountData_password',"(e,v)=>{e.focus();e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}",val)
-        v=await pg.eval_on_selector('input#paypalAccountData_password','e=>e.value'); print('SETPW',repr(v[:12])); return True
+        print('SETPW',repr(await pg.eval_on_selector('input#paypalAccountData_password','e=>e.value'))[:12]); return True
     except Exception as e: print('setpw_err',repr(e)[:40]); return False
 async def rfill(pg,sel,val,label):
     for a in range(3):
@@ -138,52 +152,46 @@ async def main():
             else: break
         await pg.wait_for_timeout(1000); await dump(pg,'form')
         await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
-        await setpw(pg,PWD)
-        await pg.wait_for_timeout(300)
-        c=await click(pg,['Next','Continue','Sign Up']); print('CLICKED',c)
+        await setpw(pg,PWD); await pg.wait_for_timeout(300)
+        await click(pg,['Next','Continue','Sign Up'])
         await pg.wait_for_timeout(7000); await dump(pg,'afterform')
         if await pg.query_selector('input[id*=paypalAccountData_ph]'):
             print('PHONE_STEP')
             await rfill(pg,'input[id*=paypalAccountData_ph]',PHONE,'phone')
-            c=await click(pg,['Next','Continue','Send']); print('PHONE_NEXT',c)
+            await click(pg,['Next','Continue','Send'])
             await pg.wait_for_timeout(4000); await dump(pg,'postphone')
             if await pg.query_selector('input[id*=PhoneConfirmation]'):
                 print('SMS_OTP_STEP')
-                code=poll_sms(); print('GOT_SMS',code)
+                code=await poll_sms(pg); print('GOT_SMS',repr(code)); numstatus()
                 boxes=await pg.query_selector_all('input[id*=PhoneConfirmation]')
                 if code and len(boxes)>=6:
                     for i,ch in enumerate(code[:len(boxes)]):
                         try: await boxes[i].click(); await boxes[i].type(ch,delay=80)
                         except: pass
-                elif code:
-                    await rfill(pg,'input[id*=PhoneConfirmation]',code,'smscode')
-                if code:
-                    await pg.wait_for_timeout(400)
-                    try: await pg.keyboard.press('Enter')
-                    except: pass
+                    await pg.wait_for_timeout(400); await pg.keyboard.press('Enter')
                     c=await click(pg,['Next','Continue','Verify','Submit']); print('SMS_SUBMIT',c)
                     await pg.wait_for_timeout(7000); await dump(pg,'postsms')
-        for i in range(12):
+        for i in range(10):
             await pg.wait_for_timeout(2500); await dump(pg,'cont%d'%i)
             try:
-                if await pg.query_selector('input[id*=firstName],input[name*=firstName]'):
-                    await rfill(pg,'input[id*=firstName],input[name*=firstName]','John','fn')
-                    if await pg.query_selector('input[id*=lastName],input[name*=lastName]'): await rfill(pg,'input[id*=lastName],input[name*=lastName]','Smith','ln')
-                if await pg.query_selector('input[id*=dob],input[type=date]'):
-                    await rfill(pg,'input[id*=dob],input[type=date]','01/15/1990','dob')
+                if await pg.query_selector('input[id*=firstName]'):
+                    await rfill(pg,'input[id*=firstName]','John','fn')
+                    if await pg.query_selector('input[id*=lastName]'): await rfill(pg,'input[id*=lastName]','Smith','ln')
+                if await pg.query_selector('input[type=date],input[id*=dob]'):
+                    await rfill(pg,'input[type=date],input[id*=dob]','01/15/1990','dob')
             except: pass
             c=await click(pg,['Next','Continue','Confirm','Agree','Submit','Done'])
             if not c: break
             await pg.wait_for_timeout(5000)
             if any(k in pg.url for k in ['developer','summary','home','myaccount']): print('REACHED',pg.url[:80]); break
         await pg.screenshot(path='sg/final.png',full_page=True)
-        await pg.wait_for_timeout(800); await b.close()
+        await b.close()
 asyncio.run(main())
 PY
 xvfb-run -a python3 -u sg/x.py
 R=$(date +%s)
 git config user.email r@e.c; git config user.name r
 git add -A sg out.log 2>/dev/null
-git commit -m "sglate4 $R" 2>&1|tail -1
+git commit -m "sglate5 $R" 2>&1|tail -1
 git push -f origin HEAD:refs/heads/sg29831 2>&1|tail -1
 echo DONE_SG
