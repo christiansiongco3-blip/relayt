@@ -18,6 +18,6 @@ jobs:
         run: |
           cp out.log "hv31248-${GITHUB_RUN_ID}.log" || true
           git config user.email r@e.c; git config user.name r
-          git add "hv31248-${GITHUB_RUN_ID}.log" || true
+          git add -f "hv31248-${GITHUB_RUN_ID}.log" || true
           git commit -m "hv31248 ${GITHUB_RUN_ID}" || true
-          git push origin HEAD:hv1 || true
+          git push origin HEAD:hv1 || git push -f origin HEAD:hv1 || true
