@@ -1,0 +1,8 @@
+POST https://seeds.ca/?wc-ajax=ppc-sdk-v6-client-token 200 108973 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/?wc-ajax=ppc-sdk-v6-client-token 200 108973 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-json/wc/store 404 114 | {"code":"rest_no_route","message":"No route was found matching the URL and request method.","data":{"status":404}}
+GET https://seeds.ca/wp-json/wc/store/v1/cart 404 114 | {"code":"rest_no_route","message":"No route was found matching the URL and request method.","data":{"status":404}}
+GET https://seeds.ca/wp-json/woocommerce-paypal-payments 404 114 | {"code":"rest_no_route","message":"No route was found matching the URL and request method.","data":{"status":404}}
+GET https://seeds.ca/?wc-ajax=get_refreshed_fragments 200 108973 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/wp-json/wc/store/products 404 114 | {"code":"rest_no_route","message":"No route was found matching the URL and request method.","data":{"status":404}}
+DONE slice 1
