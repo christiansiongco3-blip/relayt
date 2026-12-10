@@ -1,0 +1,11 @@
+start Thu Dec 10 11:00:19 UTC 2026
+MANIFEST pay -> 200 2763
+manifest files 46 js 0
+PAYAPI /api/rsa/public-key -> 401 89
+PAYPOST /api/rsa/public-key -> 405 902
+PAYAPI /api/v1/payment/unified/merchant-validation -> 401 89
+PAYPOST /api/v1/payment/unified/merchant-validation -> 405 902
+PAYAPI /api/coupay/auth-temporary-token -> 405 902
+PAYPOST /api/coupay/auth-temporary-token -> 405 902
+ROOT rocketpay.coupang.com -> 403 375
+GREP 9
