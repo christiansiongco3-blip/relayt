@@ -1,0 +1,24 @@
+SIGN 0 403 5003 False
+SIGNPOST 0 403 5045 False
+SIGN 1 403 5303 False
+SIGNPOST 1 403 5345 False
+SIGN 2 403 5303 False
+SIGNPOST 2 403 5345 False
+SIGN 3 403 5303 False
+SIGNPOST 3 403 5345 False
+SIGN 4 403 5303 False
+SIGNPOST 4 403 5345 False
+SIGN 5 403 5303 False
+SIGNPOST 5 403 5345 False
+SIGN 6 403 5303 False
+SIGNPOST 6 403 5345 False
+SIGN 7 403 5303 False
+SIGNPOST 7 403 5345 False
+SIGNFAIL
+REC 403 5580 https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US
+  BODYSTART <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+  INPUTS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+REC 403 5552 https://www.paypal.com/authflow/password-recovery/
+  BODYSTART <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eve
+  INPUTS ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+DONE
