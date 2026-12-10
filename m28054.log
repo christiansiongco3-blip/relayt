@@ -1,0 +1,21 @@
+known 77
+Q "payout_batch_id" "PAYPAL_CLIENT_SECRET" HTTP 429
+   b'{"message":"try again in 26.326427792s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "payout_batch_id" "client_secret" HTTP 429
+   b'{"message":"try again in 18.03214178s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "payout_batch_id" extension:log HTTP 429
+   b'{"message":"try again in 9.736999844s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "batch_status" "SUCCESS" paypal extension:log HTTP 429
+   b'{"message":"try again in 1.449046944s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "payout_batch_id" extension:md HTTP 200
+Q "payout_batch_id" extension:json HTTP 429
+   b'{"message":"try again in 607.792081287s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "sender_batch_header" "PAYPAL_CLIENT_SECRET" HTTP 429
+   b'{"message":"try again in 599.490216424s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live" HTTP 429
+   b'{"message":"try again in 591.182944228s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+Q "payout_batch_id" "PAYPAL_CLIENT_ID" HTTP 429
+   b'{"message":"try again in 582.877524307s","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"429"}'
+harvested_pairs 0
+DONE winpay= None
+RESULTFILE_READY
