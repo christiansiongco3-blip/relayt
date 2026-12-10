@@ -1,0 +1,333 @@
+start Thu Dec 10 11:59:24 UTC 2026
+tok1 -> 405 902
+tok2 -> 405 902
+tok3 -> 405 902
+tok4 -> 405 902
+tok5 -> 405 902
+tokf1 -> 405 902
+tokf2 -> 405 902
+mv1 -> 405 902
+mv2 -> 405 902
+mv3 -> 405 902
+mvf -> 405 902
+q_api_v1_payment_unified -> 401 89
+q_api_v1_payment_unified_config -> 401 89
+q_api_v1_payment_unified_methods -> 401 89
+q_api_v1_payment_unified_payment-methods -> 401 89
+q_api_v1_payment_unified_agreements -> 401 89
+== out6/mv1.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/mv2.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/mv3.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/mvf.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/q_api_v1_payment_unified.hdr
+HTTP/2 401 
+content-type: application/json
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/q_api_v1_payment_unified_agreements.hdr
+HTTP/2 401 
+content-type: application/json
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/q_api_v1_payment_unified_config.hdr
+HTTP/2 401 
+content-type: application/json
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/q_api_v1_payment_unified_methods.hdr
+HTTP/2 401 
+content-type: application/json
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/q_api_v1_payment_unified_payment-methods.hdr
+HTTP/2 401 
+content-type: application/json
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tok1.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tok2.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tok3.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tok4.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tok5.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tokf1.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+== out6/tokf2.hdr
+HTTP/2 405 
+content-type: text/html;charset=UTF-8
+allow: GET
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Domain=coupang.com; Path=/; HttpOnly
+--- bodies ---
+== out6/tok1.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/tok2.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/tok3.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/tok4.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/tok5.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/tokf1.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/tokf2.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/mv1.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/mv2.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/mv3.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/mvf.body
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+== out6/q_api_v1_payment_unified.body
+{"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","content":null}
+== out6/q_api_v1_payment_unified_agreements.body
+{"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","content":null}
+== out6/q_api_v1_payment_unified_config.body
+{"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","content":null}
+== out6/q_api_v1_payment_unified_methods.body
+{"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","content":null}
+== out6/q_api_v1_payment_unified_payment-methods.body
+{"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","content":null}
