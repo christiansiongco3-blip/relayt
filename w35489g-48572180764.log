@@ -1,0 +1,28 @@
+OA 200 None
+### AUTHDIRECT 200 9708 LOC None
+TITLE Flex Delivery
+FORMS ['<form id="kc-form-login" onsubmit="login.disabled = true; return true;" action="https://xauth.tw.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=q9BQ4QgCQ1--j0Gk85Mb74WMgsASEnSwydHIub4MVLY&amp;execution=98bfd7e4-e68d-4438-a8bc-799c8c893db6&amp;client_id=parcel_app&amp;tab_id=DVuSjvte_PY&amp;client_data=eyJydSI6Imh0dHBzOi8vdHJhbnMtYmZtLnR3LmNvdXBhbmcuY29tL2xvZ2luL29hdXRoMi9jb2RlL2tleWNsb2FrIiwicnQiOiJjb2RlIn0" method="post" autocomplete="on" autocapitalize="none">']
+HIDDEN ['<input tabindex="1" id="username" class="fda-form-control__input" name="username" type="text" autofocus\n                             aria-invalid=""\n                             placeholder="請輸入您的帳號。"\n                             required\n                      />', '<input tabindex="2" id="password" class="fda-form-control__input" name="password" type="password"\n                         aria-invalid=""\n                         placeholder="請輸入您的密碼。"\n                         required\n                  />', '<input type="hidden" id="id-hidden-input" name="credentialId"\n                         />', '<input tabindex="3" class="fda-cta-button" name="login" id="kc-login" type="submit" value="下一步"/>']
+REG []
+TXT  Flex Delivery bazadebezolkohpepadr="805176468" [KR] 歡迎來到 Coupang Flex。 安全配送 :) 帳號 密碼 #password-controls { position: absolute; right: calc(5 / 3.6 * 1vw); bottom: calc(5 / 3.6 * 1vw); display: none; } #password-controls button { border: 0; background: transparent; font-size: calc(12 / 3.6 * 1vw); line-height: calc(14 / 3.6 * 1vw); } 顯示 尋找帳號 尋找密碼 註冊 隱私政策 // TW const hostname = window.location.hostname; const isTWDomain = hostname.includes('tw'); if(isTWDomain){ const links = document.querySelecto
+### REG trans 400 3938 LOC None
+TITLE 登錄到 trans
+FORMS []
+HIDDEN []
+REG []
+TXT  登錄到 trans bazadebezolkohpepadr="805176468" trans 中文 (繁體) (中文 (繁體)) 中文 (繁體) (中文 (繁體)) 中文 (簡體) (中文 (简体)) 英文 (English) 韓文 (南韓) (한국어 (대한민국)) 很抱歉... 註冊不允許 
+### REG seller 400 3921 LOC None
+TITLE Sign in to seller
+FORMS []
+HIDDEN []
+REG []
+TXT  Sign in to seller bazadebezolkohpepadr="805176468" seller English English 中文简体 中文繁体 한국어 We are sorry... Registration not allowed 
+CC parcel_app 401 {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+PW parcel_app 401 {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+CC handyman 401 {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+PW handyman 401 {"error":"unauthorized_client","error_description":"Invalid client or Invalid client credentials"}
+ACTION https://xauth.tw.coupang.com/auth/realms/trans/login-actions/authenticate?session_code=AokjqBa-fOx3Y0H6mXBzxv67Aj9NRk2SASWfgV5FErE&execution=98bfd7e4-e68d-4438-a8bc-799c8c893db6&client_id=parcel_app&tab_id=cjHCK5Ysy08&client_data=eyJydSI6Imh0dHBzOi8vdHJhbnMtYmZtLnR3LmNvdXBhbmcuY29tL2xvZ2luL29hdXRoMi9jb2RlL2tleWNsb2FrIiwicnQiOiJjb2RlIn0
+LOGINPOST 200 10422
+ Flex Delivery if (typeof history.replaceState === 'function') { history.replaceState({}, "some title", "https://xauth.tw.coupang.com/auth/realms/trans/login-actions/authenticate?execution=98bfd7e4-e68d-4438-a8bc-799c8c893db6&client_id=parcel_app&tab_id=cjHCK5Ysy08&client_data=eyJydSI6Imh0dHBzOi8vdH
+DONE
+DONE2
