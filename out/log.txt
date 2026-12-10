@@ -1,0 +1,43 @@
+start Thu Dec 10 10:34:44 UTC 2026
+DIRECT checkout.tw.coupang.com / -> 403 379 23.212.250.209
+TRANSLATE checkout.tw.coupang.com / -> 000 0 FAIL
+JINA checkout.tw.coupang.com / -> 403 134 104.26.10.242
+DIRECT loyalty.tw.coupang.com / -> 403 380 23.212.249.91
+TRANSLATE loyalty.tw.coupang.com / -> 000 0 FAIL
+JINA loyalty.tw.coupang.com / -> 403 134 104.26.11.242
+DIRECT myself.tw.coupang.com / -> 403 377 23.212.250.209
+TRANSLATE myself.tw.coupang.com / -> 000 0 FAIL
+JINA myself.tw.coupang.com / -> 403 134 104.26.11.242
+ART checkout.tw.coupang.com /config.js -> 403 392 text/html
+ART checkout.tw.coupang.com /.env -> 403 387 text/html
+ART checkout.tw.coupang.com /.git/config -> 403 398 text/html
+ART checkout.tw.coupang.com /manifest.json -> 403 396 text/html
+ART checkout.tw.coupang.com /robots.txt -> 403 395 text/html
+ART checkout.tw.coupang.com /api/rsa/public-key -> 403 409 text/html
+ART checkout.tw.coupang.com /api/v1/payment/unified/merchant-validation -> 403 441 text/html
+ART checkout.tw.coupang.com /api/coupay/auth-temporary-token -> 403 428 text/html
+ART checkout.tw.coupang.com /sitemap.xml -> 403 394 text/html
+POSTMV checkout.tw.coupang.com -> 403 441
+ART loyalty.tw.coupang.com /config.js -> 403 393 text/html
+ART loyalty.tw.coupang.com /.env -> 403 388 text/html
+ART loyalty.tw.coupang.com /.git/config -> 403 399 text/html
+ART loyalty.tw.coupang.com /manifest.json -> 403 397 text/html
+ART loyalty.tw.coupang.com /robots.txt -> 403 394 text/html
+ART loyalty.tw.coupang.com /api/rsa/public-key -> 403 410 text/html
+ART loyalty.tw.coupang.com /api/v1/payment/unified/merchant-validation -> 403 442 text/html
+ART loyalty.tw.coupang.com /api/coupay/auth-temporary-token -> 403 427 text/html
+ART loyalty.tw.coupang.com /sitemap.xml -> 403 395 text/html
+POSTMV loyalty.tw.coupang.com -> 403 442
+ART myself.tw.coupang.com /config.js -> 403 390 text/html
+ART myself.tw.coupang.com /.env -> 403 385 text/html
+ART myself.tw.coupang.com /.git/config -> 403 396 text/html
+ART myself.tw.coupang.com /manifest.json -> 403 394 text/html
+ART myself.tw.coupang.com /robots.txt -> 403 391 text/html
+ART myself.tw.coupang.com /api/rsa/public-key -> 403 409 text/html
+ART myself.tw.coupang.com /api/v1/payment/unified/merchant-validation -> 403 439 text/html
+ART myself.tw.coupang.com /api/coupay/auth-temporary-token -> 403 426 text/html
+ART myself.tw.coupang.com /sitemap.xml -> 403 392 text/html
+POSTMV myself.tw.coupang.com -> 403 441
+--- js urls ---
+0 out/jsurls.txt
+0 out/grep.txt
