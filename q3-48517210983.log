@@ -1,0 +1,40 @@
+Q "api-3t.paypal.com" "APP-" len 496403
+  + 100 total 1198
+Q "svcs.paypal.com" "APP-" len 492303
+  + 86 total 254
+Q "X-PAYPAL-APPLICATION-ID" "api-3t.paypal.com" len 190386
+  + 38 total 39
+Q APP-3E522411WF908144L len 5010
+  + 0 total 1
+Q "api-3t.paypal.com" "X-PAYPAL-SECURITY-SIGNATURE" len 204866
+  + 3 total 42
+FILES 227
+FILE tinypay/adaptive_paypal_api config/paypal.php A ['APP-3E522411WF908144L'] U ['xxx_biz_api1.example.com'] P [] S 1
+FILE GageBachik/soldfy app/routes/pay.js A ['APP-21S092056P239643G'] U ['gbachik_api1.gmail.com'] P [] S 1
+FILE zoopcommerce/commerce-payment-module config/module.config.php A ['APP-28903957F1859293N'] U ['paypal_api1.completepurchase.com'] P ['YKXU2YBEZLZ29QS5'] S 1
+FILE JosephCarrington/vinsource mu-plugins/pm-paypal.php A ['APP-8HM47177SA392642D'] U ['andrew_api1.vinsourceonline.com', 'joe_api1.vinsourceonline.com'] P ['1386196412', '36AHC63HZHQM7CGH'] S 2
+FILE bluesman/wembli-website lib/wembli/paypal.js A ['APP-19R67754B03489355'] U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P ['1335745175', 'AFZA4EWYCF53P7W8'] S 2
+FILE bluesman/secondstil lib/paypal.js A ['APP-19R67754B03489355'] U ['tom_1335745142_biz_api1.wembli.com', 'tom_api1.wembli.com'] P ['1335745175', 'AFZA4EWYCF53P7W8'] S 2
+FILE seeds-of-diversity/seedsx obsolete/seedliving_sod/lib/paypalplatform.php A ['APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P ['1368634570', 'SUABBYQHDK62TD6M'] S 2
+FILE seeds-of-diversity/seedsx obsolete/seeds.ca/seedliving/lib/paypalplatform.php A ['APP-0DG25441D42344257'] U ['mail_api1.seeds.ca', 'sandbox_app_api1.seeds.ca'] P ['1368634570', 'SUABBYQHDK62TD6M'] S 2
+FILE andrewmyhre/ticketmuffin TicketMuffin.Core/Services/SiteConfigurationService.cs A ['APP-8YG236387E473230W'] U ['Muffin_1321277131_biz_api1.gmail.com'] P ['1321277160'] S 1
+FILE seeds-of-diversity/seedsx obsolete/seedliving_orig/lib/paypalplatform.php A ['APP-0DG25441D42344257', 'APP-4UM40760X5116022W'] U ['mail_api1.seeds.ca', 'mieka_api1.jumpci.com'] P ['KLE23JWS47UW8B5W', 'SUABBYQHDK62TD6M'] S 2
+LIVE mieka_api1.jumpci.com KLE2 seeds-of-diversity/seedsx APP-0DG25441D42344257 TIMESTAMP=2026%2d12%2d10T09%3a43%3a31Z&CORRELATIONID=728c0a5e35e4f&ACK=Success&VERSION=93&BUILD=0000
+PAY APP-0DG25441D42344257 {"responseEnvelope":{"timestamp":"2026-12-10T01:43:31.611-08:00","ack":"Failure","correlationId":"ab61a89b197d6","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":[
+LIVE mieka_api1.jumpci.com KLE2 seeds-of-diversity/seedsx APP-4UM40760X5116022W TIMESTAMP=2026%2d12%2d10T09%3a43%3a32Z&CORRELATIONID=71b83b77db100&ACK=Success&VERSION=93&BUILD=0000
+PAY APP-4UM40760X5116022W {"responseEnvelope":{"timestamp":"2026-12-10T01:43:33.250-08:00","ack":"Success","correlationId":"818e818528e15","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-8Y968249H81128835","paymentExecStatus":"CREATED"}
+***PAYKEY AP-8Y968249H81128835 mieka_api1.jumpci.com APP-4UM40760X5116022W
+DETAIL {"responseEnvelope":{"timestamp":"2026-12-10T01:43:39.750-08:00","ack":"Success","correlationId":"7f5bed5a49bf9","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary
+DETAIL {"responseEnvelope":{"timestamp":"2026-12-10T01:43:46.332-08:00","ack":"Success","correlationId":"1c0df744f8bc8","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary
+DETAIL {"responseEnvelope":{"timestamp":"2026-12-10T01:43:52.962-08:00","ack":"Success","correlationId":"00fd644768d38","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary
+DETAIL {"responseEnvelope":{"timestamp":"2026-12-10T01:43:59.430-08:00","ack":"Success","correlationId":"14489a6ba99c4","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary
+DETAIL {"responseEnvelope":{"timestamp":"2026-12-10T01:44:06.045-08:00","ack":"Success","correlationId":"00cc68bc81aa3","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary
+FILE Lornestar/Eventomatic Addons/PaypalMethods.cs A ['APP-3NS87937TF907760F'] U ['info_api1.jewelenvy.ca', 'karen.grant_api1.angelonenetwork.ca', 'lorne_1261162854_biz_api1.lornestar.com'] P ['1261162857', 'A22THS64KHCU4VQF', 'APIPassword'] S 8
+FILE rahul765/tensorflow-language-classification FileTypeData/Prog_Data_train/php/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 3
+FILE robmcvey/cakephp-paypal Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 3
+FILE erlandmuchasaj/emcmsrental app/Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 3
+FILE 3dlink/3dlinkweb Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 3
+FILE kishoreGehlot/newexamdemo app/Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 3
+FILE butasi/Bungoma-Homes app/Plugin/Paypal/Test/Case/Lib/PaypalTest.php A ['APP-7KR335967N254033H'] U ['jb-us-seller_api1.paypal.com'] P ['WX4WTU3S8MY44S7F'] S 3
+END tested 33
+DONE
