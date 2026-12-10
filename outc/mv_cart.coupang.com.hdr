@@ -7,19 +7,19 @@ x-amz-id-2: 2SPe1hnWg+9/kj+Nf8DbF66czSEOLFG9Uoan4D6VBZkBD4RLtwwkA8HgsptjmTklO2gN
 x-amz-request-id: H3T2VWF2SRRQTEXT
 last-modified: Thu, 10 Mar 2022 03:22:13 GMT
 x-amz-version-id: nOaea5H0agh_C7PT2fkbH6bQAPgQThA2
-x-envoy-upstream-service-time: 30
+x-envoy-upstream-service-time: 41
 access-control-allow-origin: https://cart.coupang.com
 access-control-allow-methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
 access-control-allow-headers: content-type,coupang-app,x-requested-with,x-coupang-app-name,x-web-parity,cache-control,pragma,access-control-allow-origin,x-coupang-accept-language,x-myself-xsrf-token,csrf-token
 access-control-expose-headers: X-WebLogTraceId,X-WebLogServerTime
 access-control-allow-credentials: true
-date: Thu, 10 Dec 2026 12:24:12 GMT
+date: Thu, 10 Dec 2026 12:26:44 GMT
 content-length: 3328
-set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:24:12 GMT; Path=/; Domain=coupang.com
-set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:24:12 GMT; Path=/; Domain=coupang.com
-set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:24:12 GMT; Path=/; Domain=coupang.com; HTTPOnly
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:26:44 GMT; Path=/; Domain=coupang.com
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:26:44 GMT; Path=/; Domain=coupang.com
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:26:44 GMT; Path=/; Domain=coupang.com; HTTPOnly
 content-security-policy: upgrade-insecure-requests;
 strict-transport-security: max-age=31536000
-set-cookie: _abck=2F2534F0B4DB7441598FAF20F3163C5F~-1~YAAQhsgwF2jsxliiAQAAB0XpXxH2ZHq8+rDE+JYTW+F9r2ttWfCjwVPZMc6jyTflbn94pJP/nhCg6URIxpKijNXjOSY+NjfbHVG3tN5Z4HfibN1j5cSsLJY6/CSinB/jSMtLpm2rOnLgK91EQFQq6YmGuWW/xsNQtpDvkqiN0R8D6kN5mTdc1Q8Uzq2EsgPPy/Ztcw0CMhFlM95GKmoMnWSUmM/2uAky0CLIUuxKG/A0044d4bvOuI51MrA3RFoAYxHOpFLRJ1hrwo/Nh7S/YSqXA0KREHHHQd2p0LlHfFcQSX4dqibi3m5Cfk6K8z5n+uIDQu9lIChzSvyWgBCjG0Tk+ekBY+2LoFMuY/KjiBd7iwWyPjAkD3ijUBwrEL4n5M9+EE/jkpTicxuZeyNJztVsR0/78UleTlri4fw+KCYvSAqUKKPtiZgdDDDns2NtU2KWntEJJCuD~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:24:12 GMT; Max-Age=31536000; Secure
-set-cookie: bm_sz=516076A4EB26A4AA8D2D4A80125E3B07~YAAQhsgwF2nsxliiAQAAB0XpXwLyBhl2J7B6vkeRw8zvhPmt1VSwp0EBsf7zIq/et7MhTRQ4rKEeNpLxgDE9ayanS4IJzwZrbu0siGxauKDdPBf/S3SPBk+vbYKpSzvJzWmdbsSzgDwunECwOwlTlz+IuzjF4nk4UZBwTcncvSCg7hchyTtmqikIvxtW9nIwOBfAk7OTnhvvhPThpsLcbIN2VLx7pioJ4MaeCKgivuSpRgHRmZms/C8F8zUmK67xCM2SnL7i2LpzbZkkG0f94C1WUJQUhBr1LJMnoF2U2bRHW8EFbqYKI9FzWE1tRp8SjEjxGXB6LPNKPRzrhV1mr/2lK20c2TqjO6nz3gQAuC9P37fJIP7Gd0rhDA==~4403778~3289409; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:24:12 GMT; Max-Age=14400
+set-cookie: _abck=676FF76BE080EDD31FA8A895C84CD8BE~-1~YAAQpi0+F6Jiy+OhAQAA25TrXxHwML8iImuB6qywv326F4elV1/PGT6YDRT8xaxebLILwkZYa1iZd9dOBm78rBFaJMqdFQ2jYZv3GnJizch5pI+TrC0p6EXJ4xbtZYV8qEMNdjdgq5Tmu7zEaVJcMuAxNiaS4MokZgEW32rsDWc01IMNOF5je5fD9/iIA42AHRLih3UPcFh1Yk2jMnUx3FJPFp0KxhYIzGqgeMC494hfZ1AAvAfWTynw4aPw0abvfu6EIQ9V/CNzF5sm8eoVx/WBngD6Aqir6jo4wqOX6wXyPDoBdBMHl7Oq0m1TGGNhXV0uJWDSoQPoUh251JXa61pad4YJ63j9azTgogItDSigDN3bfTEWKE54lcETl+d+O0EIsG0vd+rwzC67M0zNuRaZOsaTqXj8mXnGlALgdKlPR4kg4+mO8GTPcseb8+MUmDgv0XuB9OGa~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:26:44 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=020A4D03143C069F1C969C23A402998D~YAAQpi0+F6Niy+OhAQAA25TrXwLxcaajdKMC4vRbSTd/6ih2oKM3LkqmzhDvvD5G3U5qMSimbsNbVO84rzRRLJbUa/ajdP9/9sL04QrIwpAJkLOoG5phXIwQs7APAyeN33LMq4ed7k3XgGkbD6SdMoEW9zhBu2wVg5tmRPdowsDQBc0i96J9/fNt5pK8lPWVMGM07kYNLI21DfE43LbF3COrcrLtHIqis+WiVGs5Sw2BKX2qMPhy9RCioKCCVO0p0sbi29PVngd5QFA+kH2P8nKlEn32LVXyh8gIiVbzziqYnTv8zyoiPyJvAyomIn4d3NgOhjkOxazqJ9sGjLWK/Vl/Udpl2oeNBe6sKHW+hD9mAbT5ztVUqbI=~3621937~4338742; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:26:43 GMT; Max-Age=14399
 

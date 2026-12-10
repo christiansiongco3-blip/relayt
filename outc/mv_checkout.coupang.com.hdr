@@ -3,25 +3,25 @@ content-type: text/html; charset=utf-8
 x-accel-expires: 0
 cache-control: no-store, no-cache, must-revalidate,max-age=86400
 server: envoy
-x-amz-cf-pop: ICN80-P2
-x-amz-cf-id: sUn-zLo0yynYOH4Ld2p5FoMH3mi6fG1bvS7BFMiHe5cu-pQ7gPktDw==
+x-amz-cf-pop: ICN57-P1
+x-amz-cf-id: i1s6eHHE7vI5koI4cm_8nmirvkO7mYoAnHm14Y8nmCNBGc6ToXSTKg==
 x-xss-protection: 1; mode=block
 x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 x-content-type-options: nosniff
-x-envoy-upstream-service-time: 51
+x-envoy-upstream-service-time: 30
 access-control-allow-origin: https://checkout.coupang.com
 access-control-allow-methods: GET, POST, PUT, DELETE, PATCH, OPTIONS
 access-control-allow-headers: content-type,coupang-app,x-requested-with,x-coupang-app-name,x-web-parity,cache-control,pragma,access-control-allow-origin,x-coupang-accept-language,x-myself-xsrf-token,csrf-token
 access-control-expose-headers: X-WebLogTraceId,X-WebLogServerTime
 access-control-allow-credentials: true
-date: Thu, 10 Dec 2026 12:24:09 GMT
+date: Thu, 10 Dec 2026 12:26:41 GMT
 content-length: 915
-set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:24:09 GMT; Path=/; Domain=coupang.com
-set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:24:09 GMT; Path=/; Domain=coupang.com
-set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:24:09 GMT; Path=/; Domain=coupang.com; HTTPOnly
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:26:40 GMT; Path=/; Domain=coupang.com
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:26:40 GMT; Path=/; Domain=coupang.com
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:26:40 GMT; Path=/; Domain=coupang.com; HTTPOnly
 content-security-policy: upgrade-insecure-requests;
 strict-transport-security: max-age=31536000
-set-cookie: _abck=45FE4753899D1E6F84E50B92739DD59B~-1~YAAQiMgwFyU01xuiAQAAXTnpXxHGXYBTV9wdEfl+Fq4fx5r2U+rD5PpQzuceAoJh+Ma+QCKQLigLRUA6T5tbALTzqiLKFETDM0o41VlsX09mQ9JZO57Xarj2rXeAtRBsiuFYXzL3cG6RG01Bu5TsS0w+0jXxqeZXPYQ0uyW0kpLLR6cRy6mKgZYJRfj55tq5hVHSVFWICkTz0hCsdFPYqb+yfBsbHRvzXsKx0/65BzUQxnmlkJWMc8FfUqNtDxHWZBJ9my4Cx0LSqDMpZwywcmzBoxAh2pZdlchpib0nX4AjoleaNk1v6vdH1f/m7kVtmyll1DcyaZFZbz5Dumt92pnIu0qsygtZBCOizDF1ImU0qjDIAKUISyyytKwkr77QQ8dueGZY6TKnD4FO1x7k31igZyhjf60h492BApZ7a1hpeEuCJ0TKipJm+U54YDBwdNyPWCFqF9fy~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:24:09 GMT; Max-Age=31536000; Secure
-set-cookie: bm_sz=73BED4CEFF8E9D0600FC42E31D74AE39~YAAQiMgwFyY01xuiAQAAXTnpXwJ1XT3H1wrv2+HjE7J7vfIV1dYnCsHLLHhCrwhVFboOZHaOMWinLqF/zmQ3msTo2N5A3V5YiNJ3j5/aPxyi0NXTWQchBxt6ZiNcMFwR2s4JXjISk7V4/1LH1N7fBn48xb7gzzjRzqq85oH8/zLSsmS3yzTBLmnzVlBrtVER7c9450MqvXPyNLcGmJahJ2QST3lIShf4SqOXGvlKv1h2H0qPV/m7jsmqILse7vB2drOha6EiwqaLurhk1zz8X6s9bWdtlZtRMkXm13/XRdVFM0vsaurMsRUZJrsMelxWzpTKKswZvdpkn3QIVQq5S7+ffbwQHivbo6M/I7SZswQh7N9R/TklZUHZhA==~4538674~3487285; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:24:09 GMT; Max-Age=14400
+set-cookie: _abck=D84AF7ABA468C3399DEA413E92CC8FC1~-1~YAAQUGDQF7DLWRmiAQAAQojrXxEFK5W6OuKcIW308UhAgp8q/j2xGPHCjvkHmwk/EkIZJcnLQMh8l9oGMmaOuoPhIQthAEVT8DHl6wRhPMO6ep5tG2O9+2qrnxcG6FUblkyLoThPMWPsH5GALis7Wnkb3ot6d0H2dwhmQSmTZRrUsVQRml8lftwVBO6Z1a98X1uYBPsqFWYMJMXWMgA+jFiz+8cRyA9kLEyFklnwWvUvQiBwsHTJIddqYSbFiw4AEp8uZx7PEyO3Q/f+fspaidF+Q0HHGfi6FdykgIY9LTqDU+0UPYlchXKJRstH8YIQMOkXJoHLazD28Gjt/tkukOeMukSTIBKVMgcy2wRohd92J+Ija2Z6SCuUTqhIScBz95wbw77dPWhOpi0X/EHhURFVCsUvckkTsN7pLAVs2/k8haXiwe4DeCFKmOoTxZ6To4qDmdmkIR2N~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:26:41 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=0870B03D6255B58A6B17BD533D9A8F19~YAAQUGDQF7HLWRmiAQAAQojrXwIT84UNpxLHlGfL0eRs/ybRRXI0o5ygQGFBZB6kNNZbHaqgmZDZd9ytxvALx6bjx1WbcUuROSAoNrPGo5SNXlA0zq+fSViZKROhm7qibq12Sn7EUV+tKun3BHrG2KEZnrT0gA8Pn3YSntj12FIa327jIU+D86NTnHA3mBYv6zkag4u0vUKZ3Q6Xc3Ez9pvy+Aevi5DbhXdpmLCF9YZLMLHiArYpAu9Mg7xB90GAJsDE2REB9oOtHpmvIaf6qY4vljmQHOZZWtPK8mOmrZ/nM/qzJewBpzzp725KMuFvz7vLyJ36a1JgDZIIcqbsVX3/g3cb6D/Z0IoH6cMTnmelD6mxr35Ou+I=~3421254~3425862; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:26:40 GMT; Max-Age=14399
 
