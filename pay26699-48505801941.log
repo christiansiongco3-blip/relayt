@@ -1,0 +1,7 @@
+FULL userinfo:
+{"user_id":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc","sub":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc"}
+=== token response ===
+{"scope":"https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/vault/payment-tokens/read https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment https://uri.paypal.com/services/subscriptions/confirm-payment https://uri.paypal.com/services/payments/client-payments-eligibility https://api.payp
+=== create with payer_info email ===
+EM=
+{"id":"PAYID-NMNGH6Y86T80224WU894752S","intent":"sale","state":"created","payer":{"payment_method":"paypal","payer_info":{"email":"","payer_id":"QYRZ8Z7N9AAAA"}},"transactions":[{"amount":{"total":"9.00","currency":"USD"},"payee":{"email":"support@yanobeauty.com"},"related_resources":[]}],"create_time":"2026-12-10T08:34:03Z","links":[{"href":"https://api.paypal.com/v1/payments/payment/PAYID-NMNGH6DONE
