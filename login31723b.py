@@ -56,24 +56,28 @@ async def mint(html):
         await b.close()
     return tok
 
-def get_signin(op):
+def get_signin():
     st,t='',''
-    for att in range(6):
-        st,t=go(op,U)
-        if 'login_email' in t: return st,t
-        if 'adsddtoken' in t:
-            f=fields(t); st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f,{'Referer':U})
-            if 'login_email' in t: return st,t
+    for att in range(14):
+        cj,op=mk()
+        st,t=go(op,U,None,{'Accept':'text/html,application/xhtml+xml'})
+        if 'login_email' in t: return op,st,t
+        f=fields(t)
+        if f and ('adsddtoken' in f or 'adsddcaptcha' in f or 'adsddsign' in f):
+            st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f,{'Referer':U,'Accept':'text/html,application/xhtml+xml'})
+            if 'login_email' in t: return op,st,t
         try:
             j=json.loads(t)
-            if isinstance(j,dict) and j.get('url'): go(op,j['url']); continue
+            if isinstance(j,dict) and j.get('url'):
+                go(op,j['url']); st,t=go(op,U)
+                if 'login_email' in t: return op,st,t
         except Exception: pass
-        time.sleep(1)
-    return st,t
+        print('SIGNIN_RETRY',att,st,len(t),flush=True)
+        time.sleep(3)
+    return op,st,t
 
 def main(email,pw):
-    cj,op=mk()
-    st,t=get_signin(op)
+    op,st,t=get_signin()
     print('SIGNIN',st,'login_email' in t,flush=True)
     if 'login_email' not in t: return False
     base=fields(t); base['login_email']=email
