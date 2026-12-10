@@ -1,0 +1,72 @@
+SEARCH "payout_batch_id" "batch_status":"COMPLETED" page 1 8 8
+STAGE EVID_COMPLETED repos 4
+STAGE EVID_COMPLETED done pairs 0 validated 0
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 1 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" page 2 914 100
+STAGE EVID_PAIRSECRET repos 175
+REPO Veeresh-Math/chama-ai found 1 new 1
+  TOK Axxxxxxxxxxxxxxx FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+STAGE EVID_PAIRSECRET done pairs 1 validated 0
+SEARCH "payout_batch_id" "batch_status":"SUCCESS" page 1 120 100
+SEARCH "payout_batch_id" "batch_status":"SUCCESS" page 2 120 20
+STAGE EVID_SUCCESS repos 107
+STAGE EVID_SUCCESS done pairs 0 validated 0
+SEARCH "PAYPAL_CLIENT_SECRET" filename:.env page 1 7760 100
+SEARCH "PAYPAL_CLIENT_SECRET" filename:.env page 2 7760 100
+STAGE ENV_SECRET repos 197
+REPO CodeCrow/talesofvalor_python found 1 new 1
+  TOK AW3-LJicgmGWy41r FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO yaakua/ai-outpainting-com found 1 new 1
+  TOK AZntn8ZRYBvr2IDM FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO AhmedYahyaE/laravel-multi-vendor-e-commerce-application found 1 new 1
+  TOK AeSkyqjm-ougOcCu FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO mehedi-iitdu/graduate-verification found 1 new 1
+  TOK Af5Ned1IJsEFE4gl FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO pablocybernetic/married2wine found 1 new 1
+  TOK AdiB6oyH7bZehRaZ FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO hamizanzafri/boiss found 1 new 1
+  TOK AZ0R98CGD1CsFH13 FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO tony-ojeda/global-professional-business found 1 new 1
+  TOK AczP22Ffp_fn0_rT FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO Appigle/INFO8589-S25-G3-INCLASS-TASK5 found 1 new 1
+  TOK AZkb46ztiMqzmUEm FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO miznaansari/marketa2d found 1 new 1
+  TOK AYubszVI9cX5SQdc FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO Yomal2003/garagema found 1 new 1
+  TOK AQh3UDE9GlAEnFYB FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO locktum1/AML-Concept found 1 new 1
+  TOK AajOlMUZ8BXPp2R_ FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO Anvi-g/restock.ai found 1 new 1
+  TOK AXXXXXX_SandboxC FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO vietnguyen51/MERN-Project found 1 new 1
+  TOK AWguSFZn8g6wflhm FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO A-Dao2005/DuAnTotNgiep found 1 new 1
+  TOK AUt2ZDelKY-4jTxU FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+STAGE ENV_SECRET done pairs 14 validated 0
+SEARCH PAYPAL_CLIENT_SECRET filename:.env "PAYPAL_CLIENT_ID" page 1 7728 100
+SEARCH PAYPAL_CLIENT_SECRET filename:.env "PAYPAL_CLIENT_ID" page 2 7728 100
+STAGE ENV_SECRET2 repos 190
+REPO hskix/Supermarket found 1 new 1
+  TOK AQnjOrPJs9pQheHt FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO Dimuthu-2004/clinic-appointment-system found 1 new 1
+  TOK ATHlUOYILSI-e2RT FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+STAGE ENV_SECRET2 done pairs 2 validated 0
+SEARCH "PAYPAL_CLIENT_ID" "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live" page 1 1080 100
+STAGE MODE_LIVE repos 82
+REPO removisionscodefindersplatform-art/RemoVisions-Code-Finders-Platform found 1 new 1
+  TOK AQx1234567890abc FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO ujwalsai3337/full_stack_e_commerce found 1 new 1
+  TOK AeA1QIZXiflr8_4w FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO julianrdzf/santolina found 1 new 1
+  TOK AeHGxxxxxxxxxxxx FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO misealv/pianolink found 1 new 1
+  TOK AXabcdef12345678 FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO MAICORP2025/TrollCity found 1 new 1
+  TOK AVfWkihJviS8yW8M FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO sieke13/HRStore1 found 1 new 1
+  TOK AeA1QIZXhgJqg8VV FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO Jas185/GJ-Camp-Website found 1 new 1
+  TOK AdT-LwZtwJCWWY-m FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+STAGE MODE_LIVE done pairs 7 validated 0
+VALIDATED 0 []
+DONE
