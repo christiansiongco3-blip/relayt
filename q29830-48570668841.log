@@ -1,0 +1,55 @@
++ sudo apt-get update -q
++ curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg
++ sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
++ sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+++ . /etc/os-release
++++ PRETTY_NAME='Ubuntu 26.04.1 LTS'
++++ NAME=Ubuntu
++++ VERSION_ID=26.04
++++ VERSION='26.04.1 LTS (Resolute Raccoon)'
++++ VERSION_CODENAME=resolute
++++ ID=ubuntu
++++ ID_LIKE=debian
++++ HOME_URL=https://www.ubuntu.com/
++++ SUPPORT_URL=https://help.ubuntu.com/
++++ BUG_REPORT_URL=https://bugs.launchpad.net/ubuntu/
++++ PRIVACY_POLICY_URL=https://www.ubuntu.com/legal/terms-and-policies/privacy-policy
++++ UBUNTU_CODENAME=resolute
++++ LOGO=ubuntu-logo
+++ echo resolute
++ echo 'deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ resolute main'
++ sudo apt-get update -q
++ sudo apt-get install -y cloudflare-warp
++ warp-cli --accept-tos registration new
++ warp-cli --accept-tos connect
++ sleep 8
++ echo TRACE:
+TRACE:
++ tr '\n' ' '
++ curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace
+fl=1293f142 h=www.cloudflare.com ip=2a09:bac1:76a1:62b0::50d:73 ts=1796913689.000 visit_scheme=https uag=curl/8.18.0 colo=IAD sliver=050-tier1 http=http/2 loc=US tls=TLSv1.3 sni=plaintext warp=on gateway=off rbi=off kex=X25519MLKEM768 + echo
+
++ python3 -u i34704/w12.py
+########## https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US
+A IT 0 200 4878
+A IT 1 200 4826
+A IT 2 200 4813
+A IT 3 200 4824
+A IT 4 200 4813
+A IT 5 200 4813
+A IT 6 200 4824
+A IT 7 200 4824
+A IT 8 200 4813
+A IT 9 200 4824
+########## https://www.paypal.com/signin?country.x=US&locale.x=en_US
+A GOTREAL 0 200 42245
+FINAL len 42245 hcap False
+FIELDS ['_csrf', 'locale.x', 'processSignin', 'fn_sync_data', 'intent', 'ads-client-context', 'isValidCtxId', 'coBrand', 'signUpEndPoint', 'showCountryDropDown', 'usePassKey', 'requestUrl', 'forcePhonePasswordOptIn', 'login_email', 'captchaCode']
+LINK /authflow/email-recovery/?contextId=&amp;redirectUri=%252Fsignin%253Fcountry.x%253DUS%2526locale.x%253Den_US
+LINK /authflow/password-recovery/?country.x=US&amp;locale.x=en_US&amp;pwrMayflyId=pwr%3A568a34401b9f4d79b1bb3ceac2d33f5f&amp;redirectUri=%252Fsignin%253Fcountry.x%25
+LINK /authflow/password-recovery/?country.x=US&amp;locale.x=en_US&amp;pwrMayflyId=pwr%3A568a34401b9f4d79b1bb3ceac2d33f5f&amp;redirectUri=%252Fsignin%253Fcountry.x%25
+LINK /authflow/password-recovery/?country.x=US&amp;locale.x=en_US&amp;pwrMayflyId=pwr%3A568a34401b9f4d79b1bb3ceac2d33f5f&amp;redirectUri=%252Fsignin%253Fcountry.x%25
+SUBMITEMAIL 200 4778 hcap True
+RESPFIELDS []
+RESPTXT {"htmlResponse":" Security Challenge Continue ","sys":{"locality":{"timezone":{"determiner":"viaCowPrimary","value":"America/New_York"},"country":"US","locale":"en_US","language":"en","directionality":"ltr"},"links":{"jsBaseUrl":"https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88
+DONE
