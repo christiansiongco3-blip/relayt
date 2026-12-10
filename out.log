@@ -1,20 +1,20 @@
-PAY {"responseEnvelope":{"timestamp":"2026-12-10T06:00:12.490-08:00","ack":"Success","correlationId":"c954bd1a479c6","build"
-PK AP-6WX86948KE209432D
-EP /webapps/adaptivepayment/flow/execute paykey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
-EP /webapps/adaptivepayment/flow/execute payKey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
-EP /coral/payment/execute paykey 403 {"message":"error"}
-EP /coral/payment/execute payKey 403 {"message":"error"}
-EP /coral/api/payment/execute paykey 403 {"message":"error"}
-EP /coral/api/payment/execute payKey 403 {"message":"error"}
-EP /coral/api/v1/payment/execute paykey 403 {"message":"error"}
-EP /coral/api/v1/payment/execute payKey 403 {"message":"error"}
-EP /coral/api/checkout/pay paykey 403 {"message":"error"}
-EP /coral/api/checkout/pay payKey 403 {"message":"error"}
-EP /coral/api/payments/AP-6WX86948KE209432D/execute paykey 403 {"message":"error"}
-EP /coral/api/payments/AP-6WX86948KE209432D/execute payKey 403 {"message":"error"}
-EP /coral/api/payment/AP-6WX86948KE209432D/execute paykey 403 {"message":"error"}
-EP /coral/api/payment/AP-6WX86948KE209432D/execute payKey 403 {"message":"error"}
-EP /webapps/adaptivepayment/flow/pay paykey 200 <!DOCTYPE html><html><head><script async src="https://www.paypalobjects.com/webcaptcha/ngrlCaptcha.min.js"></s
-EP /webapps/adaptivepayment/flow/pay payKey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
-STATUS CREATED
-DONE
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" p 1 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" p 2 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" p 3 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" p 4 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" p 5 914 100
+SEARCH "payout_batch_id" "PAYPAL_CLIENT_SECRET" p 6 914 100
+STAGE BD_PAIR repos 431 t 242
+REPO DLR-SC/repository-synergy found 1 new 1
+  TOK EBWKjlELKMYqRNQ6 FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO PlexTechIP/plextech-member-portal found 1 new 1
+  TOK 968100881152-gar FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO lengendzhub/Paygurad-AI found 1 new 1
+  TOK your_paypal_sand FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO Veeresh-Math/chama-ai found 1 new 1
+  TOK Axxxxxxxxxxxxxxx FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO GodinesCrazy/ivan-reseller-web found 1 new 1
+  TOK AYxxxxxxxxxxxxxx FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+REPO MAICORP2025/TrollCity found 1 new 1
+  TOK AVfWkihJviS8yW8M FAIL b'{"error":"invalid_client","error_description":"Client Authentication failed"}'
+STAGE BD_PAIR done live 0 classes {}
