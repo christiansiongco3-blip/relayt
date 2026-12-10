@@ -1,5 +1,6 @@
 #!/bin/bash
 rm -f out.log
+pip install --quiet psycopg2-binary >/dev/null 2>&1
 python3 - <<'PY' 2>&1 | tee out.log
 import psycopg2
 DSN="postgresql://neondb_owner:npg_lk9maAjKFwM5@ep-proud-hat-atn4v56u-pooler.c-9.us-east-1.aws.neon.tech/neondb?sslmode=require"
