@@ -38,24 +38,64 @@ def capsolver_balance():
     lg('BAL',s,b[:200]); return s,b
 
 def solve():
-    task={'clientKey':CAPKEY,'task':{'type':'HCaptchaEnterpriseTaskProxyLess','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
-    s,b=req('https://api.capsolver.com/createTask',json.dumps(task),{'Content-Type':'application/json'})
-    lg('CREATE',s,b[:300]); wr('create.txt',b)
-    try: tid=json.loads(b).get('taskId')
+    try: good=json.load(open('i32730/good.json'))
+    except Exception: good=[]
+    for ent in good:
+        srv,key=ent[0],ent[1]
+        tok=_solve_one(srv,key)
+        if tok: return tok
+    return ''
+
+def _solve_one(srv,key):
+    if srv=='2captcha':
+        import urllib.parse as up
+        d=req('https://2captcha.com/in.php',up.urlencode({'key':key,'method':'hcaptcha','sitekey':SITE,'pageurl':U,'enterprise':'1','json':'1'}),{'Content-Type':'application/x-www-form-urlencoded'})
+        try: tid=json.loads(d[1]).get('request')
+        except Exception: tid=None
+        lg('2C_CREATE',d[0],d[1][:120])
+        if not tid: return ''
+        for i in range(40):
+            time.sleep(5)
+            r=req('https://2captcha.com/res.php?key=%s&action=get&id=%s&json=1'%(up.quote(key),tid))
+            try: j=json.loads(r[1])
+            except Exception: j={}
+            if j.get('status')==1: lg('2C_SOLVED',i); return j.get('request') or ''
+            if j.get('request') not in ('CAPCHA_NOT_READY','CAPTCHA_NOT_READY'): lg('2C_ERR',r[1][:100]); return ''
+        return ''
+    if srv=='yescaptcha':
+        base='https://api.yescaptcha.com'
+        task={'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
+        return _poll(base,key,task)
+    if srv=='anticaptcha':
+        return _poll('https://api.anti-captcha.com',key,{'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}})
+    # capsolver variants
+    for tt in [{'type':'HCaptchaTaskProxyLess','isEnterprise':True},{'type':'HCaptchaTaskProxyLess'},{'type':'HCaptchaEnterpriseTaskProxyless','isEnterprise':True}]:
+        r=_poll('https://api.capsolver.com',key,{'task':tt},quiet=True)
+        if r: return r
+    return ''
+
+def _poll(base,key,task,quiet=False):
+    payload={'clientKey':key}; payload.update(task)
+    s,b=req(base+'/createTask',json.dumps(payload),{'Content-Type':'application/json'})
+    if not quiet: lg('CR',base.split('//')[1],s,b[:150])
+    try: j=json.loads(b); tid=j.get('taskId')
     except Exception: tid=None
-    if not tid: return ''
+    if not tid:
+        if not quiet: lg('CRERR',b[:120])
+        return ''
     for i in range(40):
         time.sleep(5)
-        s,b=req('https://api.capsolver.com/getTaskResult',json.dumps({'clientKey':CAPKEY,'taskId':tid}),{'Content-Type':'application/json'})
+        s,b=req(base+'/getTaskResult',json.dumps({'clientKey':key,'taskId':tid}),{'Content-Type':'application/json'})
         try: j=json.loads(b)
         except Exception: j={}
         if j.get('status')=='ready':
             sol=j.get('solution') or {}
-            tok=sol.get('gRecaptchaResponse') or sol.get('token') or sol.get('hCaptchaResponse') or ''
-            lg('SOLVED',i,len(tok)); wr('solved.txt',b); return tok
+            t=sol.get('gRecaptchaResponse') or sol.get('token') or ''
+            if not quiet: lg('SOLVED',i,len(t))
+            return t
         if j.get('errorId'):
-            lg('SOLERR',b[:200]); break
-        if i%3==0: lg('poll',i,b[:80])
+            if not quiet: lg('SOLERR',json.dumps(j)[:120])
+            return ''
     return ''
 
 def get_signin():
