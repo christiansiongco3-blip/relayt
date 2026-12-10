@@ -1,5 +1,4 @@
 import os, re, json, asyncio, sys, subprocess, time
-from playwright.async_api import async_playwright
 GB="https://api-3t.paypal.com/nvp"; AP="https://svcs.paypal.com/AdaptivePayments/Pay"
 U="info_api1.jewelenvy.ca"; P="A22THS64KHCU4VQF"; S="A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R"
 CID="AQTJ8wg_sBVrS_i4R976GuHerWT1aSGkvNcz4LANtlcbIqb_WH4zHxqnKOOo6hiZ9p3MLy-6eyH6v5Th"
