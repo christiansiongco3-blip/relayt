@@ -1,0 +1,28 @@
+### /wc/v3/wc_paypal/common/merchant .9.4 on 2026-12-10 10:24:01 -->
+HTTP=404 len 83013
+   token :: 'all' /> <link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.jewelenvy.ca/wp-content/plugins/instagram-feed/assets/
+
+### /wc/v3/wc_paypal/common/seller-account .9.4 on 2026-12-10 10:24:01 -->
+HTTP=404 len 83013
+   token :: 'all' /> <link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.jewelenvy.ca/wp-content/plugins/instagram-feed/assets/
+
+### /wc/v3/wc_paypal/settings .9.4 on 2026-12-10 10:24:02 -->
+HTTP=404 len 83013
+   token :: 'all' /> <link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.jewelenvy.ca/wp-content/plugins/instagram-feed/assets/
+
+### /wc/v3/wc_paypal/features .9.4 on 2026-12-10 10:24:03 -->
+HTTP=404 len 83013
+   token :: 'all' /> <link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.jewelenvy.ca/wp-content/plugins/instagram-feed/assets/
+
+### /paypal/v1/shipping-callback .9.4 on 2026-12-10 10:24:04 -->
+HTTP=404 len 83013
+   token :: 'all' /> <link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.jewelenvy.ca/wp-content/plugins/instagram-feed/assets/
+
+### /cart/ .9.4 on 2026-12-10 10:24:04 -->
+HTTP=200 len 152757
+   client :: RE","user":{"is_logged":false},"ajax":{"client_token":{"endpoint":"/?wc-ajax=ppc-sdk-v6-client-token"},"change_cart":{"endpoint":"
+   merchant :: _country":"CA","test_buyer_country":"","merchant_country":"CA","locale":"en-US","bn_code":"Woo_PPCP","vaulting_enabled":"","final_
+   token :: 'all' /> <link rel='stylesheet' id='sbi-tokens-local-css' href='https://www.jewelenvy.ca/wp-content/plugins/instagram-feed/assets/
+
+END
+DONE
