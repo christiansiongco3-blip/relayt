@@ -37,7 +37,8 @@ def sg_search(q):
             except Exception: continue
             for it in (arr if isinstance(arr,list) else [arr]):
                 if isinstance(it,dict) and it.get("type")=="content":
-                    res.append((it.get("repository",""),it.get("path",""),it.get("commit","")))
+                    lines="\n".join((lm.get("line","") for lm in (it.get("lineMatches") or [])))
+                    res.append((it.get("repository",""),it.get("path",""),it.get("commit",""),lines))
         elif ev=="progress":
             try: j=json.loads(s)
             except Exception: continue
@@ -58,9 +59,9 @@ try:
         code,res,mc=sg_search(q)
         log("Q%d code=%s matches=%s parsed=%d"%(qi,code,mc,len(res)))
         if code!="200": log("   ",res[:5]); continue
-        for repo,path,commit in res:
+        for repo,path,commit,lines in res:
             if not repo or not path or not commit: continue
-            pairs_src[(repo,path)]=commit
+            pairs_src[(repo,path)]=(commit,lines)
     hosts={}
     for r,_ in pairs_src: hosts[r.split('/')[0]]=hosts.get(r.split('/')[0],0)+1
     log("cand files",len(pairs_src),"hosts",sorted(hosts.items(),key=lambda x:-x[1])[:15])
@@ -83,13 +84,32 @@ try:
     sec_re=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|paypal[._-]?client[._-]?secret|client_?secret|clientSecret)["\']?\s*[=:]\s*["\']?([A-Za-z0-9_\-~.]{16,})')
     mode_re=re.compile(r'PAYPAL_MODE["\']?\s*[=:]\s*["\']?(live|sandbox)',re.I)
     seen=set(); pairs=[]; nf=0; nraw=0
-    for (repo,path),commit in cands:
+    # first pass: pairs directly from the SSE match lines (no fetch needed)
+    for (repo,path),(commit,lines) in cands:
+        if "paypal" not in lines.lower() and "PAYPAL" not in lines: continue
+        cids=[m.group(1) for m in cid_re.finditer(lines)]
+        secs=[m.group(1) for m in sec_re.finditer(lines)]
+        for i in range(min(len(cids),len(secs))):
+            cid,sec=cids[i],secs[i]
+            if cid in seen or cid in skip: continue
+            seen.add(cid); pairs.append((cid,sec,repo,"lines"))
+    log("pairs_from_lines",len(pairs))
+    for (repo,path),(commit,lines) in cands:
         if nf>=140: break
         host=repo.split("/")[0]; rest=repo.split("/",1)[1] if "/" in repo else ""
-        code,b=curl("https://sourcegraph.com/%s@%s/-/raw/%s"%(repo,commit,urllib.parse.quote(path)),timeout=30)
-        if code!="200":
-            if host=="gitlab.com": code,b=curl("https://gitlab.com/%s/-/raw/%s/%s"%(rest,commit,urllib.parse.quote(path)),timeout=30)
-            elif host=="bitbucket.org": code,b=curl("https://bitbucket.org/%s/raw/%s/%s"%(rest,commit,urllib.parse.quote(path)),timeout=30)
+        urls=["https://sourcegraph.com/%s@%s/-/raw/%s"%(repo,commit,urllib.parse.quote(path)),
+              "https://sourcegraph.com/%s/-/raw/%s"%(repo,commit and urllib.parse.quote(path) or urllib.parse.quote(path)),
+              "https://sourcegraph.com/%s@%s/-/blob/%s?display=raw"%(repo,commit,urllib.parse.quote(path))]
+        if host=="raw.githubusercontent.com" or host=="github.com":
+            urls.append("https://raw.githubusercontent.com/%s/%s/%s"%(rest,commit,urllib.parse.quote(path)))
+        code,b="000",""
+        for u in urls:
+            code,b=curl(u,timeout=25)
+            if code=="200" and len(b)>0: break
+        if code!="200" and host=="gitlab.com":
+            code,b=curl("https://gitlab.com/%s/-/raw/%s/%s"%(rest,commit,urllib.parse.quote(path)),timeout=25)
+        elif code!="200" and host=="bitbucket.org":
+            code,b=curl("https://bitbucket.org/%s/raw/%s/%s"%(rest,commit,urllib.parse.quote(path)),timeout=25)
         nf+=1
         if code=="200": nraw+=1
         if code!="200" or len(b)>500000: continue
