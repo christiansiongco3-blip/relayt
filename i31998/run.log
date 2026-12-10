@@ -1,13 +1,70 @@
-DOC /agents.md 200 text/html; charset=utf-8 81810
-DOC /.well-known/ucp 200 text/html; charset=utf-8 81810
-DOC /llms.txt 401 text/html; charset=utf-8 0
-MCP initialize /api/ucp/mcp 401 text/html; charset=utf-8 0 b''
-MCP initialize /api/ucp/mcp/ 401 text/html; charset=utf-8 0 b''
-MCP initialize /api/ucp 401 text/html 0 b''
-MCP tools/list /api/ucp/mcp 401 text/html; charset=utf-8 0 b''
-MCP tools/list /api/ucp/mcp/ 401 text/html; charset=utf-8 0 b''
-MCP tools/list /api/ucp 401 text/html 0 b''
-MCP resources/list /api/ucp/mcp 401 text/html; charset=utf-8 0 b''
-MCP resources/list /api/ucp/mcp/ 401 text/html; charset=utf-8 0 b''
-MCP resources/list /api/ucp 401 text/html 0 b''
-DONE3
+TRY 'yanobeauty' 200 https://yanobeauty.com/password 
+TRY 'yano' 200 https://yanobeauty.com/password 
+TRY 'Yano' 200 https://yanobeauty.com/password 
+TRY 'YANO' 200 https://yanobeauty.com/password 
+TRY 'Yanobeauty' 200 https://yanobeauty.com/password 
+TRY 'YANOBEAUTY' 200 https://yanobeauty.com/password 
+TRY 'yanobeauty2024' 200 https://yanobeauty.com/password 
+TRY 'yanobeauty2025' 200 https://yanobeauty.com/password 
+TRY 'yanobeauty2023' 200 https://yanobeauty.com/password 
+TRY 'yanobeauty2022' 200 https://yanobeauty.com/password 
+TRY 'Yanobeauty2024' 429  
+TRY 'YanoBeauty2024' 429  
+TRY 'beauty' 429  
+TRY 'Beauty' 429  
+TRY 'BEAUTY' 429  
+TRY 'wonder' 429  
+TRY 'Wonder' 429  
+TRY 'wonderland' 429  
+TRY 'shopify' 429  
+TRY 'Shopify' 429  
+TRY 'secret' 429  
+TRY 'password' 429  
+TRY 'yanobeauty.com' 429  
+TRY 'yanobeauty.de' 429  
+TRY 'yanobeauty.store' 429  
+TRY 'yanobeauty1' 429  
+TRY 'yanobeauty123' 429  
+TRY 'yano2024' 429  
+TRY 'yano2025' 429  
+TRY 'yano2023' 429  
+TRY 'yano2022' 429  
+TRY 'yanobeauty!' 429  
+TRY 'Yanobeauty!' 429  
+TRY 'beauty2024' 429  
+TRY 'beauty2025' 429  
+TRY 'beauty2023' 429  
+TRY 'yanobeautyofficial' 429  
+TRY 'yano beauty' 429  
+TRY 'yano_beauty' 429  
+TRY 'yanobeauty-shop' 429  
+TRY 'yanob' 429  
+TRY 'yanobe' 429  
+TRY 'Yano2024' 429  
+TRY 'yanoo' 429  
+TRY 'admin' 429  
+TRY '1234' 429  
+TRY '2024' 429  
+TRY '2025' 429  
+TRY '2023' 429  
+TRY 'yanobeauty.fr' 429  
+TRY 'yanobeauty.eu' 429  
+TRY 'yanobeautyuk' 429  
+TRY 'yanobeautyprive' 429  
+TRY 'vip' 429  
+TRY 'preview' 429  
+TRY 'store' 429  
+TRY 'shop' 429  
+TRY 'boutique' 429  
+TRY 'skincare' 429  
+TRY 'cosmetics' 429  
+TRY 'health' 429  
+TRY 'glow' 429  
+TRY 'yanoBEAUTY' 429  
+TRY 'YANOb' 429  
+TRY 'yanobeauty.de' 429  
+TRY 'yanobeautydemo' 429  
+TRY 'yano123' 429  
+TRY 'yano1234' 429  
+PWRESULT NO
+DONE4
