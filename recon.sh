@@ -65,8 +65,7 @@ def poll_mail():
     for i in range(14):
         code,res=_get('/messages',tok)
         if code in (401,403) and not off:
-            # warp blocks mail.tm; drop warp once and retry
-            warp(False); off=True; time.sleep(2); code,res=_get('/messages',tok)
+            off=True; time.sleep(3); code,res=_get('/messages',tok)
         if code!=200:
             print('POLL',i,'code',code,str(res)[:70]); time.sleep(4); continue
         items=res.get('hydra:member',res if isinstance(res,list) else [])
@@ -164,7 +163,7 @@ async def main():
             except: pass
         await pg.wait_for_timeout(2000); await dump(pg,'form')
         # create mailbox LATE (fresh), then reconnect warp
-        warp(False); create_mail(); warp(True)
+        create_mail()
         print('USEMAIL',EMAIL)
         await rfill(pg,'input#paypalAccountData_email','','warm')
         eok=await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
