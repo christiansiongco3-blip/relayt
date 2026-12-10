@@ -33,6 +33,13 @@ for c in cands:
     txt = body.decode("utf-8", "replace")
     cids = [m.group(2) for m in cid_re.finditer(txt)]
     secs = [m.group(2) for m in sec_re.finditer(txt)]
+    # generic fallback
+    if (not cids or not secs) and 'paypal' in txt.lower():
+        gc = re.findall(r'(?:client_?[Ii]d|clientId)\s*[:=]\s*["\']?([A-Za-z0-9_\-]{16,})', txt)
+        gs = re.findall(r'(?:client_?[Ss]ecret|clientSecret)\s*[:=]\s*["\']?([A-Za-z0-9_\-~.]{16,})', txt)
+        n2=min(len(gc),len(gs))
+        if n2:
+            cids=gc; secs=gs
     if not cids or not secs: continue
     # pair up by order if equal length, else cross
     n = min(len(cids), len(secs))
