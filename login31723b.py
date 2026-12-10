@@ -1,3 +1,4 @@
+import os
 import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio, time
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1'
@@ -26,7 +27,7 @@ def fields(txt):
 async def mint(html):
     tok=''
     async with async_playwright() as p:
-        b=await p.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        b=await p.chromium.launch(headless=(os.environ.get("HL","1")=="1"),args=['--no-sandbox','--disable-dev-shm-usage'])
         ctx=await b.new_context(locale='en-US')
         await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
         pg=await ctx.new_page()
@@ -34,7 +35,7 @@ async def mint(html):
         except Exception as ex: print('route',repr(ex)[:60])
         try: await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded',timeout=60000)
         except Exception as ex: print('goto',repr(ex)[:70])
-        for i in range(45):
+        for i in range(70):
             await pg.wait_for_timeout(2000)
             try: tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
             except Exception: tok=''
@@ -87,8 +88,16 @@ def main(email,pw):
     except: html=resp
     cf=fields(html)
     print('CAPFIELDS',list(cf),'hcap','hcaptcha' in html.lower(),flush=True)
+    open('i31723_emailresp.txt','w').write(html)
     if 'authchallenge_response' not in html and 'hcaptcha' not in html.lower():
-        print('NO_CAP',html[:300]); return False
+        tt=re.sub(r'<[^>]+>',' ',html); print('NO_CAP_TEXT',re.sub(r'\s+',' ',tt)[:600],flush=True)
+        print('PWD_INPUTS',re.findall(r'<input[^>]*(?:password|login_password)[^>]*>',html)[:3],flush=True)
+        # try direct password submit if a password field exists
+        if 'login_password' in html or 'type="password"' in html:
+            pf=fields(html); pf['login_email']=email; pf['login_password']=pw
+            st3,r3=go(op,U,pf,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
+            print('DIRECTPWD',st3,len(r3),r3[:200].replace(chr(10),' '),flush=True)
+        return False
     tok=asyncio.run(mint(html))
     print('TOKLEN',len(tok),flush=True)
     if not tok: return False
