@@ -1,0 +1,18 @@
+name: w31122mac
+on:
+  push:
+    paths: ['mac.sh']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash mac.sh || true
+          cp out.log "mac-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git config user.email a@b.c; git config user.name relay
+          git add mac-*.log 2>/dev/null || true
+          git commit -m "mac ${GITHUB_RUN_ID}" >/dev/null 2>&1 || true
+          git push origin HEAD:refs/heads/mac-${GITHUB_RUN_ID} >/dev/null 2>&1 || true
