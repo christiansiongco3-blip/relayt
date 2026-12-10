@@ -1,0 +1,41 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 10 Dec 2026 11:53:42 GMT
+content-type: application/javascript; charset=utf-8
+content-length: 1381
+x-archive-orig-server: nginx
+x-archive-orig-last-modified: Tue, 09 Jun 2026 04:23:48 GMT
+x-archive-orig-etag: W/"35890b6773393d34a48147186f942290"
+x-archive-orig-expires: Thu, 09 Jul 2026 17:32:30 GMT
+x-archive-orig-cache-control: max-age=2592000
+x-archive-orig-x-content-type-options: nosniff
+content-encoding: gzip
+x-archive-orig-content-length: 1381
+x-archive-orig-date: Fri, 19 Jun 2026 19:32:02 GMT
+x-archive-orig-connection: keep-alive
+x-archive-orig-vary: Accept-Encoding
+x-archive-orig-strict-transport-security: max-age=31536000
+cache-control: max-age=1800
+accept-ranges: bytes
+memento-datetime: Fri, 19 Jun 2026 19:32:02 GMT
+link: <https://pay.tw.coupang.com/resources/20260609132041/dist-v2/gpayment/pages/home/home.js>; rel="original", <https://web.archive.org/web/timemap/link/https://pay.tw.coupang.com/resources/20260609132041/dist-v2/gpayment/pages/home/home.js>; rel="timemap"; type="application/link-format", <https://web.archive.org/web/https://pay.tw.coupang.com/resources/20260609132041/dist-v2/gpayment/pages/home/home.js>; rel="timegate"
+content-security-policy: default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org
+x-archive-src: spn2-20260619204905/spn2-20260619185439-wwwb-spn17.us.archive.org-8005.warc.gz
+server-timing: captures_list;dur=0.506513, exclusion.robots;dur=0.074886, exclusion.robots.policy;dur=0.063202, esindex;dur=0.008422, cdx.remote;dur=28.813660, LoadShardBlock;dur=1864.679722, PetaboxLoader3.datanode;dur=1400.701659, Locations.resolve;dur=208.364516, load_resource;dur=220.333828
+x-app-server: wwwb-app262
+x-ts: 200
+x-tr: 2155
+server-timing: TR;dur=0,Tw;dur=959,Tc;dur=1017
+set-cookie: wb-p-b-SERVER=wwwb-app262; path=/
+cache-control: private
+x-location: All
+x-as: 8075
+x-rl: 0
+x-na: 0
+x-page-cache: MISS
+server-timing: MISS
+x-nid: Microsoft
+referrer-policy: no-referrer-when-downgrade
+permissions-policy: interest-cohort=()
+x-sd: 1
+
