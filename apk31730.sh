@@ -72,3 +72,4 @@ one(){ # pkg
 one com.coupang.mobile
 one com.coupang.delivery
 cp out.log "res_both_out.log" 2>/dev/null||true
+# rev 1796900528
