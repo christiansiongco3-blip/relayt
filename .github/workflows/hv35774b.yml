@@ -1,0 +1,18 @@
+name: hv35774b
+on:
+  push:
+    paths: ['pp35774b.py']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u pp35774b.py > i35774b.log 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i35774b.log 2>/dev/null || true; git commit -m "hv35774b ${GITHUB_RUN_ID}" || true
+          git push -f origin HEAD:zz35774 2>&1 | tail -2
