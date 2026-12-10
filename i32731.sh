@@ -1,6 +1,6 @@
 #!/bin/bash
 set -x
-exec > >(tee out.log) 2>&1
+exec >out.log 2>&1
 echo "PWD=$(pwd)"; ls -la | head; date -u
 echo "start $(date -u)"; echo "=== DNS ==="
 ( command -v dig >/dev/null || sudo apt-get install -y -q dnsutils >/dev/null 2>&1 )
