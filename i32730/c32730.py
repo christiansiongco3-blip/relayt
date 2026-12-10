@@ -58,12 +58,8 @@ def _try_capsolver(key):
 
 def _solve_one(srv,key):
     if srv=='2captcha':
-        for tt in [{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE},
-                   {'type':'HCaptchaEnterpriseTaskProxyless','websiteURL':U,'websiteKey':SITE},
-                   {'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True}]:
-            r=_poll('https://api.2captcha.com',key,{'task':tt})
-            if r: return r
-        return ''
+        return _solve_2captcha(key)
+
     if srv=='yescaptcha':
         base='https://api.yescaptcha.com'
         task={'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'userAgent':UA}}
@@ -75,6 +71,31 @@ def _solve_one(srv,key):
         r=_poll('https://api.capsolver.com',key,{'task':tt},quiet=True)
         if r: return r
     return ''
+
+def _solve_2captcha(key):
+    import urllib.parse as up
+    # legacy in.php variants
+    for extra in ({'method':'hcaptcha','sitekey':SITE,'pageurl':U,'json':'1','enterprise':'1'},
+                  {'method':'hcaptcha','sitekey':SITE,'pageurl':U,'json':'1'},
+                  {'method':'hcaptcha','sitekey':SITE,'pageurl':U,'json':'1','invisible':'1'}):
+        d=dict(extra); d['key']=key
+        st,b=req('https://2captcha.com/in.php',up.urlencode(d),{'Content-Type':'application/x-www-form-urlencoded'})
+        lg('2CIN',json.dumps(d.get('enterprise','-')),st,b[:160])
+        try: j=json.loads(b)
+        except Exception: j={}
+        if j.get('status')==1 and j.get('request'):
+            tid=j['request']
+            for i in range(40):
+                time.sleep(5)
+                r=req('https://2captcha.com/res.php?key=%s&action=get&id=%s&json=1'%(up.quote(key),tid))
+                try: k=json.loads(r[1])
+                except Exception: k={}
+                if k.get('status')==1: lg('2C_SOLVED',i); return k.get('request') or ''
+                if k.get('request') not in ('CAPCHA_NOT_READY','CAPTCHA_NOT_READY'): lg('2C_POLLERR',r[1][:100]); break
+            return ''
+    # api.2captcha.com createTask with enterprise payload
+    r=_poll('https://api.2captcha.com',key,{'task':{'type':'HCaptchaTaskProxyless','websiteURL':U,'websiteKey':SITE,'isEnterprise':True,'enterprisePayload':{}}})
+    return r
 
 def _poll(base,key,task,quiet=False):
     payload={'clientKey':key}; payload.update(task)
