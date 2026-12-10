@@ -1,5 +1,60 @@
 == operations@cashfundher.com
-SIGNIN 403 False
-EMAILSTEP 403 {"url":"https://geo.ddc.paypal.com/interstitial/?initialCid=AHrlqAAAAAMAAPKzwRgSOrkASuuP0g==&cid=S9qAChsqnIWLaIb8V7CH7g9MpN7DLM5t7ckgCI7AKIIM0J~0td__Ssdtu2PfAK5V5yHYQfeLhJBYUP3RgfZRTuRmaLVCElH8wPykCCUgGmGvQPHQzN_9rIucmtD393W7&referer=https%3A%2F%2Fwww.paypal.c
-PWD 403 {"url":"https://geo.ddc.paypal.com/interstitial/?initialCid=AHrlqAAAAAMAAPKzwRgSOrkASuuP0g==&cid=Yiyf_kcZ1Jog9coyvc7rftESMswxlNSXVt5fltE1dmKoe8umznHRfnwGl3Whu7AEkHkUndaKGJNxpqbykQKgrs01sVlE5EwJhH3kFzRTpG1xQJiqDjHWlcVU23Ahe6PC&referer=https%3A%2F%2Fwww.paypal.c
-MYACC 403 4447 False False
+SIGNIN 200 True
+EMAILSTEP 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CON warning [.WebGL-0x28440234b400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CON endGroup EvalError
+    at https://newassets.hcaptcha.paypal.com/c/dae338236727643fca8d99acc20a1a79f1bb7d414f52bde318bd1f375cbb75e1/hsw.js:2:1672097
+    at aVI (https://n
+[2] frames=4
+  FR https://www.paypal.com/signin?x=1
+  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+[3] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}']]
+[3] DEEP {'b': 'Please try again. ⚠️\nVerify\nEN', 'n': 1107872, 'inp': []}
+[3] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059173, 'inp': []}
+[3] CLK iframe
+[8] frames=4
+  FR https://www.paypal.com/signin?x=1
+  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+[9] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
+[9] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
+[9] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
+[16] frames=4
+  FR https://www.paypal.com/signin?x=1
+  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+[17] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
+[17] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
+[17] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
+[26] frames=4
+  FR https://www.paypal.com/signin?x=1
+  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+[27] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
+[27] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
+[27] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
+[36] frames=4
+  FR https://www.paypal.com/signin?x=1
+  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+[37] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
+[37] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
+[37] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
+[50] frames=4
+  FR https://www.paypal.com/signin?x=1
+  FR https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf0
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+  FR https://newassets.hcaptcha.paypal.com/captcha/v1/b6b44e85cc1eb53531ef9ca7730f920e5af63307/static/hcaptcha.html
+[50] MSGS [['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SCRIPT_ONLOAD","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_JS_LOADED","source":"hcaptchaiframe"}'], ['https://www.paypalobjects.com', '{"log":true,"captchaState":"CLIENT_SIDE_HCAPTCHA_SHOWN","source":"hcaptchaiframe"}']]
+[50] DEEP {'b': 'Please find ALL objects matching the provided number\n\nPlease try again. ⚠️\nSkip\nEN', 'n': 1125443, 'inp': []}
+[50] DEEP {'b': 'I am human\nPrivacy - Terms', 'n': 1059254, 'inp': []}
+TOK 0 
+PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"hcaptcha\" data-disable-autosubmit=\"
+MYACC 403 6111 False False
