@@ -1,0 +1,5 @@
+REQ baseON 200 23575 dt= 0.41 | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON","raOut":[{"SRC__key":398,"SRC_name":"Agrestal Organic Heritage Se
+REQ cmtON 200 83 dt= 0.11 | {"bOk":false,"sOut":"","sErr":"","sLog":"sProvinces=ON'))#","raOut":[],"raMeta":[]}
+REQ allOR 200 90 dt= 0.12 | {"bOk":false,"sOut":"","sErr":"","sLog":"sProvinces=ON')) OR 1=1#","raOut":[],"raMeta":[]}
+REQ noneAND 200 91 dt= 0.11 | {"bOk":false,"sOut":"","sErr":"","sLog":"sProvinces=ON')) AND 1=2#","raOut":[],"raMeta":[]}
+DONE

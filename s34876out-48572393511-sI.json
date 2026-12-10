@@ -1,0 +1,29 @@
+{
+ "slice": "I",
+ "res": {
+  "baseON": {
+   "s": 200,
+   "len": 23575,
+   "dt": 0.41,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON\",\"raOut\":[{\"SRC__key\":398,\"SRC_name\":\"Agrestal Organic Heritage Seed Co\",\"SRC_name_en\":\"Agrestal Organic Heritage Seed Co\",\"SRC_address\":\"PO Box 1694\",\"SRC_addr_en\":\"PO Box 1694\",\"SRC_city\":\"Port Elgin\",\"SRC_prov\":\"ON\",\"SRC_postcode\":\"N0H 2C0\",\"SRC_email\":\"happyplanting@agrestalseeds.com\",\"SRC_web\":\"agrestalseeds.com\",\"SRC_year_est\":0,\"SRC_desc_en\":\"Unique heirloom varieties and quality organic seeds. Our open-pollinated, non-GMO heritage seed, produces the same great-tasting and reliable product year after year, century after century.\",\"SRC_desc_fr\":\"\"},{\"SRC__key\":128,\"SRC_name\":\"AgroHaitai Ltd.\",\"SRC_name_en\":\"AgroHaitai Ltd.\",\"SRC_address\":\"1480 Sandhill Dr., Unit 9\",\"SRC_addr_en\":\"1480 Sandhill Dr., Unit 9\",\"SRC_city\":\"Ancaster\",\"SRC_prov\":\"ON\",\"SRC_postcode\":\"L9G 4V5\",\"SRC_email\":\"sales02@agrohaitai.com\",\"SRC_web\":\"www.agrohaitai.com\",\"SRC_year_est\":2002,\"SRC_desc_en\":\"A unique source of oriental vegetable seeds.\",\"SRC_desc_fr\":\"\"},{\"SRC__key\":334,\"SRC_name\":\"Bear Root Gardens\",\"SRC_name_en\":\"Bear Root Gardens\",\"SRC_address\":\"\",\"SRC_addr_en\":\"\",\"SRC_city\":\"Verona\",\"SRC_prov\":\"ON\",\"SRC_postcode\":\"\",\"SRC_email\":\"bearrootgardens@gmail.com\",\"SRC_web\":\"www.bearrootgardens.com\",\"SRC_year_est\":0,\"SRC_desc_en\":\"Bear Root Gardens believes that seeds are one of the most important elements in creating a sustainable food system.  They pride themselves on offering their neighbours and friends a range of locally adapted seeds that"
+  },
+  "cmtON": {
+   "s": 200,
+   "len": 83,
+   "dt": 0.11,
+   "body": "{\"bOk\":false,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON'))#\",\"raOut\":[],\"raMeta\":[]}"
+  },
+  "allOR": {
+   "s": 200,
+   "len": 90,
+   "dt": 0.12,
+   "body": "{\"bOk\":false,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON')) OR 1=1#\",\"raOut\":[],\"raMeta\":[]}"
+  },
+  "noneAND": {
+   "s": 200,
+   "len": 91,
+   "dt": 0.11,
+   "body": "{\"bOk\":false,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON')) AND 1=2#\",\"raOut\":[],\"raMeta\":[]}"
+  }
+ }
+}
