@@ -1,0 +1,13 @@
+Q "api-3t.paypal.com" "APP-" len 942
+  + 0
+Q api-3t "X-PAYPAL-APPLICATION-ID" len 942
+  + 0
+Q "svcs.paypal.com" "APP-" len 2559
+  + 0
+Q APP-3E522411WF908144L len 942
+  + 0
+Q "X-PAYPAL-APPLICATION-ID" "api-3t" len 2790
+  + 0
+FILES 0
+END tested 0
+DONE
