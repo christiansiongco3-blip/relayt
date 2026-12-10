@@ -1,0 +1,102 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ timeout 600 python3 login31723.py
+[init] inpage fetch [200, 41999, True]
+[init] inpage fetch [200, 37283, True]
+[init] inpage fetch [200, 37283, True]
+[init] inpage fetch [200, 37283, True]
+[init] inpage fetch [200, 37283, True]
+[init] inpage fetch [200, 8280, False]
+[init] inpage fetch [200, 8185, False]
+[init] inpage fetch [200, 8176, False]
+[init] inpage fetch [200, 8176, False]
+[init] inpage fetch [200, 8185, False]
+[init] inpage fetch [200, 8174, False]
+[init] inpage fetch [200, 8189, False]
+[init] fail html8431
+[init] inpage fetch [200, 8178, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8189, False]
+[init] inpage fetch [200, 8178, False]
+[init] inpage fetch [200, 8176, False]
+[init] inpage fetch [200, 8180, False]
+[init] inpage fetch [200, 8193, False]
+[init] inpage fetch [200, 8178, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8178, False]
+[init] fail html8367
+[init] inpage fetch [200, 8178, False]
+[init] inpage fetch [200, 8176, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8176, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8189, False]
+[init] inpage fetch [200, 8191, False]
+[init] inpage fetch [200, 8176, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8187, False]
+[init] inpage fetch [200, 8187, False]
+[init] fail html8367
+DD_FAILED
+== 0 info@jewelenvy.ca
+[dd] inpage fetch [200, 8178, False]
+[dd] inpage fetch [200, 8178, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8189, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8189, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8178, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] fail html8367
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8193, False]
+[dd] inpage fetch [200, 8178, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8189, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8189, False]
+[dd] fail html8367
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8193, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8178, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8178, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8178, False]
+[dd] fail html8367
+[NOFORM] url=https://www.paypal.com/signin?country.x=US&locale.x=en_US
+[NOFORM] text=
+== 1 info@jewelenvy.ca
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8187, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8182, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8176, False]
+[dd] inpage fetch [200, 8187, False]
++ true
++ ls -la i31723_sdd.png i31723_sinit.png
+-rw-r--r-- 1 runner runner 57618 Dec 10 10:41 i31723_sdd.png
+-rw-r--r-- 1 runner runner 57618 Dec 10 10:40 i31723_sinit.png
++ echo DONE
+DONE
