@@ -1,0 +1,48 @@
+== ghcode PAYPAL_CLIENT_SECRET+extension:sql -> 200 97877
+    {"total_count":239,"incomplete_results":false,"items":[{"name":"structure.sql","path":"databases/pgsql/structure.sql","sha":"f79d371967f45c44779a6b5c1e006a790cae85e7","url":"https://api.github.com/repositories/5746641/contents/databases/pgsql/structure.sql?ref=3076194532f7f6fa42ef6f917cabce1d2676ebab","git_url":"https://api.github.com/repositories/5746641/git/blobs/f79d371967f45c44779a6b5c1e006a790cae85e7","html_url":"https://github.com/simpleinvoices/simpleinvoices/blob/3076194532f7f6fa42ef6f917cabce1d2676ebab/databases/pgsql/structure.sql","repository":{"id":5746641,"node_id":"MDEwOlJlcG9zaXRvcnk1NzQ2NjQx","name":"simpleinvoices","full_name":"simpleinvoices/simpleinvoices","owner":{"id":1775612,"node_id":"MDEyOk9yZ2FuaXphdGlvbjE3NzU2MTI=","login":"simpleinvoices","avatar_url":"https://av
+   GHIT simpleinvoices/simpleinvoices | databases/pgsql/structure.sql
+   GHIT simpleinvoices/simpleinvoices | databases/mysql/structure.sql
+   GHIT simpleinvoices/simpleinvoices | databases/sqlite/structure.sql
+   GHIT simpleinvoices/simpleinvoices | databases/mysql/Full_Simple_Invoices.sql
+   GHIT FIT-DNU/Business-Internship | addons/payment_paypal/data/neutralize.sql
+   GHIT profullstack/coinpayportal | supabase/migrations/20261122120000_paypal_secret_platform_seal.sql
+   GHIT i610327/SSRPanel | sql/update/20171220.sql
+   GHIT CodeCollect/SSRPanel | sql/db.sql
+   GHIT starai-platform/starai | infra/migrations/045_stripe_paypal_providers.up.sql
+   GHIT starai-platform/starai | infra/migrations/045_stripe_paypal_providers.down.sql
+== ghcode PAYPAL_CLIENT_SECRET+extension:env -> 200 100468
+    {"total_count":1438,"incomplete_results":false,"items":[{"name":"sample.env","path":"sample.env","sha":"bcf2110b54695a3751b93873fb3f83e924531843","url":"https://api.github.com/repositories/28457823/contents/sample.env?ref=5ddf396384c43b14a641d1eea17a24c739c30680","git_url":"https://api.github.com/repositories/28457823/git/blobs/bcf2110b54695a3751b93873fb3f83e924531843","html_url":"https://github.com/freeCodeCamp/freeCodeCamp/blob/5ddf396384c43b14a641d1eea17a24c739c30680/sample.env","repository":{"id":28457823,"node_id":"MDEwOlJlcG9zaXRvcnkyODQ1NzgyMw==","name":"freeCodeCamp","full_name":"freeCodeCamp/freeCodeCamp","owner":{"id":9892522,"node_id":"MDEyOk9yZ2FuaXphdGlvbjk4OTI1MjI=","login":"freeCodeCamp","avatar_url":"https://avatars.githubusercontent.com/u/9892522?v=4","gravatar_id":"","url
+   GHIT freeCodeCamp/freeCodeCamp | sample.env
+   GHIT podkrepi-bg/api | .env
+   GHIT kwstx/translator | .env
+   GHIT M74JJI/shoppay-course | .env
+   GHIT yaakua/ai-outpainting-com | .env
+   GHIT AhmedYahyaE/laravel-multi-vendor-e-commerce-application | .env
+   GHIT ahmedemad3/nodejs-apps | .env
+   GHIT mehedi-iitdu/graduate-verification | .env
+   GHIT cmaliwal/aiagent-payments | example.env
+   GHIT JunChen22/e-commerce | .env
+== ghcode PAYPAL_MODE+client_secret+extension:sql -> 200 103257
+    {"total_count":129,"incomplete_results":false,"items":[{"name":"045_stripe_paypal_providers.down.sql","path":"infra/migrations/045_stripe_paypal_providers.down.sql","sha":"4b81c3a62a7f64524de33d2d68a32f3128d20b1d","url":"https://api.github.com/repositories/1289780147/contents/infra/migrations/045_stripe_paypal_providers.down.sql?ref=8b75fea068064b106e675a60ece3a731b2235203","git_url":"https://api.github.com/repositories/1289780147/git/blobs/4b81c3a62a7f64524de33d2d68a32f3128d20b1d","html_url":"https://github.com/starai-platform/starai/blob/8b75fea068064b106e675a60ece3a731b2235203/infra/migrations/045_stripe_paypal_providers.down.sql","repository":{"id":1289780147,"node_id":"MDEwOlJlcG9zaXRvcnkxMjg5NzgwMTQ3","name":"starai","full_name":"starai-platform/starai","owner":{"id":300041246,"node_
+   GHIT starai-platform/starai | infra/migrations/045_stripe_paypal_providers.down.sql
+   GHIT starai-platform/starai | infra/migrations/045_stripe_paypal_providers.up.sql
+   GHIT agriya/oliker | sql/oliker_with_empty_data.sql
+   GHIT faheem-mukri/InvoiceForge | backend/db/schema.sql
+   GHIT clyde6205/babycamio | supabase/migrations/20261205020000_payments_vault.sql
+   GHIT faheem-mukri/InvoiceForge | backend/db/migrations/004_v2_schema_catchup.sql
+   GHIT OpenVibers/OpenVibe.Live | migrations/0002_live.sql
+   GHIT OpenVibers/OpenVibe.Live | migrations/0013_provider_keys_are_billings.sql
+   GHIT GodinesCrazy/ivan-reseller-web | backend/database/seed-api-credentials.sql
+   GHIT DavidBrionesFF/TrastCMS | src/main/resources/db/migration/V9__demo_data_tax_and_saas_settings.sql
+== grepapp -> 429 25211
+    <!DOCTYPE html><html lang="en" data-astro-cid-4wdtffzm><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000"><link rel="icon" href="data:,"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;animation:1s step-start infinite spinner-circle-animate}rect[data-astro-cid-ijmsm3te]{fill:var(--ds-gray-900)}@keyframes spinner-circle-animate{0%{transform:rotate(0)}10%{transform:rotate(36deg)}20%{transform:rotate(72deg)}30%{transform:rotate(108deg)}40%{transform:rotate(144deg)}50%{transform:rotate(180deg)}60%{transform:rotate(216deg)}70%{transform:rota
+JSFILES ['/assets/index-2ad95f7a.js']
+== js https://search.gitee.com/assets/index-2ad95f7a.js 200 998074
+   URL https://gitee.com/
+   URL https://so.gitee.com/v1
+== giteerepo paypal -> 200 2
+    []
+== giteerepo paypal-client -> 200 2
+    []
+== giteerepo paypal-sdk -> 200 2
+    []
