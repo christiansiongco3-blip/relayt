@@ -1,16 +1,13 @@
-Q "clientKey":" 0
-Q "clientKey": " 0
-Q capsolver.com/createTask 0
-Q capmonster.cloud/createTask 0
-Q api.yescaptcha.com/createTask 40
-Q 2captcha.com/in.php?key= 0
-Q "apiKey":" 0
-Q twocaptcha apiKey in:file 0
-Q CAPSOLVER_API_KEY 0
-Q CAPMONSTER_API_KEY 0
-Q YESCAPTCHA_KEY 0
-Q ANTICAPTCHA_API_KEY 0
-Q TWO_CAPTCHA_API_KEY 0
-Q clientKey capsolver in:file language:js 0
-Q clientKey capmonster in:file 0
-SEEN 40 KEYS 62
+Q capsolver clientKey 40
+Q capmonster clientKey 0
+Q yescaptcha clientKey 0
+Q anticaptcha clientKey 40
+Q twocaptcha 0
+Q 2captcha api_key 0
+Q capsolver 0
+Q capmonster 0
+Q HCaptchaTaskProxyless capsolver 0
+Q HCaptchaTaskProxyless anticaptcha 0
+Q capsolver_api_key 0
+Q anticaptcha_key 0
+SEEN 80 KEYS 63
