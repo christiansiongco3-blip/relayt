@@ -1,0 +1,15 @@
+start Thu Dec 10 10:56:44 UTC 2026
+GET ptw_.html <- https://pay.tw.coupang.com/ -> 403 372
+TGP / -> 200 6671
+PAY / -> 200 5081
+GET ptw_join_.html <- https://pay.tw.coupang.com/join/ -> 403 385
+TGP /join/ -> 400 2618
+PAY /join/ -> 401 89
+GET ptw_join_loyalty_.html <- https://pay.tw.coupang.com/join/loyalty/ -> 403 397
+TGP /join/loyalty/ -> 400 2626
+PAY /join/loyalty/ -> 401 89
+GET ptw_join_loyalty_loyalty-registration.html <- https://pay.tw.coupang.com/join/loyalty/loyalty-registration -> 403 421
+TGP /join/loyalty/loyalty-registration -> 400 2634
+PAY /join/loyalty/loyalty-registration -> 401 89
+0 o5/urls.txt
+2 o5/grep.txt
