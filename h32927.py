@@ -163,4 +163,5 @@ for name,qs,pages in QUERIES:
         except Exception as e: log('ERR',rp,repr(e)[:80])
     log('STAGE',name,'done live',len(live),'classes',json.dumps(classes))
     json.dump({'live':live,'classes':classes},open('live.json','w'),indent=1)
+    os.system('git add -f out.log live.json WINNER.json 2>/dev/null; git -c user.email=r@e.c -c user.name=r commit -q -m "hb" >/dev/null 2>&1; git push -f origin HEAD:hv32927 >/dev/null 2>&1')
 log('FINAL live',len(live),'classes',json.dumps(classes),'confirmed',confirmed); log('DONE')
