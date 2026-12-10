@@ -1,25 +1,25 @@
 start
-G cfg_config_js -> 000 0 FAIL
+G cfg_config_js -> 403 3082 text/html
 G cfg_config_json -> 403 3082 text/html
 G cfg_env_js -> 403 3082 text/html
 G cfg_env_json -> 403 3082 text/html
 G cfg_runtime_js -> 403 3082 text/html
-G cfg_runtime-config_js -> 403 3082 text/html
-G cfg_application_yml -> 000 0 FAIL
+G cfg_runtime-config_js -> 403 3198 text/html
+G cfg_application_yml -> 403 3082 text/html
 G cfg_application_properties -> 403 3082 text/html
-G cfg_appsettings_json -> 403 3082 text/html
+G cfg_appsettings_json -> 403 433 text/html
 G cfg_settings_json -> 403 3082 text/html
-G cfg_manifest_webmanifest -> 403 3082 text/html
+G cfg_manifest_webmanifest -> 403 453 text/html
 G cfg_version_json -> 403 3082 text/html
 G cfg_index_html -> 403 3082 text/html
-G cfg__env -> 403 439 text/html
-G cfg_env-config_js -> 403 452 text/html
-G dirroot -> 403 418 text/html
-G dirgpayment -> 403 431 text/html
+G cfg__env -> 403 437 text/html
+G cfg_env-config_js -> 403 3198 text/html
+G dirroot -> 403 416 text/html
+G dirgpayment -> 403 429 text/html
 HS pay.tw.coupang.com Host=pay.tw.coupang.com -> 405 902 allow: GET
 HS pay.tw.coupang.com Host=pay.coupang.com -> 403 374 
-HS pay.coupang.com Host=pay.tw.coupang.com -> 403 374 
-HS pay.coupang.com Host=pay.coupang.com -> 403 416 
+HS pay.coupang.com Host=pay.tw.coupang.com -> 403 372 
+HS pay.coupang.com Host=pay.coupang.com -> 405 902 allow: GET
 GETBODY pay.tw.coupang.com -> 405 902
 <!doctype html>
 <html lang="ko-KR">
@@ -28,7 +28,7 @@ GETBODY pay.tw.coupang.com -> 405 902
   <title>Error</title>
 </head>
 <
-GETBODY pay.coupang.com -> 403 416
+GETBODY pay.coupang.com -> 403 414
 <HTML><HEAD>
 <TITLE>Access Denied</TITLE>
 </HEAD><BODY>
@@ -36,19 +36,15 @@ GETBODY pay.coupang.com -> 403 416
  
 You don't have perm
 CB pay.tw.coupang.com -> 405 902
-CB pay.coupang.com -> 403 421
+CB pay.coupang.com -> 405 902
 RSA pay.tw.coupang.com tok[] -> 401 89 {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","conte
 RSA pay.tw.coupang.com tok[x] -> 401 89 {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","conte
-RSA pay.coupang.com tok[] -> 403 399 <HTML><HEAD>
+RSA pay.coupang.com tok[] -> 403 397 <HTML><HEAD>
 <TITLE>Access Denied</TITLE>
 </HEAD><BODY>
 <H1>Access Denied</H1>
  
-RSA pay.coupang.com tok[x] -> 403 399 <HTML><HEAD>
-<TITLE>Access Denied</TITLE>
-</HEAD><BODY>
-<H1>Access Denied</H1>
- 
+RSA pay.coupang.com tok[x] -> 401 89 {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","conte
 == outd/cfg__env.body
 <HTML><HEAD>
 <TITLE>Access Denied</TITLE>
@@ -61,18 +57,18 @@ You don't have perm
 == outd/cfg_application_yml.body
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
 == outd/cfg_appsettings_json.body
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
-== outd/cfg_config_js.body
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
-== outd/cfg_config_json.body
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
-== outd/cfg_env-config_js.body
 <HTML><HEAD>
 <TITLE>Access Denied</TITLE>
 </HEAD><BODY>
 <H1>Access Denied</H1>
  
 You don't have perm
+== outd/cfg_config_js.body
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
+== outd/cfg_config_json.body
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
+== outd/cfg_env-config_js.body
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
 == outd/cfg_env_js.body
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
 == outd/cfg_env_json.body
@@ -80,7 +76,12 @@ You don't have perm
 == outd/cfg_index_html.body
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
 == outd/cfg_manifest_webmanifest.body
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have perm
 == outd/cfg_runtime-config_js.body
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtm
 == outd/cfg_runtime_js.body
