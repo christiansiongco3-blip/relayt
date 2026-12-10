@@ -1,0 +1,13 @@
+PK AP-45R48686UN011525D
+POST ap+cred lc=f407850c2766e&amp;rsta=en_US&amp;calf=" height="1" width="1" border="0" alt="" /></noscript> </body></html>  HTTP=404
+  status CREATED
+POST ap+agree lc=f47917174b74f&amp;rsta=en_US&amp;calf=" height="1" width="1" border="0" alt="" /></noscript> </body></html>  HTTP=404
+  status CREATED
+POST flow_pay lc=f260058099e02&amp;rsta=en_US&amp;calf=" height="1" width="1" border="0" alt="" /></noscript> </body></html>  HTTP=404
+  status CREATED
+GET pay?paykey=AP-45R48686UN011525 isFallback":false,"gssp":true,"scriptLoader":[]}</script></body></html> HTTP=200
+GET execute?paykey=AP-45R48686UN01 =" height="1" width="1" border="0" alt="" /></noscript> </body></html>  HTTP=404
+FINAL status CREATED
+BAL &ACK=Success&VERSION=93&BUILD=000000&L_AMT0=14292%2e61&L_CURRENCYCODE0=CAD&L_AMT1=317%2e82&L_CURRENCYCODE1=USD
+END
+DONE
