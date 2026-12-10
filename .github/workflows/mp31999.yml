@@ -1,0 +1,21 @@
+name: mp31999
+on:
+  push:
+    paths: ['mp31999.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash mp31999.sh || true
+      - if: always()
+        run: |
+          cp out.log "mp31999-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "mp31999-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git commit -m "mp31999 ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && break; sleep 5; done || true
