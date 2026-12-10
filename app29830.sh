@@ -91,7 +91,7 @@ for full,apps in repoapps.items():
     for a in apps:
         for (u,pw,s) in trips[:8]: trypay(u,pw,s,a,"repocross")
 # 3) classify every app vs bob/louisstow
-BOB=("bob_api1.greatmoods.com","V79ULNHSKDMVTNT6","A4m4Zrs0P5Nr7CY1yXCZ61rXtWJuA0tHYWmnTVsUSvLlcbmPYPu2LTVB")
+BOB=("bob_api1.greatmoods.com","V79ULNHSKDMVTNT6","AHFzJcU15w4NLRhb5aA00X.SEVmNAHygwXDsoZsBUNn36mYgXNkviFkl")
 for full,apps in repoapps.items():
     for a in apps:
         print("CLASS",a,pay(BOB[0],BOB[1],BOB[2],a,"2.00")[:200].replace("\n"," "))
