@@ -1,0 +1,19 @@
+name: i32209e
+on:
+  push:
+    branches: ['i32209']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: GH="${{ github.token }}" python3 -u i32209/harvest.py > i32209/log_h.txt 2>&1 || true
+      - run: python3 -u i32209/balonly.py > i32209/log_bal2.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i32209 2>/dev/null || true; git commit -m "h ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
