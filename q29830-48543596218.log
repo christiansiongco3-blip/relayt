@@ -1,0 +1,103 @@
+LOGIN ('OK', [b'sharpstudentdocuments@gmail.com authenticated (Success)'])
+LIST ('OK', [b'(\\HasNoChildren) "/" "INBOX"', b'(\\HasChildren \\Noselect) "/" "[Gmail]"', b'(\\All \\HasNoChildren) "/" "[Gmail]/All Mail"', b'(\\Drafts \\HasNoChildren) "/" "[Gmail]/Drafts"', b'(\\HasNoChildren \\Important) "/" "[Gmail]/Important"', b'(\\HasNoChildren \\Sent) "/" "[Gmail]/Sent Mail"', b'(\\HasNoChildren \\Junk) "/" "[Gmail]/Spam"', b'(\\Flagged \\HasNoChildren) "/" "[Gmail]/Starred"', b'(\\HasNoChildren \\Trash) "/" "[Gmail]/Trash"'])
+SEL INBOX ('OK', [b'956'])
+HITS INBOX (OR FROM "paypal.com" SUBJECT "paypal") 2 [b'404', b'407']
+HITS INBOX (FROM "paypal") 0 []
+HITS INBOX (SUBJECT "reset") 0 []
+HITS INBOX (SUBJECT "paypal") 2 [b'404', b'407']
+H 917 Date: Wed, 09 Dec 2026 09:14:16 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 918 Date: Wed, 09 Dec 2026 09:14:22 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 919 Date: Wed, 09 Dec 2026 09:14:35 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 920 Date: Wed, 09 Dec 2026 09:14:56 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 921 Date: Wed, 09 Dec 2026 09:15:01 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 922 Date: Wed, 09 Dec 2026 09:15:04 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 923 Date: Wed, 09 Dec 2026 09:15:08 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 924 Date: Wed, 09 Dec 2026 09:15:09 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 925 Date: Wed, 09 Dec 2026 09:15:13 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 926 Date: Wed, 09 Dec 2026 09:15:46 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 927 Date: Wed, 09 Dec 2026 09:15:46 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 928 Date: Wed, 09 Dec 2026 09:15:46 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 929 Date: Wed, 09 Dec 2026 09:15:46 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 930 Date: Wed, 09 Dec 2026 09:16:18 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 931 Date: Wed, 09 Dec 2026 09:16:19 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 932 Date: Wed, 09 Dec 2026 09:16:34 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 933 Date: Wed, 09 Dec 2026 09:16:34 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 934 Date: Wed, 09 Dec 2026 09:16:38 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 935 Date: Wed, 09 Dec 2026 09:16:44 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 936 Date: Wed, 09 Dec 2026 09:16:47 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 937 Date: Wed, 09 Dec 2026 09:16:53 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 938 Date: Wed, 09 Dec 2026 09:16:52 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 939 Date: Wed, 09 Dec 2026 09:16:53 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 940 Date: Wed, 09 Dec 2026 09:16:58 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 941 Date: Wed, 09 Dec 2026 09:17:00 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 942 Date: Wed, 09 Dec 2026 09:17:02 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 943 Date: Wed, 09 Dec 2026 09:17:02 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 944 Date: Wed, 09 Dec 2026 09:17:02 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 945 Date: Wed, 09 Dec 2026 09:17:05 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 946 Date: Wed, 09 Dec 2026 09:17:07 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 947 Date: Wed, 09 Dec 2026 09:20:52 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 948 Date: Wed, 09 Dec 2026 09:22:17 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 949 Date: Wed, 09 Dec 2026 09:23:05 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 950 Date: Wed, 09 Dec 2026 09:30:16 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 951 Date: Wed, 09 Dec 2026 09:08:24 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 952 Date: Wed, 09 Dec 2026 09:10:32 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 953 Date: Wed, 09 Dec 2026 09:14:40 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 954 Date: Wed, 09 Dec 2026 10:08:10 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 955 Date: Wed, 09 Dec 2026 10:56:20 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 956 Date: Wed, 09 Dec 2026 18:48:55 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+SEL "[Gmail]/All Mail" ('OK', [b'1437'])
+HITS "[Gmail]/All Mail" (OR FROM "paypal.com" SUBJECT "paypal") 3 [b'23', b'416', b'419']
+HITS "[Gmail]/All Mail" (FROM "paypal") 0 []
+HITS "[Gmail]/All Mail" (SUBJECT "reset") 0 []
+HITS "[Gmail]/All Mail" (SUBJECT "paypal") 3 [b'23', b'416', b'419']
+H 1398 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: We couldn't process your payment | Date: Wed, 09 Dec 2026 17:16:57 +0000 |  | 
+H 1399 From: Spotify <sharpstudentdocuments@gmail.com> | Subject: We couldn't process your payment | Date: Wed, 09 Dec 2026 17:16:57 +0000 |  | 
+H 1400 From: Spotify Premium <sharpstudentdocuments@gmail.com> | Subject: Update your payment method | Date: Wed, 09 Dec 2026 17:16:57 +0000 |  | 
+H 1401 Date: Wed, 09 Dec 2026 09:16:58 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1402 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: =?utf-8?q?Don=27t_lose_Premium_=E2=80=94_update_payment_details?= | Date: Wed, 09 Dec 2026 17:17:00 +0000 |  | 
+H 1403 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: Your Spotify payment didn't go through | Date: Wed, 09 Dec 2026 17:17:00 +0000 |  | 
+H 1404 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: Action required: update your payment method | Date: Wed, 09 Dec 2026 17:17:00 +0000 |  | 
+H 1405 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: =?utf-8?q?Don=27t_lose_Premium_=E2=80=94_update_payment_details?= | Date: Wed, 09 Dec 2026 17:17:00 +0000 |  | 
+H 1406 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | Subject: Your Spotify payment didn't go through | Date: Wed, 09 Dec 2026 17:17:00 +0000 |  | 
+H 1407 Date: Wed, 09 Dec 2026 09:17:00 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1408 From: Spotify Account <sharpstudentdocuments@gmail.com> | Subject: Your Spotify payment didn't go through | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+H 1409 Date: Wed, 09 Dec 2026 09:17:02 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1410 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+H 1411 Date: Wed, 09 Dec 2026 09:17:02 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1412 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+H 1413 From: Spotify Premium <sharpstudentdocuments@gmail.com> | Subject: Action required: update your payment method | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+H 1414 Date: Wed, 09 Dec 2026 09:17:02 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1415 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: Action required: update your payment method | Date: Wed, 09 Dec 2026 17:17:03 +0000 |  | 
+H 1416 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | Subject: Keep your subscription active | Date: Wed, 09 Dec 2026 17:17:06 +0000 |  | 
+H 1417 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | Subject: Action required: update your payment method | Date: Wed, 09 Dec 2026 17:17:06 +0000 |  | 
+H 1418 From: Spotify Billing <sharpstudentdocuments@gmail.com> | Subject: =?utf-8?q?Don=27t_lose_Premium_=E2=80=94_update_payment_details?= | Date: Wed, 09 Dec 2026 17:17:07 +0000 |  | 
+H 1419 Date: Wed, 09 Dec 2026 09:17:05 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1420 From: Spotify Account <sharpstudentdocuments@gmail.com> | Subject: =?utf-8?q?Don=27t_lose_Premium_=E2=80=94_update_payment_details?= | Date: Wed, 09 Dec 2026 17:17:07 +0000 |  | 
+H 1421 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:07 +0000 |  | 
+H 1422 From: Spotify Team <sharpstudentdocuments@gmail.com> | Subject: Your Spotify payment didn't go through | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+H 1423 Date: Wed, 09 Dec 2026 09:17:07 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1424 From: Spotify <sharpstudentdocuments@gmail.com> | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+H 1425 From: Spotify Premium <sharpstudentdocuments@gmail.com> | Subject: Payment issue on your account | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+H 1426 From: Spotify Account <sharpstudentdocuments@gmail.com> | Subject: Action required: update your payment method | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+H 1427 From: Spotify Subscriptions <sharpstudentdocuments@gmail.com> | Subject: =?utf-8?q?Don=27t_lose_Premium_=E2=80=94_update_payment_details?= | Date: Wed, 09 Dec 2026 17:17:09 +0000 |  | 
+H 1428 Date: Wed, 09 Dec 2026 09:20:52 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1429 Date: Wed, 09 Dec 2026 09:22:17 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1430 Date: Wed, 09 Dec 2026 09:23:05 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1431 Date: Wed, 09 Dec 2026 09:30:16 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1432 Date: Wed, 09 Dec 2026 09:08:24 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1433 Date: Wed, 09 Dec 2026 09:10:32 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1434 Date: Wed, 09 Dec 2026 09:14:40 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1435 Date: Wed, 09 Dec 2026 10:08:10 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1436 Date: Wed, 09 Dec 2026 10:56:20 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+H 1437 Date: Wed, 09 Dec 2026 18:48:55 -0800 (PST) | From: Mail Delivery Subsystem <mailer-daemon@googlemail.com> | Subject: Delivery Status Notification (Failure) |  | 
+SEL "[Gmail]/Spam" ('OK', [b'1'])
+HITS "[Gmail]/Spam" (OR FROM "paypal.com" SUBJECT "paypal") 0 []
+HITS "[Gmail]/Spam" (FROM "paypal") 0 []
+HITS "[Gmail]/Spam" (SUBJECT "reset") 0 []
+HITS "[Gmail]/Spam" (SUBJECT "paypal") 0 []
+H 1 From: <postmaster@kalahar.com> | Date: Wed, 9 Dec 2026 17:14:41 +0000 | Subject: =?Windows-1252?Q?Undeliverable:_Don't_lose_Premium_=97_update_payment_det?= |  =?Windows-1252?Q?ails?= |  | 
+SEL "[Gmail]/Trash" ('OK', [b'0'])
+HITS "[Gmail]/Trash" (OR FROM "paypal.com" SUBJECT "paypal") 0 []
+HITS "[Gmail]/Trash" (FROM "paypal") 0 []
+HITS "[Gmail]/Trash" (SUBJECT "reset") 0 []
+HITS "[Gmail]/Trash" (SUBJECT "paypal") 0 []
