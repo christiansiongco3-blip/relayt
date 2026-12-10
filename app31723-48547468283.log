@@ -1,0 +1,7 @@
++ python3 b31723.py
+TEST clientid 560022 The X-PAYPAL-APPLICATION-ID header contains an invalid value
+TEST payerid 560022 The X-PAYPAL-APPLICATION-ID header contains an invalid value
+TEST clientid_APP 560022 The X-PAYPAL-APPLICATION-ID header contains an invalid value
+DONE
++ echo DONE
+DONE
