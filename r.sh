@@ -47,8 +47,8 @@ except Exception: sys.exit()
 for l in d.get('layers',[])[:8]:
     if l.get('size',0)<40000000: print(l['digest'])" | head -3); do
     code=$(curl -sL -m 90 -o lay.tgz -w '%{http_code}' -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$ld" 2>/dev/null)
-    echo "L $repo $code $(stat -c%s lay.tgz 2>/dev/null)" >> "$OUT"
-    tar xzf lay.tgz -O 2>/dev/null | grep -a -i -E 'paypal|client_secret|clientsecret' | head -c 500000 >> raw.txt
+    echo "L $repo $code $(stat -c%s lay.tgz 2>/dev/null) $(file -b lay.tgz 2>/dev/null | head -c 40) un=$(tar xf lay.tgz -O 2>/dev/null | wc -c)" >> "$OUT"
+    tar xf lay.tgz -O 2>/dev/null | grep -a -i -E 'paypal|client_secret|clientsecret' | head -c 500000 >> raw.txt
     echo "### $repo" >> raw.txt
     sleep 1
   done
