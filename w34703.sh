@@ -7,4 +7,6 @@ echo "--- dbdump ---"
 python3 dbdump.py; echo dbdump=$?
 echo "--- paytest ---"
 python3 w34703.py; echo pay=$?
+echo "--- admin ---"
+python3 admin_login.py; echo admin=$?
 echo "END $(date -u)"
