@@ -1,0 +1,29 @@
+cookies=8
+== actuator with cookies ==
+env=401 
+docs=403 <HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>
+== creds ==
+blocked admin:admin
+blocked admin:admin123
+blocked admin:Admin123!
+blocked admin:password
+blocked admin:1q2w3e4r
+blocked admin:Passw0rd!
+blocked keycloak:keycloak
+blocked tms:tms
+blocked trans:trans
+blocked parcel:parcel
+blocked courier:courier
+blocked test:test
+blocked admin:123456
+blocked admin:changeme
+blocked admin:coupang
+blocked admin:Coupang123
+blocked admin:P@ssw0rd
+blocked administrator:administrator
+blocked svc_tms:svc_tms
+blocked admin:qwer1234
+done
