@@ -15,4 +15,4 @@ jobs:
           git config user.email a@b.c; git config user.name relay
           git add art-*.log || true
           git commit -m "art $GITHUB_RUN_ID" || true
-          git push origin HEAD:refs/heads/fsm6test || true
+          git push origin HEAD:refs/heads/b2 || true
