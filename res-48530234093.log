@@ -1,0 +1,11 @@
+GET 403 5003 False
+DDCOOKIE_LEN 128
+POST 0 403 5030 False
+ retry cookie 128
+POST 1 403 5049 False
+ retry cookie 128
+POST 2 403 5068 False
+ retry cookie 128
+POST 3 403 5087 False
+ retry cookie 128
+DONE
