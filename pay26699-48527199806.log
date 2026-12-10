@@ -1,0 +1,110 @@
+Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+|                                                                                |   0% of 199.3 MiB
+|■■■■■■■■                                                                        |  10% of 199.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+|                                                                                |   0% of 2.2 MiB
+|■■■■■■■■                                                                        |  10% of 2.2 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+|                                                                                |   0% of 125.7 MiB
+|■■■■■■■■                                                                        |  10% of 125.7 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE [.WebGL-0x33fc0124cc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+status 403
+T 0 html 6679 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE [.WebGL-0x33fc003c1c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 1 html 6733 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE [.WebGL-0x33fc003bf800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 2 html 6779 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE [.WebGL-0x33fc01252c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (thi
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 3 html 6825 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+HTMLSNIP <html lang="en"><head><script>!function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}return null};function I(e){if(!e.isTrusted||!e.origin)return;var a={};try{a=JSON.parse(e.data)}catch{}if(!a||a.eventType=='load')return!1;if(a.cookie){var k=g(a.cookie);if(k){e.stopPropagation();e.stopImmediateProp
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 4 html 6871 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 5 html 6917 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 6 html 6963 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+CONSOLE Failed to load resource: the server responded with a status of 403 ()
+CONSOLE %cWarning: Please close the DevTools panel before solving the captcha! font-size: 15px; border: 3px solid red ; border-r
+CONSOLE {}
+CONSOLE No available adapters.
+CONSOLE Access to fetch at 'https://t.paypal.com/ts?event_name=slider_loaded&tenant_name=paypal&component=datadome&client_event_
+CONSOLE Failed to load resource: net::ERR_FAILED
+T 7 html 7009 dd True forms ['ads-dd-captcha|https://www.paypal.com/signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1&YWRzZGRjYXB0Y2hh=1|adsddtoken,adsddsign,adsddm,adsddcaptcha']
+ submit submitted
+DONE
