@@ -16,8 +16,12 @@ def run(pw, email):
     pg=ctx.new_page()
     pg.goto(SIGN,wait_until='domcontentloaded',timeout=60000)
     time.sleep(2)
-    # DD interstitial in-browser fetch
-    res=pg.evaluate("""async()=>{
+    res=None
+    for att in range(12):
+        if 'login_email' in pg.content():
+            res=[200,len(pg.content()),True,'already']
+            break
+        res=pg.evaluate("""async()=>{
       const d=document.querySelectorAll('input');
       const fd=new URLSearchParams();
       for(const i of d){ if(i.name) fd.append(i.name,i.value); }
@@ -25,7 +29,11 @@ def run(pw, email):
       const t=await r.text();
       return [r.status, t.length, t.includes('login_email'), t.slice(0,120)];
     }""")
-    lg('DD',res[0],res[1],res[2])
+        lg('DD',att,res[0],res[1],res[2])
+        if res[2]: break
+        time.sleep(4)
+        pg.goto(SIGN+'&_r='+str(att),wait_until='domcontentloaded',timeout=60000)
+        time.sleep(2)
     if not res[2]:
         # try direct nav
         pg.reload(wait_until='domcontentloaded'); time.sleep(2)
