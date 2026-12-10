@@ -18,20 +18,35 @@ def inputs(b):
         if a.get('name'): d[a['name']]=a.get('value','')
     return d
 def txt(b): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b))
+
+import subprocess
+def warp_rotate():
+    for cmd in [['warp-cli','--accept-tos','disconnect'],['warp-cli','--accept-tos','registration','delete']]:
+        try: subprocess.run(cmd,timeout=30,capture_output=True)
+        except: pass
+    import time as _t; _t.sleep(1)
+    for cmd in [['warp-cli','--accept-tos','registration','new'],['warp-cli','--accept-tos','connect']]:
+        try: subprocess.run(cmd,timeout=40,capture_output=True)
+        except: pass
+    import time as _t; _t.sleep(8)
+
 SIGN='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
 EMAIL='sharpstudentdocuments@gmail.com'
 pw=None
-for attempt in range(7):
+bad=0
+while bad<5:
     st,b=req(SIGN)
-    if not (st==200 and 'login_email' in b): print('SIGNbad',attempt,st,len(b),flush=True); time.sleep(2); continue
+    if not (st==200 and 'login_email' in b):
+        bad+=1; print('SIGNbad',bad,st,len(b),flush=True); warp_rotate(); continue
+    bad=0
     fs=inputs(b); fs.pop('login_password',None); fs['login_email']=EMAIL
     act=re.search(r'<form[^>]*action="([^"]+)"',b); act=act.group(1) if act else '/signin'
     au='https://www.paypal.com'+act if act.startswith('/') else act
     st,x=req(au,urllib.parse.urlencode(fs).encode(),{'Content-Type':'application/x-www-form-urlencoded','Referer':SIGN,'X-Requested-With':'XMLHttpRequest'})
     hp='hcaptcha' in x.lower()
-    print('EMAIL',attempt,st,len(x),'pwpage' if ('login_password' in x and not hp) else ('challenge' if hp else 'other'),flush=True)
+    print('EMAIL',bad,st,len(x),'pwpage' if ('login_password' in x and not hp) else ('challenge' if hp else 'other'),flush=True)
     if 'login_password' in x and not hp: pw=x; break
-    time.sleep(3)
+    warp_rotate()
 if not pw: print('NOPWPAGE'); raise SystemExit
 print('PWPAGE',len(pw),flush=True)
 links=[]
