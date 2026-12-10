@@ -1,0 +1,11 @@
+## Exeq10/SortisFront TOK A21AAOympx
+UI-openid: {"user_id":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc","sub":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc"}
+UI-plain: {"user_id":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc","sub":"https://www.paypal.com/webapps/auth/identity/user/oZrkeFiNHTcXbox5ooDE7iVtXkuUasXauMSd5c0teGc"}
+PAYID=PAYID-NMNGBJA60M29495HR430960H state=created
+EXEC-empty: {"name":"PAYMENT_NOT_APPROVED_FOR_EXECUTION","message":"Payer has not approved payment","information_link":"https://developer.paypal.com/docs/api/payments/v1/#error-PAYMENT_NOT_APPROVED_FOR_EXECUTION","debug_id":"0f1c251712d27"}
+## gh0st1608/joyeria-landing TOK A21AAPO0vV
+UI-openid: {"user_id":"https://www.paypal.com/webapps/auth/identity/user/wTKToeYZP3mlRH_Yqlo2B_vSSHHMj9CtanteDgLegmU","sub":"https://www.paypal.com/webapps/auth/identity/user/wTKToeYZP3mlRH_Yqlo2B_vSSHHMj9CtanteDgLegmU"}
+UI-plain: {"user_id":"https://www.paypal.com/webapps/auth/identity/user/wTKToeYZP3mlRH_Yqlo2B_vSSHHMj9CtanteDgLegmU","sub":"https://www.paypal.com/webapps/auth/identity/user/wTKToeYZP3mlRH_Yqlo2B_vSSHHMj9CtanteDgLegmU"}
+PAYID=PAYID-NMNGBJI3CV00811FC5607824 state=created
+EXEC-empty: {"name":"PAYMENT_NOT_APPROVED_FOR_EXECUTION","message":"Payer has not approved payment","information_link":"https://developer.paypal.com/docs/api/payments/v1/#error-PAYMENT_NOT_APPROVED_FOR_EXECUTION","debug_id":"602ee6b304c26"}
+DONE
