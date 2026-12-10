@@ -1,0 +1,15 @@
+go-cms.coupang.com / -> 200 26 loc= body=CMS-WEB-API: Hello world!
+go-cms.coupang.com /api/actuator/env -> 404 2208 loc= body=<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML
+go-cms.coupang.com /api/actuator/health -> 404 2208 loc= body=<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML
+go-cms.coupang.com /actuator/env -> 403 392 loc= body=<HTML><HEAD><TITLE>Access Denied</TITLE
+go-cms.coupang.com /api/v3/api-docs -> 403 403 loc= body=<HTML><HEAD><TITLE>Access Denied</TITLE
+go-cms.coupang.com /login -> 404 2208 loc= body=<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML
+go-cms.coupang.com /api -> 404 2208 loc= body=<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML
+trans-bfm.coupang.com / -> 404 50 loc= body={"code":"FAIL","message":"Cannot GET /",
+trans-bfm.coupang.com /api/actuator/env -> 302 0 loc=location: /login body=
+trans-bfm.coupang.com /api/actuator/health -> 302 0 loc=location: /login body=
+trans-bfm.coupang.com /actuator/env -> 403 393 loc= body=<HTML><HEAD><TITLE>Access Denied</TITLE
+trans-bfm.coupang.com /api/v3/api-docs -> 403 406 loc= body=<HTML><HEAD><TITLE>Access Denied</TITLE
+trans-bfm.coupang.com /login -> 200 973 loc= body=<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML
+trans-bfm.coupang.com /api -> 302 0 loc=location: /login body=
+end
