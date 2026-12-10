@@ -1,0 +1,26 @@
+=== forms ===
+<form  action="/signin" method="post" name="challenge" novalidate>
+=== imgs ===
+src="https:https://t.paypal.com/ts?nojs=1&pgrp=authchallengenodeweb%2Flayouts%2Fmaster.html.dust&page=authchallengenodeweb%2Flayouts%2Fmaster.html.dust&qual=&comp=authchallengenodeweb&tsrce=authchallengenodeweb&cu=0&ef_policy=gdpr_v2.1&c_prefs=&pxpguid=5f11031d1a2647e040d95c53f7e81c7a&pgst=1796891280375&calc=ca67adfa5bd09&csci=2832a23831e9499d980586db68ebea9c&nsid=oTBXQCU7D7k6M-r2yt796B05JHJRzjDZ&rsta=en_US&ccpg=US&pgtf=Nodejs&s=ci&env=live&xe=108266&xt=138981"
+src="https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/hcaptcha/hcaptcha_fph.html?siteKey=bf07db68-5c2e-42e8-8779-ea8384890eea&locale.x=en_US&country.x=US&checkConnectionTimeout=10000&domain=hcaptcha.paypal.com&imgsDomain=imgs.hcaptcha.paypal.com&assetsDomain=newassets.hcaptcha.paypal.com&accountsDomain=accounts.hcaptcha.paypal.com&customDomains="
+src="https://www.paypalobjects.com/web/res/4fb/63c8a7a503762a46e777ea28ad88b/js/authchallenge.js"
+=== all inputs ===
+<input type="hidden" name="_csrf" value="MmhYrYsRXvdK5Q6YD4QW9RA9BuUMYd0Mq89G0=" />
+<input type="hidden" name="_requestId" value="2pDnxagNY4ycgA7Na4bpGGsPUkWCwAfaCUQyk7IZFWHMboxxhMy34pFflgh__JSAyGsqkL_NE-mNRmRJYC2Eeb7EyRHFHKbxZMgwIpKNHBCVICegKPjwtjzMF_5BrE4t" />
+<input type="hidden" name="_hash" value="jjKtPclnrQ8oRyXIz4pEOtDHd96B6gyZbWKKZ6Za1Ck=" />
+<input type="hidden" name="hcaptcha_eval_start_time_utc" value="1796891280398"/>
+<input type="hidden" id="session" name="_sessionID" value="oTBXQCU7D7k6M-r2yt796B05JHJRzjDZ"/>
+<input type="hidden" name="_adsChallengeType" value="visual-challenge" />
+<input type="hidden" name="jsd" value="7d21b41429fc9b4d3b6da5da7f340f21" />
+=== challenge words ===
+adsChallenge
+authchallenge
+authchallenge.js
+authchallenge_response
+authchallengenodeweb
+authchallengenodeweb%2Flayouts%2Fmaster.html.dust&page=authchallengenodeweb%2Flayouts%2Fmaster.html.dust&qual=&comp=authchallengenodeweb&tsrce=authchallengenodeweb&cu=0&ef_policy=gdpr_v2.1&c_prefs=&pxpguid=5f11031d1a2647e040d95c53f7e81c7a&pgst=1796891280375&calc=ca67adfa5bd09&csci=2832a23831e9499d980586db68ebea9c&nsid=oTBXQCU7D7k6M-r2yt796B05JHJRzjDZ&rsta=en_US&ccpg=US&pgtf=Nodejs&s=ci&env=live&xe=108266&xt=138981
+authchallengenodeweb%2Flayouts%2Fmaster.html.dust&page=authchallengenodeweb%2Flayouts%2Fmaster.html.dust&qual=&comp=authchallengenodeweb&tsrce=authchallengenodeweb&cu=0&ef_policy=gdpr_v2.1&c_prefs=&pxpguid=5f11031d1a2647e040d95c53f7e81c7a&pgst=1796891280375&calc=ca67adfa5bd09&csci=2832a23831e9499d980586db68ebea9c&nsid=oTBXQCU7D7k6M-r2yt796B05JHJRzjDZ&rsta=en_US&ccpg=US&pgtf=Nodejs&s=ci&env=live&xe=108266&xt=138981', url:'https://t.paypal.com/ts'});
+visual-challenge
+=== text ===
+Security Challenge
+DONE
