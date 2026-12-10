@@ -1,3 +1,3 @@
 #!/bin/bash
 exec > out.log 2>&1
-python3 -u i34704/w4.py
+python3 -u i34704/w5.py
