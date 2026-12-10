@@ -132,6 +132,7 @@ for (a,b2),src in sorted(out.items()):
 import json
 json.dump(sample, open('sample.json','w'))
 PY
+grep -rh "PAYPAL_CLIENT" . 2>/dev/null | head -40 | cut -c1-160 >> "$OUT"
 say "files $(cat cnt.txt 2>/dev/null) grepc=$(grep -rl "PAYPAL_CLIENT" . 2>/dev/null|wc -l) paypalstr=$(grep -rli "paypal" npk 2>/dev/null|wc -l)"
 python3 -c "import json;[print('S',x) for x in json.load(open('sample.json'))[:25]]" >> "$OUT" 2>/dev/null
 say "pairs $(wc -l < pairs.txt)"
