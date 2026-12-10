@@ -11,25 +11,18 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p out22
-          B=https://tms-api.coupang.com
-          h(){ n="$1"; shift; c=$(curl -s -m 12 -o /tmp/b -D /tmp/h -w '%{http_code} %{size_download}' "$@" 2>&1); printf '%s -> %s loc=%s\n' "$n" "$c" "$(grep -i '^location:' /tmp/h | tr -d '\r')" >> out22/res.txt; }
-          h html -H 'Accept: text/html' "$B/api/actuator/env"
-          h skip -H 'X-Forwarded-Prefix: /api' "$B/api/actuator/env"
-          h manage "$B/manage/actuator/env"
-          h management "$B/management/actuator/env"
-          h port8081 "https://tms-api.coupang.com:8081/api/actuator/env"
-          h loginapi "$B/api/login"
-          h logout "$B/api/logout"
-          h oauth2api "$B/api/oauth2/authorization/keycloak"
-          h apiindex "$B/api"
-          h pipeline "$B/pipeline/actuator/env"
-          h internal "$B/internal/actuator/env"
-          printf 'end\n' >> out22/res.txt
+          mkdir -p out23
+          for H in go-cms.coupang.com trans-bfm.coupang.com; do
+            for p in / /api/actuator/env /api/actuator/health /actuator/env /api/v3/api-docs /login /api; do
+              c=$(curl -s -m 15 -o /tmp/b -D /tmp/h -w '%{http_code} %{size_download}' "https://$H$p" 2>&1)
+              printf '%s %s -> %s loc=%s body=%s\n' "$H" "$p" "$c" "$(grep -i '^location:' /tmp/h|tr -d '\r')" "$(head -c 40 /tmp/b|tr -d '\n')" >> out23/res.txt
+            done
+          done
+          printf 'end\n' >> out23/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe22 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe23 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 5; done || true
