@@ -1,7 +1,7 @@
 name: hv35774f
 on:
   push:
-    paths: ['harvest3.py']
+    paths: ['.github/workflows/hv35774f.yml']
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
