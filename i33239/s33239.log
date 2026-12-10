@@ -1,0 +1,14 @@
+Q capsolver q=CAP-+in:file+language:do 1028
+Q capsolver q=CAP-+capsolver+in:file 1042
+Q capsolver q=capsolver+clientKey+in:f 1552
+Q 2captcha q=TWOCAPTCHA_API_KEY+in:fi 1992
+Q 2captcha q=TWOCAPTCHA+in:file+langu 253
+Q 2captcha q=2captcha+key+in:file+lan 4784
+Q anticaptcha q=ANTICAPTCHA_KEY+in:file 366
+Q anticaptcha q=anticaptcha+api+key+in:f 1602
+Q anticaptcha q=anticaptcha+in:file+lang 126
+Traceback (most recent call last):
+  File "/home/runner/work/relayt/relayt/s33239.py", line 65, in <module>
+    lg('keys',len(keys),flush=True)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: lg() got an unexpected keyword argument 'flush'
