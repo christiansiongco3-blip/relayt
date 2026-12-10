@@ -1,0 +1,6 @@
+L=
+[https://hcaptcha.paypal.com/getcaptcha] => 404 :: Not Found
+[https://hcaptcha.paypal.com/getcaptcha/bf07db68-5c2e-42e8-8779-ea8384890eea] => 415 :: Unsupported Media Type
+[https://hcaptcha.paypal.com/getcaptcha] => 404 :: Not Found
+[https://hcaptcha.paypal.com/getcaptcha/bf07db68-5c2e-42e8-8779-ea8384890eea] => 415 :: Unsupported Media Type
+DONE
