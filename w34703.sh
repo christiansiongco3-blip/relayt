@@ -8,7 +8,9 @@ python3 dbdump.py; echo dbdump=$?
 echo "--- paytest ---"
 python3 w34703.py; echo pay=$?
 echo "--- admin ---"
+python3 probe_site.py; echo probe=$?
 python3 admin_login.py; echo admin=$?
 echo "END $(date -u)"
 # t 1796911770
 # t 1796911860
+# t 1796911923
