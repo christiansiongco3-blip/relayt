@@ -29,7 +29,11 @@ async def mint(html):
     async with async_playwright() as p:
         b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-dev-shm-usage'])
         ctx=await b.new_context(locale='en-US')
+        await ctx.add_init_script("window.__m=[];window.addEventListener('message',e=>{try{window.__m.push([e.origin,String(e.data).slice(0,300)])}catch(x){}});Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
+        await ctx.expose_function('recv',lambda x: print('RECV',str(x)[:200],flush=True))
         pg=await ctx.new_page()
+        pg.on('console',lambda m: print('CON',m.type,m.text[:160],flush=True))
+        pg.on('pageerror',lambda e: print('PERR',str(e)[:160],flush=True))
         await ctx.route('https://www.paypal.com/signin*', lambda r: r.fulfill(status=200,content_type='text/html',body=html))
         try: await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded',timeout=60000)
         except Exception as ex: print('goto',repr(ex)[:70],flush=True)
@@ -45,14 +49,23 @@ async def mint(html):
                     try: print('  FR',fr.url[:110],flush=True)
                     except Exception: pass
             if i in (3,9,17,27,37,50):
+                try:
+                    msgs=await pg.evaluate('()=>window.__m||[]')
+                    print(f'[{i}] MSGS',msgs[-5:],flush=True)
+                except Exception: pass
+                for fr in pg.frames:
+                    try: fu=fr.url or ''
+                    except Exception: fu=''
+                    if 'hcaptcha.html' in fu:
+                        try:
+                            info=await fr.evaluate("()=>({b:document.body?document.body.innerText.slice(0,100):'',n:document.body?document.body.innerHTML.length:0,inp:[...document.querySelectorAll('input,textarea')].map(e=>e.name+':'+e.value.slice(0,40))})")
+                            print(f'[{i}] DEEP',info,flush=True)
+                        except Exception as ex: print('deepexc',repr(ex)[:60],flush=True)
                 for fr in pg.frames:
                     try: fu=fr.url or ''
                     except Exception: fu=''
                     if 'hcaptcha' in fu:
-                        try:
-                            t2=await fr.inner_text('body'); print(f'[{i}] FB {t2[:120]!r}',flush=True)
-                        except Exception: pass
-                        for sel in ['#checkbox','div#checkbox','[role=checkbox]','label']:
+                        for sel in ['#checkbox','div#checkbox','[role=checkbox]','label','iframe']:
                             try:
                                 el=await fr.query_selector(sel)
                                 if el: await el.click(timeout=3000); print(f'[{i}] CLK {sel}',flush=True); break
