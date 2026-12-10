@@ -1,0 +1,26 @@
+=== START Thu Dec 10 10:32:37 UTC 2026 ===
+TRY https://d.apkpure.com/b/APK/com.coupang.mobile?version=latest
+  http=403 size=5337 https://d.apkpure.com/b/APK/com.coupang.mobile?version=latest
+TRY https://d.apkpure.com/b/XAPK/com.coupang.mobile?version=latest
+  http=403 size=5339 https://d.apkpure.com/b/XAPK/com.coupang.mobile?version=latest
+apkcombo scrape com.coupang.mobile
+  apkcombo page=100144
+apkfab com.coupang.mobile
+  apkfab page=5209
+apkmirror com.coupang.mobile
+  apkmirror page=5151
+FAIL fetch com.coupang.mobile from all hosts
+TRY https://d.apkpure.com/b/APK/com.coupang.delivery?version=latest
+  http=403 size=5335 https://d.apkpure.com/b/APK/com.coupang.delivery?version=latest
+TRY https://d.apkpure.com/b/XAPK/com.coupang.delivery?version=latest
+  http=403 size=5350 https://d.apkpure.com/b/XAPK/com.coupang.delivery?version=latest
+apkcombo scrape com.coupang.delivery
+  apkcombo page=78461
+apkfab com.coupang.delivery
+  apkfab page=5271
+apkmirror com.coupang.delivery
+  apkmirror page=5215
+FAIL fetch com.coupang.delivery from all hosts
+no extract /tmp/apk_com.coupang.mobile
+no extract /tmp/apk_com.coupang.delivery
+=== DONE Thu Dec 10 10:32:40 UTC 2026 ===
