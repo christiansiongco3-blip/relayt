@@ -1,0 +1,9 @@
+start Thu Dec 10 10:48:28 UTC 2026
+SIGNUP 200 3439
+ALT checkout.coupang.com -> 200 93150 23.46.228.178
+ALT loyalty.coupang.com -> 403 373 23.46.228.171
+ALT myself.coupang.com -> 403 372 23.59.88.233
+ALT pay.tw.coupang.com -> 403 376 23.59.88.233
+TGP checkout-tw-coupang-com -> 200 95678
+TGP loyalty-tw-coupang-com -> 200 5670
+TGP myself-tw-coupang-com -> 404 8113
