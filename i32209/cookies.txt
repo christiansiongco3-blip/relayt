@@ -1,0 +1,13 @@
+.paypal.com	TRUE	/	FALSE	9999999999	datadome	Nt~_0aXe1vlYCUfoADZJgZ0QePvyVaC2PqJ~agyuKHMnj5NSEKAh6~7utNaRloO7rIw_YnBUHVN_qpxETAcgg8AansJKQOppQl5W3NncLq_SrfabdrmSRyK3FqDuokRx
+.paypal.com	TRUE	/	FALSE	9999999999	d_id	6bf20bb3463541e88ef875e291069cb51796901295362
+.paypal.com	TRUE	/	FALSE	9999999999	enforce_policy	gdpr_v2.1
+.paypal.com	TRUE	/	FALSE	9999999999	ts_c	vr%3D5fa9d4df1a2647e1d44df0c3f7c984da%26vt%3D5fa9d4df1a2647e1d44df0c3f7c984d9
+.paypal.com	TRUE	/	FALSE	9999999999	ts	vreXpYrS%3D1828437705%26vteXpYrS%3D1796903505%26vr%3D5fa9d4df1a2647e1d44df0c3f7c984da%26vt%3D5fa9d4df1a2647e1d44df0c3f7c984d9%26vtyp%3Dnew
+.paypal.com	TRUE	/	FALSE	9999999999	l7_az	dcg14.slc
+.paypal.com	TRUE	/	FALSE	9999999999	cookie_check	yes
+.paypal.com	TRUE	/	FALSE	9999999999	tsrce	authchallengenodeweb
+.paypal.com	TRUE	/	FALSE	9999999999	LANG	en_US%3BUS
+.paypal.com	TRUE	/	FALSE	9999999999	x-pp-s	eyJ0IjoiMTc5NjkwMTcwNTE1NiIsImwiOiIwIiwibSI6IjEifQ
+.paypal.com	TRUE	/	FALSE	9999999999	fn_dt	6bf20bb3463541e88ef875e291069cb5
+.paypal.com	TRUE	/	FALSE	9999999999	ddgp	4
+.paypal.com	TRUE	/	FALSE	9999999999	nsid	s%3AlhIoAzHMlgZiqUSpNRg3bZ2KE1WhmWGi.d7KwgtOF6TxNbW81pjKzlrpVvRlr50VIl3MH800A4Ag
