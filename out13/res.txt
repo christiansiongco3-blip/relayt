@@ -1,0 +1,33 @@
+== A minimal admin-cli ==
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;8fbd7768&#46;1796892997&#46;8c783be
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8fbd7768&#46;179
+== B accept-json admin-cli ==
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;cdbd7768&#46;1796892997&#46;2e24991
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;cdbd7768&#46;179
+== C GET token ==
+HTTP/2 405 
+content-type: application/json
+content-length: 127
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 3
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.clu
+== D other host xauth.coupangcorp.com ==
+curl: (6) Could not resolve host: xauth.coupangcorp.com
+code=000
