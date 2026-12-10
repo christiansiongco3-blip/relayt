@@ -1,0 +1,9 @@
+CSRF= SID= size=222
+LOGIN yumeddio@outlook.com :: 200 https://www.paypal.com/signin size=8302
+Continue
+data-csrf
+data-sessionid
+hcaptcha
+name="authcaptcha"
+name="hCaptchaPassiveEval"
+DONE
