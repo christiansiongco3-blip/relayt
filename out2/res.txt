@@ -1,0 +1,368 @@
+### root : https://tms-api.tw.coupang.com/
+HTTP/2 302 
+content-length: 0
+location: /login
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:41 GMT
+date: Thu, 10 Dec 2026 08:34:41 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END root
+### env401 : -D https://tms-api.tw.coupang.com/api/actuator/env
+curl: (2) no URL specified
+curl: try 'curl --help' or 'curl --manual' for more information
+
+=== END env401
+### env_admin : -u admin:admin https://tms-api.tw.coupang.com/api/actuator/env
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:42 GMT
+date: Thu, 10 Dec 2026 08:34:42 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_admin
+### env_user : -u user:user https://tms-api.tw.coupang.com/api/actuator/env
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:42 GMT
+date: Thu, 10 Dec 2026 08:34:42 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_user
+### env_slash : https://tms-api.tw.coupang.com/api/actuator/env/
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 0
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:42 GMT
+date: Thu, 10 Dec 2026 08:34:42 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_slash
+### env_css : https://tms-api.tw.coupang.com/api/actuator/env;.css
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:43 GMT
+date: Thu, 10 Dec 2026 08:34:43 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_css
+### env_dot : https://tms-api.tw.coupang.com/api/actuator/env/.
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:43 GMT
+date: Thu, 10 Dec 2026 08:34:43 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_dot
+### actuator_index : https://tms-api.tw.coupang.com/api/actuator
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:43 GMT
+date: Thu, 10 Dec 2026 08:34:43 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END actuator_index
+### act_configprops : https://tms-api.tw.coupang.com/api/actuator/configprops
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:44 GMT
+date: Thu, 10 Dec 2026 08:34:44 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_configprops
+### act_mappings : https://tms-api.tw.coupang.com/api/actuator/mappings
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:44 GMT
+date: Thu, 10 Dec 2026 08:34:44 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_mappings
+### act_beans : https://tms-api.tw.coupang.com/api/actuator/beans
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:44 GMT
+date: Thu, 10 Dec 2026 08:34:44 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_beans
+### act_heapdump : https://tms-api.tw.coupang.com/api/actuator/heapdump
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:45 GMT
+date: Thu, 10 Dec 2026 08:34:45 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_heapdump
+### act_jolokia : https://tms-api.tw.coupang.com/api/actuator/jolokia
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:45 GMT
+date: Thu, 10 Dec 2026 08:34:45 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_jolokia
+### act_loggers : https://tms-api.tw.coupang.com/api/actuator/loggers
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:46 GMT
+date: Thu, 10 Dec 2026 08:34:46 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_loggers
+### act_health : https://tms-api.tw.coupang.com/api/actuator/health
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:46 GMT
+date: Thu, 10 Dec 2026 08:34:46 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_health
+### act_info : https://tms-api.tw.coupang.com/api/actuator/info
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:46 GMT
+date: Thu, 10 Dec 2026 08:34:46 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_info
+### act_metrics : https://tms-api.tw.coupang.com/api/actuator/metrics
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:47 GMT
+date: Thu, 10 Dec 2026 08:34:47 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END act_metrics
+### apidocs : https://tms-api.tw.coupang.com/api/v3/api-docs
+HTTP/2 403 
+mime-version: 1.0
+content-type: text/html
+content-length: 411
+x-reference-error: 18.8c51c317.1796891687.10cfceb3
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:47 GMT
+date: Thu, 10 Dec 2026 08:34:47 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;tms&#45;api&#46;tw&#46;coupang&#46;com&#47;api&#47;v3&#47;api&#45;docs" on this server.<P>
+Reference&#32;&#35;18&#46;8c51c317&#46;1796891687&#46;10cfceb3
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8c51c317&#46;1796891687&#46;10cfceb3</P>
+</BODY>
+</HTML>
+
+=== END apidocs
+### apidocs2 : https://tms-api.tw.coupang.com/v3/api-docs
+HTTP/2 403 
+mime-version: 1.0
+content-type: text/html
+content-length: 403
+x-reference-error: 18.8c51c317.1796891687.10cfcf40
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:47 GMT
+date: Thu, 10 Dec 2026 08:34:47 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;tms&#45;api&#46;tw&#46;coupang&#46;com&#47;v3&#47;api&#45;docs" on this server.<P>
+Reference&#32;&#35;18&#46;8c51c317&#46;1796891687&#46;10cfcf40
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8c51c317&#46;1796891687&#46;10cfcf40</P>
+</BODY>
+</HTML>
+
+=== END apidocs2
+### login : https://tms-api.tw.coupang.com/login
+HTTP/2 200 
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+content-length: 817
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:47 GMT
+date: Thu, 10 Dec 2026 08:34:47 GMT
+strict-transport-security: max-age=31536000
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>Login</title>
+  <meta property="VDC" content="VDC_TW" />
+  <meta property="DEPLOY_ENV" content="PROD" />
+  <meta property="BASE_URL" content="https://tms-api.tw.coupang.com" />
+  <meta property="REDIRECT_URL" />
+</head>
+<body>
+</body>
+<script>
+  try {
+    const links = {"keycloak":"\/oauth2\/authorization\/keycloak","okta":"\/oauth2\/authorization\/okta"};
+
+    const url = new URL("https:\/\/tms-api.tw.coupang.com" + "");
+    const loginType = url.searchParams.get("loginType");
+
+    if (links.hasOwnProperty(loginType)) {
+      window.location.replace(links[loginType]);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+</script>
+</html>
+=== END login
+### apilogin : https://tms-api.tw.coupang.com/api/login
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:47 GMT
+date: Thu, 10 Dec 2026 08:34:47 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END apilogin
+### authlogin : https://tms-api.tw.coupang.com/api/auth/login
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:48 GMT
+date: Thu, 10 Dec 2026 08:34:48 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END authlogin
+### tmsapi : https://tms-api.tw.coupang.com/tms/api/v1/push-messages
+HTTP/2 302 
+content-length: 0
+location: /login
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:48 GMT
+date: Thu, 10 Dec 2026 08:34:48 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END tmsapi
+### tmsapi2 : https://tms-api.tw.coupang.com/tms/api/v4/deliveries/invoice-number/
+HTTP/2 302 
+content-length: 0
+location: /login
+x-envoy-upstream-service-time: 2
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:49 GMT
+date: Thu, 10 Dec 2026 08:34:49 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END tmsapi2
+### env_xff : -H X-Forwarded-For: 127.0.0.1 https://tms-api.tw.coupang.com/api/actuator/env
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 2
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:49 GMT
+date: Thu, 10 Dec 2026 08:34:49 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_xff
+### env_accept : -H Accept: application/json https://tms-api.tw.coupang.com/api/actuator/env
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:49 GMT
+date: Thu, 10 Dec 2026 08:34:49 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_accept
+### env_options : -X OPTIONS https://tms-api.tw.coupang.com/api/actuator/env
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:34:50 GMT
+date: Thu, 10 Dec 2026 08:34:50 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END env_options
+done
