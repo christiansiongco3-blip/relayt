@@ -1,0 +1,30 @@
+page=168330
+ids=1236122195
+1238319100
+1238994199
+1244053970
+1244393255
+1247201441
+1248789139
+TRY https://coupang.en.uptodown.com/android/download/1236122195 http=200 size=162589 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1236122195/ http=200 size=162589 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1236122195/x http=404 size=38254 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1238319100 http=200 size=168852 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1238319100/ http=200 size=168852 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1238319100/x http=404 size=38254 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1238994199 http=200 size=162588 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1238994199/ http=200 size=162588 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1238994199/x http=404 size=38254 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1244053970 http=200 size=168852 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1244053970/ http=200 size=168852 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1244053970/x http=404 size=38254 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1244393255 http=200 size=162585 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1244393255/ http=200 size=162585 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1244393255/x http=404 size=38254 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1247201441 http=200 size=162586 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1247201441/ http=200 size=162586 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1247201441/x http=404 size=38254 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1248789139 http=200 size=169257 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1248789139/ http=200 size=169257 magic=3c21444f
+TRY https://coupang.en.uptodown.com/android/download/1248789139/x http=404 size=38254 magic=3c21444f
+FAIL com.coupang.mobile
