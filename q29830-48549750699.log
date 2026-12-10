@@ -1,0 +1,7 @@
+GET 403 5082 adsdd True
+F ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha']
+POSTdd 400 15 email False adsdd False
+INPUTS []
+FORMS []
+CAPTCHA False title []
+Invalid request
