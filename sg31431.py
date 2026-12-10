@@ -52,7 +52,9 @@ try:
      'repo:gitlab paypal count:200',
      'repo:bitbucket paypal count:200',
      'paypal_client_id case:no count:200',
-     'client_secret paypal payout case:no count:200',
+     'paypal_client_secret case:no file:env count:300',
+     'paypal client_secret case:no file:env count:300',
+     'paypal client_secret case:no file:json count:200',
     ]
     pairs_src={}
     for qi,q in enumerate(QUERIES):
@@ -82,15 +84,35 @@ try:
 
     cid_re=re.compile(r'(?:PAYPAL_CLIENT_ID|PAYPAL_CLIENT|paypal[._-]?client[._-]?id|client_?id|clientId)["\']?\s*[=:]\s*["\']?([A-Za-z0-9_\-]{16,})')
     sec_re=re.compile(r'(?:PAYPAL_CLIENT_SECRET|PAYPAL_SECRET|paypal[._-]?client[._-]?secret|client_?secret|clientSecret)["\']?\s*[=:]\s*["\']?([A-Za-z0-9_\-~.]{16,})')
+    def goodid(v):
+        if len(v)<20 or len(v)>120: return False
+        if v==v.upper() and "_" in v: return False   # env var name, not a value
+        if v.lower() in ("clientid","client_id","paypal","paypalclientid"): return False
+        return True
+    def goodsec(v):
+        if len(v)<25 or len(v)>160: return False
+        if v==v.upper() and "_" in v: return False
+        if v.lower() in ("clientsecret","client_secret","secret"): return False
+        return True
+    def extract_pairs(txt):
+        ids=[(m.start(),m.group(1)) for m in cid_re.finditer(txt)]
+        secs=[(m.start(),m.group(1)) for m in sec_re.finditer(txt)]
+        ids=[(p,v) for p,v in ids if goodid(v)]
+        secs=[(p,v) for p,v in secs if goodsec(v)]
+        out=[]
+        for p,v in ids:
+            if not secs: break
+            sp,sv=min(secs,key=lambda x:abs(x[0]-p))
+            if abs(sp-p)>400: continue
+            if v==sv: continue
+            out.append((v,sv))
+        return out
     mode_re=re.compile(r'PAYPAL_MODE["\']?\s*[=:]\s*["\']?(live|sandbox)',re.I)
     seen=set(); pairs=[]; nf=0; nraw=0
     # first pass: pairs directly from the SSE match lines (no fetch needed)
     for (repo,path),(commit,lines) in cands:
         if "paypal" not in lines.lower() and "PAYPAL" not in lines: continue
-        cids=[m.group(1) for m in cid_re.finditer(lines)]
-        secs=[m.group(1) for m in sec_re.finditer(lines)]
-        for i in range(min(len(cids),len(secs))):
-            cid,sec=cids[i],secs[i]
+        for cid,sec in extract_pairs(lines):
             if cid in seen or cid in skip: continue
             seen.add(cid); pairs.append((cid,sec,repo,"lines"))
     log("pairs_from_lines",len(pairs))
@@ -115,11 +137,7 @@ try:
         if code!="200" or len(b)>500000: continue
         if "paypal" not in b.lower(): continue
         mm=mode_re.search(b); mode=(mm.group(1).lower() if mm else "?")
-        cids=[m.group(1) for m in cid_re.finditer(b)]
-        secs=[m.group(1) for m in sec_re.finditer(b)]
-        if not cids or not secs: continue
-        for i in range(min(len(cids),len(secs))):
-            cid,sec=cids[i],secs[i]
+        for cid,sec in extract_pairs(b):
             if cid in seen or cid in skip: continue
             seen.add(cid); pairs.append((cid,sec,repo,mode))
     log("files",nf,"rawok",nraw,"pairs",len(pairs))
