@@ -1,0 +1,30 @@
+IT verificationType 405 {"messages":"JSON parse error: Instantiation of [simple type, class com.coupang.fluid.domain.signup.UserRegistrationByVendorFormV3] value failed for JSON property verificationType due to missing (therefore NULL) value for creator parameter 
+   set verificationType = SMS
+IT gender 400 {"messages":"Marketing consent information is invalid., Please enter the gender code., Terms agreement information is invalid., Re-verification is required. Please start over.","errorCode":null}
+IT email 400 {"messages":"Re-verification is required. Please start over., Please enter the gender code., Marketing consent information is invalid., Terms agreement information is invalid.","errorCode":null}
+IT appVersion 400 {"messages":"Please enter the gender code., Re-verification is required. Please start over., Marketing consent information is invalid., Terms agreement information is invalid.","errorCode":null}
+IT locale 400 {"messages":"Marketing consent information is invalid., Terms agreement information is invalid., Re-verification is required. Please start over., Please enter the gender code.","errorCode":null}
+IT deviceType 400 {"messages":"Marketing consent information is invalid., Terms agreement information is invalid., Please enter the gender code., Re-verification is required. Please start over.","errorCode":null}
+IT agreeTerms 400 {"messages":"Marketing consent information is invalid., Terms agreement information is invalid., Re-verification is required. Please start over., Please enter the gender code.","errorCode":null}
+IT carrier 400 {"messages":"Terms agreement information is invalid., Marketing consent information is invalid., Please enter the gender code., Re-verification is required. Please start over.","errorCode":null}
+FINALBODY {"loginId": "f1234", "password": "Test1234!", "confirmPassword": "Test1234!", "name": "Test", "birthdate": "1990-01-01", "phoneNumber": "0912345678", "smsCode": "123456", "vendorCode": "COU000001", "verificationType": "SMS", "gender": "M", "email": "test@test.com", "appVersion": "2.0.64", "locale": "zh-TW", "deviceType": "AOS", "agreeTerms": true, "carrier": "TW"}
+PROV https://sms24.me/en/countries 403 5161
+  TW []
+  N []
+PROV https://anonymsms.com/ 200 200028
+  TW ['/twitter', '/twitch']
+  N []
+PROV https://temp-number.com/ 200 339268
+  TW ['https://temp-number.com/from/platform/twitter']
+  N []
+PROV https://receive-sms-free.cc/ 200 64457
+  TW []
+  N []
+PROV https://sms-online.co/ 200 33817
+  TW []
+  N []
+PROV https://quackr.io/ 200 431135
+  TW []
+  N []
+DONE
+DONE2
