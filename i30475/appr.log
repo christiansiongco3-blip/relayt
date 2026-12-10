@@ -1,6 +1,71 @@
-TOK 200
-PAYID-NMNHC5I2JK971404L0252445 200 {"id":"PAYID-NMNHC5I2JK971404L0252445","intent":"sale","state":"created","cart":"1KH962235X812370L","transactions":[{"amount":{"total":"9.00","currency":"USD"},"payee":{"merchant_id":"NTQFL6JU8DJKA","email":"support@yanobeauty.com"},"description":"id30998","related_resources":[]}],"redirect_urls":{"return_url":"https://example.com/r?paymentId=PAYID-NMNHC5I2JK971404L0252445","cancel_url":"https://example.com/c"},"create_time":"2026-12-10T09:31:33Z","update_time":"2026-12-10T11:12:05Z","links":[{"href":"https://api.paypal.com/v1/payments/payment/PAYID-NMNHC5I2JK971404L0252445","rel":"self","meth
-  LINK self https://api.paypal.com/v1/payments/payment/PAYID-NMNHC5I2JK971404L0252445
-  LINK execute https://api.paypal.com/v1/payments/payment/PAYID-NMNHC5I2JK971404L0252445/execute
-  LINK approval_url https://www.paypal.com/cgi-bin/webscr?cmd=_express-checkout&token=EC-1KH962235X812370L
-PAYID-NMNHC6A4MS281755P519591T 403 {"name":"PERMISSION_DENIED","message":"No permission for the requested operation","information_link":"https://developer.paypal.com/docs/api/payments/v1/#error-PERMISSION_DENIED","debug_id":"3b11debf3c364"}
+LOGIN OK
+=== QUERY (OR FROM paypal.com SUBJECT paypal) n= 3
+MSG 23 |FROM SharpDocs <sharpstudentdocuments@gmail.com> |SUBJ Verify Your PayPal Account - SharpDocs |TO 2@gmail.com
+   ..  Hi JRipper, Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals. Click here to verify: https://www.s
+   ..  Hi JRipper, Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals. Click here to verify: https://www.sharpstudentdoc
+   ..  Hi JRipper, Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals. Click here to verify: h
+MSG 416 |FROM Docsity <noreply@docsity.com> |SUBJ Set up your PayPal account |TO sharpstudentdocuments@gmail.com
+   .. ************************************ Connect your PayPal account to Docsity ************************************** To set up your PayPal account linked to Docsi
+   .. ly generated message, please do not reply to this email. This email was sent to sharpstudentdocuments@gmail.com because you were registered on Docsity.com ( htt
+   .. ***************************** Connect your PayPal account to Docsity ************************************** To set up your PayPal account linked to Docsity, cli
+MSG 419 |FROM Docsity <noreply@docsity.com> |SUBJ Set up your PayPal account |TO sharpstudentdocuments@gmail.com
+   .. ************************************ Connect your PayPal account to Docsity ************************************** To set up your PayPal account linked to Docsi
+   .. ly generated message, please do not reply to this email. This email was sent to sharpstudentdocuments@gmail.com because you were registered on Docsity.com ( htt
+   .. ***************************** Connect your PayPal account to Docsity ************************************** To set up your PayPal account linked to Docsity, cli
+=== QUERY (FROM sharpstudentdoc.com) n= 0
+=== QUERY (SUBJECT "SharpDocs") n= 6
+MSG 23 |FROM SharpDocs <sharpstudentdocuments@gmail.com> |SUBJ Verify Your PayPal Account - SharpDocs |TO 2@gmail.com
+   ..  Hi JRipper, Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals. Click here to verify: https://www.s
+   ..  Hi JRipper, Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals. Click here to verify: https://www.sharpstudentdoc
+   ..  Hi JRipper, Please verify your PayPal payout email (themanpappylove@gmail.com) for SharpDocs withdrawals. Click here to verify: h
+MSG 361 |FROM sharpstudentdocuments@gmail.com |SUBJ SMTP Test from SharpDocs |TO 
+   ..  This is a test email to verify your SMTP configuration is working. Configuration Details: - SMTP Server: smtp.gmail.com:587 -
+   ..  This is a test email to verify your SMTP configuration is working. Configuration Details: - SMTP Server: smtp.gmail.com:587 - Authenti
+MSG 362 |FROM SharpDocs <sharpstudentdocuments@gmail.com> |SUBJ SharpDocs Email Test |TO sharpstudentdocuments@gmail.com
+   .. This is a test email to verify your email configuration is working correctly. 
+   .. This is a test email to verify your email configuration is working correctly. 
+MSG 363 |FROM SharpDocs <sharpstudentdocuments@gmail.com> |SUBJ [SharpDocs Alert] System Test |TO sharpstudentdocuments@gmail.com
+MSG 364 |FROM SharpDocs <sharpstudentdocuments@gmail.com> |SUBJ SharpDocs Full System Test |TO sharpstudentdocuments@gmail.com
+   .. Hello! This is a test email from your SharpDocs document marketplace. Email Details: - From: SharpDocs - To: sharpstudentdocuments@g
+MSG 367 |FROM SharpDocs <sharpstudentdocuments@gmail.com> |SUBJ [SharpDocs Alert] System Test |TO sharpstudentdocuments@gmail.com
+=== QUERY (FROM docsity.com) n= 411
+MSG 851 |FROM Docsity Store <store@docsity.com> |SUBJ Your document is now for sale |TO sharpstudentdocuments@gmail.com
+   .. /seller-area/?utm_source=transactional&utm_medium=email&utm_campaign=storepubblicato ) section Docsity ( https://www.docsity.com/en ) Download the app Scarica s
+MSG 854 |FROM Docsity <noreply@docsity.com> |SUBJ The more you share, the more you earn! |TO sharpstudentdocuments@gmail.com
+   .. .docsity.com/en/?utm_source=automation&utm_medium=email&utm_campaign=bq-hot-documents ) Instagram ( https://www.instagram.com/docsity_en/ ) Facebook ( https://w
+MSG 857 |FROM Docsity <noreply@docsity.com> |SUBJ The more you share, the more you earn! |TO sharpstudentdocuments@gmail.com
+   .. .docsity.com/en/?utm_source=automation&utm_medium=email&utm_campaign=bq-hot-documents ) Instagram ( https://www.instagram.com/docsity_en/ ) Facebook ( https://w
+MSG 858 |FROM Docsity <noreply@docsity.com> |SUBJ Withdrawal request received |TO sharpstudentdocuments@gmail.com
+   .. otification when the funds are transferred to the PayPal account you specified in your Docsity Seller Profile ( https://email.docsity.com/e/c/eyJlIjoxMDc3ODAsIm
+   .. ll be processed in the next few days (within 7-10 business days). You will receive an email notification when the funds are transferred to the PayPal account yo
+   ..  (within 7-10 business days). You will receive an email notification when the funds are transferred to the PayPal account you specified in your Docsity Seller P
+   .. tion when the funds are transferred to the PayPal account you specified in your Docsity Seller Profile ( https://email.docsity.com/e/c/eyJlIjoxMDc3ODAsImVtYWlsX
+MSG 859 |FROM Docsity Store <store@docsity.com> |SUBJ Your withdrawal request |TO sharpstudentdocuments@gmail.com
+   .. ness days, the amount will be transferred to your PayPal account. Docsity ( https://www.docsity.com/en ) Download the app Scarica su Apple Store ( https://apps.
+   .. sted on: 18/11/2026 20:13:47 Within the next 7-10 business days, the amount will be transferred to your PayPal account. Docsity ( https://www.docsity.com/en ) D
+   .. ly generated message, please do not reply to this email. This email was sent to sharpstudentdocuments@gmail.com because you were registered on http://docsity.co
+   .. ys, the amount will be transferred to your PayPal account. Docsity ( https://www.docsity.com/en ) Download the app Scarica su Apple Store ( https://apps.apple.c
+MSG 860 |FROM Docsity Store <store@docsity.com> |SUBJ Your earnings report 📈 |TO sharpstudentdocuments@gmail.com
+   .. ly generated message, please do not reply to this email. This email was sent to sharpstudentdocuments@gmail.com because you were registered on http://docsity.co
+   .. ailable. See details ( https://www.docsity.com/en/account/my-sales/ ) KEEP EARNING Keep the money flowing More uploads means more sales. Upload documents ( http
+MSG 861 |FROM Docsity <noreply@docsity.com> |SUBJ The best documents for you! |TO sharpstudentdocuments@gmail.com
+   .. y-2025/13119785/?utm_source=automation&utm_medium=email&utm_campaign=bq-hot-documents&utm_content=prime-it ) Store Computer Science CS7643 Quiz 2 55+ (Latest 20
+MSG 865 |FROM Docsity Store <store@docsity.com> |SUBJ Your document is now for sale |TO sharpstudentdocuments@gmail.com
+   .. /seller-area/?utm_source=transactional&utm_medium=email&utm_campaign=storepubblicato ) section Docsity ( https://www.docsity.com/en ) Download the app Scarica s
+MSG 867 |FROM Docsity Store <store@docsity.com> |SUBJ Your earnings report 📈 |TO sharpstudentdocuments@gmail.com
+   .. ly generated message, please do not reply to this email. This email was sent to sharpstudentdocuments@gmail.com because you were registered on http://docsity.co
+   .. ailable. See details ( https://www.docsity.com/en/account/my-sales/ ) KEEP EARNING Keep the money flowing More uploads means more sales. Upload documents ( http
+MSG 869 |FROM Docsity <noreply@docsity.com> |SUBJ Withdrawal request received |TO sharpstudentdocuments@gmail.com
+   .. otification when the funds are transferred to the PayPal account you specified in your Docsity Seller Profile ( https://email.docsity.com/e/c/eyJlIjoxMDc3ODAsIm
+   .. ll be processed in the next few days (within 7-10 business days). You will receive an email notification when the funds are transferred to the PayPal account yo
+   ..  (within 7-10 business days). You will receive an email notification when the funds are transferred to the PayPal account you specified in your Docsity Seller P
+   .. tion when the funds are transferred to the PayPal account you specified in your Docsity Seller Profile ( https://email.docsity.com/e/c/eyJlIjoxMDc3ODAsImVtYWlsX
+MSG 870 |FROM Docsity Store <store@docsity.com> |SUBJ Your withdrawal request |TO sharpstudentdocuments@gmail.com
+   .. ness days, the amount will be transferred to your PayPal account. ----------------------------------------------------------------------------------------------
+   .. sted on: 02/12/2026 20:19:52 Within the next 7-10 business days, the amount will be transferred to your PayPal account. ----------------------------------------
+   .. ly generated message, please do not reply to this email. This email was sent to sharpstudentdocuments@gmail.com because you were registered on http://docsity.co
+   .. ys, the amount will be transferred to your PayPal account. -----------------------------------------------------------------------------------------------------
+MSG 872 |FROM Docsity Store <store@docsity.com> |SUBJ Your November highlights speak clearly!🤩 |TO sharpstudentdocuments@gmail.com
+   .. y.com/en/dashboard/documents/uploaded/?utm_source=email&utm_medium=automation&utm_campaign=gamif ) 🗓️ YOUR MONTH 🗓️ DOCUMENT VIEWS 122 FIRST DOWNLOADS 2 SALES 2
+=== QUERY (SUBJECT "verif") n= 0
+DONE
