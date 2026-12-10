@@ -48,9 +48,9 @@ for t in (B,L):
     r=pay(*t,None); print("PAY-nohdr",t[0],r[:300].replace("\n"," "))
 print("=== search owner repos ===")
 cands=[]
-for q in ['"bob_api1.greatmoods.com"','greatmoods "APP-"','"louisstow_api1.gmail.com"','louisstow paypal adaptive']:
+for q in ['repo:gogreatmoods/Gogreatmoods-Web-repo "APP-"','repo:gogreatmoods/Gogreatmoods-Web-repo AdaptivePayments','repo:gogreatmoods/Gogreatmoods-Web-repo "X-PAYPAL"','"PAYPAL_APP_ID"','"PAYPAL_APPLICATION_ID"','"X-PAYPAL-APPLICATION-ID" "X-PAYPAL-SECURITY-USERID"']:
     hs=search(q); print("Q",q,len(hs)); time.sleep(9)
-    for (r,p) in hs[:40]:
+    for (r,p) in hs[:60]:
         t=raw(r,p)
         if t.startswith("ERR"): continue
         apps=[a for a in sorted(set(AR.findall(t))) if a!="APP-80W284485P519543T"]
