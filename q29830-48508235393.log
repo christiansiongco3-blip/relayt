@@ -1,0 +1,22 @@
+PROBE
+event: filters
+data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"utility"},{"value":"fork:yes","label":"Include forked repos","count":282,"exhaustive":false,"kind":"utility"}]
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":209,"skipped":[{"reason":"repository-fork","title":"282 forked","message":"By default we exclude forked repositories. Include them with `fork:yes` in your query.","severity":"info","suggested":{"title":"include forked","queryExpression":"fork:yes"}},{"reason":"excluded-archive","title":"31k archived","message":"By default we exclude archived repositories. Include them with `archived:yes` in your query.","severity":"info","suggested":{"title":"include archived","queryExpression":"archived:yes"}}],"trace":"https://console.cloud.google.com/traces/list?tid=e5ee26579e9d92957c53b0e3631935a3\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":5009,"skipped":[{"reason":"repository-fork","title":"282 forked","message":"By default we exclude forked repositories. Include them with `fork:yes` in your query.","severity":"info","suggested":{"title":"include forked","queryExpression":"fork:yes"}},{"reason":"excluded-archive","title":"31k archived","message":"By default we exclude archived repositories. Include them with `archived:yes` in your query.","severity":"info","suggested":{"title":"include archived","queryExpression":"archived:yes"}}],"trace":"https://console.cloud.google.com/traces/list?tid=e5ee26579e9d92957c53b0e3631935a3\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":10009,"skipped":[{"reason":"repository-fork","title":"282 forked","message":"By default we exclude forked repositories. Include them with `fork:yes` in your query.","severity":"info","suggested":{"title":"include forked","queryExpression":"fork:yes"}},{"reason":"excluded-archive","title":"31k archived","message":"By default we exclude archived repositories. Include them with `archived:yes` in your query.","severity":"info","suggested":{"title":"include archived","queryExpression":"archived:yes"}}],"trace":"https://console.cloud.google.com/traces/list?tid=e5ee26579e9d92957c53b0e3631935a3\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: filters
+data: [{"value":"archived:yes","label":"Include archived repos","count":31202,"exhaustive":false,"kind":"utility"},{"value":"fork:yes","label":"Include forked repos","count":282,"exhaustive":false,"kind":"utility"},{"value":"type:file","label":"Code","count":1,"exhaustive":false,"kind":"type"},{"value":"lang:ruby","label":"Ruby","count":1,"exhaustive":false,"kind":"lang"},{"value":"repo:^github\\.com/tc/paypal_adaptive$","label":"github.com/tc/paypal_adaptive","count":1,"exhaustive":false,"kind":"repo"}]
+
+event: matches
+data: [{"type":"content","path":"lib/paypal_adaptive/config.rb","repositoryID":407052curl: (23) Failure writing output to destination, passed 715 returned 544
+
+RAWTEST
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%2
+DONE
