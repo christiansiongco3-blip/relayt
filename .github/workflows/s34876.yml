@@ -1,0 +1,24 @@
+name: s34876
+on:
+  push:
+    paths: ['s34876.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q requests urllib3
+      - run: bash s34876.sh || true
+      - if: always()
+        run: |
+          git config user.email r@e.c; git config user.name r
+          cp out.log "s34876-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          cp seeds1_out.json "s34876out-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git add -f "s34876-${GITHUB_RUN_ID}.log" "s34876out-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git commit -m "s34876 ${GITHUB_RUN_ID}" || true
+          R="s34876res-${GITHUB_RUN_ID}"
+          for i in 1 2 3 4 5; do git push -f origin HEAD:refs/heads/$R && break || sleep 4; done || true
