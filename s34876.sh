@@ -1,3 +1,3 @@
 #!/bin/bash
-SL="${B##*-}"; [ -z "$SL" ] && SL=M
-python3 -u seeds9.py "$SL" 2>&1 | tee out.log
+SL="${B##*-}"; [ -z "$SL" ] && SL=N
+python3 -u seeds10.py "$SL" 2>&1 | tee out.log
