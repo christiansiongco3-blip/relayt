@@ -1,17 +1,20 @@
-SRCH "CAPSOLVER_API_KEY" 200
-SRCH "CAP-" capsolver 200
-SRCH "capsolver.com" "CAP-" 429
-SRCH "CAPSOLVER_KEY" key 429
-KEYS 10
-KB CAP-6C288406 False None
-KB CAP-AF031EE5 False None
-KB CAP-00000000 False None
-KB CAP-FDFF6D27 False 0.0002
-KB CAP-2E04D54F False 0.0003
-KB CAP-xxxxxxxx False None
-KB CAP-1161DFAD False None
-KB CAP-F1E9FC03 False None
-KB CAP-84A565EA False None
-KB CAP-0C054AA0 False 0.0002
-GOOD None
+PAY {"responseEnvelope":{"timestamp":"2026-12-10T06:00:12.490-08:00","ack":"Success","correlationId":"c954bd1a479c6","build"
+PK AP-6WX86948KE209432D
+EP /webapps/adaptivepayment/flow/execute paykey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
+EP /webapps/adaptivepayment/flow/execute payKey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
+EP /coral/payment/execute paykey 403 {"message":"error"}
+EP /coral/payment/execute payKey 403 {"message":"error"}
+EP /coral/api/payment/execute paykey 403 {"message":"error"}
+EP /coral/api/payment/execute payKey 403 {"message":"error"}
+EP /coral/api/v1/payment/execute paykey 403 {"message":"error"}
+EP /coral/api/v1/payment/execute payKey 403 {"message":"error"}
+EP /coral/api/checkout/pay paykey 403 {"message":"error"}
+EP /coral/api/checkout/pay payKey 403 {"message":"error"}
+EP /coral/api/payments/AP-6WX86948KE209432D/execute paykey 403 {"message":"error"}
+EP /coral/api/payments/AP-6WX86948KE209432D/execute payKey 403 {"message":"error"}
+EP /coral/api/payment/AP-6WX86948KE209432D/execute paykey 403 {"message":"error"}
+EP /coral/api/payment/AP-6WX86948KE209432D/execute payKey 403 {"message":"error"}
+EP /webapps/adaptivepayment/flow/pay paykey 200 <!DOCTYPE html><html><head><script async src="https://www.paypalobjects.com/webcaptcha/ngrlCaptcha.min.js"></s
+EP /webapps/adaptivepayment/flow/pay payKey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
+STATUS CREATED
 DONE
