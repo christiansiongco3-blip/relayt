@@ -1,0 +1,20 @@
+GH "preapprovalKey" "PA-" 1 0
+GH "preapprovalKey" "PA-" 2 0
+GH "PreapprovalDetails" "PREAPPROVALKEY 1 0
+GH "PreapprovalDetails" "PREAPPROVALKEY 2 0
+GH "ActionType=PREAPPROVAL" 1 0
+GH "ActionType=PREAPPROVAL" 2 0
+GH "preapprovalKey" "AdaptivePayments" 1 0
+GH "preapprovalKey" "AdaptivePayments" 2 0
+GH "PA-" "preapproval" "X-PAYPAL" 1 0
+GH "PA-" "preapproval" "X-PAYPAL" 2 0
+GH "Preapproval/PREAPPROVAL" 1 0
+GH "Preapproval/PREAPPROVAL" 2 0
+GH "preapprovalKey" paypal extension:ph 1 0
+GH "preapprovalKey" paypal extension:ph 2 0
+GH "preapprovalKey" "senderEmail" 1 0
+GH "preapprovalKey" "senderEmail" 2 0
+FILES 0
+RECS 0
+TESTED 0 HITS 0
+DONE6
