@@ -1,0 +1,41 @@
+BALOK andrew_api1.vinsourceonline.com APP APP-8HM47177SA392642D TIMESTAMP=2026%2d12%2d10T12%3a54%3a00Z&CORRELATIONID=5c6fd204dbe53&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=USD
+PAY andrew_api1.vinsourceonline.com APP-8HM47177SA392642D {"responseEnvelope":{"timestamp":"2026-12-10T04:54:01.047-08:00","ack":"Success","correlationId":"ade009166d12f","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-7H429512AE927002R","paymentExecStatus":"CREATED"}
+PAYKEY AP-7H429512AE927002R
+D 0 status CREATED exec 
+D 1 status CREATED exec 
+D 2 status CREATED exec 
+D 3 status CREATED exec 
+D 4 status CREATED exec 
+D 5 status CREATED exec 
+D 6 status CREATED exec 
+D 7 status CREATED exec 
+FULLDETAIL andrew_api1.vinsourceonline.com APP-8HM47177SA392642D AP-7H429512AE927002R CREATED {"responseEnvelope":{"timestamp":"2026-12-10T04:54:44.293-08:00","ack":"Success","correlationId":"1daaa56b76898","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary":"false","paymentType":"SERVICE","accountId":"NTQFL6JU8DJKA"},"pendingRefund":"false"}]},"returnUrl":"https:\/\/example.com\/r","status":"CREATED","payKey":"AP-7H429512AE927002R","actionType":"PAY","feesPayer":"EACHRECEIVER","reverseAllParallelPaymentsOnError":"false","sender":{
+BALOK mail_api1.seeds.ca APP APP-0DG25441D42344257 TIMESTAMP=2026%2d12%2d10T12%3a54%3a45Z&CORRELATIONID=551d5be8918bc&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=14292%2e61&L_CURRENCYCODE0=CAD&L_AMT1=317%2e82&L_CURRENCYCODE1=USD
+PAY mail_api1.seeds.ca APP-0DG25441D42344257 {"responseEnvelope":{"timestamp":"2026-12-10T04:54:46.036-08:00","ack":"Success","correlationId":"a317679e01fe3","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-1N487299938690902","paymentExecStatus":"CREATED"}
+PAYKEY AP-1N487299938690902
+D 0 status CREATED exec 
+D 1 status CREATED exec 
+D 2 status CREATED exec 
+D 3 status CREATED exec 
+D 4 status CREATED exec 
+D 5 status CREATED exec 
+D 6 status CREATED exec 
+D 7 status CREATED exec 
+FULLDETAIL mail_api1.seeds.ca APP-0DG25441D42344257 AP-1N487299938690902 CREATED {"responseEnvelope":{"timestamp":"2026-12-10T04:55:28.828-08:00","ack":"Success","correlationId":"1e3ce18ec320f","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary":"false","paymentType":"SERVICE","accountId":"NTQFL6JU8DJKA"},"pendingRefund":"false"}]},"returnUrl":"https:\/\/example.com\/r","status":"CREATED","payKey":"AP-1N487299938690902","actionType":"PAY","feesPayer":"EACHRECEIVER","reverseAllParallelPaymentsOnError":"false","sender":{
+BALOK mieka_api1.jumpci.com APP APP-0DG25441D42344257 TIMESTAMP=2026%2d12%2d10T12%3a55%3a30Z&CORRELATIONID=875989dd3dbf8&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD
+PAY mieka_api1.jumpci.com APP-0DG25441D42344257 {"responseEnvelope":{"timestamp":"2026-12-10T04:55:30.704-08:00","ack":"Failure","correlationId":"2186a7d5dccaa","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The applica
+BALOK mail_api1.seeds.ca APP APP-4UM40760X5116022W TIMESTAMP=2026%2d12%2d10T12%3a55%3a31Z&CORRELATIONID=4555ab4bcf565&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=14292%2e61&L_CURRENCYCODE0=CAD&L_AMT1=317%2e82&L_CURRENCYCODE1=USD
+PAY mail_api1.seeds.ca APP-4UM40760X5116022W {"responseEnvelope":{"timestamp":"2026-12-10T04:55:31.873-08:00","ack":"Failure","correlationId":"7d7aebdff297b","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The applica
+BALOK mieka_api1.jumpci.com APP APP-4UM40760X5116022W TIMESTAMP=2026%2d12%2d10T12%3a55%3a32Z&CORRELATIONID=f04078c53b3b4&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD
+PAY mieka_api1.jumpci.com APP-4UM40760X5116022W {"responseEnvelope":{"timestamp":"2026-12-10T04:55:32.969-08:00","ack":"Success","correlationId":"f4117a5438bdd","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-9TD87656YH6426527","paymentExecStatus":"CREATED"}
+PAYKEY AP-9TD87656YH6426527
+D 0 status CREATED exec 
+D 1 status CREATED exec 
+D 2 status CREATED exec 
+D 3 status CREATED exec 
+D 4 status CREATED exec 
+D 5 status CREATED exec 
+D 6 status CREATED exec 
+D 7 status CREATED exec 
+FULLDETAIL mieka_api1.jumpci.com APP-4UM40760X5116022W AP-9TD87656YH6426527 CREATED {"responseEnvelope":{"timestamp":"2026-12-10T04:56:15.958-08:00","ack":"Success","correlationId":"fd6c0f4c16a5f","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"receiver":{"amount":"9.00","email":"info@yanobeauty.com","primary":"false","paymentType":"SERVICE","accountId":"NTQFL6JU8DJKA"},"pendingRefund":"false"}]},"returnUrl":"https:\/\/example.com\/r","status":"CREATED","payKey":"AP-9TD87656YH6426527","actionType":"PAY","feesPayer":"EACHRECEIVER","reverseAllParallelPaymentsOnError":"false","sender":{
+DONE
