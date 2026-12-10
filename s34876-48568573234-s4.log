@@ -1,0 +1,16 @@
+GET https://seeds.ca/.env/ 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/.env. 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/.env~ 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/.env.save 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/.git 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/.git/config/ 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/.git/index 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/wp-config.php.txt 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/wp-config.txt 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/wp-config.php.orig 403 2363 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+GET https://seeds.ca/backup.sql 404 82178 |      <!DOCTYPE html> <html itemscope="itemscope" itemtype="http://schema.org/WebPage"lang="en-CA">     <head>         <m
+GET https://seeds.ca/seeds.sql 403 107 | { 	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted" }
+GET https://seeds.ca/dump.sql 403 107 | { 	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted" }
+GET https://seeds.ca/wp-content/uploads/2024/ 403 107 | { 	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted" }
+GET https://seeds.ca/wp-content/backups/ 403 107 | { 	"message": "Access denied by Imunify360 bot-protection. IPs used for automation should be whitelisted" }
+DONE slice 4
