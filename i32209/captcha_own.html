@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset=utf-8></head><body>
+<div id="signinCaptcha"><form name="challenge" action="/auth/validatecaptcha" method="post"><input type="hidden" name="_csrf" value="v6M24vicnZMDahPh55wQ7vQVHGlGncVNFzFkY="><input type="hidden" name="_requestId" value="cWdW93aKEdKBMjDs0c5no0uucsEx9a1POCPdmTwcLqIVYCu-NXjwFsovS3DQxxHayZ2P7odfM9wJ5OwRFt98JWfkbiLQL9fEe2vZRJ82BcrpQkCtEmKkaVsReDQNsQEJ"><input type="hidden" name="_hash" value="LC4qKvBjCrm1/JFQcfj7OAHXO7o2VMkfJcPnRZTwfGM="><input type="hidden" name="hcaptcha_eval_start_time_utc" value="1796905039228"><input type="hidden" name="_sessionID" value="g16_wXrrEdZPWTg55yZonj5-A4y89tyI"><input type="hidden" name="jsd" value="b4a2974eda8f8356fc669b97c8241d7a">
+<input type="hidden" name="authchallenge_response" id="acr" value="">
+<div class="h-captcha" id="hc"></div></form></div>
+<script>
+function setTok(t){document.getElementById('acr').value=t;}
+window.passCb=setTok;
+window._load=function(){
+  try{hcaptcha.render('hc',{sitekey:'bf07db68-5c2e-42e8-8779-ea8384890eea',callback:setTok});}catch(e){}
+};
+</script>
+<script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=_load" async defer></script>
+</body></html>
