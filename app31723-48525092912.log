@@ -1,0 +1,14 @@
++ python3 -
+SWEEP APP-19R67754B03489355 550006 The application is not authorized for the user
+SWEEP APP-8HM47177SA392642D 550006 The application is not authorized for the user
+SWEEP APP-0DG25441D42344257 550006 The application is not authorized for the user
+SWEEP APP-4UM40760X5116022W 550006 The application is not authorized for the user
+SWEEP APP-28903957F1859293N 550006 The application is not authorized for the user
+SWEEP APP-21S092056P239643G 560022 The X-PAYPAL-APPLICATION-ID header contains an invalid value
+SWEEP APP-8V434817UH486471B 550006 The application is not authorized for the user
+SWEEP APP-3E522411WF908144L 550006 The application is not authorized for the user
+SWEEP APP-0CB405486K146731F 560022 The X-PAYPAL-APPLICATION-ID header contains an invalid value
+MIX jewuser-lornesig {"responseEnvelope":{"timestamp":"2026-12-10T02:27:10.909-08:00","ack":"Failure","correlationId":"4720a6891801f","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"
+MIX jewuser-lornepwd {"responseEnvelope":{"timestamp":"2026-12-10T02:27:11.548-08:00","ack":"Failure","correlationId":"ddc99083b54fd","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"
+MIX lorneuser-jewsig {"responseEnvelope":{"timestamp":"2026-12-10T02:27:12.089-08:00","ack":"Failure","correlationId":"795aa0ea11edd","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"
+DONE
