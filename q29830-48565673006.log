@@ -1,0 +1,16 @@
+GET 0 403 3679 False
+ dd True fields ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha'] act /signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1
+ COOKIEGET 403 5515 False
+ POSTCOOKIE 403 3706 False
+ POST2 400 15 False
+ ERRSNIP  !function(){var s=!1,g=function(w){var re=new RegExp('datadome=([^;]+)'),m=re.exec(w);if(m!=null){try{return decodeURIComponent(m[1])}catch(e){return m[1]}}ret
+GET 1 403 5515 False
+ dd True fields ['adsddtoken', 'adsddsign', 'adsddm', 'adsddcaptcha'] act /signin?country.x=US&locale.x=en_US&YWRzZGRjYXB0Y2hh=1
+ COOKIEGET 403 5515 False
+ POSTCOOKIE 403 5542 False
+ POST2 200 42243 True
+GOOD True
+EMAILSTEP start
+EMAIL 200 32278 PW 
+SNIP  --> (function(){ window.ddjskey = 'C992DCAFEE25FA95C6492C61EB3328'; window.ddoptions = { endpoint: 'https://ddbm2.paypal.com/js/', ajaxListenerPath: ['paypal.com', 'venmo.com'], dryRun: [5], disableA
+DONE
