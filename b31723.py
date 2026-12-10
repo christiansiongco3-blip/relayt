@@ -72,11 +72,26 @@ async def main(email,pw):
             low=r3.lower(); ok=bool(re.search(r'log ?out|logged in|myaccount|welcome back',low)) and 'input_password' not in low[:120]
             print('PWD',st3,len(r3),'OK' if ok else 'NO',flush=True)
             open('i31723_pwdresp.txt','w').write(r3)
+            if not ok:
+                try: cfg3=json.loads(r3); h3=cfg3.get('htmlResponse','')
+                except: h3=r3
+                if 'hcaptcha' in h3.lower() or 'authchallenge_response' in h3:
+                    tok=await mint(pg,h3)
+                    print('PWD_TOK',len(tok),flush=True)
+                    if tok:
+                        cf=fields(h3); cf['authchallenge_response']=tok
+                        body3='&'.join(k+'='+v for k,v in cf.items())
+                        st4,r4=await pg.evaluate(JS_POST,['https://www.paypal.com/auth/validatecaptcha',body3,True])
+                        print('CAPPOST2',st4,len(r4),flush=True)
+                        open('i31723_capresp.txt','w').write(r4)
+                        low4=r4.lower()
+                        if re.search(r'log ?out|logged in|myaccount|welcome back',low4):
+                            ok=True
             if ok:
                 await pg.goto('https://www.paypal.com/myaccount/home',wait_until='domcontentloaded',timeout=60000)
-                await pg.wait_for_timeout(3000)
+                await pg.wait_for_timeout(4000)
                 h=await pg.content(); open('i31723_myacc.html','w').write(h)
-                print('MYACC',len(h),'settled',flush=True)
+                print('MYACC',len(h),flush=True)
                 await b.close(); return True
             await b.close(); return False
         if 'hcaptcha' in html.lower() or 'authchallenge_response' in html:
