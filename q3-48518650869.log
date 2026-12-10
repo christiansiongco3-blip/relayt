@@ -1,0 +1,9 @@
+Q "X-PAYPAL-SECURITY-SIGNATURE" "api-3t.paypal.com" total 42 added 42
+Q "AdaptivePayments/Pay" "APP-" total 90 added 90
+Q "X-PAYPAL-SECURITY-PASSWORD" "svcs.paypal.com" total 225 added 79
+Q "svcs.paypal.com/AdaptivePayments" total 213 added 56
+FILES 267
+LIVE iamezell/spotaplace-public | ezell_api1.ezellburke.com | GEWF7KFHB3MP793Z | AFcWxV21C7fd0v3bYYYRCpSSRl31AfhHzZM7M-IXQ2wOLZa-ESptdzfR | [] | 0
+LIVES 1
+END
+DONE
