@@ -2,18 +2,18 @@ start
 G cfg_config_js -> 000 0 FAIL
 G cfg_config_json -> 403 3082 text/html
 G cfg_env_js -> 403 3082 text/html
-G cfg_env_json -> 000 0 FAIL
+G cfg_env_json -> 403 3082 text/html
 G cfg_runtime_js -> 403 3082 text/html
-G cfg_runtime-config_js -> 000 0 FAIL
+G cfg_runtime-config_js -> 403 3082 text/html
 G cfg_application_yml -> 000 0 FAIL
-G cfg_application_properties -> 000 0 FAIL
+G cfg_application_properties -> 403 3082 text/html
 G cfg_appsettings_json -> 403 3082 text/html
-G cfg_settings_json -> 000 0 FAIL
+G cfg_settings_json -> 403 3082 text/html
 G cfg_manifest_webmanifest -> 403 3082 text/html
 G cfg_version_json -> 403 3082 text/html
 G cfg_index_html -> 403 3082 text/html
 G cfg__env -> 403 439 text/html
-G cfg_env-config_js -> 403 435 text/html
+G cfg_env-config_js -> 403 452 text/html
 G dirroot -> 403 418 text/html
 G dirgpayment -> 403 431 text/html
 HS pay.tw.coupang.com Host=pay.tw.coupang.com -> 405 902 allow: GET
