@@ -1,0 +1,12 @@
+/home/runner/work/relayt/relayt/seeds11.py:18: SyntaxWarning: "\_" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\_"? A raw string is also an option.
+  ("undc","(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%\_config')>0 AND '1"),
+REQ eqconfig len 23692 200 
+REQ slc len 23701 200 
+REQ sitec len 23703 200 
+REQ seedsc len 23704 200 
+REQ undc len 97241 200 
+REQ manyc len 97239 200 
+REQ wp_in_seeds len 23692 200 
+REQ wpschema len 23677 200 
+REQ wplogin len 141 200 
+DONE

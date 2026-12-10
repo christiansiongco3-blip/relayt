@@ -1,0 +1,50 @@
+{
+ "slice": "O",
+ "res": {
+  "eqconfig": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='config')>0 AND '1",
+   "s": 200,
+   "len": 23692
+  },
+  "slc": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE 'sl_config%')>0 AND '1",
+   "s": 200,
+   "len": 23701
+  },
+  "sitec": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE 'site_config%')>0 AND '1",
+   "s": 200,
+   "len": 23703
+  },
+  "seedsc": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE 'seeds_config%')>0 AND '1",
+   "s": 200,
+   "len": 23704
+  },
+  "undc": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%\\_config')>0 AND '1",
+   "s": 200,
+   "len": 97241
+  },
+  "manyc": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%config%')>1 AND '1",
+   "s": 200,
+   "len": 97239
+  },
+  "wp_in_seeds": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds' AND table_name='wp_users')>0 AND '1",
+   "s": 200,
+   "len": 23692
+  },
+  "wpschema": {
+   "cond": "(SELECT table_schema FROM information_schema.tables WHERE table_name='wp_users' LIMIT 1)='seeds",
+   "s": 200,
+   "len": 23677
+  },
+  "wplogin": {
+   "cond": "(SELECT user_login FROM seeds.wp_users WHERE ID=1)='bob",
+   "s": 200,
+   "len": 141
+  }
+ }
+}
