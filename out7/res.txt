@@ -1,0 +1,24 @@
+/api -> 302 0 :: 
+/api/ -> 401 0 :: 
+/api/health -> 401 0 :: 
+/api/ping -> 401 0 :: 
+/api/version -> 401 0 :: 
+/api/info -> 401 0 :: 
+/api/env -> 401 0 :: 
+/api/config -> 401 0 :: 
+/api/docs -> 401 0 :: 
+/api/swagger-ui.html -> 403 413 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>Access Denied</H1> You don't have permission to access "ht
+/swagger-ui/index.html -> 403 415 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>Access Denied</H1> You don't have permission to access "ht
+/robots.txt -> 302 0 :: 
+/favicon.ico -> 200 4286 ::    ¨( @ ÿÿÿJÿÿÿçÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ
+/sso -> 302 0 :: 
+/login/oauth2/code/keycloak -> 302 0 :: 
+/login/oauth2/code/okta -> 302 0 :: 
+/api/public -> 401 0 :: 
+/api/status -> 401 0 :: 
+/api/v1 -> 401 0 :: 
+/api/tms -> 401 0 :: 
+== auth body full ==
+        <div id="kc-error-message">
+            <p class="instruction">Invalid parameter: redirect_uri</p>
+done
