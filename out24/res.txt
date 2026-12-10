@@ -1,0 +1,67 @@
+go-cms.coupang.com /health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /healthz -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /health/live -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /version -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /config -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /config.json -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /config.js -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /env -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /info -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /status -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /metrics -> 403 381 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /package.json -> 404 2325 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /.env -> 403 382 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /.git/config -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /api-docs -> 403 386 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /swagger.json -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /openapi.json -> 404 2325 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /v1 -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /api/v1 -> 404 2325 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /admin -> 403 379 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /index.html -> 404 2325 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /robots.txt -> 200 25 :: User-agent: *Disallow: /
+go-cms.coupang.com /graphql -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /debug -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /routes -> 403 380 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /api/cms -> 403 385 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /cms -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /api/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /api/v1/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /actuator/health -> 403 393 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /actuator/info -> 403 393 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+go-cms.coupang.com /manage/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+go-cms.coupang.com /internal/health -> 404 2208 :: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//E
+trans-bfm.coupang.com /health -> 403 383 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /healthz -> 403 384 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /health/live -> 403 392 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /version -> 403 384 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /config -> 403 383 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /config.json -> 403 394 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /config.js -> 403 392 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /env -> 403 380 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /info -> 403 383 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /status -> 403 383 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /metrics -> 403 384 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /package.json -> 403 391 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /.env -> 403 387 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /.git/config -> 403 396 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /api-docs -> 403 389 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /swagger.json -> 403 395 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /openapi.json -> 403 393 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /v1 -> 403 379 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /api/v1 -> 403 387 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /admin -> 403 384 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /index.html -> 302 0 :: 
+trans-bfm.coupang.com /robots.txt -> 403 389 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /graphql -> 403 386 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /debug -> 403 382 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /routes -> 403 385 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /api/cms -> 403 388 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /cms -> 403 380 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /api/health -> 403 391 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /api/v1/health -> 403 398 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /actuator/health -> 403 394 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /actuator/info -> 403 396 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /manage/health -> 403 394 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+trans-bfm.coupang.com /internal/health -> 403 396 :: <HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>
+end
