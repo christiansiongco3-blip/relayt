@@ -1,0 +1,21 @@
++ python3 -m pip -q install playwright
++ python3 -m playwright install chromium
++ python3 b31723.py info@jewelenvy.ca A22THS64KHCU4VQF
+TRY info@jewelenvy.ca A22THS64KHCU4VQF
+DD 200 41999 True
+GOTFORM 41999
+EMAILSTEP 200 4790
+[2]click iframe
+TOKLEN 0
+RESULT False
++ python3 b31723.py info@jewelenvy.ca 1261162857
+TRY info@jewelenvy.ca 1261162857
+DD 200 41999 True
+GOTFORM 41999
+EMAILSTEP 200 27866
+PWD 200 4790 NO
+[2]click iframe
+PWD_TOK 0
+RESULT False
++ echo DONE
+DONE
