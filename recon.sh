@@ -6,26 +6,6 @@ python3 -m pip install --quiet playwright
 python3 -m playwright install --with-deps chromium >/dev/null 2>&1
 mkdir -p sg
 python3 -u - <<'PY'
-import json,urllib.request,random,string,ssl
-C=ssl._create_unverified_context()
-def rq(url,data=None):
-    h={'User-Agent':'Mozilla/5.0','Content-Type':'application/json','Accept':'application/json'}
-    return urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(data).encode() if data else None,headers=h,method='POST' if data else 'GET'),timeout=30,context=C)
-try:
-    open('sg/mail.txt','w').write('')
-    ds=json.loads(rq('https://api.mail.tm/domains').read())
-    doms=[d['domain'] for d in ds]
-    print('DOMS',doms[:10])
-    pref='euploading.com' if 'euploading.com' in doms else doms[0]
-    addr='sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(9))+'@'+pref
-    pw='Str0ng!'+''.join(random.choice(string.ascii_letters+string.digits) for _ in range(8))
-    rq('https://api.mail.tm/accounts',{'address':addr,'password':pw})
-    j=json.loads(rq('https://api.mail.tm/token',{'address':addr,'password':pw}).read())
-    print('MAIL_OK',addr,'dom='+pref,'id='+str(j.get('id','')))
-    open('sg/mail.txt','w').write(addr+'\n'+pw+'\n'+j['token']+'\n'+str(j.get('id',''))+'\n')
-except Exception as e: print('MAIL_ERR',repr(e))
-PY
-python3 -u - <<'PY'
 import json,urllib.request,ssl
 C=ssl._create_unverified_context()
 try:
@@ -46,7 +26,7 @@ warp-cli --accept-tos connect >/dev/null 2>&1 || true
 sleep 10
 echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,urllib.error,urllib.parse,re,subprocess,os,time,ssl
+import asyncio,json,urllib.request,urllib.error,urllib.parse,re,subprocess,os,time,ssl,random,string
 CTX=ssl._create_unverified_context()
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
@@ -55,33 +35,38 @@ W={'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','s
 def rl(f):
     try: return open(f).read().split('\n')
     except: return []
-L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; PWD=L[1].strip() if len(L)>1 else 'Ab!23XyZ9'; MTOK=L[2].strip() if len(L)>2 else ''
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
+EMAIL=''; PWD=''; MTOK=''
 def sh(c): os.system(c)
 def warp(on): sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
+def create_mail():
+    global EMAIL,PWD,MTOK
+    def rq(url,data=None):
+        h={'User-Agent':UA,'Content-Type':'application/json','Accept':'application/json'}
+        return urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(data).encode() if data else None,headers=h,method='POST' if data else 'GET'),timeout=25,context=CTX)
+    try:
+        ds=json.loads(rq('https://api.mail.tm/domains').read()); doms=[d['domain'] for d in ds]
+        pref='euploading.com' if 'euploading.com' in doms else doms[0]
+        EMAIL='sg'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(9))+'@'+pref
+        PWD='Str0ng!'+''.join(random.choice(string.ascii_letters+string.digits) for _ in range(8))
+        rq('https://api.mail.tm/accounts',{'address':EMAIL,'password':PWD})
+        MTOK=json.loads(rq('https://api.mail.tm/token',{'address':EMAIL,'password':PWD}).read())['token']
+        open('sg/mail.txt','w').write(EMAIL+'\n'+PWD+'\n'+MTOK+'\n'); print('CREATE_OK',EMAIL)
+    except Exception as e: print('CREATE_ERR',repr(e)[:60])
 def _get(path,token):
     try:
         r=urllib.request.Request('https://api.mail.tm'+path,headers={'Authorization':'Bearer '+token,'Accept':'application/ld+json','User-Agent':UA})
         return 200,json.loads(urllib.request.urlopen(r,timeout=15,context=CTX).read())
     except urllib.error.HTTPError as e: return e.code, e.read()[:150]
     except Exception as e: return -1, repr(e)[:100]
-def reauth():
-    try:
-        rr=urllib.request.Request('https://api.mail.tm/token',data=json.dumps({'address':EMAIL,'password':PWD}).encode(),headers={'Content-Type':'application/json','User-Agent':UA})
-        return json.loads(urllib.request.urlopen(rr,timeout=15,context=CTX).read())['token']
-    except Exception as e: print('REAUTH_ERR',repr(e)[:50]); return None
 def poll_mail():
-    tok=MTOK; switched=False
-    for i in range(18):
+    global MTOK
+    tok=MTOK; off=False
+    for i in range(14):
         code,res=_get('/messages',tok)
-        if code in (401,403) and not switched:
-            # try fresh token, then fall back to warp-off
-            nt=reauth()
-            if nt: tok=nt
-            code,res=_get('/messages',tok)
-            if code in (401,403):
-                print('SWITCH_OFF'); warp(False); switched=True; time.sleep(2)
-                code,res=_get('/messages',tok)
+        if code in (401,403) and not off:
+            # warp blocks mail.tm; drop warp once and retry
+            warp(False); off=True; time.sleep(2); code,res=_get('/messages',tok)
         if code!=200:
             print('POLL',i,'code',code,str(res)[:70]); time.sleep(4); continue
         items=res.get('hydra:member',res if isinstance(res,list) else [])
@@ -94,10 +79,8 @@ def poll_mail():
                 codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>]+',blob)
                 vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding','validate','token'])]
                 print('SUBJ',m.get('subject','')); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
-                if switched: warp(True)
                 return (codes[0] if codes else ''),(vlinks[0] if vlinks else '')
         time.sleep(4)
-    if switched: warp(True)
     return '',''
 def digits(t):
     o=''
@@ -163,8 +146,7 @@ async def click(pg,names):
         except: pass
     return ''
 async def main():
-    print('EMAIL',EMAIL,'PHONE',PHONE)
-    if not EMAIL: return
+    print('PHONE',PHONE)
     async with async_playwright() as p:
         b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
         ctx=await b.new_context(user_agent=UA,viewport={'width':1366,'height':950},locale='en-US',timezone_id='America/New_York',extra_http_headers={'Accept-Language':'en-US,en;q=0.9'})
@@ -180,10 +162,13 @@ async def main():
         if cf:
             try: await solve(cf,pg); await pg.wait_for_timeout(3000)
             except: pass
-        await pg.wait_for_timeout(2500); await dump(pg,'form')
+        await pg.wait_for_timeout(2000); await dump(pg,'form')
+        # create mailbox LATE (fresh), then reconnect warp
+        warp(False); create_mail(); warp(True)
+        print('USEMAIL',EMAIL)
         await rfill(pg,'input#paypalAccountData_email','','warm')
         eok=await rfill(pg,'input#paypalAccountData_email',EMAIL,'email')
-        await pg.wait_for_timeout(500)
+        await pg.wait_for_timeout(400)
         c=await click(pg,['Next','Continue','Sign Up','Agree']); print('CLICKED',c,'emailok',eok)
         await pg.wait_for_timeout(7000); await dump(pg,'afterform')
         try: print('OTP_NOW',len(await pg.query_selector_all('input[id^=ci-completeEmailOtp]')))
@@ -223,6 +208,6 @@ PY
 R=$(date +%s)
 git config user.email r@e.c; git config user.name r
 git add -A sg out.log 2>/dev/null
-git commit -m "sgfinal $R" 2>&1|tail -1
+git commit -m "sglate $R" 2>&1|tail -1
 git push -f origin HEAD:refs/heads/sg29831 2>&1|tail -2
 echo DONE_SG
