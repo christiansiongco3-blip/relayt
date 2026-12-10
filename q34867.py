@@ -57,34 +57,18 @@ async def main():
         log('SIGNIN_HTML',len(html),'login_email',('login_email' in html),'hcaptcha',('hcaptcha' in html.lower()))
         OUT['signin_len']=len(html)
         if 'login_email' not in html:
-            for k in range(8):
-                try: await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
-                except Exception as ex: log('reloaderr',repr(ex)[:50])
-                await pg.wait_for_timeout(2500)
+            for k in range(30):
+                await pg.wait_for_timeout(2000)
                 html=await pg.content()
-                log('RELOAD',k,len(html),'login_email' in html,'datadome',('datadome' in html.lower()))
+                url=pg.url or ''
+                dd=[c for c in await ctx.cookies() if c['name']=='datadome']
+                if dd: OUT['datadome']=dd[0]['value']
+                log('DDWAIT',k,len(html),'login_email' in html,'adsddcaptcha' in url)
                 if 'login_email' in html: break
-            OUT['reload_len']=len(html)
+            OUT['ddwait_len']=len(html)
             try: open('ddpage.html','w').write(html)
             except Exception: pass
-            # try clicking DD captcha iframe
-            for fr in pg.frames:
-                try: fu=fr.url or ''
-                except Exception: fu=''
-                if 'captcha-delivery' in fu or 'datadome' in fu:
-                    log('DDFR',fu[:100])
-                    for sel in ['#ddv1','button','label','#captcha','a']:
-                        try:
-                            el=await fr.query_selector(sel)
-                            if el: await el.click(timeout=2000); log('DDCLK',sel); break
-                        except Exception: pass
-            await pg.wait_for_timeout(6000)
-            html=await pg.content(); log('AFTERDD',len(html),'login_email' in html)
-            if 'login_email' not in html:
-                try: await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
-                except Exception: pass
-                await pg.wait_for_timeout(4000); html=await pg.content(); log('GOTO2',len(html),'login_email' in html)
-            await shot(pg,'reloaded')
+            await shot(pg,'afterdd')
         # fill email
         filled=False
         for sel in ['input#email','input[name=login_email]','input[type=email]']:
