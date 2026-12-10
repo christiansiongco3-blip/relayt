@@ -7,8 +7,35 @@ Q 2captcha q=2captcha+key+in:file+lan 4784
 Q anticaptcha q=ANTICAPTCHA_KEY+in:file 366
 Q anticaptcha q=anticaptcha+api+key+in:f 1602
 Q anticaptcha q=anticaptcha+in:file+lang 126
-Traceback (most recent call last):
-  File "/home/runner/work/relayt/relayt/s33239.py", line 65, in <module>
-    lg('keys',len(keys),flush=True)
-    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: lg() got an unexpected keyword argument 'flush'
+keys 155
+GOOD capsolver CAP-0C054AA0CB239478B504AB89A449DEC8D3CB0D256F06F4EDB703443D1107F851 dazhaolang/copilot 0.0002
+GOOD capsolver CAP-FDFF6D277C8874B981E25794A04C3301B6842C8C9423DF63E3856F0BF5828EDE HoangTrongHa/Tool-goethe-register 0.0002
+GOOD capsolver CAP-D2D4BC1B86FD4F550ED83C329898264E02F0E2A7A81E1B079F64F7F11477C8FD amien1410/amien-scrapers 0.0002
+GOOD capsolver CAP-2E04D54FBD1E4B5A77175E22345C211F6A133742D4EE770F7732DCA678F4B847 neubaezchet/broswer 0.0003
+GOOD capsolver CAP-902B6B01CD4BFA6AAE1F11ED87E44547FB270F8260CF765556336378238FA353 yasser22269/MostakelBot 0.0001
+GOODN 5 [('capsolver', 'CAP-2E04D54FBD1E4B5A77175E22345C211F6A133742D4EE770F7732DCA678F4B847', 0.0003, 'neubaezchet/broswer'), ('capsolver', 'CAP-0C054AA0CB239478B504AB89A449DEC8D3CB0D256F06F4EDB703443D1107F851', 0.0002, 'dazhaolang/copilot'), ('capsolver', 'CAP-FDFF6D277C8874B981E25794A04C3301B6842C8C9423DF63E3856F0BF5828EDE', 0.0002, 'HoangTrongHa/Tool-goethe-register'), ('capsolver', 'CAP-D2D4BC1B86FD4F550ED83C329898264E02F0E2A7A81E1B079F64F7F11477C8FD', 0.0002, 'amien1410/amien-scrapers'), ('capsolver', 'CAP-902B6B01CD4BFA6AAE1F11ED87E44547FB270F8260CF765556336378238FA353', 0.0001, 'yasser22269/MostakelBot')]
+SIGNIN 200 True
+EMAIL 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class
+CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorI
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorI
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorI
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorI
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorI
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any q
+TOK 0 
+nosolve
