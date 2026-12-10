@@ -1,5 +1,34 @@
-QERR CAP- capsolver in:file language:python HTTP Error 429: Too Many Requests
-QERR capsolver.clientKey in:file HTTP Error 429: Too Many Requests
-QERR CAPSOLVER_API_KEY CAP- in:file HTTP Error 429: Too Many Requests
-candidates 0
+Q CAP- in:file language:python total 279552
+Q capsolver clientKey CAP- in:file total 205
+candidates 30
+CAP-0C054AA0CB23 0.0002
+CAP-F1E9FC03922E _err HTTP Error 401: Unauthorized
+CAP-84A565EA6555 _err HTTP Error 401: Unauthorized
+CAP-FDFF6D277C88 0.0002
+CAP-AF031EE52644 _err HTTP Error 401: Unauthorized
+CAP-6C2884061D70 _err HTTP Error 401: Unauthorized
+CAP-1161DFAD3695 _err HTTP Error 401: Unauthorized
+CAP-9AB442C63144 _err HTTP Error 401: Unauthorized
+CAP-712EFA33FD39 _err HTTP Error 401: Unauthorized
+CAP-EC5F3697B76B _err HTTP Error 401: Unauthorized
+CAP-5DA091C94C88 _err HTTP Error 401: Unauthorized
+CAP-D2D4BC1B86FD 0.0002
+CAP-BD48765631E3 _err HTTP Error 401: Unauthorized
+CAP-9EBB32113664 _err HTTP Error 401: Unauthorized
+CAP-902B6B01CD4B 0.0001
+CAP-E151989255E2 _err HTTP Error 401: Unauthorized
+CAP-C90A0F23AE0D _err HTTP Error 401: Unauthorized
+CAP-98FD5A795C8B 0.0002
+CAP-1BC9D110E814 _err HTTP Error 401: Unauthorized
+CAP-5361C0C774F3 _err HTTP Error 401: Unauthorized
+CAP-D6F27F6CDE39 _err HTTP Error 401: Unauthorized
+CAP-417AE79D7046 _err HTTP Error 401: Unauthorized
+CAP-054372CAF1BC _err HTTP Error 401: Unauthorized
+CAP-8B4136B87934 _err HTTP Error 401: Unauthorized
+CAP-97BF853E8837 0.0002
+CAP-B5AF60896E5D 0.0004
+CAP-BD77A472B54A _err HTTP Error 401: Unauthorized
+CAP-A051285D2DE3 _err HTTP Error 401: Unauthorized
+CAP-357A4F5B45FE _err HTTP Error 401: Unauthorized
+CAP-94F52BDAB73F _err HTTP Error 401: Unauthorized
 GOOD []
