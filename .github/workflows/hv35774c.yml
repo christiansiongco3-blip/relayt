@@ -1,0 +1,19 @@
+name: hv35774c
+on:
+  push:
+    paths: ['harvest2.py']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: GH=${{ secrets.GITHUB_TOKEN }} python3 -u harvest2.py > i35774c.log 2>&1 || true
+      - run: cat i35774c.log || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i35774c.log h2.json 2>/dev/null || true; git commit -m "hv35774c ${GITHUB_RUN_ID}" || true
+          git push -f origin HEAD:zz35774c 2>&1 | tail -2
