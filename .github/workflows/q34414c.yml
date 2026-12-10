@@ -1,0 +1,24 @@
+name: q34414c
+on:
+  push:
+    paths: ['q34414c.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash q34414c.sh || true
+      - if: always()
+        run: |
+          cp out.log "q34414c-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          cp q34414c_keys.json "q34414ckeys-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "q34414c-${GITHUB_RUN_ID}.log" "q34414ckeys-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git commit -m "q34414c ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 4; done || true
