@@ -13,8 +13,12 @@ jobs:
       - run: bash a33239.sh || true
       - if: always()
         run: |
+          cp out.log "a33239-${GITHUB_RUN_ID}.log" 2>/dev/null || true
           git config user.email r@e.c; git config user.name r
-          git add out.log i33239/ 2>/dev/null || true
+          git add "a33239-${GITHUB_RUN_ID}.log" i33239/ 2>/dev/null || true
           git commit -m "a33239 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          git pull --rebase --autostash -q origin main 2>/dev/null || true
-          git push origin HEAD:main 2>&1 | tail -2 || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -q origin main 2>/dev/null || true
+            git push origin HEAD:main 2>&1 | tail -1 && break
+            sleep 5
+          done
