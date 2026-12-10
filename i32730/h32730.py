@@ -89,3 +89,4 @@ for s,lst in res.items():
 good.sort(key=lambda x:-x[2])
 print('GOOD',good[:15],flush=True)
 open('i32730/good.json','w').write(json.dumps(good[:15]))
+# touch 1796903900
