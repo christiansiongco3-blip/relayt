@@ -1,0 +1,31 @@
+TOKEN[CFH_business] 200 {"scope":"https://uri.paypal.com/services/customer/partner-referrals/readwrite https://uri.paypal.com/services/payments/partnerfee https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/payments/future
+SCOPE[CFH_business] has_payouts=True
+BAL[CFH_business] 200 {"balances":[{"currency":"USD","primary":true,"total_balance":{"currency_code":"USD","value":"0.00"},"available_balance":{"currency_code":"USD","value":"0.00"},"withheld_balance":{"currency_code":"USD","value":"0.00"}}],
+PAY[CFH_business/262MJX3DZ7DWC] 403 {"name":"AUTHORIZATION_ERROR","message":"Authorization error occurred.","debug_id":"acda69287756f","information_link":"https://developer.paypal.com/docs/api/payments.payouts-batch/#errors","links":[]}
+PAY[CFH_business/operations@cashfundher.com] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_business/D7EKDF9EMKZ2Q] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+PAY[CFH_business/3LTVQ6ETBNNM2] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_business/69MAHQZ7WS83S] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_business/2BUMQ2JXJP9M8] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_business/9TZHDRH8BP3US] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+PAY[CFH_business/NONE] 403 {"name":"AUTHORIZATION_ERROR","message":"Authorization error occurred.","debug_id":"970c51baaec06","information_link":"https://developer.paypal.com/docs/api/payments.payouts-batch/#errors","links":[]}
+PAY[CFH_business/262MJX+BN] 403 {"name":"AUTHORIZATION_ERROR","message":"Authorization error occurred.","debug_id":"d7d74117a74c0","information_link":"https://developer.paypal.com/docs/api/payments.payouts-batch/#errors","links":[]}
+SALE[CFH_business/262MJX3DZ7DWC] 201 {"id":"PAYID-NMNHC5I2JK971404L0252445","intent":"sale","state":"created","payer":{"payment_method":"paypal"},"transactions":[{"amount":{"total":"9.00","currency":"USD"},"payee":{"email":"support@yanobeauty.com"},"descrip
+SALE[CFH_business/D7EKDF9EMKZ2Q] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+SALE[CFH_business/operations@cashfundher.com] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+TOKEN[CFH_merchant] 200 {"scope":"https://uri.paypal.com/services/payments/futurepayments https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/disputes/read-buyer https://uri.paypal.com/services/payments/realtimepayment htt
+SCOPE[CFH_merchant] has_payouts=True
+BAL[CFH_merchant] 403 {"name":"NOT_AUTHORIZED","debug_id":"77d3a0ce5f418","message":"Authorization failed due to insufficient permissions.","details":[{"issue":"NOT_AUTHORIZED","description":"Authorization failed due to insufficient permissio
+PAY[CFH_merchant/262MJX3DZ7DWC] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+PAY[CFH_merchant/operations@cashfundher.com] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_merchant/D7EKDF9EMKZ2Q] 403 {"name":"AUTHORIZATION_ERROR","message":"Authorization error occurred.","debug_id":"74158b0e6781a","information_link":"https://developer.paypal.com/docs/api/payments.payouts-batch/#errors","links":[]}
+PAY[CFH_merchant/3LTVQ6ETBNNM2] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_merchant/69MAHQZ7WS83S] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_merchant/2BUMQ2JXJP9M8] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+PAY[CFH_merchant/9TZHDRH8BP3US] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+PAY[CFH_merchant/NONE] 403 {"name":"AUTHORIZATION_ERROR","message":"Authorization error occurred.","debug_id":"e43ae965bd8b9","information_link":"https://developer.paypal.com/docs/api/payments.payouts-batch/#errors","links":[]}
+PAY[CFH_merchant/262MJX+BN] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+SALE[CFH_merchant/262MJX3DZ7DWC] 400 {"error":"invalid_request","error_description":"No permissions to set target_client_id"}
+SALE[CFH_merchant/D7EKDF9EMKZ2Q] 201 {"id":"PAYID-NMNHC6A4MS281755P519591T","intent":"sale","state":"created","payer":{"payment_method":"paypal"},"transactions":[{"amount":{"total":"9.00","currency":"USD"},"payee":{"email":"support@yanobeauty.com"},"descrip
+SALE[CFH_merchant/operations@cashfundher.com] 401 {"error":"invalid_subject","error_description":"Subject Authentication failed"}
+DONE
