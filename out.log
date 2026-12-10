@@ -1,5 +1,5 @@
-Traceback (most recent call last):
-  File "/home/runner/work/relayt/relayt/q33960m.py", line 41, in <module>
-    ok, bal = testkey(k)
-              ^^^^^^^
-NameError: name 'testkey' is not defined
+KBAL CAP-F4D905F532 False None
+KBAL CAP-459223522B False None
+GOOD None
+NO CAP KEY
+DONE
