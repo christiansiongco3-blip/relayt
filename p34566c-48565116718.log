@@ -1,0 +1,10 @@
+### PW SUABBYQHDK62TD6M
+GB TIMESTAMP=2026%2d12%2d10T14%3a13%3a19Z&CORRELATIONID=7351ffc07ec8c&ACK=Success&VERSION=119&BUILD=000000&L_AMT0=14307%2e07&L_CURRENCYCODE0=CAD
+PD {"responseEnvelope":{"timestamp":"2026-12-10T06:13:19.953-08:00","ack":"Success","correlationId":"64588f7cc8ebd","build":"apapiserv-0.70.0_20260916110543398"},"cancelUrl":"https:\/\/example.com\/c","currencyCode":"USD","paymentInfoList":{"paymentInfo":[{"recei
+PAY {"responseEnvelope":{"timestamp":"2026-12-10T06:13:20.894-08:00","ack":"Success","correlationId":"1d8ce6898c7c2","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-4UY76857AF234052N","paymentExecStatus":"CREATED"}
+MASS TIMESTAMP=2026%2d12%2d10T14%3a13%3a21Z&CORRELATIONID=f4510f552f53c&ACK=Failure&VERSION=119&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error
+### PW KLE23JWS47UW8B5W
+GB TIMESTAMP=2026%2d12%2d10T14%3a13%3a21Z&CORRELATIONID=04defea2cd81c&ACK=Failure&VERSION=119&BUILD=000000&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security+error&L_LONGMESSAGE0=Security+header+is+not+valid&L_SEVERITYCODE0=Error
+PD {"responseEnvelope":{"timestamp":"2026-12-10T06:13:22.198-08:00","ack":"Failure","correlationId":"c8cc51a85da13","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"520003","domain":"PLATFORM","subdomain":"Application","severity":"Error","catego
+PAY {"responseEnvelope":{"timestamp":"2026-12-10T06:13:22.682-08:00","ack":"Failure","correlationId":"57bb70cd498ab","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"520003","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"Authenticat
+MASS TIMESTAMP=2026%2d12%2d10T14%3a13%3a22Z&CORRELATIONID=8405e73249bc6&ACK=Failure&VERSION=204%2e0&BUILD=53356671&L_ERRORCODE0=10002&L_SHORTMESSAGE0=Security%20error&L_LONGMESSAGE0=Security%20header%20is%20not%20valid&L_SEVERITYCODE0=Error
