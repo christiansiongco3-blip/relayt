@@ -1,5 +1,5 @@
 import urllib.request,http.cookiejar,urllib.parse,re,sys
-BASE="https://sharp-student-docs.onrender.com"
+BASE="https://www.sharpstudentdoc.com"
 cj=http.cookiejar.CookieJar()
 op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 UA='Mozilla/5.0'
