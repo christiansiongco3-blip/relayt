@@ -1,0 +1,44 @@
+#### CAND https://www.paypal.com/authflow/password-recovery/
+GET https://www.paypal.com/authflow/password-recovery/ 0 403 5296 
+DDPOST 0 403 64138
+GET https://www.paypal.com/authflow/password-recovery/ 1 403 6040 
+DDPOST 1 403 64138
+GET https://www.paypal.com/authflow/password-recovery/ 2 403 6040 
+DDPOST 2 403 64134
+GET https://www.paypal.com/authflow/password-recovery/ 3 403 6040 
+DDPOST 3 200 4721
+GET https://www.paypal.com/authflow/password-recovery/ 4 403 6168 
+DDPOST 4 403 64114
+GET https://www.paypal.com/authflow/password-recovery/ 5 403 6168 
+DDPOST 5 200 4907
+  DDFAIL
+#### CAND https://www.paypal.com/authflow/password-recovery/?country.x=US&locale.x=en_US
+GET https://www.paypal.com/authflow/password-recovery/?country.x 0 403 6196 
+DDPOST 0 200 4942
+GET https://www.paypal.com/authflow/password-recovery/?country.x 1 403 6196 
+DDPOST 1 200 4953
+GET https://www.paypal.com/authflow/password-recovery/?country.x 2 403 6196 
+DDPOST 2 200 4944
+GET https://www.paypal.com/authflow/password-recovery/?country.x 3 403 6196 
+DDPOST 3 200 4942
+GET https://www.paypal.com/authflow/password-recovery/?country.x 4 403 6196 
+DDPOST 4 200 4944
+GET https://www.paypal.com/authflow/password-recovery/?country.x 5 403 6196 
+DDPOST 5 200 4942
+  DDFAIL
+#### CAND https://www.paypal.com/us/forgot-password
+GET https://www.paypal.com/us/forgot-password 0 404 15847 
+GET https://www.paypal.com/us/forgot-password 1 404 15816 
+GET https://www.paypal.com/us/forgot-password 2 404 15826 
+GET https://www.paypal.com/us/forgot-password 3 404 15815 
+GET https://www.paypal.com/us/forgot-password 4 404 15800 
+GET https://www.paypal.com/us/forgot-password 5 404 15810 
+  DDFAIL
+SEARCH INBOX 2 [b'404', b'407']
+MAIL INBOX 404 Date: Wed, 22 Jul 2026 18:14:27 +0000 Subject: Set up your PayPal account From: Docsity <noreply@docsity.com>  
+MAIL INBOX 407 Date: Wed, 22 Jul 2026 18:23:57 +0000 Subject: Set up your PayPal account From: Docsity <noreply@docsity.com>  
+SEARCH "[Gmail]/All Mail" 3 [b'23', b'416', b'419']
+MAIL "[Gmail]/All Mail" 23 Subject: Verify Your PayPal Account - SharpDocs From: SharpDocs <sharpstudentdocuments@gmail.com> Date: Sat, 11 Apr 2026 19:01:15 -0000  
+MAIL "[Gmail]/All Mail" 416 Date: Wed, 22 Jul 2026 18:14:27 +0000 Subject: Set up your PayPal account From: Docsity <noreply@docsity.com>  
+MAIL "[Gmail]/All Mail" 419 Date: Wed, 22 Jul 2026 18:23:57 +0000 Subject: Set up your PayPal account From: Docsity <noreply@docsity.com>  
+DONE
