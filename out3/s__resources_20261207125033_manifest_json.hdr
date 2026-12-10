@@ -1,11 +1,10 @@
 HTTP/2 403 
-server: AkamaiGHost
 mime-version: 1.0
 content-type: text/html
-content-length: 435
-x-reference-error: 18.30551702.1796905624.c1572f84
-expires: Thu, 10 Dec 2026 12:27:04 GMT
-cache-control: max-age=0, no-cache, no-store
-pragma: no-cache
-date: Thu, 10 Dec 2026 12:27:04 GMT
+content-length: 419
+x-reference-error: 18.c551c317.1796905799.aaff56af
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 12:29:59 GMT
+date: Thu, 10 Dec 2026 12:29:59 GMT
+strict-transport-security: max-age=31536000
 
