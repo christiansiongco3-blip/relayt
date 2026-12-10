@@ -1,0 +1,29 @@
+{
+ "slice": "J",
+ "res": {
+  "time2": {
+   "s": 403,
+   "len": 2363,
+   "dt": 0.22,
+   "body": "<!doctype html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>Error</title>\r\n<link href=\"https://fonts.googleapis.com/css?family=Open+Sans\" rel=\"stylesheet\">\r\n\r\n<style>\r\n    html, body {\r\n        box-sizing: border-box;\r\n        height: 100vh;\r\n        width: 100vw;\r\n        padding: 0;\r\n        margin: 0;\r\n        font-family: 'Open Sans', sans-serif;\r\n    }\r\n    html {\r\n        background: #e4ffa5;\r\n        background: -moz-radial-gradient(center, ellipse cover, #e4ffa5 0%, #afcc37 100%);\r\n        background: -webkit-radial-gradient(center, ellipse cover, #e4ffa5 0%,#afcc37 100%);\r\n        background: radial-gradient(ellipse at center, #e4ffa5 0%,#afcc37 100%);\r\n        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e4ffa5', endColorstr='#afcc37',GradientType=1 );\r\n    }\r\n    body {\r\n        background-image: url(\"/img-sys/texture.png\");\r\n        padding: 20px;\r\n    }\r\n    #container {\r\n        display: block;\r\n        margin: 10% auto 0;\r\n        background: #fff;\r\n        max-width: 400px;\r\n        padding:40px;\r\n        -webkit-border-radius: 8px;\r\n        border-radius: 8px;\r\n        border: 1px solid #6C6C6C;\r\n        -webkit-box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        box-shadow: 0 5px 20px 5px rgba(82,96,24,0.3);\r\n        text-align: center;\r\n    }\r\n    p {\r\n        padding: 0;\r\n        margin: 0;\r\n    }\r\n    p a {\r\n        display: inline-block;\r\n        margin-top: 30px;\r\n        padding: 12px 30px;\r\n        background: #AFCC37;\r\n"
+  },
+  "time0": {
+   "s": 200,
+   "len": 91,
+   "dt": 0.13,
+   "body": "{\"bOk\":false,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON')) AND 1=1#\",\"raOut\":[],\"raMeta\":[]}"
+  },
+  "tblq": {
+   "s": 200,
+   "len": 138,
+   "dt": 0.13,
+   "body": "{\"bOk\":false,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON')) AND (SELECT COUNT(*) FROM information_schema.tables)>0#\",\"raOut\":[],\"raMeta\":[]}"
+  },
+  "vlen": {
+   "s": 200,
+   "len": 107,
+   "dt": 0.13,
+   "body": "{\"bOk\":false,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON')) AND length(version())>1#\",\"raOut\":[],\"raMeta\":[]}"
+  }
+ }
+}

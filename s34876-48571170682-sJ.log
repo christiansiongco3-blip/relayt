@@ -1,0 +1,5 @@
+REQ time2 403 2363 dt= 0.22 | <!doctype html> <html> <head> <meta charset="utf-8"> <title>Error</title> <link href="https://fonts.googleapis.com/
+REQ time0 200 91 dt= 0.13 | {"bOk":false,"sOut":"","sErr":"","sLog":"sProvinces=ON')) AND 1=1#","raOut":[],"raMeta":[]}
+REQ tblq 200 138 dt= 0.13 | {"bOk":false,"sOut":"","sErr":"","sLog":"sProvinces=ON')) AND (SELECT COUNT(*) FROM information_schema.tables)>0#","raOu
+REQ vlen 200 107 dt= 0.13 | {"bOk":false,"sOut":"","sErr":"","sLog":"sProvinces=ON')) AND length(version())>1#","raOut":[],"raMeta":[]}
+DONE
