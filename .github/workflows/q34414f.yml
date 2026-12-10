@@ -21,4 +21,4 @@ jobs:
           git config user.email r@e.c; git config user.name r
           git add "q34414f-${GITHUB_RUN_ID}.log" "q34414fhits-${GITHUB_RUN_ID}.json" 2>/dev/null || true
           git commit -m "q34414f ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in $(seq 1 12); do git pull --rebase --autostash origin main >/dev/null 2>&1; git push -f origin HEAD:i34414own 2>&1 | tail -1 && break; sleep 6; done || true
+          for i in $(seq 1 12); do git pull --rebase --autostash origin main >/dev/null 2>&1; git push -f origin HEAD:r$GITHUB_RUN_ID 2>&1 | tail -1 && break; sleep 6; done || true
