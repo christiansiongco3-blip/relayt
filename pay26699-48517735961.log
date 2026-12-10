@@ -1,0 +1,59 @@
+LOGIN OK
+FOLDERS ['(\\HasNoChildren) "/" "INBOX"', '(\\HasChildren \\Noselect) "/" "[Gmail]"', '(\\All \\HasNoChildren) "/" "[Gmail]/All Mail"', '(\\Drafts \\HasNoChildren) "/" "[Gmail]/Drafts"', '(\\HasNoChildren \\Important) "/" "[Gmail]/Important"', '(\\HasNoChildren \\Sent) "/" "[Gmail]/Sent Mail"', '(\\HasNoChildren \\Junk) "/" "[Gmail]/Spam"', '(\\Flagged \\HasNoChildren) "/" "[Gmail]/Starred"', '(\\HasNoChildren \\Trash) "/" "[Gmail]/Trash"']
+BOX INBOX n= 956
+MSG 932 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:34 -0800 (PST)
+MSG 933 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:34 -0800 (PST)
+MSG 934 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:38 -0800 (PST)
+MSG 935 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:44 -0800 (PST)
+MSG 936 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:47 -0800 (PST)
+MSG 937 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:53 -0800 (PST)
+MSG 938 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:52 -0800 (PST)
+MSG 939 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:53 -0800 (PST)
+MSG 940 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:16:58 -0800 (PST)
+MSG 941 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:00 -0800 (PST)
+MSG 942 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:02 -0800 (PST)
+MSG 943 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:02 -0800 (PST)
+MSG 944 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:02 -0800 (PST)
+MSG 945 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:05 -0800 (PST)
+MSG 946 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:07 -0800 (PST)
+MSG 947 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:20:52 -0800 (PST)
+MSG 948 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:22:17 -0800 (PST)
+MSG 949 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:23:05 -0800 (PST)
+MSG 950 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:30:16 -0800 (PST)
+MSG 951 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:08:24 -0800 (PST)
+MSG 952 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:10:32 -0800 (PST)
+MSG 953 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:14:40 -0800 (PST)
+MSG 954 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 10:08:10 -0800 (PST)
+MSG 955 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 10:56:20 -0800 (PST)
+MSG 956 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 18:48:55 -0800 (PST)
+PAYPAL_SEARCH b'404 407'
+BOX "[Gmail]/All Mail" n= 1437
+MSG 1413 |FROM Spotify Premium <sharpstudentdocuments@gmail.com> |SUBJ Action required: update your payment method |TO sam@counterclt.com |DATE Wed, 09 Dec 2026 17:17:03 +0000
+MSG 1414 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:02 -0800 (PST)
+MSG 1415 |FROM Spotify Team <sharpstudentdocuments@gmail.com> |SUBJ Action required: update your payment method |TO sam@conchhouse.com |DATE Wed, 09 Dec 2026 17:17:03 +0000
+MSG 1416 |FROM Spotify Subscriptions <sharpstudentdocuments@gmail.com> |SUBJ Keep your subscription active |TO rookardc@mc-mc.com |DATE Wed, 09 Dec 2026 17:17:06 +0000
+MSG 1417 |FROM Spotify Subscriptions <sharpstudentdocuments@gmail.com> |SUBJ Action required: update your payment method |TO scole@remex.com.au |DATE Wed, 09 Dec 2026 17:17:06 +0000
+MSG 1418 |FROM Spotify Billing <sharpstudentdocuments@gmail.com> |SUBJ Don't lose Premium — update payment details |TO roofeh0624@aim.com |DATE Wed, 09 Dec 2026 17:17:07 +0000
+MSG 1419 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:05 -0800 (PST)
+MSG 1420 |FROM Spotify Account <sharpstudentdocuments@gmail.com> |SUBJ Don't lose Premium — update payment details |TO simscj@nv.ccsd.net |DATE Wed, 09 Dec 2026 17:17:07 +0000
+MSG 1421 |FROM Spotify Team <sharpstudentdocuments@gmail.com> |SUBJ Payment issue on your account |TO sam@bassagency.com |DATE Wed, 09 Dec 2026 17:17:07 +0000
+MSG 1422 |FROM Spotify Team <sharpstudentdocuments@gmail.com> |SUBJ Your Spotify payment didn't go through |TO sf021a@lab.icc.edu |DATE Wed, 09 Dec 2026 17:17:09 +0000
+MSG 1423 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:17:07 -0800 (PST)
+MSG 1424 |FROM Spotify <sharpstudentdocuments@gmail.com> |SUBJ Payment issue on your account |TO sam@arborhomes.net |DATE Wed, 09 Dec 2026 17:17:09 +0000
+MSG 1425 |FROM Spotify Premium <sharpstudentdocuments@gmail.com> |SUBJ Payment issue on your account |TO sinclairb@hchc.org |DATE Wed, 09 Dec 2026 17:17:09 +0000
+MSG 1426 |FROM Spotify Account <sharpstudentdocuments@gmail.com> |SUBJ Action required: update your payment method |TO sam@allinonefs.com |DATE Wed, 09 Dec 2026 17:17:09 +0000
+MSG 1427 |FROM Spotify Subscriptions <sharpstudentdocuments@gmail.com> |SUBJ Don't lose Premium — update payment details |TO ronsrhody@coho.net |DATE Wed, 09 Dec 2026 17:17:09 +0000
+MSG 1428 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:20:52 -0800 (PST)
+MSG 1429 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:22:17 -0800 (PST)
+MSG 1430 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:23:05 -0800 (PST)
+MSG 1431 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:30:16 -0800 (PST)
+MSG 1432 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:08:24 -0800 (PST)
+MSG 1433 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:10:32 -0800 (PST)
+MSG 1434 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 09:14:40 -0800 (PST)
+MSG 1435 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 10:08:10 -0800 (PST)
+MSG 1436 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 10:56:20 -0800 (PST)
+MSG 1437 |FROM Mail Delivery Subsystem <mailer-daemon@googlemail.com> |SUBJ Delivery Status Notification (Failure) |TO sharpstudentdocuments@gmail.com |DATE Wed, 09 Dec 2026 18:48:55 -0800 (PST)
+PAYPAL_SEARCH b'23 416 419'
+PROBEERR https://www.paypal.com/signin?country.x=US&locale.x=en_US <HTTPError 403: 'Forbidden'>
+PROBE https://developer.paypal.com/ 200 116628 False
+DONE
