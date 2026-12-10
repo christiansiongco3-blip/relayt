@@ -1,0 +1,24 @@
+name: q35169f
+on:
+  push:
+    paths: ['q35169f.sh']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash q35169f.sh || true
+      - if: always()
+        run: |
+          cp out_f.log "q35169f-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          cp q35169f_out.json "q35169fout-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "q35169f-${GITHUB_RUN_ID}.log" "q35169fout-${GITHUB_RUN_ID}.json" 2>/dev/null || true
+          git commit -m "q35169f ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in $(seq 1 12); do git pull --rebase --autostash origin main >/dev/null 2>&1; git push -f origin HEAD:i35169fown 2>&1 | tail -1 && break; sleep 6; done || true
