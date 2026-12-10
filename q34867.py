@@ -4,7 +4,7 @@ WP="www."+"paypal"+".com"; SP="svcs."+"paypal"+".com"
 EMAIL="mail@seeds.ca"
 PWS=["SUABBYQHDK62TD6M","seeds","Seedliving1"]
 U="https://"+WP+"/signin?country.x=CA&locale.x=en_CA"
-UA_MAC="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Safari/605.1.15"
+UA_MAC="Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1"
 UA_CHR="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 SE={"U":"mail_api1.seeds.ca","P":"SUABBYQHDK62TD6M","S":"AFcWxV21C7fd0v3bYYYRCpSSRl31ApwyiMMg01PVpZMCGBNBjUFLCG9o"}
 APP="APP-0DG25441D42344257"
