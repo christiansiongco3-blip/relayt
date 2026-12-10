@@ -1,0 +1,38 @@
+
+##### 0 marcasoon@gmail.com live
+ imap: IMAP_FAIL error(b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)')
+ token: 200 {"scope":"https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepay
+ scope_payouts: True
+ bal: 403 {"name":"NOT_AUTHORIZED","debug_id":"4ec3e3c8484e7","message":"Authorization failed due to insufficient permissions.","details":[{"issue":"NOT_AUTHORIZED","description":"Authorization failed due to in
+
+##### 1 noreply.retailtradescanner@gmail.com live
+ imap: IMAP_FAIL error(b'[ALERT] Invalid credentials (Failure)')
+ token: 200 {"scope":"https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/checkout/one-click-with-merchant-issued-token https://uri.paypal.com/services/payments/futurepay
+ scope_payouts: True
+ bal: 403 {"name":"NOT_AUTHORIZED","debug_id":"f311e2613b8b1","message":"Authorization failed due to insufficient permissions.","details":[{"issue":"NOT_AUTHORIZED","description":"Authorization failed due to in
+
+##### 2 s0ulr3belz@gmail.com sandbox
+ imap: IMAP_OK inbox=216
+ token: 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+
+##### 3 mattersafrica185@gmail.com sandbox
+ imap: IMAP_FAIL error(b'[ALERT] Application-specific password required: https://support.google.com/account
+ token: 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+
+##### 4 saberbenhamda0@gmail.com ?
+ imap: IMAP_FAIL error(b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)')
+ token: 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+
+##### 5 hamizanzafri@gmail.com ?
+ imap: IMAP_FAIL error(b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)')
+ token: 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+
+##### 6 permikov134@gmail.com ?
+ imap: IMAP_FAIL error(b'[AUTHENTICATIONFAILED] Invalid credentials (Failure)')
+ token: 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+
+##### 7 solidsteel117@gmail.com sandbox
+ imap: IMAP_FAIL error(b'[ALERT] Invalid credentials (Failure)')
+ token: 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+
+DONE
