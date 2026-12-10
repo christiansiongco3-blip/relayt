@@ -1,7 +1,7 @@
 #!/bin/bash
 set -u
 RID=${GITHUB_RUN_ID:-0}
-OUT=art-$RID.log
+OUT="$PWD/art-$RID.log"; : > "$OUT"
 say(){ echo "$@" >> "$OUT"; }
 say "start $(date -u)"
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
