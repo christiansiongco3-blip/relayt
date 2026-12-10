@@ -1,7 +1,7 @@
 start
-G root_checkout.coupang.com -> 200 93150
+G root_checkout.coupang.com -> 200 93158
 P tok_checkout.coupang.com -> 404 915  server: envoy
-P mv_checkout.coupang.com -> 404 3328  server: envoy
+P mv_checkout.coupang.com -> 404 915  server: envoy
 G meth_checkout.coupang.com -> 404 111
 G rsa_checkout.coupang.com -> 404 111
 G root_cart.coupang.com -> 200 93158
@@ -12,36 +12,36 @@ G rsa_cart.coupang.com -> 404 111
 G root_rocketpay.coupang.com -> 403 375
 P tok_rocketpay.coupang.com -> 403 422  server: AkamaiGHost
 P mv_rocketpay.coupang.com -> 403 437  server: AkamaiGHost
-G meth_rocketpay.coupang.com -> 403 421
-G rsa_rocketpay.coupang.com -> 403 405
+G meth_rocketpay.coupang.com -> 403 419
+G rsa_rocketpay.coupang.com -> 403 403
 G root_login.coupang.com -> 403 371
 P tok_login.coupang.com -> 403 418  server: AkamaiGHost
 P mv_login.coupang.com -> 403 433  server: AkamaiGHost
 G meth_login.coupang.com -> 403 417
 G rsa_login.coupang.com -> 403 401
 G root_member.tw.coupang.com -> 403 379
-P tok_member.tw.coupang.com -> 403 426  server: AkamaiGHost
-P mv_member.tw.coupang.com -> 403 441  server: AkamaiGHost
+P tok_member.tw.coupang.com -> 403 422  server: AkamaiGHost
+P mv_member.tw.coupang.com -> 403 437  server: AkamaiGHost
 G meth_member.tw.coupang.com -> 403 425
-G rsa_member.tw.coupang.com -> 403 409
-G root_checkout.tw.coupang.com -> 403 381
-P tok_checkout.tw.coupang.com -> 403 428  server: AkamaiGHost
-P mv_checkout.tw.coupang.com -> 403 443  server: AkamaiGHost
-G meth_checkout.tw.coupang.com -> 403 427
-G rsa_checkout.tw.coupang.com -> 403 411
+G rsa_member.tw.coupang.com -> 403 405
+G root_checkout.tw.coupang.com -> 403 379
+P tok_checkout.tw.coupang.com -> 403 426  server: AkamaiGHost
+P mv_checkout.tw.coupang.com -> 403 441  server: AkamaiGHost
+G meth_checkout.tw.coupang.com -> 403 425
+G rsa_checkout.tw.coupang.com -> 403 409
 G root_loyalty.tw.coupang.com -> 403 380
-P tok_loyalty.tw.coupang.com -> 403 427  
-P mv_loyalty.tw.coupang.com -> 403 442  
+P tok_loyalty.tw.coupang.com -> 403 423  
+P mv_loyalty.tw.coupang.com -> 403 438  
 G meth_loyalty.tw.coupang.com -> 403 426
 G rsa_loyalty.tw.coupang.com -> 403 410
 G root_myself.tw.coupang.com -> 403 379
-P tok_myself.tw.coupang.com -> 403 426  server: AkamaiGHost
+P tok_myself.tw.coupang.com -> 403 422  server: AkamaiGHost
 P mv_myself.tw.coupang.com -> 403 441  server: AkamaiGHost
-G meth_myself.tw.coupang.com -> 403 425
-G rsa_myself.tw.coupang.com -> 403 409
+G meth_myself.tw.coupang.com -> 403 421
+G rsa_myself.tw.coupang.com -> 403 405
 G rp__rocketpay_ -> 403 389
-G rp__rocketpay_operationTerms_coupangPcFooter -> 403 421
-G rp__api -> 403 378
+G rp__rocketpay_operationTerms_coupangPcFooter -> 403 423
+G rp__api -> 403 376
 G rp__api_v1 -> 403 385
 G rp__rocketpay_api_v1_payment_unified_methods -> 403 435
 == outc/tok_cart.coupang.com.body
@@ -93,7 +93,7 @@ You don't
 == outc/mv_cart.coupang.com.body
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4
 == outc/mv_checkout.coupang.com.body
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4
 == outc/mv_checkout.tw.coupang.com.body
 <HTML><HEAD>
 <TITLE>Access Denied</TITLE>
