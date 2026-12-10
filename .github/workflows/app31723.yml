@@ -13,9 +13,11 @@ jobs:
       - run: bash app31723.sh || true
       - if: always()
         run: |
-          cp out.log "app31723-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          set -x
           git config user.email r@e.c; git config user.name r
-          git add app31723-*.log i31723_*.png i31723_*.txt i31723_*.html 2>/dev/null || true
-          git commit -m "app31723 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in 1 2 3; do git push -q origin HEAD:b31723 && break; sleep 3; done || true
-          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 4; done || true
+          cp out.log "app31723-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git add -A 2>/dev/null || true
+          git commit -m "app31723 ${GITHUB_RUN_ID}" 2>&1 | tail -2 || true
+          git branch -f b31723 HEAD || true
+          git push origin b31723:b31723 2>&1 | tail -3 || true
+          git push origin HEAD:main 2>&1 | tail -3 || true

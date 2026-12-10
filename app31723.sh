@@ -6,3 +6,4 @@ python3 -m playwright install chromium >/dev/null 2>&1 || true
 HL=0 xvfb-run -a python3 b31723.py "info@jewelenvy.ca" "A22THS64KHCU4VQF" || true
 echo DONE
 # t4 1796903167
+# t5 1796903640
