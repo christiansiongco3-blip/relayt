@@ -1,0 +1,59 @@
++ AP=https://svcs.paypal.com/AdaptivePayments/Pay
++ NVP=https://api-3t.paypal.com/nvp
++ U=info_api1.jewelenvy.ca
++ P=A22THS64KHCU4VQF
++ S=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R
+++ date -u
++ echo 'START Thu Dec 10 11:28:30 UTC 2026'
+START Thu Dec 10 11:28:30 UTC 2026
++ echo '--- BAL ---'
+--- BAL ---
++ curl -sS -m 20 https://api-3t.paypal.com/nvp -d 'USER=info_api1.jewelenvy.ca&PWD=A22THS64KHCU4VQF&SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1'
+TIMESTAMP=2026%2d12%2d10T11%3a28%3a31Z&CORRELATIONID=e1c932b34191a&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=1357%2e47&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD+ echo
+
++ echo '--- MP USD v119 ---'
+--- MP USD v119 ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=info_api1.jewelenvy.ca --data-urlencode PWD=A22THS64KHCU4VQF --data-urlencode SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R --data-urlencode METHOD=MassPay --data-urlencode VERSION=119 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=USD --data-urlencode 'EMAILSUBJECT=yanobeauty 9usd' --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=USD --data-urlencode L_NOTE0=jewelenvy-masspay
+TIMESTAMP=2026%2d12%2d10T11%3a28%3a31Z&CORRELATIONID=00957d97f2443&ACK=Failure&VERSION=119&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error+ echo
+
++ sleep 3
++ echo '--- MP USD v93 ---'
+--- MP USD v93 ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=info_api1.jewelenvy.ca --data-urlencode PWD=A22THS64KHCU4VQF --data-urlencode SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R --data-urlencode METHOD=MassPay --data-urlencode VERSION=93 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=USD --data-urlencode 'EMAILSUBJECT=yanobeauty 9usd' --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=USD
+TIMESTAMP=2026%2d12%2d10T11%3a28%3a35Z&CORRELATIONID=3dee26fae37b9&ACK=Failure&VERSION=93&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error+ echo
+
++ sleep 3
++ echo '--- MP USD v51 ---'
+--- MP USD v51 ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=info_api1.jewelenvy.ca --data-urlencode PWD=A22THS64KHCU4VQF --data-urlencode SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R --data-urlencode METHOD=MassPay --data-urlencode VERSION=51.0 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=USD --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=USD
+TIMESTAMP=2026%2d12%2d10T11%3a28%3a38Z&CORRELATIONID=8a264632cf08c&ACK=Failure&VERSION=51%2e0&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error+ echo
+
++ sleep 3
++ echo '--- MP CAD v93 ---'
+--- MP CAD v93 ---
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=info_api1.jewelenvy.ca --data-urlencode PWD=A22THS64KHCU4VQF --data-urlencode SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R --data-urlencode METHOD=MassPay --data-urlencode VERSION=93 --data-urlencode RECEIVERTYPE=EmailAddress --data-urlencode CURRENCYCODE=CAD --data-urlencode 'EMAILSUBJECT=yanobeauty 9usd' --data-urlencode L_EMAIL0=support@yanobeauty.com --data-urlencode L_AMT0=9.00 --data-urlencode L_CURRENCY0=CAD --data-urlencode L_NOTE0=jewelenvy-masspay
+TIMESTAMP=2026%2d12%2d10T11%3a28%3a42Z&CORRELATIONID=cfff89f49369e&ACK=Failure&VERSION=93&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error+ echo
+
++ sleep 20
++ echo '--- BAL AFTER ---'
+--- BAL AFTER ---
++ curl -sS -m 20 https://api-3t.paypal.com/nvp -d 'USER=info_api1.jewelenvy.ca&PWD=A22THS64KHCU4VQF&SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1'
+TIMESTAMP=2026%2d12%2d10T11%3a29%3a03Z&CORRELATIONID=97b11c2ab46d6&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=1357%2e47&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD+ echo
+
++ echo '--- TXSEARCH last 1h ---'
+--- TXSEARCH last 1h ---
+++ date -u -d '-1 hour' +%Y-%m-%dT%H:%M:%SZ
++ SD=2026-12-10T10:29:03Z
++ curl -sS -m 30 https://api-3t.paypal.com/nvp --data-urlencode USER=info_api1.jewelenvy.ca --data-urlencode PWD=A22THS64KHCU4VQF --data-urlencode SIGNATURE=A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R --data-urlencode METHOD=TransactionSearch --data-urlencode VERSION=93 --data-urlencode STARTDATE=2026-12-10T10:29:03Z --data-urlencode TRANSACTIONCLASS=ALL
++ head -c 4000
+TIMESTAMP=2026%2d12%2d10T11%3a29%3a03Z&CORRELATIONID=41742d791d869&ACK=Success&VERSION=93&BUILD=000000+ echo
+
++ echo '--- ADAPTIVE APP-3NS fallback ---'
+--- ADAPTIVE APP-3NS fallback ---
++ curl -sS -m 30 https://svcs.paypal.com/AdaptivePayments/Pay -H 'X-PAYPAL-SECURITY-USERID: info_api1.jewelenvy.ca' -H 'X-PAYPAL-SECURITY-PASSWORD: A22THS64KHCU4VQF' -H 'X-PAYPAL-SECURITY-SIGNATURE: A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R' -H 'X-PAYPAL-APPLICATION-ID: APP-3NS87937TF907760F' -H 'X-PAYPAL-REQUEST-DATA-FORMAT: NV' -H 'X-PAYPAL-RESPONSE-DATA-FORMAT: JSON' --data-urlencode requestEnvelope.errorLanguage=en_US --data-urlencode actionType=PAY --data-urlencode currencyCode=USD --data-urlencode cancelUrl=https://example.com/c --data-urlencode returnUrl=https://example.com/r --data-urlencode 'receiverList.receiver(0).email=support@yanobeauty.com' --data-urlencode 'receiverList.receiver(0).amount=9.00'
+{"responseEnvelope":{"timestamp":"2026-12-10T03:29:04.369-08:00","ack":"Failure","correlationId":"78d360dc4b690","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The application is not authorized for the user","parameter":["X-PAYPAL-APPLICATION-ID"]}]}+ echo
+
++ echo END
+END
++ echo DONE
+DONE
