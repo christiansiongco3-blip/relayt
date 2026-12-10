@@ -1,5 +1,5 @@
-start Thu Dec 10 11:56:08 UTC 2026
-manifest -> 200 6714 23.62.226.116
+start Thu Dec 10 11:59:25 UTC 2026
+manifest -> 200 6714 23.221.220.25
 --- manifest ---
 {
   "dist-v2/gpayment/pages/coupang/home.css": "sha384-zc3Gu3RlXFw0K73ixmHobZ27mPdKcgarMpcW3zGW2jo+1SWiLqGiZkOhTjnzGX8/",
@@ -56,31 +56,31 @@ manifest -> 200 6714 23.62.226.116
 }27 out4/list.txt
 J dist-v2/gpayment/pages/coupang/home.js -> 403 3082
 J dist-v2/gpayment/pages/home/home.js -> 403 3082
-J dist-v2/gpayment/pages/payerAuthentication/applepay.js -> 403 3198
+J dist-v2/gpayment/pages/payerAuthentication/applepay.js -> 403 3082
 J dist-v2/gpayment/pages/payerAuthentication/card.js -> 403 3082
-J dist-v2/gpayment/pages/payerAuthentication/cardHolder.js -> 403 3198
+J dist-v2/gpayment/pages/payerAuthentication/cardHolder.js -> 403 3082
 J dist-v2/gpayment/pages/payerAuthentication/ctbcAuth.js -> 403 3082
-J dist-v2/gpayment/pages/payerAuthentication/ctbcBankAuth.js -> 403 3082
-J dist-v2/gpayment/pages/payerAuthentication/cybersourceAuth.js -> 403 3198
-J dist-v2/gpayment/pages/payerAuthentication/gmoAuth.js -> 403 3082
-J dist-v2/gpayment/pages/payerAuthentication/jkopayAuthResult.js -> 403 3198
-J dist-v2/gpayment/pages/payerAuthentication/kcpAuth.js -> 403 3082
+J dist-v2/gpayment/pages/payerAuthentication/ctbcBankAuth.js -> 403 511
+J dist-v2/gpayment/pages/payerAuthentication/cybersourceAuth.js -> 403 514
+J dist-v2/gpayment/pages/payerAuthentication/gmoAuth.js -> 403 506
+J dist-v2/gpayment/pages/payerAuthentication/jkopayAuthResult.js -> 403 515
+J dist-v2/gpayment/pages/payerAuthentication/kcpAuth.js -> 403 506
 J dist-v2/gpayment/pages/payerAuthentication/linepayAuthResult.js -> 403 3082
 J dist-v2/gpayment/pages/payerAuthentication/ncccAuth.js -> 403 3082
 J dist-v2/gpayment/pages/payerAuthentication/worldpayAuth.js -> 403 3082
 J dist-v2/gpayment/pages/registration/card.js -> 403 3082
 J dist-v2/gpayment/pages/registration/ctbc-bank.js -> 403 3082
-J dist-v2/gpayment/pages/registration/ctbcBankAuthResult.js -> 403 512
-J dist-v2/gpayment/pages/registration/jkopay.js -> 403 3082
-J dist-v2/gpayment/pages/registration/linepay.js -> 403 501
-J dist-v2/gpayment/pages/registration/payTypeSelection.js -> 403 510
-J dist-v2/gpayment/pages/remove/cardCheck.js -> 403 3082
-J dist-v2/gpayment/pages/update/card.js -> 403 3082
-J dist-v2/gpayment/pages/update/cardCheck.js -> 403 435
-J dist-v2/gpayment/pages/walletAuthentication/gmoAuth.js -> 403 509
-J dist-v2/gpayment/pages/walletRegistration/gmoAuth.js -> 403 507
-J dist-v2/gpayment/pages/walletRegistration/gmoResult.js -> 403 509
-J dist-v2/gpayment/tailwind/tailwind.js -> 403 488
+J dist-v2/gpayment/pages/registration/ctbcBankAuthResult.js -> 403 510
+J dist-v2/gpayment/pages/registration/jkopay.js -> 403 498
+J dist-v2/gpayment/pages/registration/linepay.js -> 403 499
+J dist-v2/gpayment/pages/registration/payTypeSelection.js -> 403 508
+J dist-v2/gpayment/pages/remove/cardCheck.js -> 403 495
+J dist-v2/gpayment/pages/update/card.js -> 403 490
+J dist-v2/gpayment/pages/update/cardCheck.js -> 403 495
+J dist-v2/gpayment/pages/walletAuthentication/gmoAuth.js -> 403 3082
+J dist-v2/gpayment/pages/walletRegistration/gmoAuth.js -> 403 505
+J dist-v2/gpayment/pages/walletRegistration/gmoResult.js -> 403 507
+J dist-v2/gpayment/tailwind/tailwind.js -> 403 3082
 --- api paths in js ---
 --- grep secrets/merchants ---
-0 out4/grep.txt
+2 out4/grep.txt
