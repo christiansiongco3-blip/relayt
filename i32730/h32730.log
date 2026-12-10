@@ -1,11 +1,10 @@
-Q q=TWOCAPTCHA_API_KEY+in:file 194
-Q q=TWOCAPTCHA_API_KEY+in:file 1992
-Q q=twocaptcha+api+key+in:file 127
-Q q=two_captcha+in:file+langua 460
-Q q=2captcha.com+key+in:file 7960
-QY q=yescaptcha+clientKey+in:fi 650
-QY q=YESCAPTCHA_KEY+in:file+lan 3
-QY q=yescaptcha_api_key+in:file 307
-c2 123 cy 18
-2C_GOOD e67a7b85f7eebe93ff051f5fc4a19006 cop-discord/lair-v2 '14.03394'
-GOOD [('2captcha', 'e67a7b85f7eebe93ff051f5fc4a19006', 14.03394, 'cop-discord/lair-v2')]
+Q q=yescaptcha+clientKey+in: 650
+Q q=YESCAPTCHA_KEY+in:file 783
+Q q=yescaptcha+api+key+in:fi 752
+Q q=api.yescaptcha.com+in:fi 238
+Q q=yescaptcha+in:file+langu 108
+Q q=anti-captcha.com+clientK 437
+Q q=anticaptcha+api_key+in:f 2816
+Q q=ANTICAPTCHA_KEY+in:file 366
+cy 4 ca 3
+GOOD []
