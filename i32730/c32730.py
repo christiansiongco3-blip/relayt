@@ -99,7 +99,7 @@ def _poll(base,key,task,quiet=False):
     return ''
 
 def get_signin():
-    for att in range(6):
+    for att in range(14):
         st,t=req(U,None,{'Accept':'text/html,application/xhtml+xml'})
         if 'login_email' in t: return st,t
         if 'adsddtoken' in t:
@@ -109,7 +109,7 @@ def get_signin():
             j=json.loads(t)
             if isinstance(j,dict) and j.get('url'): req(j['url']); lg('INTERSTITIAL',att); continue
         except Exception: pass
-        time.sleep(1)
+        time.sleep(2)
     return st,t
 
 def post_step(data):
