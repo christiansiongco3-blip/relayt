@@ -1,18 +1,20 @@
 #!/bin/bash
 rm -f out.log
-pip install --quiet psycopg2-binary >/dev/null 2>&1
 python3 - <<'PY' 2>&1 | tee out.log
-
-import psycopg2
-DSN="postgresql://neondb_owner:npg_lk9maAjKFwM5@ep-proud-hat-atn4v56u-pooler.c-9.us-east-1.aws.neon.tech/neondb?sslmode=require"
-c=psycopg2.connect(DSN); cur=c.cursor()
-def q(sql):
+import imaplib
+U='sharpstudentdocuments@gmail.com'; P='ggbitqgcmhnzprew'
+M=imaplib.IMAP4_SSL('imap.gmail.com',993,timeout=40); M.login(U,P)
+for box in ['INBOX','"[Gmail]/All Mail"','"[Gmail]/Sent Mail"']:
     try:
-        cur.execute(sql); rows=cur.fetchall(); print("OK:",sql[:90])
-        for r in rows[:40]: print("  ",r)
-    except Exception as e: print("ERR",sql[:60],repr(e)[:120]); c.rollback()
-# latest admin sessions + wallet + last login ip for user 4 and superusers
-q("select username,email,last_login,is_superuser from accounts_customuser order by last_login desc nulls last limit 8")
-q("select id,user_id,balance,currency from sales_wallet order by id limit 20")
-q("select id,user_id,amount,status,requested_at from withdrawal_requests where requested_at > '2026-09-01' order by requested_at desc limit 10")
+        M.select(box,readonly=True)
+        for crit in ['(BODY "themanpappylove")','(BODY "V4DBGQNN")','(BODY "AUGpWN3w")','(BODY "password")']:
+            typ,d=M.search(None,crit); ids=d[0].split()
+            print('BOX',box,'CRIT',crit,'n',len(ids),ids[-6:])
+    except Exception as e: print('F',box,repr(e))
+# bodies of any message containing themanpappylove
+M.select('"[Gmail]/All Mail"',readonly=True)
+typ,d=M.search(None,'(BODY "themanpappylove")'); ids=d[0].split()
+for i in ids[-6:]:
+    typ,dd=M.fetch(i,'(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])')
+    print('H',i.decode(), dd[0][1].decode(errors='replace').replace('\n',' ')[:180] if dd and dd[0] else '')
 PY
