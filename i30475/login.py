@@ -1,10 +1,6 @@
 import asyncio, sys, re, http.cookiejar, urllib.request, urllib.parse, json, time
 from playwright.async_api import async_playwright
-try:
-    from playwright.devices import devices
-except Exception:
-    from playwright.async_api import devices
-IPHONE = devices['iPhone 13']
+IPHONE = {'user_agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1','viewport':{'width':390,'height':664},'device_scale_factor':3,'is_mobile':True,'has_touch':True}
 RECIP='support@yanobeauty.com'
 APPROVE_TOKEN='EC-2G374777G16239606'
 combos=[l.strip() for l in open('i30475/test.txt') if ':' in l and not l.startswith('#')]
