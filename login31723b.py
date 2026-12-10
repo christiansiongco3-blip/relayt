@@ -91,13 +91,21 @@ def main(email,pw):
     open('i31723_emailresp.txt','w').write(resp)
     print('RAWHEAD',repr(resp[:500]),flush=True)
     if 'authchallenge_response' not in html and 'hcaptcha' not in html.lower():
-        tt=re.sub(r'<[^>]+>',' ',html); print('NO_CAP_TEXT',re.sub(r'\s+',' ',tt)[:600],flush=True)
-        print('PWD_INPUTS',re.findall(r'<input[^>]*(?:password|login_password)[^>]*>',html)[:3],flush=True)
-        # try direct password submit if a password field exists
-        if 'login_password' in html or 'type="password"' in html:
-            pf=fields(html); pf['login_email']=email; pf['login_password']=pw
-            st3,r3=go(op,U,pf,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
-            print('DIRECTPWD',st3,len(r3),r3[:200].replace(chr(10),' '),flush=True)
+        try: cfg=json.loads(resp)
+        except: cfg={}
+        print('CFG pageQual',cfg.get('pageQualifier'),'split',cfg.get('splitLoginContext'),'prof',cfg.get('profile'),flush=True)
+        if cfg.get('pageQualifier')=='input_password' or (cfg.get('profile') or {}).get('email'):
+            d=dict(base); d['login_password']=pw; d['splitLoginContext']='inputPassword'
+            st3,r3=go(op,U,d,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
+            low=r3.lower()
+            ok=bool(re.search(r'log ?out|logged in|myaccount|welcome back',low)) and 'password' not in low[:200]
+            print('DIRECTPWD',st3,len(r3),'SUCCESS' if ok else 'NO',r3[:300].replace(chr(10),' '),flush=True)
+            open('i31723_pwdresp.txt','w').write(r3)
+            if ok:
+                st4,r4=go(op,'https://www.paypal.com/myaccount/home')
+                print('MYACC',st4,len(r4),flush=True)
+                open('i31723_myacc.txt','w').write(r4[:8000])
+                return True
         return False
     tok=asyncio.run(mint(html))
     print('TOKLEN',len(tok),flush=True)
