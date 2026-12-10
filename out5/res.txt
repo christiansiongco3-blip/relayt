@@ -1,0 +1,106 @@
+### wk:https://xauth.coupang.com : https://xauth.coupang.com/auth/realms/trans/.well-known/openid-configuration
+HTTP/2 200 
+content-type: application/json;charset=UTF-8
+content-length: 6111
+vary: Origin,Access-Control-Request-Method,Access-Control-Request-Headers
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+x-envoy-upstream-service-time: 4
+server: istio-envoy
+x-envoy-decorator-operation: xtgb-tgb-sxauth-proxy-prod-kr.sxauth-proxy.svc.cluster.local:8080/*
+cache-control: no-cache, no-store, no-transform, must-revalidate
+expires: Thu, 10 Dec 2026 08:39:13 GMT
+date: Thu, 10 Dec 2026 08:39:13 GMT
+strict-transport-security: max-age=31536000
+set-cookie: _abck=E8DBB08EED57C91BAB0D95315AFF6D10~-1~YAAQj1HDFzWsIiSiAQAAyUgbXxG3pMjq/N5uCEGRbSPxXKpPog5ySgGyuymvvvRQwNpfctCgKTKesOlCdJLR2Llq9kSzevn/OyvMPSgYB8DqS1dYbfCJz5SvUyU7PlhtsT4ZcVvr9vN21H6dlhafHaPGD1YxDQmKyH4XXD6HjYMuazGa+xwOOZ6Dnp5rslOXymQP/gwAC2zjZQ1UGEadQX7oo0zSgY7bs0HQx9xxcuGXsycWf8x0HrsNiK9SLkropWFawpuu5DS2BGUAHEO0r93ywWDUlc8ipy76RPBVhnV621C6mSoCmcV/mOrRL9lpyXxh93TscoTfrZsKf2a9LZIWZnFJiN8wUxO5hmqKjlHXYf5YGzAEluHo776L1QDjpO+tSZfgyPLJdB4zG+f5OBXBGJTnCaTCpEJxinNoCdY8XoC6XDDOx/g8QyTkF33nVWFUN0qh~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 08:39:13 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=E0C2827D8FAA55C935374365A1958498~YAAQj1HDFzasIiSiAQAAyUgbXwKWIIDttx5zTVHMppDnQPPWzRzymeQJWyAnoA/Q+CSx00mwGjXlWQI8LDtHlFyBVkRBTvbRdEBTNfO8KWK/iuOwgdq6zcW34zzTzBY/ZTNFif6xDsDZz9tCLJBUZLdrTFTArKuZjXD4pews08dhwGCk9fhmB9xymwmUIcc06LDKY3m2eAxBeM
+=== END wk:https://xauth.coupang.com
+### wk:https://xauth.tw.coupang.com : https://xauth.tw.coupang.com/auth/realms/trans/.well-known/openid-configuration
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 456
+x-reference-error: 18.8c51c317.1796891953.10dc0e78
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:39:13 GMT
+date: Thu, 10 Dec 2026 08:39:13 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;&#46;well&#45;known&#47;openid&#45;configuration" on this server.<P>
+Reference&#32;&#35;18&#46;8c51c317&#46;1796891953&#46;10dc0e78
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8c51c317&#46;1796891953&#46;10dc0e78</P>
+</BODY>
+</HTML>
+
+=== END wk:https://xauth.tw.coupang.com
+### wk:https://xauth.coupangcorp.com : https://xauth.coupangcorp.com/auth/realms/trans/.well-known/openid-configuration
+curl: (6) Could not resolve host: xauth.coupangcorp.com
+
+=== END wk:https://xauth.coupangcorp.com
+### wk:https://xauth.tw.coupangcorp.com : https://xauth.tw.coupangcorp.com/auth/realms/trans/.well-known/openid-configuration
+curl: (6) Could not resolve host: xauth.tw.coupangcorp.com
+
+=== END wk:https://xauth.tw.coupangcorp.com
+### wk:http://xauth.tw.coupang.com : http://xauth.tw.coupang.com/auth/realms/trans/.well-known/openid-configuration
+HTTP/1.1 403 Forbidden
+Server: AkamaiGHost
+Mime-Version: 1.0
+Content-Type: text/html
+Content-Length: 456
+X-Reference-Error: 18.8551c317.1796891953.190033c9
+Cache-Control: max-age=0
+Expires: Thu, 10 Dec 2026 08:39:13 GMT
+Date: Thu, 10 Dec 2026 08:39:13 GMT
+Connection: close
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;&#46;well&#45;known&#47;openid&#45;configuration" on this server.<P>
+Reference&#32;&#35;18&#46;8551c317&#46;1796891953&#46;190033c9
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;8551c317&#46;1796891953&#46;190033c9</P>
+</BODY>
+</HTML>
+
+=== END wk:http://xauth.tw.coupang.com
+### okta_wk : https://auth.coupangcorp.net/oauth2/ausbsrctmnKaJu1ex2p7/v1/authorize?response_type=code&client_id=0oa1217rkotiw45D42p8&scope=openid&redirect_uri=https://tms-api.tw.coupang.com/login/oauth2/code/okta
+HTTP/2 302 
+server: nginx
+date: Thu, 10 Dec 2026 08:39:14 GMT
+content-length: 0
+x-okta-request-id: axplMVnz5VUXGB-5J1oN1QARSiM
+accept-ch: Sec-CH-UA-Platform-Version
+x-xss-protection: 0
+p3p: CP="HONK"
+content-security-policy-report-only: default-src 'self' coupang.okta.com auth.coupangcorp.net *.oktacdn.com; connect-src 'self' coupang.okta.com coupang-admin.okta.com auth.coupangcorp.net *.oktacdn.com *.mixpanel.com *.mapbox.com coupang.kerberos.okta.com coupang.mtls.okta.com *.authenticatorlocalprod.com:8769 http://localhost:8769 http://127.0.0.1:8769 *.authenticatorlocalprod.com:65111 http://localhost:65111 http://127.0.0.1:65111 *.authenticatorlocalprod.com:65121 http://localhost:65121 http://127.0.0.1:65121 *.authenticatorlocalprod.com:65131 http://localhost:65131 http://127.0.0.1:65131 *.authenticatorlocalprod.com:65141 http://localhost:65141 http://127.0.0.1:65141 *.authenticatorlocalprod.com:65151 http://localhost:65151 http://127.0.0.1:65151 https://oinmanager.okta.com data: *.ingest.sentry.io; script-src 'unsafe-inline' 'nonce-X5StRLGqQGK28jAD0BtZQw' 'self' 'report-sample' coupang.okta.com auth.coupangcorp.net *.oktacdn.com; style-src 'unsafe-inline' 'nonce-X5StRLGqQGK28jAD0BtZQw' 'self' 'report-sample' coupang.okta.com auth.coupangcorp.net *.oktacdn.com; frame-src 'self' coupang.okta.com coupang-admin.okta.com auth.coupangcorp.net login.okta.com *.vidyard.com com-okta-authenticator:; img-src 'self' coupang.okta.com auth.coupangcorp.net *.oktacdn.com *.tiles.ma
+=== END okta_wk
+### okta_meta : https://auth.coupangcorp.net/.well-known/openid-configuration?client_id=0oa1217rkotiw45D42p8
+HTTP/2 200 
+server: nginx
+date: Thu, 10 Dec 2026 08:39:14 GMT
+content-type: application/json
+accept-ch: Sec-CH-UA-Platform-Version
+x-xss-protection: 0
+p3p: CP="HONK"
+content-security-policy-report-only: frame-ancestors 'self' https://wd3.myworkday.com
+referrer-policy: strict-origin-when-cross-origin
+cache-control: max-age=86400, must-revalidate
+expires: Fri, 11 Dec 2026 08:39:14 GMT
+vary: Origin
+x-content-type-options: nosniff
+strict-transport-security: max-age=315360000; includeSubDomains
+x-okta-request-id: axplMhhfyCViVtYi-wc_wAADqwU
+
+{"issuer":"https://auth.coupangcorp.net","authorization_endpoint":"https://auth.coupangcorp.net/oauth2/v1/authorize","token_endpoint":"https://auth.coupangcorp.net/oauth2/v1/token","userinfo_endpoint":"https://auth.coupangcorp.net/oauth2/v1/userinfo","registration_endpoint":"https://auth.coupangcorp.net/oauth2/v1/clients/0oa1217rkotiw45D42p8","jwks_uri":"https://auth.coupangcorp.net/oauth2/v1/keys?client_id=0oa1217rkotiw45D42p8","response_types_supported":["code"],"response_modes_supported":["query","fragment","form_post","okta_post_message"],"grant_types_supported":["authorization_code"],"subject_types_supported":["public"],"id_token_signing_alg_values_supported":["RS256"],"id_token_encryption_alg_values_supported":["RSA-OAEP-256","RSA-OAEP-384","RSA-OAEP-512"],"id_token_encryption_enc_values_supported":["A256GCM"],"scopes_supported":["openid","email","profile","address","phone"],"token_endpoint_auth_methods_supported":["clien
+=== END okta_meta
+done
