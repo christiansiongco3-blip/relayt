@@ -1,0 +1,22 @@
+start Thu Dec 10 10:36:01 UTC 2026
+TG checkout-tw-coupang-com -> 400 5849 142.251.167.132
+TG loyalty-tw-coupang-com -> 400 5848 142.251.167.132
+TG myself-tw-coupang-com -> 400 5847 142.251.167.132
+HOSTHDR checkout.tw.coupang.com via pay.coupang.com -> 403 327
+HOSTHDR checkout.tw.coupang.com via tms-api.coupang.com -> 403 381
+HOSTHDR loyalty.tw.coupang.com via pay.coupang.com -> 403 327
+HOSTHDR loyalty.tw.coupang.com via tms-api.coupang.com -> 403 380
+HOSTHDR myself.tw.coupang.com via pay.coupang.com -> 403 327
+HOSTHDR myself.tw.coupang.com via tms-api.coupang.com -> 403 377
+CDX checkout.tw.coupang.com lines=
+WB checkout.tw.coupang.com -> 4611
+CDX loyalty.tw.coupang.com lines=6
+WB loyalty.tw.coupang.com -> 4608
+CDX myself.tw.coupang.com lines=26
+WB myself.tw.coupang.com -> 2847
+cdx js 2
+3 o2/jsurls.txt
+JS https://loyalty.tw.coupang.com/TdseB/o/8W/FT-A/3uDvr9XK/1QEz8pXfaQhkpD3wc1/PVZtb1s9Aw/Uj/ozGX5XD2MB -> 200 671428
+JS https://loyalty.tw.coupang.com/TdseB/o/8W/FT-A/3uDvr9XK/JLEz8pakaQV1/dXF1b1s9Aw/Wl/1eHx0mDFo9AQ?v=d2b42ef0-6d6a-63fe-af5f-b12daa82173e -> 200 482442
+JS https://web-static.archive.org/_static/js/ui.js?v=7LYlZ-C2 -> 200 601
+0 o2/grep.txt
