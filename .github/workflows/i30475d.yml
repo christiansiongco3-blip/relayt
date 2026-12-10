@@ -1,0 +1,15 @@
+name: i30475d
+on:
+  push:
+    paths: ['i30475/appr.py']
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u i30475/appr.py > i30475/appr.log 2>&1 || true
+      - if: always()
+        run: |
+          git config user.email a@b.c; git config user.name relay
+          git add i30475 2>/dev/null || true; git commit -m "i30475d ${GITHUB_RUN_ID}" || true
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push && break || sleep 3; done || true
