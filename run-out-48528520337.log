@@ -1,0 +1,25 @@
+########## repo:gitlab.com paypal count:5
+ try1 code=200
+doneCount 5 items 1
+   ('gitlab.com/wireshark/wireshark', 'epan/dissectors/data-bluetooth.c')
+########## repo:bitbucket.org paypal count:5
+ try1 code=200
+doneCount 0 items 0
+########## PAYPAL_CLIENT_SECRET repo:gitlab count:5
+ try1 code=403
+ try2 code=403
+ try3 code=403
+doneCount None items 0
+########## client_secret repo:gitlab paypal count:5
+ try1 code=200
+doneCount 0 items 0
+########## type:file PAYPAL_CLIENT_SECRET count:5
+ try1 code=403
+ try2 code=403
+ try3 code=403
+doneCount None items 0
+########## file:\.env paypal count:5
+ try1 code=403
+ try2 code=403
+ try3 code=403
+doneCount None items 0
