@@ -1,0 +1,85 @@
+SCRIPT div>
+      <script>
+        // TW 
+        const hostname = window.location.hostname;
+        const isTWDomain = hostname.includes('tw');
+        if(isTWDomain){
+          const links = document.querySelectorAll('a[href^="https://dfs.coupang.com"]');
+          links.forEach(link => {
+            link.href = link.href.replace('https://dfs.coupang.com', 'https://dfs.tw.coupang.com');
+          })
+          const region = document.getElementById('region');
+          region.innerText = '[TW] ';
+        }
+
+        const btnShowPassword = document.getElementById('show-password');
+        const inputPassword = document.getElementById('password');
+        const btnResetPassword = document.getElementById('reset-password');
+        const divPasswordControls = document.getElementById('password-controls');
+        const findLoginIdLink = document.getElementById('find-login-id');
+        const findPasswordLink = document.getElementById('find-password');
+        const signUpLink = document.getElementById('sign-up');
+        const privacyPolicyBtn = document.getElementById('privacy-policy-btn');
+
+        function postFlutterEvent(eventId) {
+          const message = JSON.stringify({
+            eventId,
+            version: 'v1',
+          });
+          window.FlutterApi?.postMessage?.(message);
+        }
+
+        findLoginIdLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goFindId');
+        });
+
+        findPasswordLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goFindPassword');
+        });
+
+        signUpLink?.addEventListener('click', (e) => {
+          e.preventDefault();
+          postFlutterEvent('goSignup');
+        });
+
+        privacyPolicyBtn?.addEventListener('click', (e) => {
+            if (window?.FlutterApi) {
+                const message = JSON.stringify({
+                    eventId: 'openBrowser',
+                    version: 'v1',
+                    payload: { url: isTWDomain ? 'https://privacy.coupang.com/tc/privacynotice/goa/' : 'https://privacy.coupang.com/ko/land/flex/' },
+                });
+                window.FlutterApi.postMessage?.(message);
+            }
+        });
+
+        btnShowPassword?.addEventListener('click', (e) => {
+          const type = inputPassword?.getAttribute('type');
+          inputPassword?.setAttribute('type', type === 'password' ? 'text' : 'password');
+        });
+
+        btnResetPassword?.addEventListener('click', (e) => {
+          inputPassword.value = '';
+        });
+
+
+        function onChangePassword(e) {
+ 
+ANCHORS ['<a id="sign-up" tabindex="6">']
+DFSURLS ['https://dfs.coupang.com', 'https://dfs.tw.coupang.com']
+### https://dfs.tw.coupang.com/ 200 2 text/html;charset=UTF-8 None
+OK
+### https://dfs.tw.coupang.com/dfs/quick-flex/sign-up 200 2119 text/html; charset=utf-8 None
+<!doctype html> <html lang="ko">   <head>     <title>DFS</title>     <meta charset="utf-8"/>     <meta http-equiv="content-language" content="ko"/>     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"/>     <base href="/resources/ui/20260929093313/"/>     <style type="text/css">@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialicons/v145/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2) format('woff2');}.material-icons{font-family:'Material Icons';font-weight
+### https://dfs.tw.coupang.com/dfs/quick-flex/sign-up?vendorCode= 200 2119 text/html; charset=utf-8 None
+<!doctype html> <html lang="ko">   <head>     <title>DFS</title>     <meta charset="utf-8"/>     <meta http-equiv="content-language" content="ko"/>     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"/>     <base href="/resources/ui/20260929093313/"/>     <style type="text/css">@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialicons/v145/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2) format('woff2');}.material-icons{font-family:'Material Icons';font-weight
+### https://dfs.tw.coupang.com/dfs/sign-up/v3 200 1742 text/html; charset=utf-8 None
+<!doctype html> <html lang="ko">   <head>     <title>DFS</title>     <meta charset="utf-8"/>     <meta http-equiv="content-language" content="ko"/>     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"/>     <base href="/resources/ui/20260929093313/"/>     <style type="text/css">@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialicons/v145/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2) format('woff2');}.material-icons{font-family:'Material Icons';font-weight
+### https://dfs.tw.coupang.com/dfs/on-boarding/v3 200 1742 text/html; charset=utf-8 None
+<!doctype html> <html lang="ko">   <head>     <title>DFS</title>     <meta charset="utf-8"/>     <meta http-equiv="content-language" content="ko"/>     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"/>     <base href="/resources/ui/20260929093313/"/>     <style type="text/css">@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialicons/v145/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2) format('woff2');}.material-icons{font-family:'Material Icons';font-weight
+### https://dfs.tw.coupang.com/dfs/more/v2/my-vendor-info?vendorCode= 200 1742 text/html; charset=utf-8 None
+<!doctype html> <html lang="ko">   <head>     <title>DFS</title>     <meta charset="utf-8"/>     <meta http-equiv="content-language" content="ko"/>     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no"/>     <base href="/resources/ui/20260929093313/"/>     <style type="text/css">@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;src:url(https://fonts.gstatic.com/s/materialicons/v145/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2) format('woff2');}.material-icons{font-family:'Material Icons';font-weight
+DONE
+DONE2
