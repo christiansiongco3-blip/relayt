@@ -15,6 +15,6 @@ jobs:
           ls -la out.log
           cp out.log "apk31730-${GITHUB_RUN_ID}.log" || true
           git config user.email r@e.c; git config user.name r
-          git add "apk31730-${GITHUB_RUN_ID}.log" res_flex_search.txt res_flex_search_out.log || true
+          git add "apk31730-${GITHUB_RUN_ID}.log" res_dlprobe.log || true
           git commit -m "apk31730 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push && break; sleep 4; done || true
