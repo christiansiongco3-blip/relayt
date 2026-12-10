@@ -1,0 +1,8 @@
+REQ wpseeds1 len 23694 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT COUNT(*) FRO
+REQ wpschema_seeds len 23677 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT table_schema
+REQ users_tbl len 23691 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT COUNT(*) FRO
+REQ c1_s len 23726 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT SUBSTR(table
+REQ c1_w len 23726 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT SUBSTR(table
+REQ c1_c len 23726 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT SUBSTR(table
+REQ c1_t len 23726 200  | {"bOk":true,"sOut":"","sErr":"","sLog":"sProvinces=ON') OR ((SELECT SUBSTR(table
+DONE

