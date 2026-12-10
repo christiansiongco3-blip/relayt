@@ -49,9 +49,6 @@ for l in d.get('layers',[])[:8]:
     code=$(curl -sL -m 90 -o lay.tgz -w '%{http_code}' -H "Authorization: Bearer $tok" "https://registry-1.docker.io/v2/$repo/blobs/$ld" 2>/dev/null)
     echo "L $repo $code $(stat -c%s lay.tgz 2>/dev/null) $(file -b lay.tgz 2>/dev/null | head -c 40) un=$(tar xf lay.tgz -O 2>/dev/null | wc -c)" >> "$OUT"
     mkdir -p x; tar xf lay.tgz -C x 2>/dev/null
-    echo "F $(find x -type f 2>/dev/null|wc -l)" >> "$OUT"
-    echo "G $repo $(grep -rail -E 'paypal|client_secret|clientsecret' x 2>/dev/null | wc -l)" >> "$OUT"
-    grep -rai -E 'paypal|client_secret|clientsecret' x 2>/dev/null | head -c 400000 >> raw.txt
     echo "### $repo" >> raw.txt
     sleep 1
   done
@@ -72,48 +69,46 @@ try:
         if l.strip(): known.add(l.strip()[:14])
 except Exception: pass
 out={}
-try: s0=open('raw.txt',encoding='utf-8',errors='ignore').read()
-except Exception: s0=''
-# block-split by image marker; pairs only inside same block
-blocks=s0.split('### ')
-for blk in blocks:
-    pass
+sample=[]
+known=set()
+try:
+    for l in open('../known_ids.txt'):
+        if l.strip(): known.add(l.strip()[:14])
+except Exception: pass
 def scan(s,p):
     ids=set(); ses=set()
     for i in pid.findall(s):
-        if '.' in i or i.lower() in ('client_id','clientid','yourid','paypal_client_id'): continue
+        if '.' in i: continue
         ids.add(i)
     for z in pse.findall(s):
-        if z.lower() in ('client_secret','clientsecret','your_secret','secret'): continue
+        if '.' in z: continue
         ses.add(z)
     if ids and ses:
         for a in ids:
-            for b2 in ses:
-                out.setdefault((a,b2), p)
-for blk in blocks:
-    scan(blk,'raw')
+            for b in ses:
+                out.setdefault((a,b), p)
+        if len(sample)<40:
+            for ln in s.splitlines():
+                if pid.search(ln) or pse.search(ln):
+                    sample.append(p+': '+ln.strip()[:160]); break
+cnt=0
 for root,d,fs in os.walk('.'):
     for f in fs:
         p=os.path.join(root,f)
-        try: b=open(p,'rb').read()
+        try: b=open(p,'rb').read(400000)
         except Exception: continue
-        if len(b)>5000000: continue
+        cnt+=1
         s=b.decode('utf-8','ignore')
-        ids=set(); ses=set()
-        for i in pid.findall(s):
-            if '.' in i or i.lower() in ('client_id','clientid','yourid','paypal_client_id'): continue
-            ids.add(i)
-        for z in pse.findall(s):
-            if z.lower() in ('client_secret','clientsecret','your_secret','secret'): continue
-            ses.add(z)
-        if ids and ses:
-            for a in ids:
-                for b2 in ses:
-                    out.setdefault((a,b2), p)
+        scan(s,p)
+print("FILES %d"%cnt, file=open('cnt.txt','w'))
 for (a,b2),src in sorted(out.items()):
     if a[:14] in known: continue
-    print(a+'|'+b2+'|'+src[:80])
+    print(a+'|'+b2+'|'+src[:60])
+import json
+json.dump(sample, open('sample.json','w'))
 PY
+say "files $(cat cnt.txt 2>/dev/null)"
+python3 -c "import json;[print('S',x) for x in json.load(open('sample.json'))[:25]]" >> "$OUT" 2>/dev/null
 say "pairs $(wc -l < pairs.txt)"
 head -20 pairs.txt >> "$OUT"
 
