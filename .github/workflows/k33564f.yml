@@ -14,6 +14,7 @@ jobs:
         run: |
           ls -la out.log act_* 2>/dev/null || true
           git config user.email r@e.c; git config user.name r
+          rm -f apk.bin apk.zip
           git add -A
           git commit -m "k33564 ${GITHUB_RUN_ID}" || true
           git push origin HEAD:k33564-${GITHUB_RUN_ID} || true
