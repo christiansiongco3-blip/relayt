@@ -2,12 +2,12 @@ import os,json,re,urllib.request,urllib.parse,subprocess,time
 GB="https://api-3t.paypal.com/nvp"
 AP="https://svcs.paypal.com/AdaptivePayments/Pay"
 PD="https://svcs.paypal.com/AdaptivePayments/PaymentDetails"
-UA={"User-Agent":"Mozilla/5.0","Accept":"application/json"}
-def grepapp(q):
-    url="https://grep.app/api/search?q="+urllib.parse.quote(q)+"&page=1"
+UA={"User-Agent":"Mozilla/5.0","Accept":"text/event-stream"}
+def sg(q):
+    url="https://sourcegraph.com/.api/search/stream?q="+urllib.parse.quote("context:global "+q+" count:100 fork:yes archived:yes")+"&v=V3"
     r=urllib.request.Request(url,headers=UA)
     try:
-        with urllib.request.urlopen(r,timeout=40) as x: return x.read().decode('utf-8','ignore')
+        with urllib.request.urlopen(r,timeout=90) as x: return x.read().decode('utf-8','ignore')
     except Exception as e: return "ERR:"+str(e)
 def raw(full,path):
     seg="/".join(urllib.parse.quote(s) for s in path.split("/"))
@@ -15,20 +15,22 @@ def raw(full,path):
     try:
         with urllib.request.urlopen(r,timeout=30) as x: return x.read().decode('utf-8','ignore')
     except Exception as e: return "ERR:"+str(e)
-QS=['X-PAYPAL-APPLICATION-ID','X-PAYPAL-SECURITY-USERID','"X-PAYPAL-SECURITY-SIGNATURE" "APP-"','AdaptivePayments "APP-"','paypal_application_id "APP-"','"APP-" "_api1"']
+QS=['"X-PAYPAL-APPLICATION-ID"','"X-PAYPAL-SECURITY-USERID"','"X-PAYPAL-SECURITY-SIGNATURE" "APP-"','"application_id" "APP-" paypal','"APP-" "_api1"','AdaptivePayments "APP-"']
 files={}
 for q in QS:
-    d=grepapp(q)
-    print("Q",q,"len",len(d),d[:100].replace("\n"," "))
-    if d.startswith("ERR"): time.sleep(5); continue
-    try: j=json.loads(d)
-    except: continue
-    hits=j.get("hits",{}).get("hits",[])
-    for h in hits:
-        full=(h.get("repo") or {}).get("raw") or ""
-        path=(h.get("path") or {}).get("raw") or ""
-        if full and path: files[(full,path)]=1
-    time.sleep(2)
+    d=sg(q)
+    print("Q",q,"len",len(d),d[:60].replace("\n"," "))
+    if d.startswith("ERR"): time.sleep(6); continue
+    n0=len(files)
+    for line in d.splitlines():
+        if not line.startswith("data: "): continue
+        if '"type":"content"' not in line: continue
+        m=re.search(r'"repository":"(github\.com/[^"]+)"',line)
+        p=re.search(r'"path":"([^"]+)"',line)
+        if m and p:
+            files[(m.group(1)[len("github.com/"):],p.group(1).replace("\\/","/"))]=1
+    print("  added",len(files)-n0)
+    time.sleep(3)
 print("FILES",len(files))
 def bal(u,p,s):
     o=subprocess.run(["curl","-sS","-m","15",GB,"-d","USER=%s&PWD=%s&SIGNATURE=%s&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1"%(u,p,s)],capture_output=True,text=True).stdout
