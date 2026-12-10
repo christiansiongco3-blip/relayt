@@ -1,99 +1,41 @@
-Traceback (most recent call last):
-  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 1, in <module>
-    import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio
-  File "/usr/lib/python3.14/asyncio/__init__.py", line 8, in <module>
-    from .base_events import *
-  File "/usr/lib/python3.14/asyncio/base_events.py", line 18, in <module>
-    import concurrent.futures
-  File "/usr/lib/python3.14/concurrent/futures/__init__.py", line 8, in <module>
-    from concurrent.futures._base import (FIRST_COMPLETED,
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 7, in <module>
-    import logging
-  File "/usr/lib/python3.14/logging/__init__.py", line 26, in <module>
-    import sys, os, time, io, re, traceback, warnings, weakref, collections.abc
-  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
-    import _colorize
-  File "/usr/lib/python3.14/_colorize.py", line 5, in <module>
-    from dataclasses import dataclass, field, Field
-  File "/usr/lib/python3.14/dataclasses.py", line 5, in <module>
-    import inspect
-  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 2, in <module>
-    from playwright.async_api import async_playwright
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/__init__.py", line 26, in <module>
-    import playwright.async_api._generated
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/_generated.py", line 21, in <module>
-    from playwright._impl._api_classes import APIRequest as APIRequestImpl
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_api_classes.py", line 20, in <module>
-    from playwright._impl.assertions import (
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 25, in <module>
-    from playwright._impl.connection import format_call_log
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/connection.py", line 40, in <module>
-    from playwright._impl.channel_owner import ChannelOwner
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 40, in <module>
-    from playwright._impl.client_stack_trace import capture_library_stack_trace
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/client_stack_trace.py", line 22, in <module>
-    from playwright._impl.utils.stack_trace import (
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/stack_trace.py", line 48, in <module>
-    _EVENT_LOOP_CALLBACK_CODE = asyncio.events.Handle._run.__code__
-AttributeError: partially initialized module 'asyncio' from '/usr/lib/python3.14/asyncio/__init__.py' has no attribute 'events' (most likely due to a circular import)
-Error in sys.excepthook:
-Traceback (most recent call last):
-  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
-    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
-  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 70, in apport_excepthook
-    import traceback
-  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
-    import _colorize
-  File "/usr/lib/python3.14/_colorize.py", line 5, in <module>
-    from dataclasses import dataclass, field, Field
-  File "/usr/lib/python3.14/dataclasses.py", line 5, in <module>
-    import inspect
-  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 1, in <module>
-    import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio
-  File "/usr/lib/python3.14/asyncio/__init__.py", line 8, in <module>
-    from .base_events import *
-  File "/usr/lib/python3.14/asyncio/base_events.py", line 40, in <module>
-    from . import events
-  File "/usr/lib/python3.14/asyncio/events.py", line 858, in <module>
-    from _asyncio import (_get_running_loop, _set_running_loop,
-AttributeError: partially initialized module 'traceback' from '/usr/lib/python3.14/traceback.py' has no attribute 'extract_stack' (most likely due to a circular import)
-
-Original exception was:
-Traceback (most recent call last):
-  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 1, in <module>
-    import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio
-  File "/usr/lib/python3.14/asyncio/__init__.py", line 8, in <module>
-    from .base_events import *
-  File "/usr/lib/python3.14/asyncio/base_events.py", line 18, in <module>
-    import concurrent.futures
-  File "/usr/lib/python3.14/concurrent/futures/__init__.py", line 8, in <module>
-    from concurrent.futures._base import (FIRST_COMPLETED,
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 7, in <module>
-    import logging
-  File "/usr/lib/python3.14/logging/__init__.py", line 26, in <module>
-    import sys, os, time, io, re, traceback, warnings, weakref, collections.abc
-  File "/usr/lib/python3.14/traceback.py", line 12, in <module>
-    import _colorize
-  File "/usr/lib/python3.14/_colorize.py", line 5, in <module>
-    from dataclasses import dataclass, field, Field
-  File "/usr/lib/python3.14/dataclasses.py", line 5, in <module>
-    import inspect
-  File "/home/runner/work/relayt/relayt/i30475/inspect.py", line 2, in <module>
-    from playwright.async_api import async_playwright
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/__init__.py", line 26, in <module>
-    import playwright.async_api._generated
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/async_api/_generated.py", line 21, in <module>
-    from playwright._impl._api_classes import APIRequest as APIRequestImpl
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_api_classes.py", line 20, in <module>
-    from playwright._impl.assertions import (
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/assertions.py", line 25, in <module>
-    from playwright._impl.connection import format_call_log
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/connection.py", line 40, in <module>
-    from playwright._impl.channel_owner import ChannelOwner
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 40, in <module>
-    from playwright._impl.client_stack_trace import capture_library_stack_trace
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/client_stack_trace.py", line 22, in <module>
-    from playwright._impl.utils.stack_trace import (
-  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/stack_trace.py", line 48, in <module>
-    _EVENT_LOOP_CALLBACK_CODE = asyncio.events.Handle._run.__code__
-AttributeError: partially initialized module 'asyncio' from '/usr/lib/python3.14/asyncio/__init__.py' has no attribute 'events' (most likely due to a circular import)
+SIG 200 True
+0 waiting
+1 waiting
+2 waiting
+3 waiting
+4 waiting
+5 waiting
+6 waiting
+7 waiting
+8 waiting
+9 waiting
+10 waiting
+11 waiting
+12 waiting
+13 waiting
+14 waiting
+15 waiting
+16 waiting
+17 waiting
+18 waiting
+19 waiting
+20 waiting
+21 waiting
+22 waiting
+23 waiting
+24 waiting
+25 waiting
+26 waiting
+27 waiting
+28 waiting
+29 waiting
+30 waiting
+31 waiting
+32 waiting
+33 waiting
+34 waiting
+35 waiting
+36 waiting
+37 waiting
+38 waiting
+39 waiting
