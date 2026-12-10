@@ -1,0 +1,19 @@
+Q0 code=200 matches=200 parsed=143
+Q1 code=200 matches=1 parsed=1
+Q2 code=200 matches=13 parsed=6
+Q3 code=200 matches=0 parsed=0
+Q4 code=200 matches=200 parsed=99
+Q5 code=200 matches=71 parsed=55
+Q6 code=200 matches=0 parsed=0
+Q7 code=200 matches=3 parsed=3
+cand files 287 hosts [('github.com', 284), ('gitlab.com', 3)]
+pairs_from_lines 0
+files 140 rawok 140 pairs 7
+==TOK AQrpW4l8JJtQlDF0wDkV5w github.com/sujit-baniya/fiber-boilerplate ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK replace_with_paypal_cl github.com/FreakStudioCN/micropythonos-ai-app-builder ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK AVOWeybtlJY6DJCDIu6LO6 github.com/thewca/worldcubeassociation.org ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK AZntn8ZRYBvr2IDM73wEsF github.com/yaakua/ai-outpainting-com ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK AS9i1NsaibYTqqwscdAckq github.com/yaakua/ai-outpainting-com ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK your-paypal-client-id github.com/openshiporg/openfront ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+==TOK your_paypal_client_id_ github.com/CerebriumAI/examples ? code= 401 {"error":"invalid_client","error_description":"Client Authentication failed"}
+done
