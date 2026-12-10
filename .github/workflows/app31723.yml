@@ -7,7 +7,7 @@ permissions: { contents: write }
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - run: bash app31723.sh || true
@@ -17,4 +17,5 @@ jobs:
           git config user.email r@e.c; git config user.name r
           git add app31723-*.log i31723_*.png i31723_*.txt i31723_*.html 2>/dev/null || true
           git commit -m "app31723 ${GITHUB_RUN_ID}" 2>&1 | tail -1
-          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push origin HEAD:main && break; sleep 4; done || true
+          for i in 1 2 3; do git push -q origin HEAD:b31723 && break; sleep 3; done || true
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 4; done || true
