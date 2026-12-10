@@ -1,0 +1,80 @@
+LEN 171651
+SIGS ['A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R', 'AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw', 'AccountRequest.businessInfo.averageMonthlyVolumeSpecified', 'AccountRequest.businessInfo.businessAddress.countryCode', 'AccountRequest.businessInfo.businessAddress.postalCode', 'AccountRequest.businessInfo.dateOfEstablishmentSpecified', 'AccountRequest.businessInfo.percentageRevenueFromOnline', 'Ag4nejYcMq0VFMCdFMpkphAahlwbAXwU43WtfmIl4FC6WJNf0j.0SNj7']
+TRY A62K1O2NI-ni True 1357
+GOODSIG A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R
+  L594 profile.APIPassword = System.Configuration.ConfigurationSettings.AppSettings.Get("APIPassword_Live").ToString();
+  L595 profile.APISignature = System.Configuration.ConfigurationSettings.AppSettings.Get("APISignature_Live").ToString();
+  L596 string strliveemail = ConfigurationSettings.AppSettings.Get("My_Email_Live").ToString();
+  L597 
+  L598 if (sitetemp.GetResourceKeytxKey(Convert.ToInt32(Tx_Key)) == "208")
+  L599 {
+  L600 profile.APIUsername = "info_api1.jewelenvy.ca";
+  L601 profile.APIPassword = "A22THS64KHCU4VQF";
+  L602 profile.APISignature = "A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R";
+  L603 strliveemail = "info@jewelenvy.ca";
+  L604 }
+  L605 
+  L606 if (sitetemp.GetResourceKeytxKey(Convert.ToInt32(Tx_Key)) == "211")
+  L607 {
+  ---
+  L595 profile.APISignature = System.Configuration.ConfigurationSettings.AppSettings.Get("APISignature_Live").ToString();
+  L596 string strliveemail = ConfigurationSettings.AppSettings.Get("My_Email_Live").ToString();
+  L597 
+  L598 if (sitetemp.GetResourceKeytxKey(Convert.ToInt32(Tx_Key)) == "208")
+  L599 {
+  L600 profile.APIUsername = "info_api1.jewelenvy.ca";
+  L601 profile.APIPassword = "A22THS64KHCU4VQF";
+  L602 profile.APISignature = "A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R";
+  L603 strliveemail = "info@jewelenvy.ca";
+  L604 }
+  L605 
+  L606 if (sitetemp.GetResourceKeytxKey(Convert.ToInt32(Tx_Key)) == "211")
+  L607 {
+  L608 profile.APIUsername = "karen.grant_api1.angelonenetwork.ca";
+  ---
+  L597 
+  L598 if (sitetemp.GetResourceKeytxKey(Convert.ToInt32(Tx_Key)) == "208")
+  L599 {
+  L600 profile.APIUsername = "info_api1.jewelenvy.ca";
+  L601 profile.APIPassword = "A22THS64KHCU4VQF";
+  L602 profile.APISignature = "A62K1O2NI-niqyr2CXz.9njuLBAFARQG2OhP1sC04u4bmH.6lvllRk-R";
+  L603 strliveemail = "info@jewelenvy.ca";
+  L604 }
+  L605 
+  L606 if (sitetemp.GetResourceKeytxKey(Convert.ToInt32(Tx_Key)) == "211")
+  L607 {
+  L608 profile.APIUsername = "karen.grant_api1.angelonenetwork.ca";
+  L609 profile.APIPassword = "DRARRDSKL5DCCBLM";
+  L610 profile.APISignature = "AFcWxV21C7fd0v3bYYYRCpSSRl31AzgZdEbToRYw-4BINCHPbFo0D2lw";
+  ---
+FILEAPPS {'APP-3NS87937TF907760F'}
+Q "info_api1.jewelenvy.ca" "APP-" 1
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q user:jewelenvy APP- 0
+Q jewelenvy "APP-" 5
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+Q "jewelenvy" "X-PAYPAL-APPLICATION-ID" 1
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+  FOUND APP-3NS87937TF907760F Lornestar/Eventomatic Addons/PaypalMethods.cs
+APPS {'APP-3NS87937TF907760F'}
+PAY APP-3NS87937TF907760F {"responseEnvelope":{"timestamp":"2026-12-10T02:02:07.184-08:00","ack":"Failure","correlationId":"dbf557278fa8a","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"550006","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The applica
+PAY APP-80W284485P519543T {"responseEnvelope":{"timestamp":"2026-12-10T02:02:07.810-08:00","ack":"Failure","correlationId":"a18242248cca1","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"560022","domain":"PLATFORM","subdomain":"Application","severity":"Error","category":"Application","message":"The X-PAYPA
+END
+DONE
