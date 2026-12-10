@@ -1,0 +1,16 @@
+name: sg31431
+on:
+  push:
+    branches: [sg31431]
+    paths: ['sg31431.py','.github/workflows/sg31431.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sg31431
+      - run: python3 sg31431.py || true
