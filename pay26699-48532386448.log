@@ -1,0 +1,42 @@
+Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+|                                                                                |   0% of 199.3 MiB
+|■■■■■■■■                                                                        |  10% of 199.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+|                                                                                |   0% of 2.2 MiB
+|■■■■■■■■                                                                        |  10% of 2.2 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+|                                                                                |   0% of 125.7 MiB
+|■■■■■■■■                                                                        |  10% of 125.7 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+HTMLLEN 80813
+HTML <html lang="en" style="background-color:#ffffff"><head>         <title>You have been blocked</title> <!--[if !mso]> <meta http-equiv="X-UA-Compatible" content="IE=edge"></meta> <![endif]--> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover"> <meta name="robots" content="noindex">  <link rel="preconnect" href="//static.ddc.paypal.com">     <script defer="" src="https://ct.ddc.paypal.com/c76993f3d7bf1541.js"></script>      <link rel="stylesheet" href="//static.ddc.paypal.com/captcha/assets/tpl/6dc485c0c428c35b53577b146dc6f9179f55ef9ad41b327a2a179998839364bf/index.css">         <link href="https://static.ddc.paypal.com/common/fonts/PayPal%20Open/font-face.css" rel="stylesheet">      <script>(function(root){var LOGTAG='[DDTracking]';var _initialized=!1;function getPageType(w){if(w.ddoptions&&w.ddoptions.responsePage){return w.ddoptions.responsePage==='block'?'hard_block':'captcha'} if(w.interstitialChallenge){return'device_check'} var doc=w.document;var captchaContainer=doc.getElementById('captcha-container');if(captchaContainer){var challenge=doc.getElementById('ddv1-captcha-container');return challenge?'captcha':'hard_block'} var dcElements=doc.getElementsByClassName('device-check__main');if(dcElements&&dcElements.length>0){return'device_check'} return null} function getRequestId(doc){var el=doc.querySelector('[data-dd-request-id]');if(el){var text=(el.textContent||'').trim();var match=text.match(/ID:\s*(.+)/);if(match){return match[1].trim()} return text} return''} function readInitialCid(query){try{var match=/[?&]initialCid=([^&]*)/.exec(query);return match?decodeURIComponent(match[1]):''}catch(e){return''}} function getSessionId(w){var fromUrl=readInitialCid(w.location.search);if(fromUrl){return fromUrl} var form=w.document.querySelector('[data-dd-captcha-contact-form]');if(form){var fromForm=readInitialCid(form.getAttribute('action')||'');if(fromForm){return fromForm}} return(w.dd&&w.dd.cid)?w.dd.cid:''} function shouldSample(rate){if(!rate||rate<=1){return!0} return(Date.now()%rate===0)} function onReady(doc,callback){if(doc.readyState!=='loading'){callback()}else{doc.addEventListener('DOMContentLoaded',callback)}} function checkDeviceCheckOrigin(w){try{var params=new URLSearchParams(w.location.search);var dm=params.get('dm');if(dm&&dm.indexOf('dc_')===0){return!0}}catch(e){} return!1} var RELOAD_FLAG_KEY='dd_from_slider_reload';var RELOAD_FLAG_TTL=10000;function checkSliderReloadOrigin(w){try{var ts=w.sessionStorage.getItem(RELOAD_FLAG_KEY);w.sessionStorage.removeItem(RELOAD_FLAG_KEY);if(ts&&(Date.now()-parseInt(ts,10))<RELOAD_FLAG_TTL){return!0}}catch(e){} return!1} function whenWidgetReady(doc,callback){var done=!1;function run(){if(done||!doc.querySelector('#captcha__element')){return done} done=!0;callback();return!0} if(run()){return} var container=doc.querySelector('[data-dd-ddv1-captcha-contai
+DONE
