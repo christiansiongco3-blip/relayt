@@ -1,0 +1,34 @@
+==== ApiServer 2
+ ... 18669312",releaseVersion:"20260929093313",webServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"",apiUrls:{i18n:"/assets/i18n"}},ddaApiServer:{replaceUrl:{pattern:/^(https?:\/\/[^:\/]+)(:[0-9]+)?/,replace:"$1:19028"},basePath:"/dfs-apiWrapper",apiUrls:{apiName1:"/apiWrapper-Name1",apiName2:"/apiWrapper-Name2"}},sampleApiServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"/assets",ap
+ ... :\/]+)(:[0-9]+)?/,replace:"$1:19028"},basePath:"/dfs-apiWrapper",apiUrls:{apiName1:"/apiWrapper-Name1",apiName2:"/apiWrapper-Name2"}},sampleApiServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"/assets",apiUrls:{samples:"/sampleApi/samples"}},flexDeliveryApiServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"/api",apiUrls:{availability:"/availability",availabilityLocation:"/availabi
+==== basePath 2
+ ... e3ec8a00c@sentry-relay.coupangpos.com/4507372918669312",releaseVersion:"20260929093313",webServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"",apiUrls:{i18n:"/assets/i18n"}},ddaApiServer:{replaceUrl:{pattern:/^(https?:\/\/[^:\/]+)(:[0-9]+)?/,replace:"$1:19028"},basePath:"/dfs-apiWrapper",apiUrls:{apiName1:"/apiWrapper-Name1",apiName2:"/apiWrapper-Name2"}},sampleApiServer:{replaceUrl:{patt
+ ... ce:"$1"},basePath:"",apiUrls:{i18n:"/assets/i18n"}},ddaApiServer:{replaceUrl:{pattern:/^(https?:\/\/[^:\/]+)(:[0-9]+)?/,replace:"$1:19028"},basePath:"/dfs-apiWrapper",apiUrls:{apiName1:"/apiWrapper-Name1",apiName2:"/apiWrapper-Name2"}},sampleApiServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"/assets",apiUrls:{samples:"/sampleApi/samples"}},flexDeliveryApiServer:{replaceUrl:{pattern:/(.*
+==== apiServer 0
+==== apiBase 0
+==== flexDeliveryApiServer 2
+ ... :"/apiWrapper-Name2"}},sampleApiServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"/assets",apiUrls:{samples:"/sampleApi/samples"}},flexDeliveryApiServer:{replaceUrl:{pattern:/(.*)/,replace:"$1"},basePath:"/api",apiUrls:{availability:"/availability",availabilityLocation:"/availability/districts",availabilityAdd:"/availability/add",onBoarding:"/on-boarding",user:"/user",helpVideo:"/v1/meta/
+ ... lace);let o="";return o=i.a.production||"server"!==this.dummyMode?e.basePath:"/dummy",(r||"")+t+o}getApiConfig(){return this.isRemote()?i.a.flexDeliveryApiServer:i.a.dummyFlexDeliveryApiServer}getPrefixPath(){return this.isRemote()?"":r.a.prefixPath}isRemote(){return i.a.production||this.url&&"asset"!==this.dummyMode}}return e.NOTICE_POPUP=new e("/v1/notice-popup","dummy"),e.NOTICE_POPUP_CONFIRM=n
+==== QUICK_FLEX_SIGN_UP_REGISTER_V3 2
+ ... n-up-v3/sms-code-verification-success.json"),e.SIGN_UP_REGISTER=new e("/sign-up/v2/register","/sign-up-v3/sign-up-register-success.json"),e.QUICK_FLEX_SIGN_UP_REGISTER_V3=new e("/sign-up/v3/register/by-vendor"),e.FLEX_VENDOR_BY_VENDOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendor-code-v2.json"),e.USER_WORKS_UNFINISHED=new e("/v1/user-works/unfinish
+ ... onst t=ti.a.SIGN_UP_REGISTER.getUrl();return In.a.production?this.http.post(t,e):this.http.get(t)}signUpQuickFlexRegisterV3(e){const t=ti.a.QUICK_FLEX_SIGN_UP_REGISTER_V3.getUrl();return this.http.post(t,e)}}return e.\u0275fac=function(t){return new(t||e)(p["\u0275\u0275inject"](f.b))},e.\u0275prov=p["\u0275\u0275defineInjectable"]({token:e,factory:e.\u0275fac}),e})(),gF=(()=>{class e extends tr{c
+==== register/by-vendor 1
+ ... N_UP_REGISTER=new e("/sign-up/v2/register","/sign-up-v3/sign-up-register-success.json"),e.QUICK_FLEX_SIGN_UP_REGISTER_V3=new e("/sign-up/v3/register/by-vendor"),e.FLEX_VENDOR_BY_VENDOR_CODE_V2=new e("/v2/flex-vendors/by-vendor-code/{vendorCode}","/quick-flex/flex-vendor-by-vendor-code-v2.json"),e.USER_WORKS_UNFINISHED=new e("/v1/user-works/unfinished/existence","/withdraw/user-works-unfinished.jso
+==== GO_FLEX 0
+==== environment 2
+ ... nt_id||n.event_id||Object(i.f)(),timestamp:t.timestamp||Object(r.b)()},_=n.integrations||e.integrations.map(e=>e.name);!function(e,t){const{environment:n,release:i,dist:r,maxValueLength:s=250}=t;"environment"in e||(e.environment="environment"in t?n:l.a),void 0===e.release&&void 0!==i&&(e.release=i),void 0===e.dist&&void 0!==r&&(e.dist=r),e.message&&(e.message=Object(o.d)(e.message,s));const a=e.ex
+ ... Object(r.b)()},_=n.integrations||e.integrations.map(e=>e.name);!function(e,t){const{environment:n,release:i,dist:r,maxValueLength:s=250}=t;"environment"in e||(e.environment="environment"in t?n:l.a),void 0===e.release&&void 0!==i&&(e.release=i),void 0===e.dist&&void 0!==r&&(e.dist=r),e.message&&(e.message=Object(o.d)(e.message,s));const a=e.exception&&e.exception.values&&e.exception.values[0];a&&a.
+POST https://dfs.tw.coupang.com/dfs/sign-up/v3/register/by-vendor json 405 422 <html> <head><title>405 Method Not Allowed</title></head> <body> <h1>405 Method Not Allowed</h1> <ul> <li>Code: MethodNotAllowed</li> <li>Message: The specified method is not allowed against this reso
+POST https://dfs.tw.coupang.com/dfs/sign-up/v3/register/by-vendor None 405 442 <html> <head><title>405 Method Not Allowed</title></head> <body> <h1>405 Method Not Allowed</h1> <ul> <li>Code: MethodNotAllowed</li> <li>Message: The specified method is not allowed against this reso
+POST https://dfs.tw.coupang.com/sign-up/v3/register/by-vendor json 401 0 
+POST https://dfs.tw.coupang.com/sign-up/v3/register/by-vendor None 401 0 
+POST https://dfs.tw.coupang.com/dfs/sign-up/v3 json 405 442 <html> <head><title>405 Method Not Allowed</title></head> <body> <h1>405 Method Not Allowed</h1> <ul> <li>Code: MethodNotAllowed</li> <li>Message: The specified method is not allowed against this reso
+POST https://dfs.tw.coupang.com/dfs/sign-up/v3 None 405 442 <html> <head><title>405 Method Not Allowed</title></head> <body> <h1>405 Method Not Allowed</h1> <ul> <li>Code: MethodNotAllowed</li> <li>Message: The specified method is not allowed against this reso
+POST https://tms-api.tw.coupang.com/sign-up/v3/register/by-vendor json 401 0 
+POST https://tms-api.tw.coupang.com/sign-up/v3/register/by-vendor None 401 0 
+POST https://trans-bfm.tw.coupang.com/sign-up/v3/register/by-vendor json 401 0 
+POST https://trans-bfm.tw.coupang.com/sign-up/v3/register/by-vendor None 401 0 
+SMS https://dfs.tw.coupang.com/dfs/verification/v1/sms/send-code 405 442 <html> <head><title>405 Method Not Allowed</title></head> <body> <h1>405 Method Not Allowed</h1> <ul> <li>Code: MethodNotAllowed</li> <li>Message: The specified method is not allowed against this reso
+SMS https://dfs.tw.coupang.com/verification/v1/sms/send-code 401 0 
+DONE
+DONE2
