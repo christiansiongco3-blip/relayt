@@ -9,10 +9,10 @@ V(){ grep -oE "name=\"$1\"[^>]*value=\"[^\"]*\"" /tmp/si.html | head -1 | sed 's
 curl -s -m 30 -c "$J" -b "$J" -A "$UA" -o /tmp/dd.html -L "$WWW/signin?adsddcaptcha=1" --data-urlencode "adsddcaptcha=$(V adsddcaptcha)" --data-urlencode "adsddm=$(V adsddm)" --data-urlencode "adsddsign=$(V adsddsign)" --data-urlencode "adsddtoken=$(V adsddtoken)"
 CSRF=$(grep -oE 'data-csrf="[^"]*"' /tmp/dd.html | head -1 | sed 's/.*="//;s/"//')
 SID=$(grep -oE 'data-sessionid="[^"]*"' /tmp/dd.html | head -1 | sed 's/.*="//;s/"//')
-echo "dd size=$(wc -c </tmp/dd.html) csrf=$CSRF sid=$SID"
 curl -s -m 30 -c "$J" -b "$J" -A "$UA" -o /tmp/lg.html -L "$WWW/signin" --data-urlencode "login_email=yumeddio@outlook.com" --data-urlencode "login_password=Yuhani09" --data-urlencode "csrf=$CSRF" --data-urlencode "sessionid=$SID" --data-urlencode "form=login"
-echo "lg size=$(wc -c </tmp/lg.html)"
-echo "=== INPUTS ==="; grep -oE '<input[^>]*>' /tmp/lg.html | head -20
-echo "=== ERRORS ==="; grep -oE 'data-[a-z]*error[a-zA-Z]*|errorMessage|"error"|serverError|password' /tmp/lg.html | sort -u | head
-echo "=== BODY ==="; tr -s ' \n' ' ' </tmp/lg.html | head -c 2500
-echo; echo DONE
+echo "=== forms ==="; grep -oE '<form[^>]*>' /tmp/lg.html
+echo "=== imgs ==="; grep -oE 'src="[^"]*(captcha|challenge|image|authchallenge)[^"]*"' /tmp/lg.html | head
+echo "=== all inputs ==="; grep -oE '<input[^>]*>' /tmp/lg.html
+echo "=== challenge words ==="; grep -oE 'visual-challenge|authchallenge[^"]*|imageSrc|challenge-type|adsChallenge' /tmp/lg.html | sort -u | head
+echo "=== text ==="; grep -oiE 'select[^<]{0,80}|click[^<]{0,80}|drag[^<]{0,80}|verify[^<]{0,60}|security[^<]{0,60}' /tmp/lg.html | head
+echo DONE
