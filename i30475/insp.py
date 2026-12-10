@@ -55,7 +55,7 @@ async def main(html):
         await ctx.route('https://www.paypal.com/signin*', lambda r: r.fulfill(status=200,content_type='text/html',body=html))
         await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded')
         done=False; clicked=0
-        for i in range(70):
+        for i in range(180):
             await pg.wait_for_timeout(1500)
             try: ptok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
             except Exception: ptok=''
@@ -78,6 +78,12 @@ async def main(html):
                         print('BT',bt[:220].replace(chr(10),' | '))
                     except Exception as ex: print('htmle',repr(ex)[:50])
                     done=True; break
+                if ('Please try again' in bt or 'too many' in bt) and i%8==0:
+                    for sel in ['text=Please try again','a:has-text("Please try again")','button:has-text("Please try again")','.retry','#retry']:
+                        try:
+                            el=await fr.query_selector(sel)
+                            if el: await el.click(timeout=2500); print('RETRYCLK',sel); break
+                        except Exception: pass
                 if 'I am human' in bt and clicked<2:
                     clicked+=1
                     try:
