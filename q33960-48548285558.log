@@ -1,0 +1,18 @@
+Q "X-PAYPAL-APPLICATION-ID" st 200 len 3903 event: progress data: {"done":false,"matchCount":0,"duration
+  added 1
+Q "X-PAYPAL-SECURITY-USERID" "X-PAYPAL-SECURITY-SIGNATURE" st 200 len 3021 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "X-PAYPAL-SECURITY-USERID" "APP-" st 200 len 2328 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "application_id" "APP-" "_api1" st 200 len 2790 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "APP-" "_api1" paypal st 200 len 942 event: progress data: {"done":false,"matchCount":0,"duration
+  added 0
+Q "X-PAYPAL-SECURITY-PASSWORD" "APP-" st 0 len 29 ERR:HTTP Error 403: Forbidden
+GREP X-PAYPAL-APPLICATION-ID 0 37
+GREP X-PAYPAL-SECURITY-USERID 0 37
+GREP _api1 APP- 0 37
+FILES 1
+RECS 0
+TESTED 0
+DONE
