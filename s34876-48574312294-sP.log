@@ -1,0 +1,14 @@
+REQ tbl_db_config len 23695 200 
+REQ tbl_app_config len 23696 200 
+REQ tbl_sys_config len 23696 200 
+REQ tbl_seed_config len 23697 200 
+REQ tbl_seedapp_config len 23700 200 
+REQ tbl_kf_config len 23695 200 
+REQ tbl_std_config len 23696 200 
+REQ tbl_base_config len 23697 200 
+REQ tbl_www_config len 23696 200 
+REQ tbl_main_config len 23697 200 
+REQ tbl_w_config len 107 403 
+REQ tbl_config_db len 107 403 
+REQ wpschema len 107 403 
+DONE

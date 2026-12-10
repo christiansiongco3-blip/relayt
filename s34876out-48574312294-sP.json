@@ -1,0 +1,70 @@
+{
+ "slice": "P",
+ "res": {
+  "tbl_db_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='db_config')>0 AND '1",
+   "s": 200,
+   "len": 23695
+  },
+  "tbl_app_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='app_config')>0 AND '1",
+   "s": 200,
+   "len": 23696
+  },
+  "tbl_sys_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='sys_config')>0 AND '1",
+   "s": 200,
+   "len": 23696
+  },
+  "tbl_seed_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='seed_config')>0 AND '1",
+   "s": 200,
+   "len": 23697
+  },
+  "tbl_seedapp_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='seedapp_config')>0 AND '1",
+   "s": 200,
+   "len": 23700
+  },
+  "tbl_kf_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='kf_config')>0 AND '1",
+   "s": 200,
+   "len": 23695
+  },
+  "tbl_std_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='std_config')>0 AND '1",
+   "s": 200,
+   "len": 23696
+  },
+  "tbl_base_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='base_config')>0 AND '1",
+   "s": 200,
+   "len": 23697
+  },
+  "tbl_www_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='www_config')>0 AND '1",
+   "s": 200,
+   "len": 23696
+  },
+  "tbl_main_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='main_config')>0 AND '1",
+   "s": 200,
+   "len": 23697
+  },
+  "tbl_w_config": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='w_config')>0 AND '1",
+   "s": 403,
+   "len": 107
+  },
+  "tbl_config_db": {
+   "cond": "(SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='seeds_1' AND table_name='config_db')>0 AND '1",
+   "s": 403,
+   "len": 107
+  },
+  "wpschema": {
+   "cond": "(SELECT table_schema FROM information_schema.tables WHERE table_name='wp_users' LIMIT 1) LIKE 's%",
+   "s": 403,
+   "len": 107
+  }
+ }
+}
