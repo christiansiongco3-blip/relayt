@@ -1,0 +1,7 @@
+FLAKY admin-cli admin:admin
+FLAKY admin-cli admin:password
+FLAKY admin-cli admin:Admin123!
+FLAKY admin-cli keycloak:keycloak
+FLAKY admin-cli test:test
+FLAKY admin-cli admin:changeme
+done
