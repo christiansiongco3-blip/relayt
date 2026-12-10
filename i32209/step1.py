@@ -1,4 +1,4 @@
-import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio, time, sys, io
+import re, http.cookiejar, urllib.request, urllib.parse, json, asyncio, time, sys, io, os
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1'
 U='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
@@ -57,7 +57,8 @@ for probe in ['https://newassets.hcaptcha.com/','https://hcaptcha.com/','https:/
 
 async def mint(html):
     async with async_playwright() as p:
-        b=await p.chromium.launch(headless=False,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
+        hl=os.environ.get('HEADLESS')=='1'
+        b=await p.chromium.launch(headless=hl,args=['--no-sandbox','--disable-blink-features=AutomationControlled','--disable-dev-shm-usage'])
         ctx=await b.new_context(locale='en-US',user_agent=UA,viewport={'width':900,'height':1000})
         await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
         await ctx.route('https://www.paypal.com/signin*', lambda r: r.fulfill(status=200,content_type='text/html',body=html))
