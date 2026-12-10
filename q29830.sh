@@ -1,4 +1,5 @@
 #!/bin/bash
+# w14b1796914516
 exec > out.log 2>&1
 ( sudo apt-get update -q >/dev/null 2>&1 || true
   curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg 2>/dev/null | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg 2>/dev/null || true
