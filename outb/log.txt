@@ -1,0 +1,25 @@
+start
+csp_pay.t -> 204 0 
+tok_pay.t -> 405 902 allow: GET
+tokv_pay.t -> 405 902 allow: GET
+cri_pay.t -> 405 902 allow: GET
+mv_pay.t -> 405 902 allow: GET
+mv2_pay.t -> 405 902 allow: GET
+jko_pay.t -> 405 902 allow: GET
+ba_pay.t -> 405 902 allow: GET
+cts_pay.t -> 405 902 allow: GET
+lp_pay.t -> 405 902 allow: GET
+wpa_pay.t -> 405 902 allow: GET
+csp_pay.c -> 204 0 
+tok_pay.c -> 405 902 allow: GET
+tokv_pay.c -> 405 902 allow: GET
+cri_pay.c -> 405 902 allow: GET
+mv_pay.c -> 405 902 allow: GET
+mv2_pay.c -> 405 902 allow: GET
+jko_pay.c -> 405 902 allow: GET
+ba_pay.c -> 405 902 allow: GET
+cts_pay.c -> 405 902 allow: GET
+lp_pay.c -> 405 902 allow: GET
+wpa_pay.c -> 405 902 allow: GET
+GETtok https://pay.tw.coupang.com/api/v1/payment/unified/methods -> 401 89 {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","conte
+GETtok https://pay.coupang.com/api/v1/payment/unified/methods -> 401 89 {"code":"WHO_ARE_YOU","message":"Unable to access. Please sign in again.","conte
