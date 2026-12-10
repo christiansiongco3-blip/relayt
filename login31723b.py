@@ -88,7 +88,8 @@ def main(email,pw):
     except: html=resp
     cf=fields(html)
     print('CAPFIELDS',list(cf),'hcap','hcaptcha' in html.lower(),flush=True)
-    open('i31723_emailresp.txt','w').write(html)
+    open('i31723_emailresp.txt','w').write(resp)
+    print('RAWHEAD',repr(resp[:500]),flush=True)
     if 'authchallenge_response' not in html and 'hcaptcha' not in html.lower():
         tt=re.sub(r'<[^>]+>',' ',html); print('NO_CAP_TEXT',re.sub(r'\s+',' ',tt)[:600],flush=True)
         print('PWD_INPUTS',re.findall(r'<input[^>]*(?:password|login_password)[^>]*>',html)[:3],flush=True)
