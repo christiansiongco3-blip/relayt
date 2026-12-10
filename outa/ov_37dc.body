@@ -1,10 +1,34 @@
-<HTML><HEAD>
-<TITLE>Access Denied</TITLE>
-</HEAD><BODY>
-<H1>Access Denied</H1>
- 
-You don't have permission to access "http&#58;&#47;&#47;pay&#46;tw&#46;coupang&#46;com&#47;api&#47;coupay&#47;auth&#45;temporary&#45;token" on this server.<P>
-Reference&#32;&#35;18&#46;85f23517&#46;1796905613&#46;4f896c58
-<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;85f23517&#46;1796905613&#46;4f896c58</P>
-</BODY>
-</HTML>
+<!doctype html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <title>Error</title>
+</head>
+<body>
+<script type="text/javascript">
+  function historyBackOrCloseWebPage() {
+    try {
+      if (
+        window.CoupangWebView &&
+        window.CoupangWebView.historyBackOrCloseWebPage
+      ) {
+        window.CoupangWebView.historyBackOrCloseWebPage();
+      } else if (
+        window.webkit &&
+        window.webkit.messageHandlers &&
+        window.webkit.messageHandlers.historyBackOrCloseWebPage &&
+        window.webkit.messageHandlers.historyBackOrCloseWebPage.postMessage
+      ) {
+        window.webkit.messageHandlers.historyBackOrCloseWebPage.postMessage(true);
+      } else {
+        history.back();
+      }
+    } catch (error) {
+      history.back();
+    }
+  }
+  alert("A temporary error has occured. Please try again later.");
+  historyBackOrCloseWebPage();
+</script>
+</body>
+</html>
