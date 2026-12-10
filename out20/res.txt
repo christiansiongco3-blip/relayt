@@ -1,0 +1,11 @@
+start
+base -> 401 0 :: 
+fwd_user -> 401 0 :: 
+remote_user -> 401 0 :: 
+authreq_email -> 401 0 :: 
+xuser -> 401 0 :: 
+bearer_null -> 401 0 :: 
+bearer_jwt -> 401 0 :: 
+remoteip -> 401 0 :: 
+host_override -> 400 312 :: <HTML><HEAD><TITLE>Invalid URL</TITLE></HEAD><BODY><H1>Invalid URL<
+end
