@@ -1,0 +1,157 @@
+### wk : https://xauth.tw.coupang.com/auth/realms/trans/.well-known/openid-configuration
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 454
+x-reference-error: 18.91292117.1796891870.778fc09
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:50 GMT
+date: Thu, 10 Dec 2026 08:37:50 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;&#46;well&#45;known&#47;openid&#45;configuration" on this server.<P>
+Reference&#32;&#35;18&#46;91292117&#46;1796891870&#46;778fc09
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;91292117&#46;1796891870&#46;778fc09</P>
+</BODY>
+</HTML>
+
+=== END wk
+### wkalt : https://xauth.tw.coupang.com/auth/realms/parcel_app/.well-known/openid-configuration
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 465
+x-reference-error: 18.95292117.1796891870.30d76fe1
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:50 GMT
+date: Thu, 10 Dec 2026 08:37:50 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;parcel&#95;app&#47;&#46;well&#45;known&#47;openid&#45;configuration" on this server.<P>
+Reference&#32;&#35;18&#46;95292117&#46;1796891870&#46;30d76fe1
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;95292117&#46;1796891870&#46;30d76fe1</P>
+</BODY>
+</HTML>
+
+=== END wkalt
+### reg : https://xauth.tw.coupang.com/auth/realms/trans/protocol/openid-connect/registrations?client_id=parcel_app&response_type=code&scope=openid&redirect_uri=https://tms-api.tw.coupang.com/login/oauth2/code/keycloak
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 462
+x-reference-error: 18.95292117.1796891870.30d7708f
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:50 GMT
+date: Thu, 10 Dec 2026 08:37:50 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;registrations&#63;" on this server.<P>
+Reference&#32;&#35;18&#46;95292117&#46;1796891870&#46;30d7708f
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;95292117&#46;1796891870&#46;30d7708f</P>
+</BODY>
+</HTML>
+
+=== END reg
+### tok_cc : -d grant_type=client_credentials -d client_id=parcel_app https://xauth.tw.coupang.com/auth/realms/trans/protocol/openid-connect/token
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 449
+x-reference-error: 18.95292117.1796891870.30d770e7
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:50 GMT
+date: Thu, 10 Dec 2026 08:37:50 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;95292117&#46;1796891870&#46;30d770e7
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;95292117&#46;1796891870&#46;30d770e7</P>
+</BODY>
+</HTML>
+
+=== END tok_cc
+### tok_pw : -d grant_type=password -d client_id=parcel_app -d username=admin -d password=admin -d scope=openid https://xauth.tw.coupang.com/auth/realms/trans/protocol/openid-connect/token
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 449
+x-reference-error: 18.95292117.1796891870.30d77133
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:50 GMT
+date: Thu, 10 Dec 2026 08:37:50 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;95292117&#46;1796891870&#46;30d77133
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;95292117&#46;1796891870&#46;30d77133</P>
+</BODY>
+</HTML>
+
+=== END tok_pw
+### tok_pw2 : -d grant_type=password -d client_id=parcel_app -d username=test -d password=test https://xauth.tw.coupang.com/auth/realms/trans/protocol/openid-connect/token
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 449
+x-reference-error: 18.95292117.1796891870.30d7717b
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:50 GMT
+date: Thu, 10 Dec 2026 08:37:50 GMT
+strict-transport-security: max-age=31536000
+
+<HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;xauth&#46;tw&#46;coupang&#46;com&#47;auth&#47;realms&#47;trans&#47;protocol&#47;openid&#45;connect&#47;token" on this server.<P>
+Reference&#32;&#35;18&#46;95292117&#46;1796891870&#46;30d7717b
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;95292117&#46;1796891870&#46;30d7717b</P>
+</BODY>
+</HTML>
+
+=== END tok_pw2
+### apitok : -H Authorization: Bearer test https://tms-api.tw.coupang.com/api/actuator/env
+HTTP/2 401 
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-envoy-decorator-operation: :0/*
+cache-control: max-age=0
+expires: Thu, 10 Dec 2026 08:37:51 GMT
+date: Thu, 10 Dec 2026 08:37:51 GMT
+strict-transport-security: max-age=31536000
+
+
+=== END apitok
+done
