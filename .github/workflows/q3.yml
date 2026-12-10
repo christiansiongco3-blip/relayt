@@ -1,0 +1,17 @@
+name: q3
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash q29830.sh || true
+      - if: always()
+        run: |
+          cp out.log "q3-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git config user.email r@e.c; git config user.name r
+          git add "q3-${GITHUB_RUN_ID}.log" 2>/dev/null || true
+          git commit -m "q3 ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break; sleep 4; done || true
