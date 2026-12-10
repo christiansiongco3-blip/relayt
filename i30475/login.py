@@ -1,5 +1,9 @@
 import asyncio, sys, re, http.cookiejar, urllib.request, urllib.parse, json, time
-from playwright.async_api import async_playwright, devices
+from playwright.async_api import async_playwright
+try:
+    from playwright.devices import devices
+except Exception:
+    from playwright.async_api import devices
 IPHONE = devices['iPhone 13']
 RECIP='support@yanobeauty.com'
 APPROVE_TOKEN='EC-2G374777G16239606'
