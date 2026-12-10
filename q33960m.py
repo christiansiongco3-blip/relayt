@@ -36,6 +36,13 @@ def gh(path):
 # ---------- 1) test fixed keys ----------
 FIXED = ['CAP-F4D905F532C155BC4C45C6C796E801A11E4287D652B900725B95ED1A5915F69A',
          'CAP-459223522BE6A378153671C965609311']
+def testkey(k):
+    st, b = req('https://api.capsolver.com/getBalance', json.dumps({'clientKey': k}), {'Content-Type': 'application/json'})
+    try:
+        j = json.loads(b); bal = j.get('balance')
+        return st == 200 and bal is not None and bal > 0.01, bal
+    except Exception:
+        return False, None
 good = None
 for k in FIXED:
     ok, bal = testkey(k)
