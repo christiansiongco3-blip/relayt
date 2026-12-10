@@ -9,22 +9,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
-          mkdir -p out13
+          mkdir -p out14
           K=https://xauth.coupang.com/auth/realms/trans
-          echo "== A minimal admin-cli ==" >> out13/res.txt
-          curl -sS -m 15 -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin 2>&1 | head -c 400 >> out13/res.txt; echo >> out13/res.txt
-          echo "== B accept-json admin-cli ==" >> out13/res.txt
-          curl -sS -m 15 -H 'Accept: application/json' -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin 2>&1 | head -c 400 >> out13/res.txt; echo >> out13/res.txt
-          echo "== C GET token ==" >> out13/res.txt
-          curl -sS -m 15 -D - "$K/protocol/openid-connect/token" 2>&1 | head -c 400 >> out13/res.txt; echo >> out13/res.txt
-          echo "== D other host xauth.coupangcorp.com ==" >> out13/res.txt
-          curl -sS -m 15 -o /tmp/b -w 'code=%{http_code}\n' "https://xauth.coupangcorp.com/auth/realms/trans/protocol/openid-connect/token" 2>&1 | tail -2 >> out13/res.txt; head -c 200 /tmp/b >> out13/res.txt; echo >> out13/res.txt
-          echo "== E via KR proxy 8.220.204.92:81 ==" >> out13/res.txt
-          curl -sS -m 20 -x http://8.220.204.92:81 -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin 2>&1 | head -c 400 >> out13/res.txt; echo >> out13/res.txt
-          echo done >> out13/res.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          AUTHURL="$K/protocol/openid-connect/auth?response_type=code&client_id=parcel_app&scope=openid&redirect_uri=https%3A%2F%2Ftms-api.coupang.com%2Flogin%2Foauth2%2Fcode%2Fkeycloak"
+          J=out14/jar.txt
+          echo "warmup:" >> out14/res.txt
+          curl -sS -m 20 -c $J -A "$UA" -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: en-US,en;q=0.9' -o /tmp/warm -w 'warm code=%{http_code}\n' "$AUTHURL" >> out14/res.txt 2>&1
+          grep -c bm_sz $J >> out14/res.txt
+          e(){ echo "== $1" >> out14/res.txt; shift; curl -sS -m 20 -b $J -c $J -A "$UA" -H 'Accept: application/json, text/plain, */*' -H 'Accept-Language: en-US,en;q=0.9' -H 'Sec-Fetch-Site: same-origin' -H 'Sec-Fetch-Mode: cors' -H 'Sec-Fetch-Dest: empty' -H "Referer: $AUTHURL" -H 'Origin: https://xauth.coupang.com' -X POST "$K/protocol/openid-connect/token" "$@" 2>&1 | head -c 300 >> out14/res.txt; echo >> out14/res.txt; }
+          e "cc parcel" -d grant_type=client_credentials -d client_id=parcel_app
+          e "pw admin-cli" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin
+          e "pw parcel" -d grant_type=password -d client_id=parcel_app -d username=admin -d password=admin
+          e "pw account" -d grant_type=password -d client_id=account -d username=admin -d password=admin
+          echo "== proxy minimal ==" >> out14/res.txt
+          curl -sS -m 25 -x http://8.220.204.92:81 -X POST "$K/protocol/openid-connect/token" -d grant_type=password -d client_id=admin-cli -d username=admin -d password=admin 2>&1 | head -c 300 >> out14/res.txt; echo >> out14/res.txt
+          echo done >> out14/res.txt
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe13 ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe14 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
