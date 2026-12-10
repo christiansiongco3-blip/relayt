@@ -1,14 +1,18 @@
 SIGNIN 200 True
 EMAILSTEP 200
-CF ['_csrf', '_requestId', '_hash', 'hcaptcha_eval_start_time_utc', '_sessionID', 'jsd']
-datacsrf UPOIlHHfN1yAUGx/pX2M
-sitekey bf07db68-5c2e-42e8-8779-ea8384890eea
-[0] tok0 frames4 body'Security Challenge'
-[5] tok0 frames4 body'Security Challenge'
-[10] tok0 frames4 body'Security Challenge'
-[15] tok0 frames4 body'Security Challenge'
-[20] tok0 frames4 body'Security Challenge'
-[25] tok0 frames4 body'Security Challenge'
-[30] tok0 frames4 body'Security Challenge'
-[35] tok0 frames4 body'Security Challenge'
+CF []
+datacsrf None
+sitekey None
+[2] tok0 urls
+   FR https://www.paypal.com/signin?x=1
+[6] tok0 urls
+   FR https://www.paypal.com/signin?x=1
+[12] tok0 urls
+   FR https://www.paypal.com/signin?x=1
+[20] tok0 urls
+   FR https://www.paypal.com/signin?x=1
+[30] tok0 urls
+   FR https://www.paypal.com/signin?x=1
+[40] tok0 urls
+   FR https://www.paypal.com/signin?x=1
 TOKENLEN 0 
