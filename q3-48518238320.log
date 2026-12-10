@@ -1,0 +1,12 @@
+=== BALANCE ===
+TIMESTAMP=2026%2d12%2d10T09%3a47%3a48Z&CORRELATIONID=ff0e5580ff2af&ACK=Success&VERSION=93&BUILD=000000&L_AMT0=0%2e00&L_CURRENCYCODE0=CAD&L_AMT1=0%2e00&L_CURRENCYCODE1=USD
+=== MASS PAY ===
+TIMESTAMP=2026%2d12%2d10T09%3a47%3a48Z&CORRELATIONID=b94e05b742f45&ACK=Failure&VERSION=93&BUILD=53356671&L_ERRORCODE0=10329&L_SHORTMESSAGE0=User%20is%20blocked&L_LONGMESSAGE0=We%27re%20sorry%2c%20but%20your%20PayPal%20account%20isn%27t%20currently%20eligible%20to%20send%20mass%20payments%2e%20Please%20contact%20either%20PayPal%20Customer%20Service%20or%20your%20account%20manager%2e&L_SEVERITYCODE0=Error
+=== ADAPTIVE implicit variants ===
+PAY senderFees {"responseEnvelope":{"timestamp":"2026-12-10T01:47:49.659-08:00","ack":"Success","correlationId":"b1bf005a54c34","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-1E2874229F4987714","paymentExecStatus":"CREATED"}
+  payKey AP-1E2874229F4987714 status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T01:47:53.329-08:00","ack":"Success","correlationId":"ef7cc761ef062","build"
+PAY senderEmail {"responseEnvelope":{"timestamp":"2026-12-10T01:47:53.994-08:00","ack":"Failure","correlationId":"15de204dc5362","build":"apapiserv-0.70.0_20260916110543398"},"error":[{"errorId":"580022","domain":"PLATFORM","subdomain":"Application","severity":"Error","catego
+PAY ipn+memo {"responseEnvelope":{"timestamp":"2026-12-10T01:47:54.770-08:00","ack":"Success","correlationId":"a0fe3831aede6","build":"apapiserv-0.70.0_20260916110543398"},"payKey":"AP-2TX850684H6327938","paymentExecStatus":"CREATED"}
+  payKey AP-2TX850684H6327938 status CREATED {"responseEnvelope":{"timestamp":"2026-12-10T01:47:58.264-08:00","ack":"Success","correlationId":"b008ca978fbe6","build"
+END
+DONE
