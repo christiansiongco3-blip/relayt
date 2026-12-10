@@ -37,7 +37,7 @@ warp-cli --accept-tos connect >/dev/null 2>&1 || true
 sleep 10
 echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,re,subprocess,os,time
+import asyncio,json,urllib.request,urllib.error,re,subprocess,os,time
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 GK='AIzaSyBOti4mM-6x9WDnZIjIeyEU21OpBXqWBgw'
@@ -49,27 +49,43 @@ L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; PWD=L[1].strip() if len(L)
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
 def sh(c): os.system(c)
 def warp(on): sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
-def tok():
-    req=urllib.request.Request('https://api.mail.tm/token',data=json.dumps({'address':EMAIL,'password':PWD}).encode(),headers={'Content-Type':'application/json','User-Agent':UA})
-    return json.loads(urllib.request.urlopen(req,timeout=25).read())['token']
-def getm(t,path):
-    r=urllib.request.Request('https://api.mail.tm'+path,headers={'Authorization':'Bearer '+t,'Accept':'application/ld+json','User-Agent':UA})
-    return json.loads(urllib.request.urlopen(r,timeout=25).read())
+def _get(path,token=None):
+    hdr={'Accept':'application/ld+json','User-Agent':UA}
+    if token: hdr['Authorization']='Bearer '+token
+    r=urllib.request.Request('https://api.mail.tm'+path,headers=hdr)
+    try:
+        return 200,json.loads(urllib.request.urlopen(r,timeout=25).read())
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()[:200]
+    except Exception as e:
+        return -1, repr(e)[:100]
+LINES=rl('sg/mail.txt'); STOKEN=LINES[2].strip() if len(LINES)>2 else ''
 def poll_mail():
-    for i in range(12):
-        try:
-            t=tok(); d=getm(t,'/messages'); items=d.get('hydra:member',d if isinstance(d,list) else [])
-            print('POLL',i,'n',len(items))
-            if items:
-                m=getm(t,'/messages/'+items[0]['id']); open('sg/mail_msg.json','w').write(json.dumps(m)[:40000])
+    tokv=STOKEN
+    for i in range(16):
+        code,res=_get('/messages',tokv)
+        if code==401:
+            # re-auth
+            try:
+                rr=urllib.request.Request('https://api.mail.tm/token',data=json.dumps({'address':EMAIL,'password':PWD}).encode(),headers={'Content-Type':'application/json','User-Agent':UA})
+                tokv=json.loads(urllib.request.urlopen(rr,timeout=25).read())['token']; print('REAUTH_OK')
+                code,res=_get('/messages',tokv)
+            except Exception as e: print('REAUTH_ERR',repr(e)[:60])
+        if code!=200:
+            print('POLL',i,'code',code,str(res)[:80]); time.sleep(5); continue
+        items=res.get('hydra:member',res if isinstance(res,list) else [])
+        print('POLL',i,'n',len(items))
+        if items:
+            c2,m=_get('/messages/'+items[0]['id'],tokv)
+            if c2==200:
+                open('sg/mail_msg.json','w').write(json.dumps(m)[:40000])
                 txt=(m.get('text') or ''); html=m.get('html') or ''; html=' '.join(html) if isinstance(html,list) else html
                 blob=txt+' '+html
                 codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>]+',blob)
-                vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding','validate'])]
+                vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding','validate','token'])]
                 print('SUBJ',m.get('subject','')); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
                 return (codes[0] if codes else ''),(vlinks[0] if vlinks else '')
-        except Exception as e: print('POLLERR',repr(e)[:50])
-        time.sleep(6)
+        time.sleep(5)
     return '',''
 def digits(t):
     o=''
@@ -182,8 +198,16 @@ async def main():
                 try: await pg.goto(link,wait_until='domcontentloaded',timeout=30000); print('WENT_LINK'); await pg.wait_for_timeout(4000)
                 except Exception as e: print('linkerr',repr(e)[:40])
             if code:
-                try: await rfill(pg,'input[type=number],input[id*=ode],input[name*=ode],input[inputmode=numeric],input[type=text]',code,'code')
-                except: pass
+                boxes=await pg.query_selector_all('input[id^=ci-completeEmailOtp],input[id*=Otp],input[type=number]')
+                print('OTP_BOXES',len(boxes))
+                if len(boxes)>=6:
+                    for i,ch in enumerate(code[:len(boxes)]):
+                        try:
+                            await boxes[i].click(); await boxes[i].type(ch,delay=90)
+                        except Exception as e: print('boxerr',i,repr(e)[:30])
+                else:
+                    try: await rfill(pg,'input[type=number],input[id*=ode],input[name*=ode],input[inputmode=numeric],input[type=text]',code,'code')
+                    except: pass
                 c=await click(pg,['Verify','Confirm','Next','Continue','Submit','Agree'])
                 print('SUBMIT_CODE_CLICK',c)
             await pg.wait_for_timeout(6000); await dump(pg,'postverify')
