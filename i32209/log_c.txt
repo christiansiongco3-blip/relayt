@@ -1,0 +1,85 @@
+=== BALANCE PROBES ===
+capsolver a92f557a 400 {"errorCode":"ERROR_KEY_DOES_NOT_EXIST","errorDescription":"clientKey is invalid","errorId":1}
+anticaptcha a92f557a 200 {"errorId":1,"errorCode":"ERROR_KEY_DOES_NOT_EXIST","errorDescription":"Account authorization key not found in the syste
+2captcha a92f557a 200 {"status":0,"request":"ERROR_KEY_DOES_NOT_EXIST","error_text":"The API key is missing in your request or has incorrect f
+capsolver 0F6B2D90 401 {"errorCode":"ERROR_KEY_DENIED_ACCESS","errorDescription":"your account balance is insufficient, or the api key is inval
+anticaptcha 0F6B2D90 200 {"errorId":1,"errorCode":"ERROR_KEY_DOES_NOT_EXIST","errorDescription":"Account authorization key not found in the syste
+2captcha 0F6B2D90 200 {"status":0,"request":"ERROR_WRONG_USER_KEY","error_text":"You've provided key parameter value in incorrect format, it s
+capsolver ff687bda 400 {"errorCode":"ERROR_KEY_DOES_NOT_EXIST","errorDescription":"clientKey is invalid","errorId":1}
+anticaptcha ff687bda 200 {"errorId":0,"balance":-0.06427}
+2captcha ff687bda 200 {"status":0,"request":"ERROR_KEY_DOES_NOT_EXIST","error_text":"The API key is missing in your request or has incorrect f
+TRY_SOLVE anticaptcha a92f557a
+AC_CREATE 200 {"errorId":1,"errorCode":"ERROR_KEY_DOES_NOT_EXIST","errorDescription":"Account authorization key not found in the system"}
+TRY_SOLVE anticaptcha 0F6B2D90
+AC_CREATE 200 {"errorId":1,"errorCode":"ERROR_KEY_DOES_NOT_EXIST","errorDescription":"Account authorization key not found in the system"}
+TRY_SOLVE 2captcha 0F6B2D90
+2C_IN 200 {"status":0,"request":"IP_BANNED","error_text":"Your IP address is banned due to many frequent attempts to access the server using wrong authorization keys."}
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+2C_ST ERROR_WRONG_USER_KEY
+TRY_SOLVE anticaptcha ff687bda
+AC_CREATE 200 {"errorId":10,"errorCode":"ERROR_ZERO_BALANCE","errorDescription":"Account has zero or negative balance"}
+SOLVED_TOKEN 0 
+SIGNFORM 200 True
+EMAIL 200
+CF []
+PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response
+MYACC 403 False 6148
+NOT_LOGGED
