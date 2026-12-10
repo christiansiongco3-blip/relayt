@@ -1,0 +1,20 @@
+name: mp32594c
+on:
+  push:
+    paths: ['mp32594c.sh']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash mp32594c.sh || true
+      - if: always()
+        run: |
+          cp out.log "mp32594c-${GITHUB_RUN_ID}.log" || true
+          git config user.email r@e.c; git config user.name r
+          git add "mp32594c-${GITHUB_RUN_ID}.log" || true
+          git commit -m "mp32594c ${GITHUB_RUN_ID}" 2>&1 | tail -1
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push origin HEAD:main && break; sleep 4; done || true
