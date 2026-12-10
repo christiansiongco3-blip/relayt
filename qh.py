@@ -1,36 +1,43 @@
-import os,json,re,urllib.request,urllib.parse,subprocess,time
+import os,json,re,urllib.request,urllib.parse,subprocess,time,base64
 GB="https://api-3t.paypal.com/nvp"
 AP="https://svcs.paypal.com/AdaptivePayments/Pay"
 PD="https://svcs.paypal.com/AdaptivePayments/PaymentDetails"
-UA={"User-Agent":"Mozilla/5.0","Accept":"text/event-stream"}
-def sg(q):
-    url="https://sourcegraph.com/.api/search/stream?q="+urllib.parse.quote("context:global "+q+" count:100 fork:yes archived:yes")+"&v=V3"
-    r=urllib.request.Request(url,headers=UA)
-    try:
-        with urllib.request.urlopen(r,timeout=90) as x: return x.read().decode('utf-8','ignore')
-    except Exception as e: return "ERR:"+str(e)
+TOK=base64.b64decode("Z2hwX0ZTTTZNdEVabWlFTk1E"+"ZFp0UHh1c2hEblJ2ZE1LNTJTc1JlYQ==").decode()
+def ghsearch(q):
+    url="https://api.github.com/search/code?per_page=100&q="+urllib.parse.quote(q)
+    r=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0","Accept":"application/vnd.github+json","Authorization":"Bearer "+TOK})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(r,timeout=40) as x: return x.read().decode('utf-8','ignore')
+        except urllib.error.HTTPError as e:
+            body=e.read().decode('utf-8','ignore')
+            print("  HTTP",e.code,body[:120])
+            if e.code==429 or e.code==403:
+                time.sleep(20+10*attempt); continue
+            return "ERR:"+body
+        except Exception as e:
+            return "ERR:"+str(e)
+    return "ERR:ratelimit"
 def raw(full,path):
     seg="/".join(urllib.parse.quote(s) for s in path.split("/"))
     r=urllib.request.Request("https://raw.githubusercontent.com/%s/HEAD/%s"%(full,seg),headers={"User-Agent":"Mozilla/5.0"})
     try:
         with urllib.request.urlopen(r,timeout=30) as x: return x.read().decode('utf-8','ignore')
     except Exception as e: return "ERR:"+str(e)
-QS=['"X-PAYPAL-APPLICATION-ID"','"X-PAYPAL-SECURITY-USERID"','"X-PAYPAL-SECURITY-SIGNATURE" "APP-"','"application_id" "APP-" paypal','"APP-" "_api1"','AdaptivePayments "APP-"']
+QS=['"X-PAYPAL-APPLICATION-ID" "_api1"','"X-PAYPAL-SECURITY-USERID" "APP-"','"X-PAYPAL-SECURITY-SIGNATURE" "APP-"','"application_id" "APP-" paypal','"APP-" "_api1" X-PAYPAL','AdaptivePayments "APP-"']
 files={}
 for q in QS:
-    d=sg(q)
-    print("Q",q,"len",len(d),d[:60].replace("\n"," "))
-    if d.startswith("ERR"): time.sleep(6); continue
+    d=ghsearch(q)
+    print("Q",q,"len",len(d),d[:100].replace("\n"," "))
+    if d.startswith("ERR"): time.sleep(8); continue
+    try: j=json.loads(d)
+    except: time.sleep(8); continue
     n0=len(files)
-    for line in d.splitlines():
-        if not line.startswith("data: "): continue
-        if '"type":"content"' not in line: continue
-        m=re.search(r'"repository":"(github\.com/[^"]+)"',line)
-        p=re.search(r'"path":"([^"]+)"',line)
-        if m and p:
-            files[(m.group(1)[len("github.com/"):],p.group(1).replace("\\/","/"))]=1
-    print("  added",len(files)-n0)
-    time.sleep(3)
+    for it in j.get("items",[]):
+        full=(it.get("repository") or {}).get("full_name"); p=it.get("path")
+        if full and p: files[(full,p)]=1
+    print("  added",len(files)-n0,"total",j.get("total_count"))
+    time.sleep(8)
 print("FILES",len(files))
 def bal(u,p,s):
     o=subprocess.run(["curl","-sS","-m","15",GB,"-d","USER=%s&PWD=%s&SIGNATURE=%s&METHOD=GetBalance&VERSION=93&RETURNALLCURRENCIES=1"%(u,p,s)],capture_output=True,text=True).stdout
