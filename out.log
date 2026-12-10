@@ -1,100 +1,29 @@
-G /robots.txt 200 3822
-G /sitemap.xml 404 39
-G /password 200 119719
-A 200 1679 https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-6af5f5e9.js
-MAP 404 https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-
-A 200 21804 https://yanobeauty.com/cdn/shop/t/15/assets/base.js?v=499654096688491641738945443
-MAP 200 https://yanobeauty.com/cdn/shop/t/15/assets/base.js?v=49965409668849164173894544
-A 200 0 https://yanobeauty.com/cdn/shop/t/15/assets/custom.js?v=111603181540343972631738945443
-MAP 200 https://yanobeauty.com/cdn/shop/t/15/assets/custom.js?v=111603181540343972631738
-A 200 1701 https://yanobeauty.com/cdn/shop/t/15/assets/details-modal.js?v=23844139865229846521738945443
-MAP 200 https://yanobeauty.com/cdn/shop/t/15/assets/details-modal.js?v=23844139865229846
-A 200 7564 https://yanobeauty.com/cdn/shop/t/15/assets/global.js?v=105123249998389610981738945443
-MAP 200 https://yanobeauty.com/cdn/shop/t/15/assets/global.js?v=105123249998389610981738
-A 200 264 https://yanobeauty.com/cdn/shop/t/15/assets/password-modal.js?v=152861029838462179221738945443
-MAP 200 https://yanobeauty.com/cdn/shop/t/15/assets/password-modal.js?v=1528610298384621
-A 200 13896 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js
-MAP 404 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/shop_events_listener-8
-A 200 44312 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js?v=20250812
-MAP 200 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/shopify_pay/storefront
-A 200 3327 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/storefront/autosizes-84416378.js
-MAP 404 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/storefront/autosizes-8
-A 200 14007 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js
-MAP 404 https://yanobeauty.com/cdn/shopifycloud/storefront/assets/storefront/load_featur
-A 200 17447 https://yanobeauty.com/checkouts/internal/preloads.js?locale=en-DE
-MAP 200 https://yanobeauty.com/checkouts/internal/preloads.js?locale=en-DE
-A 200 751 https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js
-MAP 404 https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sy
-A 200 11389 https://cdn.shopify.com/storefront/standard-actions.js
-MAP 404 https://cdn.shopify.com/storefront/standard-actions.js
-A 200 445430 https://connect.facebook.net/en_US/fbevents.js
-MAP 404 https://connect.facebook.net/en_US/fbevents.js
-A 200 0 https://shop.app/checkouts/internal/preloads.js?locale=en-DE&amp;shop_id=66697298188
-MAP 200 https://shop.app/checkouts/internal/preloads.js?locale=en-DE&amp;shop_id=6669729
-A 200 46187 https://static-tracking.klaviyo.com/onsite/js/fender_analytics.7879768d3c0f7.js?cb=2
-MAP 200 https://static-tracking.klaviyo.com/onsite/js/fender_analytics.7879768d3c0f7.js?
-A 200 5336 https://static-tracking.klaviyo.com/onsite/js/post_identification_sync.060724981540b.js?cb=2
-MAP 200 https://static-tracking.klaviyo.com/onsite/js/post_identification_sync.060724981
-A 200 907 https://static-tracking.klaviyo.com/onsite/js/static.9ccd7583a0f34.js?cb=2
-MAP 200 https://static-tracking.klaviyo.com/onsite/js/static.9ccd7583a0f34.js?cb=2
-A 200 17940 https://static-tracking.klaviyo.com/onsite/js/telemetry.88988bde99978.js?cb=2
-MAP 200 https://static-tracking.klaviyo.com/onsite/js/telemetry.88988bde99978.js?cb=2
-A 200 13282 https://static.klaviyo.com/onsite/js/TfENBL/klaviyo.js?company_id=TfENBL
-MAP 200 https://static.klaviyo.com/onsite/js/TfENBL/klaviyo.js?company_id=TfENBL
-A 200 473 https://static.klaviyo.com/onsite/js/event_adapter.0d429ea74df0e.js?cb=2
-MAP 200 https://static.klaviyo.com/onsite/js/event_adapter.0d429ea74df0e.js?cb=2
-A 200 13283 https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=TfENBL&amp;shop=yanobeauty.myshopify.com
-MAP 200 https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=TfENBL&amp;shop=yanob
-A 200 30079 https://static.klaviyo.com/onsite/js/reviews.2f424b0af2fa3.js?cb=2
-MAP 200 https://static.klaviyo.com/onsite/js/reviews.2f424b0af2fa3.js?cb=2
-A 200 20705 https://static.klaviyo.com/onsite/js/runtime.d06b319f41c70.js?cb=2
-MAP 200 https://static.klaviyo.com/onsite/js/runtime.d06b319f41c70.js?cb=2
-A 200 29135 https://static.klaviyo.com/onsite/js/vendors~in_app_forms~signup_forms~atlas~product_recommendations~reviews.40bfedaf340
-MAP 200 https://static.klaviyo.com/onsite/js/vendors~in_app_forms~signup_forms~atlas~pro
-A 200 7603 https://static.klaviyo.com/onsite/js/vendors~in_app_forms~signup_forms~onsite-triggering-v2~telemetry~~client_identity~o
-MAP 200 https://static.klaviyo.com/onsite/js/vendors~in_app_forms~signup_forms~onsite-tr
-A 200 26809 https://static.klaviyo.com/onsite/js/vendors~wix_pixel~reviews.3ffc1f5ba5e03.js?cb=2
-MAP 200 https://static.klaviyo.com/onsite/js/vendors~wix_pixel~reviews.3ffc1f5ba5e03.js?
-A 200 28879 https://yanobeauty.com/cdn/shopifycloud/consent-tracking-api/v1.0/consent-tracking-api.js
-MAP 404 https://yanobeauty.com/cdn/shopifycloud/consent-tracking-api/v1.0/consent-tracki
-A 200 114831 https://yanobeauty.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.17.1.min.js
-MAP 404 https://yanobeauty.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.17.1.min.js
-A 200 88340 https://yanobeauty.com/cdn/shopifycloud/privacy-banner/privacy-banner.js
-MAP 404 https://yanobeauty.com/cdn/shopifycloud/privacy-banner/privacy-banner.js
-A 200 320444 https://yanobeauty.com/cdn/wpm/b1206c12aw818ec74ap25f9d6b8m89f52201m.js
-MAP 404 https://yanobeauty.com/cdn/wpm/b1206c12aw818ec74ap25f9d6b8m89f52201m.js
-A 200 13139 https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/app/web-pixel-300187916@7c462d7c43e27d81552f0952a7
-MAP 200 https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/app/web-pi
-A 200 18772 https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/app/web-pixel-999260428@a3321ca85cf5aaf6b57585fcd8
-MAP 200 https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/app/web-pi
-HIT /password :: paypal-metadata
-HIT /password :: paypal-v
-HIT /password :: merchantId
-HIT /password :: PaypalV
-HIT /password :: shopify_pay
-HIT /password :: client_identity~onsite-personalization.6fa5ced814782.js?cb=
-HIT https://yanobeauty.com/cdn/shop/t/15/assets/base.js?v=499654 :: sourceMappingURL=/cdn/shop/t/15/assets/base.js.map?v=499654096688491641738945443
-
-HIT https://yanobeauty.com/cdn/shop/t/15/assets/base.js?v=499654 :: sourceMappingURL=/cdn/shop/t/15/assets/base.js.map?v=499654096688491641738945443.map
-
-HIT https://yanobeauty.com/cdn/shop/t/15/assets/details-modal.js :: sourceMappingURL=/cdn/shop/t/15/assets/details-modal.js.map?v=23844139865229846521738945443
-
-HIT https://yanobeauty.com/cdn/shop/t/15/assets/details-modal.js :: sourceMappingURL=/cdn/shop/t/15/assets/details-modal.js.map?v=23844139865229846521738945443.map
-
-HIT https://yanobeauty.com/cdn/shop/t/15/assets/global.js?v=1051 :: sourceMappingURL=/cdn/shop/t/15/assets/global.js.map?v=105123249998389610981738945443
-
-HIT https://yanobeauty.com/cdn/shop/t/15/assets/global.js?v=1051 :: sourceMappingURL=/cdn/shop/t/15/assets/global.js.map?v=105123249998389610981738945443.map
-
-HIT https://connect.facebook.net/en_US/fbevents.js :: paypal
-HIT https://static.klaviyo.com/onsite/js/TfENBL/klaviyo.js?compa :: client_identity~server_side_cookies.92bcc7431d7fe.js?cb\u00
-HIT https://static.klaviyo.com/onsite/js/TfENBL/klaviyo.js?compa :: client_identity~onsite\u002Dpersonalization.6fa5ced814782.j
-HIT https://static.klaviyo.com/onsite/js/TfENBL/klaviyo.js?compa :: client_identity\u0022: {\u0022js\u0022: [\u0022https://stat
-HIT https://static.klaviyo.com/onsite/js/TfENBL/klaviyo.js?compa :: client_identity.6304c27b24119.js?cb\u003D2\u0022]}
-HIT https://static.klaviyo.com/onsite/js/runtime.d06b319f41c70.j :: client_identity~server_side_cookies
-HIT https://static.klaviyo.com/onsite/js/runtime.d06b319f41c70.j :: client_identity~onsite-personalization
-HIT https://yanobeauty.com/cdn/shopifycloud/consent-tracking-api :: sourceMappingURL=consent-tracking-api.js.map
-
-HIT https://yanobeauty.com/cdn/wpm/b1206c12aw818ec74ap25f9d6b8m8 :: client_id:e.apiClientId
-HIT https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8 :: client_id:S(n.clientId)
-HIT https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8 :: client_id:S(e.clientId)
-HIT https://yanobeauty.com/web-pixels@1206c12aw818ec74ap25f9d6b8 :: client_id:S(n.clientId)}
+REQ /.well-known/ucp 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
+REQ /.well-known/shopify/monorail/unstable/collect 503 592 | <html> <head><title>503 Service Temporarily Unavailable</title></head> <body> <center><h1>503 Service Temporarily Unavailable</h1></center> <hr><center>nginx</center> </body>
+REQ /apps 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
+REQ /apps/paypal 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
+REQ /password.json 401 0 | 
+REQ /localization 200 81802 | <!doctype html> <html class="no-js" lang="en">   <head><script data-source-attribution="shopify.exit_interstitial">(()=>{var i=Function.prototype.bind.bind(Function.prototype.call)
+REQ /browsing_context_suggestions.json 401 0 | 
+REQ /recommendations/products.json?product_id=1&limit=4 401 0 | 
+REQ /search/suggest.json?q=a&resources[type]=product 401 0 | 
+HIT /.well-known/ucp :: paypal-metadata
+HIT /.well-known/ucp :: paypal-v4=
+HIT /.well-known/ucp :: ay-shop-capabilities
+HIT /.well-known/ucp :: merchantId
+HIT /.well-known/ucp :: PaypalV4VisibilityTracking = true
+HIT /apps :: paypal-metadata
+HIT /apps :: paypal-v4=
+HIT /apps :: ay-shop-capabilities
+HIT /apps :: merchantId
+HIT /apps :: PaypalV4VisibilityTracking = true
+HIT /apps/paypal :: paypal-metadata
+HIT /apps/paypal :: paypal-v4=
+HIT /apps/paypal :: ay-shop-capabilities
+HIT /apps/paypal :: merchantId
+HIT /apps/paypal :: PaypalV4VisibilityTracking = true
+HIT /localization :: paypal-metadata
+HIT /localization :: paypal-v4=
+HIT /localization :: ay-shop-capabilities
+HIT /localization :: merchantId
+HIT /localization :: PaypalV4VisibilityTracking = true
