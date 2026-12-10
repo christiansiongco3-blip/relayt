@@ -1,0 +1,95 @@
+import os, re, json, asyncio, sys
+from playwright.async_api import async_playwright
+U='https://www.paypal.com/signin?country.x=US&locale.x=en_US'
+IPHONE={'user_agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1','viewport':{'width':390,'height':664},'device_scale_factor':3,'is_mobile':True,'has_touch':True}
+def fields(t):
+    d={}
+    for m in re.finditer(r'<input[^>]*>',t):
+        x=m.group(0);n=re.search(r'name="([^"]+)"',x);v=re.search(r'value="([^"]*)"',x)
+        if n:d[n.group(1)]=v.group(1) if v else ''
+    return d
+JS_POST="""async([url,body,xhr])=>{const r=await fetch(url,{method:'POST',headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded'},xhr?{'X-Requested-With':'XMLHttpRequest','Accept':'application/json'}:{}),body:body,credentials:'include'});const t=await r.text();return [r.status,t];}"""
+JS_FIELDS_FETCH_DD="""async()=>{const f=[...document.querySelectorAll('input[name]')].map(e=>e.name+'='+encodeURIComponent(e.value)).join('&');const r=await fetch('/signin?adsddcaptcha=1',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:f,credentials:'include'});const t=await r.text();return [r.status,t];}"""
+async def mint(pg,html):
+    tok=''
+    try: await pg.route('https://www.paypal.com/signin*', lambda r: r.fulfill(status=200,content_type='text/html',body=html))
+    except Exception: pass
+    try: await pg.goto('https://www.paypal.com/signin?x=1',wait_until='domcontentloaded',timeout=60000)
+    except Exception as ex: print('goto',repr(ex)[:60])
+    for i in range(50):
+        await pg.wait_for_timeout(2000)
+        try: tok=await pg.evaluate("()=>{const e=document.querySelector('input[name=authchallenge_response]');return e?e.value:'';}")
+        except Exception: tok=''
+        if tok: print('TOKEN',len(tok),flush=True); break
+        if i in (2,6,12,20,30,40):
+            for fr in pg.frames:
+                try: fu=fr.url or ''
+                except Exception: fu=''
+                if 'hcaptcha' in fu:
+                    for sel in ['#checkbox','div#checkbox','[role=checkbox]','label','iframe']:
+                        try:
+                            el=await fr.query_selector(sel)
+                            if el: await el.click(timeout=3000); print(f'[{i}]click {sel}',flush=True); break
+                        except Exception: pass
+                    break
+    try: await pg.unroute('https://www.paypal.com/signin*')
+    except Exception: pass
+    return tok
+
+async def main(email,pw):
+    async with async_playwright() as p:
+        b=await p.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+        ctx=await b.new_context(locale='en-US',**{k:v for k,v in IPHONE.items() if k in ('user_agent','viewport','device_scale_factor','is_mobile','has_touch')},timezone_id='America/New_York')
+        await ctx.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
+        pg=await ctx.new_page()
+        form=''
+        for att in range(10):
+            try: await pg.goto(U,wait_until='domcontentloaded',timeout=60000)
+            except Exception as ex: print('goto',repr(ex)[:60])
+            try:
+                if await pg.query_selector('input[name=login_email]'):
+                    form=await pg.content(); break
+                if await pg.query_selector('input[name=adsddtoken]'):
+                    st,t=await pg.evaluate(JS_FIELDS_FETCH_DD)
+                    print('DD',st,len(t),'login_email' in t,flush=True)
+                    if st==200 and 'login_email' in t: form=t; break
+            except Exception as ex: print('ddex',repr(ex)[:70])
+            await pg.wait_for_timeout(4000)
+        if not form:
+            print('NOFORM',flush=True); await b.close(); return False
+        print('GOTFORM',len(form),flush=True)
+        base=fields(form); base['login_email']=email
+        body='&'.join(k+'='+v for k,v in base.items())
+        st,resp=await pg.evaluate(JS_POST,[U,body,True])
+        print('EMAILSTEP',st,len(resp),flush=True)
+        try: cfg=json.loads(resp)
+        except: cfg={}
+        html=cfg.get('htmlResponse','') if isinstance(cfg,dict) else ''
+        if cfg.get('pageQualifier')=='input_password' or (cfg.get('profile') or {}).get('email'):
+            d=dict(base); d['login_password']=pw; d['splitLoginContext']='inputPassword'
+            body2='&'.join(k+'='+v for k,v in d.items())
+            st3,r3=await pg.evaluate(JS_POST,[U,body2,True])
+            low=r3.lower(); ok=bool(re.search(r'log ?out|logged in|myaccount|welcome back',low)) and 'input_password' not in low[:120]
+            print('PWD',st3,len(r3),'OK' if ok else 'NO',flush=True)
+            open('i31723_pwdresp.txt','w').write(r3)
+            if ok:
+                await pg.goto('https://www.paypal.com/myaccount/home',wait_until='domcontentloaded',timeout=60000)
+                await pg.wait_for_timeout(3000)
+                h=await pg.content(); open('i31723_myacc.html','w').write(h)
+                print('MYACC',len(h),'settled',flush=True)
+                await b.close(); return True
+            await b.close(); return False
+        if 'hcaptcha' in html.lower() or 'authchallenge_response' in html:
+            tok=await mint(pg,html)
+            print('TOKLEN',len(tok),flush=True)
+            if tok:
+                cf=fields(html); cf['authchallenge_response']=tok
+                body3='&'.join(k+'='+v for k,v in cf.items())
+                st4,r4=await pg.evaluate(JS_POST,['https://www.paypal.com/auth/validatecaptcha',body3,True])
+                print('CAPPOST',st4,len(r4),flush=True)
+                open('i31723_capresp.txt','w').write(r4)
+        await b.close(); return False
+
+email=sys.argv[1]; pw=sys.argv[2]
+print('TRY',email,pw,flush=True)
+print('RESULT',asyncio.run(main(email,pw)),flush=True)

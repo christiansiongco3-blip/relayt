@@ -1,7 +1,8 @@
 name: i30475d
 on:
   push:
-    paths: ['i30475/appr.py']
+    paths: ['i30475/appr.py','i30475/appr2']
+permissions: { contents: write }
 jobs:
   v:
     runs-on: ubuntu-latest
