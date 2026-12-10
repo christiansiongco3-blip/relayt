@@ -26,4 +26,4 @@ jobs:
           set +e
           git config user.email a@b.c; git config user.name relay
           git add -A; git commit -m "probe21 ${GITHUB_RUN_ID}" || true
-          git pull --rebase --autostash origin ${GITHUB_REF_NAME}; git push origin HEAD:${GITHUB_REF_NAME}
+          for i in 1 2 3 4 5 6; do git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break || sleep 5; done || true
