@@ -1,0 +1,12 @@
+TYPE HCaptchaTaskProxyLess -> {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId"
+TYPE HCaptchaTaskProxyless -> {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId"
+TYPE HCaptchaTask -> {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you have any questions.","errorId"
+TYPE HCaptchaEnterpriseTaskProxyLess -> {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"This service is not supported: HCaptchaEnterpriseTaskProxyLess","errorId":1}
+TYPE HCaptchaEnterpriseTask -> {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"Missing proxy params.","errorId":1}
+TYPE ReCaptchaV2TaskProxyLess -> {"errorCode":"ERROR_ZERO_BALANCE","errorDescription":"Your service balance is insufficient.","errorId":1}
+--- solve attempt with best types on paypal ---
+CREATE CAP-2E04D54F HCaptchaTaskProxyLess {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
+CREATE CAP-0C054AA0 HCaptchaTaskProxyLess {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
+CREATE CAP-2E04D54F HCaptchaTask {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
+CREATE CAP-0C054AA0 HCaptchaTask {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
+DONE
