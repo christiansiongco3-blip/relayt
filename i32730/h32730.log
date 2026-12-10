@@ -1,19 +1,23 @@
-Q 2captcha total 21440
-Q yescaptcha total 650
-Q anticaptcha total 1186
-Q capsolver total 279552
-cands {'2captcha': 8, 'yescaptcha': 1, 'anticaptcha': 1}
--- 2captcha 8
-2captcha 94f39af4bb295c4054 jumper423/decaptcha {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha f1ab2cdefa34567890 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha e392e1d7fd421dc633 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha 493e52c37c10c2bcdf 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha 2ca3abe86d90c6142d 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha af25e409b33d722a95 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha e20c622fa938495283 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
-2captcha 6b4d7e0c4f5a4c7db2 2captcha/2captcha-python {"status": 0, "request": "ERROR_KEY_DOES_NOT_EXIST", "error_text": "The API key is missing
--- yescaptcha 1
-yescaptcha 0b6bc1b679de0e3c2d shuail0/AirDropScript {"errorId": 1, "errorCode": "ERROR_KEY_DOES_NOT_EXIST", "errorDescription": "\u5e10\u6237\
--- anticaptcha 1
-anticaptcha 904dd69ed7576220f7 suman32665/BypassCaptchaUsingAntiCaptcha {"errorId": 1, "errorCode": "ERROR_KEY_DOES_NOT_EXIST", "errorDescription": "Account autho
+Q 2captcha q=TWOCAPTCHA_API_KEY=+in:file+ 0
+Q 2captcha q=2captcha+key+in:file+languag 4784
+Q 2captcha q=two_captcha+api_key+in:file 798
+Q yescaptcha q=yescaptcha+clientKey+in:file 2
+Q yescaptcha q=YESCAPTCHA_KEY=+in:file 131
+Q yescaptcha q=yescaptcha+clientKey+in:file 247
+Q anticaptcha q=ANTICAPTCHA_KEY=+in:file 82
+Q anticaptcha q=anticaptcha+clientKey+in:fil 608
+cands {'2captcha': 7, 'yescaptcha': 3, 'anticaptcha': 3}
+2captcha f3bf6dbdcf788685 QAQQL/MihoyoBBSTools 'ERROR_KEY_DOES_NOT_EXIST'
+2captcha bced6d104eed4997 FORTBRIDGE-UK/captcha-svg '-0.00052'
+2captcha 1abc234de56fab7c 2captcha/2captcha-python 'ERROR_KEY_DOES_NOT_EXIST'
+2captcha ec63b74d6ee7848c icemellow-me/2captcha-worker 'ERROR_KEY_DOES_NOT_EXIST'
+2captcha 6972cc6613c49aa7 AnandaRauf/BonFire 'ERROR_KEY_DOES_NOT_EXIST'
+2captcha ced9aac8fe5dcf48 LeadFreeCandy/You-Bot '-0.00062'
+2captcha 244bcb8b9846215d realaskaer/BeraMachine 'ERROR_KEY_DOES_NOT_EXIST'
+yescaptcha AUTO_REGISTER_ON avilliai/converseai2api None
+yescaptcha your_yescaptcha_ cnlimiter/rita2api None
+yescaptcha YOUR_YESCAPTCHA_ fzheng466/autobricks-auto-register None
+anticaptcha 59e566f10cedd483 leminh1999/LOTUS_Python_Framework -0.00428
+anticaptcha 4b09560fde218b75 RodrigoATorres/cota_parlamentar None
+anticaptcha 93c6bd2f99579350 TheNithinKrishna/RRReview -0.00771
 GOOD []

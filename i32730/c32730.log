@@ -13,4 +13,4 @@ CR api.capsolver.com 400 {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescriptio
 CRERR {"errorCode":"ERROR_INVALID_TASK_DATA","errorDescription":"We don't support this service. Please contact support if you 
 TOK 0 
 PWD 200 {"htmlResponse":"<div id=\"signinCaptcha\" role=\"main\"><div id=\"ads-plugin\"><div class=\"appChallengeNS\"><div class=\"container-fluid\" id=\"captcha-standalone\" data-app=\"authchallenge_response\" data-captcha-type=\"hcaptcha\" data-disable-aut
-MYACC 403 6195 False False
+MYACC 403 6175 False False
