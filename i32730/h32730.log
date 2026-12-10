@@ -1,23 +1,11 @@
-Q 2captcha q=TWOCAPTCHA_API_KEY=+in:file+ 0
-Q 2captcha q=2captcha+key+in:file+languag 4784
-Q 2captcha q=two_captcha+api_key+in:file 798
-Q yescaptcha q=yescaptcha+clientKey+in:file 2
-Q yescaptcha q=YESCAPTCHA_KEY=+in:file 131
-Q yescaptcha q=yescaptcha+clientKey+in:file 247
-Q anticaptcha q=ANTICAPTCHA_KEY=+in:file 82
-Q anticaptcha q=anticaptcha+clientKey+in:fil 608
-cands {'2captcha': 7, 'yescaptcha': 3, 'anticaptcha': 3}
-2captcha f3bf6dbdcf788685 QAQQL/MihoyoBBSTools 'ERROR_KEY_DOES_NOT_EXIST'
-2captcha bced6d104eed4997 FORTBRIDGE-UK/captcha-svg '-0.00052'
-2captcha 1abc234de56fab7c 2captcha/2captcha-python 'ERROR_KEY_DOES_NOT_EXIST'
-2captcha ec63b74d6ee7848c icemellow-me/2captcha-worker 'ERROR_KEY_DOES_NOT_EXIST'
-2captcha 6972cc6613c49aa7 AnandaRauf/BonFire 'ERROR_KEY_DOES_NOT_EXIST'
-2captcha ced9aac8fe5dcf48 LeadFreeCandy/You-Bot '-0.00062'
-2captcha 244bcb8b9846215d realaskaer/BeraMachine 'ERROR_KEY_DOES_NOT_EXIST'
-yescaptcha AUTO_REGISTER_ON avilliai/converseai2api None
-yescaptcha your_yescaptcha_ cnlimiter/rita2api None
-yescaptcha YOUR_YESCAPTCHA_ fzheng466/autobricks-auto-register None
-anticaptcha 59e566f10cedd483 leminh1999/LOTUS_Python_Framework -0.00428
-anticaptcha 4b09560fde218b75 RodrigoATorres/cota_parlamentar None
-anticaptcha 93c6bd2f99579350 TheNithinKrishna/RRReview -0.00771
-GOOD []
+Q q=TWOCAPTCHA_API_KEY+in:file 194
+Q q=TWOCAPTCHA_API_KEY+in:file 1992
+Q q=twocaptcha+api+key+in:file 127
+Q q=two_captcha+in:file+langua 460
+Q q=2captcha.com+key+in:file 7960
+QY q=yescaptcha+clientKey+in:fi 650
+QY q=YESCAPTCHA_KEY+in:file+lan 3
+QY q=yescaptcha_api_key+in:file 307
+c2 123 cy 18
+2C_GOOD e67a7b85f7eebe93ff051f5fc4a19006 cop-discord/lair-v2 '14.03394'
+GOOD [('2captcha', 'e67a7b85f7eebe93ff051f5fc4a19006', 14.03394, 'cop-discord/lair-v2')]
