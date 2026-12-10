@@ -1,0 +1,20 @@
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+x-accel-expires: 0
+cache-control: no-store, no-cache, must-revalidate,max-age=86400
+server: envoy
+x-amz-id-2: 2SPe1hnWg+9/kj+Nf8DbF66czSEOLFG9Uoan4D6VBZkBD4RLtwwkA8HgsptjmTklO2gNAij/b0bopIRDnsVQS1RWgD9gjnB8
+x-amz-request-id: H3T2VWF2SRRQTEXT
+last-modified: Thu, 10 Mar 2022 03:22:13 GMT
+x-amz-version-id: nOaea5H0agh_C7PT2fkbH6bQAPgQThA2
+x-envoy-upstream-service-time: 26
+date: Thu, 10 Dec 2026 12:19:03 GMT
+content-length: 3328
+set-cookie: member_srl=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:19:03 GMT; Path=/; Domain=coupang.com
+set-cookie: ILOGIN=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:19:03 GMT; Path=/; Domain=coupang.com
+set-cookie: SAID=; Max-Age=0; Expires=Thu, 10 Dec 2026 12:19:03 GMT; Path=/; Domain=coupang.com; HTTPOnly
+content-security-policy: upgrade-insecure-requests;
+strict-transport-security: max-age=31536000
+set-cookie: _abck=9143B7C84966EB213E6FE16593C46938~-1~YAAQhsgwF9SExViiAQAAwovkXxG15HxuaU/4eL5oicCgVY8DCbJCm6nxtwDL2scUAlN7AFtTfPgSMPfgMwNdZ+XCc9jCoNzziFCxz4Pq/0xN95WTe4dFn6jv5Nq+qlWASt4LJNXKqm9qsvK8pl0BHqSstFZTijQm3CaiIbVl8nRM/SnqZgK37KIYjMx14BfEXQupS6OQt8eYQA50ZqJjGshZcvoS8Qu/ORTt3VMo/c7E261Yms48ZcAFiq4siSbYzjmztCBkSj7hC0So5yaTJCG58DnbQd5mgZPwZYv9D+G6FgkXVmS3iEzreihQAOzB/EiZNhp6I6bYVy5qVqTfgDHdeg8RxQ/iJ7i++AqBGkxoMyJUTaMT1/xz1oE9eYl06AVMrKml+IlsfLXN/4z1Xb0qBtVqEm578ijZlOcVtfV5TelP9SsAgsbsZWq7HeBXFTaxJ82Q/4IT~-1~-1~-1~-1~-1; Domain=.coupang.com; Path=/; Expires=Fri, 10 Dec 2027 12:19:03 GMT; Max-Age=31536000; Secure
+set-cookie: bm_sz=7AC0B02C294381A15C0E044F3CF2A902~YAAQhsgwF9WExViiAQAAwovkXwIwLoyFnMRTbIO9fCotIYHuh6NnAvTmRc3MxaRZtY1OUqJb7bMThlb9vr5fb40QQuthUt9/NsWPmx0Yv14/3v4bnDyOEyqSTYx27whJcfQlxi8hyfqlKp+WRn2CUalCLJcptm/0XUFjdZQaahkCM1bj6vreVdYNWMDqL/h41nkt68AAF6j5dnkAc/QG0Ulv+bVXLkmiA95UsYRQcKa7/A1ygOieiSu9JiQkcowfnIFSLBM78r40+oA1RRG08ALuMNg7U3MvrvVawk0SalVWYnloNYPAB+xxLGlRbFz5AGQwU2yrT9WCidlBp6RX8JZFF48LGltJoQwJo/aNBRD9XG1dyES1njZT~4534339~4470838; Domain=.coupang.com; Path=/; Expires=Thu, 10 Dec 2026 16:19:02 GMT; Max-Age=14399
+
