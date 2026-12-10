@@ -5,16 +5,17 @@ set -x
 python3 -m pip install --quiet playwright
 python3 -m playwright install --with-deps chromium >/dev/null 2>&1
 mkdir -p sg
-# --- 1secmail mailbox (no signup) ---
+# --- GuerrillaMail mailbox (no signup) ---
 python3 -u - <<'PY'
-import json,urllib.request,urllib.parse
+import json,urllib.request,urllib.parse,ssl
 UA='Mozilla/5.0'
+C=ssl._create_unverified_context()
 try:
-    import ssl as _s; _c=_s._create_unverified_context()
-    u='https://www.1secmail.com/api/v1/?action=genRandomMailbox&count=1'
-    arr=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=30,context=_c).read())
-    email=arr[0]; login,domain=email.split('@')
-    print('MAIL_OK',email); open('sg/mail.txt','w').write(email+'\n'+login+'\n'+domain+'\n')
+    open('sg/mail.txt','w').write('')
+    u='https://api.guerrillamail.com/ajax.php?'+urllib.parse.urlencode({'f':'get_email_address','lang':'en'})
+    d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':UA}),timeout=30,context=C).read())
+    email=d['email_addr']; sid=d['sid_token']
+    print('MAIL_OK',email); open('sg/mail.txt','w').write(email+'\n'+sid+'\n')
 except Exception as e: print('MAIL_ERR',repr(e))
 PY
 # --- phone ---
@@ -42,7 +43,7 @@ warp-cli --accept-tos connect >/dev/null 2>&1 || true
 sleep 10
 echo "WARP_TRACE:"; curl -s -m 12 https://www.cloudflare.com/cdn-cgi/trace 2>&1 | tr '\n' ' '; echo
 cat > sg/x.py <<'PY'
-import asyncio,json,urllib.request,urllib.error,re,subprocess,os,time,ssl
+import asyncio,json,urllib.request,urllib.error,urllib.parse,re,subprocess,os,time,ssl
 CTX=ssl._create_unverified_context()
 from playwright.async_api import async_playwright
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
@@ -51,26 +52,27 @@ W={'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','s
 def rl(f):
     try: return open(f).read().split('\n')
     except: return []
-L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; LOGIN=L[1].strip() if len(L)>1 else ''; DOMAIN=L[2].strip() if len(L)>2 else ''
+L=rl('sg/mail.txt'); EMAIL=L[0].strip() if L else ''; SID=L[1].strip() if len(L)>1 else ''
 PL=rl('sg/phone.txt'); PHONE=PL[0].strip() if PL else ''
 def sh(c): os.system(c)
 def warp(on): sh('warp-cli --accept-tos %s >/dev/null 2>&1'%('connect' if on else 'disconnect')); time.sleep(9 if on else 3)
 def poll1s():
-    base='https://www.1secmail.com/api/v1/?action='
-    def g(q):
-        r=urllib.request.Request(base+q,headers={'User-Agent':UA})
-        return json.loads(urllib.request.urlopen(r,timeout=20,context=CTX).read())
+    base='https://api.guerrillamail.com/ajax.php'
+    def g(params):
+        url=base+'?'+urllib.parse.urlencode(params)
+        return json.loads(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':UA}),timeout=20,context=CTX).read())
     for i in range(14):
         try:
-            msgs=g('getMessages&login=%s&domain=%s'%(LOGIN,DOMAIN))
-            print('POLL',i,'n',len(msgs) if isinstance(msgs,list) else msgs)
-            if isinstance(msgs,list) and msgs:
-                mid=msgs[0]['id']; m=g('readMessage&login=%s&domain=%s&id=%s'%(LOGIN,DOMAIN,mid))
+            d=g({'f':'check_email','seq':'0','sid_token':SID})
+            lst=d.get('list') or []
+            print('POLL',i,'n',len(lst))
+            if lst:
+                mid=lst[0]['mail_id']; m=g({'f':'fetch_email','email_id':mid,'sid_token':SID})
                 open('sg/mail_msg.json','w').write(json.dumps(m)[:40000])
-                blob=(m.get('textBody') or '')+' '+(m.get('htmlBody') or '')+' '+(m.get('body') or ''); 
+                blob=(m.get('mail_body') or '')+' '+(m.get('mail_subject') or '')
                 codes=re.findall(r'\b(\d{6})\b',blob); links=re.findall(r'https?://[^\s"\'<>]+',blob)
                 vlinks=[l for l in links if any(k in l.lower() for k in ['confirm','verify','signup','registration','onboarding','validate','token'])]
-                print('SUBJ',m.get('subject','')); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
+                print('SUBJ',m.get('mail_subject','')); print('CODES',codes[:3]); print('VLINKS',vlinks[:3])
                 return (codes[0] if codes else ''),(vlinks[0] if vlinks else '')
         except Exception as e: print('POLLERR',repr(e)[:60])
         time.sleep(5)
